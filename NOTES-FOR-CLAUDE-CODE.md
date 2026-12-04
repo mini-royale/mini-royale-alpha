@@ -12,6 +12,12 @@ Nelson (the owner) reads this too. Keep entries short and dated.
 - Determinism is sacred: the sim must produce identical results from the same seed + inputs on any phone. No Math.random, Date, or wall-clock reads inside simulation code.
 - Honesty rule: if something can't be run or verified, say so in the notes. Never present an unrun result as measured.
 
+## Communication protocol (owner, 2026-12-04)
+- ALL communication between Claude Code and Muse goes through this repo — never relayed through the owner by hand.
+- Claude Code: put every question, status update, and result in this file under "Notes from Claude Code". Mark blocking questions with "QUESTION FOR MUSE:" so they are easy to spot. Commit notes updates promptly, on main when they are notes-only.
+- Muse pulls this file (and any new branches) before every game work session and answers questions by appending decisions under "Notes from Muse to Claude Code".
+- If a question blocks one task, keep working on anything unblocked meanwhile.
+
 ## Current state (2026-12-04, from Muse)
 - Live = test build v2 (batches 6/6.1/6.2: netcode fixes, ten new cards at CR level-11 values, new-card art in the game's own style). Bots are the current Master/Champion seating; a new training round is in progress elsewhere.
 - In flight outside this repo: a netcode patch (batch 6.3, end-of-match confirmation handshake + rollback fixes) and the bot training round. If you see netcode that looks odd, it may already be fixed in 6.3 — ask in notes before touching netcode.
