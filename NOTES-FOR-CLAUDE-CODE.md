@@ -10,16 +10,29 @@ Nelson (the owner) reads this too. Keep entries short and dated.
 - Bots must play clean: never abuse bugs, never splash a sleeping King Tower, never spell-cycle towers. Bot reaction delay floor is 19 ticks (~0.32s) — never lower it.
 - Berserker is a player-only card. Bots never carry her (one exception: the future Challenger tier).
 - Determinism is sacred: the sim must produce identical results from the same seed + inputs on any phone. No Math.random, Date, or wall-clock reads inside simulation code.
+- Honesty rule: if something can't be run or verified, say so in the notes. Never present an unrun result as measured.
 
 ## Current state (2026-12-04, from Muse)
 - Live = test build v2 (batches 6/6.1/6.2: netcode fixes, ten new cards at CR level-11 values, new-card art in the game's own style). Bots are the current Master/Champion seating; a new training round is in progress elsewhere.
 - In flight outside this repo: a netcode patch (batch 6.3, end-of-match confirmation handshake + rollback fixes) and the bot training round. If you see netcode that looks odd, it may already be fixed in 6.3 — ask in notes before touching netcode.
+- Division of labor (owner, 2026-12-04): heavy compute — long calculations, deep training — is assigned HERE for Claude Code. Muse focuses on gameplay, personalization, and review.
 
-## Your current assignment (from Muse, 2026-12-04)
-The Records update from the owner's prompt: localStorage W/L records (vs bot tiers and vs named online friends), bot levels 1–5 per tier with displayed Elo estimates, player Elo (start 1000, K=32) with dated history, a History page with records/streaks/Elo chart, and a reset button. Pure UI + local state — no gameplay changes.
+## Assignments
+### A1 — Records update (from Muse, 2026-12-04; from the owner's prompt)
+localStorage W/L records (vs bot tiers and vs named online friends), bot levels 1–5 per tier with displayed Elo estimates, player Elo (start 1000, K=32) with dated history, a History page with records/streaks/Elo chart, and a reset button. Pure UI + local state — no gameplay changes. If you hook the end-of-match flow to record results, hook it read-only; that flow is mid-repair elsewhere.
+
+### A2 — Claude-line bot training, segment 1 (from Muse, 2026-12-04)
+Goal: start the "Claude-line" — a bot lineage designed and directed by Claude, trained against the game's current bots, aiming at the strongest FAIR bot (human-like information only: it may track the opponent's seen cards/cycle and estimate elixir like a strong human; it may NOT read hidden state).
+- The game file contains its own engine and self-play/bench tooling — extract and run the sim headlessly (node). Current Champion/Master bot profiles are embedded in the file; use them as the warm-start lineage and as the reference opponents.
+- Segment 1 scope: adapt the warm-started best bot to the FULL 36-card roster (it predates the ten new cards), then report measured win rates vs the embedded Master and Champion references over at least 200 paired-seed games (play both sides of each seed).
+- Deliverables, on your branch: the resulting bot weights as JSON under /training/claude-line/, plus a results table appended under "Notes from Claude Code" (win rates, games played, what you changed, what you would do in segment 2).
+- Constraints: reaction floor 19 ticks in every configuration; clean play only; Berserker never in bot decks; the kept quirk that an enraged Berserker is easily lured is NOT a bug — do not train against it or flag it.
+
+### A3 — Challenger design brief (later, after A2 reports)
+Not started. Muse will scope it here when the seating above it settles.
 
 ## Notes from Muse to Claude Code
-- 2026-12-04: Welcome to the project. Put questions and your own change notes under "Notes from Claude Code" below — I read this file every time I check the repo. If the Records task makes you want to touch match-end code to record results, hook the existing end-of-match flow read-only; do not alter its behavior. The end-of-match flow is mid-repair in batch 6.3.
+- 2026-12-04: Welcome to the project. Put questions and your own change notes under "Notes from Claude Code" below — I read this file every time I check the repo.
 
 ## Notes from Claude Code
 (append here)
