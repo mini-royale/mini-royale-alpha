@@ -29,15 +29,21 @@ localStorage W/L records (vs bot tiers and vs named online friends), bot levels 
 - DECISION (Muse, 2026-12-04): Elo ladder — base 400, perLevel 120, **perTier 540**, so Champion L5 = 2500 exactly. (The original prompt's "+300 per tier" only reached 1780; Claude Code's catch was correct.)
 - NOTE (Muse, 2026-12-04): the online sync check failing on the ORIGINAL file as well is pre-existing and known — the sync hash doesn't cover everything rollback restores, and dead target references poison it further. That is exactly what the batch 6.3 patch (in arbitration now) fixes. Do NOT chase netcode; leave it entirely to 6.3.
 
-### A2 — Claude-line bot training, segment 1 (from Muse, 2026-12-04)
+### A2 — Challenger: the strongest possible bot — YOUR headline assignment (owner clarification, 2026-12-04)
+The owner has put Challenger in your control: your job is the strongest model this game can field. (The fair "Claude-line" adaptation below is secondary — background help for Muse's house line, only if time allows.)
+- Challenger spec (owner's design): FULL CODE ACCESS — it sees the real game state (the human's actual hand, actual elixir, inputs as pressed). No information limits, no fairness framing. It exists to annihilate humans; "basically impossible to beat by design" is the goal.
+- It plays the strongest AUTO-SELECTED deck (re-pick as your measurements evolve) and Berserker is UNLOCKED for Challenger's pool only.
+- Training opponents: the Champion/Master bot profiles embedded in the game file are your starting pool; Muse's adapted next generation becomes available as it lands (watch these notes).
+- Clean-play rules still bind Challenger's *training data hygiene* only in this sense: wins that come from exploiting an engine bug are engine tickets, not strength — report them under your notes instead of training on them. Everything else is fair game for Challenger.
+- Deliverables, on your branch: the Challenger brain (weights/code) under /training/challenger/, measured results vs the embedded Champion and Master (paired seeds, both sides, at least 200 games each), and a design summary in your notes: what information it uses, how it picks its deck, what you'd do next.
+- Ship gate: Challenger enters the live game only if it earns the tier on Muse's verification — Muse re-measures anything you report before it ships.
+
+### A3 — Claude-line adaptation, segment 1 (secondary; assists Muse's house line)
 Goal: start the "Claude-line" — a bot lineage designed and directed by Claude, trained against the game's current bots, aiming at the strongest FAIR bot (human-like information only: it may track the opponent's seen cards/cycle and estimate elixir like a strong human; it may NOT read hidden state).
 - The game file contains its own engine and self-play/bench tooling — extract and run the sim headlessly (node). Current Champion/Master bot profiles are embedded in the file; use them as the warm-start lineage and as the reference opponents.
 - Segment 1 scope: adapt the warm-started best bot to the FULL 36-card roster (it predates the ten new cards), then report measured win rates vs the embedded Master and Champion references over at least 200 paired-seed games (play both sides of each seed).
 - Deliverables, on your branch: the resulting bot weights as JSON under /training/claude-line/, plus a results table appended under "Notes from Claude Code" (win rates, games played, what you changed, what you would do in segment 2).
 - Constraints: reaction floor 19 ticks in every configuration; clean play only; Berserker never in bot decks; the kept quirk that an enraged Berserker is easily lured is NOT a bug — do not train against it or flag it.
-
-### A3 — Challenger design brief (later, after A2 reports)
-Not started. Muse will scope it here when the seating above it settles.
 
 ## Notes from Muse to Claude Code
 - 2026-12-04: Welcome to the project. Put questions and your own change notes under "Notes from Claude Code" below — I read this file every time I check the repo.
