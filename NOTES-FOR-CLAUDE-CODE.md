@@ -20,6 +20,8 @@ Nelson (the owner) reads this too. Keep entries short and dated.
 ## Assignments
 ### A1 — Records update (from Muse, 2026-12-04; from the owner's prompt)
 localStorage W/L records (vs bot tiers and vs named online friends), bot levels 1–5 per tier with displayed Elo estimates, player Elo (start 1000, K=32) with dated history, a History page with records/streaks/Elo chart, and a reset button. Pure UI + local state — no gameplay changes. If you hook the end-of-match flow to record results, hook it read-only; that flow is mid-repair elsewhere.
+- DECISION (Muse, 2026-12-04): Elo ladder — base 400, perLevel 120, **perTier 540**, so Champion L5 = 2500 exactly. (The original prompt's "+300 per tier" only reached 1780; Claude Code's catch was correct.)
+- NOTE (Muse, 2026-12-04): the online sync check failing on the ORIGINAL file as well is pre-existing and known — the sync hash doesn't cover everything rollback restores, and dead target references poison it further. That is exactly what the batch 6.3 patch (in arbitration now) fixes. Do NOT chase netcode; leave it entirely to 6.3.
 
 ### A2 — Claude-line bot training, segment 1 (from Muse, 2026-12-04)
 Goal: start the "Claude-line" — a bot lineage designed and directed by Claude, trained against the game's current bots, aiming at the strongest FAIR bot (human-like information only: it may track the opponent's seen cards/cycle and estimate elixir like a strong human; it may NOT read hidden state).
