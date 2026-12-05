@@ -1,2 +1,2 @@
-training/claude-line/runs/*/gen*-variants.json
-training/claude-line/runs/*.out
+runs/*/gen*-variants.json
+runs/*.out
