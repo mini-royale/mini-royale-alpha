@@ -195,6 +195,23 @@ details.setup code{background:rgba(127,127,127,.18);padding:1px 6px;border-radiu
 details.setup li{margin:6px 0;font-size:.88rem;line-height:1.5;font-weight:600}
 .kbd{font-family:ui-monospace,monospace}
 footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);font-size:.8rem;font-weight:700;line-height:1.5}
+/* Records update: bot level row + History page */
+.diffrow.lvlrow button{padding:6px 10px;font-size:.76rem}
+.diffrow.lvlrow button.on{background:linear-gradient(180deg,#ffd34d,#f5a623);color:#4a2c00;border-color:#f5a623}
+#historyOv{position:fixed;inset:0;background:rgba(8,12,24,.62);display:none;z-index:50;overflow:auto;padding:12px;touch-action:pan-y}
+#historyOv.on{display:block}
+#historyOv .card{margin-top:10px;background:var(--panel2)}
+#eloChart{width:100%;height:200px;display:block}
+.rectable{width:100%;border-collapse:separate;border-spacing:3px;font-size:.8rem;font-weight:800;text-align:center}
+.rectable th{font-size:.7rem;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.rectable tbody th{text-align:left;color:var(--ink);text-transform:none;letter-spacing:0;font-size:.78rem;white-space:nowrap}
+.rectable td{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:5px 2px}
+.rectable td small{display:block;font-size:.6rem;color:var(--muted);font-weight:700}
+.rectable td.zero{opacity:.55}
+.rectable td.tot{border-color:var(--gold)}
+.frow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 6px;font-weight:800;font-size:.86rem}
+.frow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .muted{color:var(--muted);font-size:.76rem}
 </style>
 </head>
 <body>
@@ -222,9 +239,14 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
           <button type="button" data-diff="master" class="on">👑 Master</button>
           <button type="button" data-diff="champ">🏆 Champion</button>
         </div>
+        <p class="subhead" style="margin-top:8px">Bot level <span id="lvlNote" style="text-transform:none;letter-spacing:0"></span></p>
+        <div class="diffrow lvlrow" id="lvlRow" role="group" aria-label="Bot level (Elo estimate)"></div>
+        <p class="sub" style="margin:4px 0 8px;font-size:.78rem">L5 is the full-strength bot. Lower levels react a bit slower and gain elixir a bit slower. Numbers are estimated Elo.</p>
         <button class="btn gold" id="vsAiBtn" type="button" style="font-size:1.12rem;padding:14px">🤖 Battle vs Bot</button>
         <div style="height:8px"></div>
         <button class="btn ghost" id="openBuilderBtn" type="button">🃏 Build Deck</button>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="openHistoryBtn" type="button">📜 History &amp; Records</button>
         <details class="setup">
           <summary>🎯 Same-Match Challenge Code (vs AI duels)</summary>
           <p class="sub" style="margin-top:8px">Same code = same AI deck and opening shuffle for both duel runs. Live room matches ignore codes.</p>
@@ -245,6 +267,8 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       <section class="card" id="onlineCard">
         <h2>👥 Battle a Friend — Online</h2>
         <p class="sub"><strong>Host:</strong> create a room and send your friend the 5-letter code. <strong>Friend:</strong> enter the code under “Join a room” and you're in. No accounts — rooms vanish when the battle ends.</p>
+        <label for="myNameInput" style="font-weight:800;font-size:.85rem">Your name (optional — friends' records list you by it)</label>
+        <input class="codein" id="myNameInput" maxlength="16" placeholder="Player" autocomplete="off" style="text-transform:none;letter-spacing:.04em">
         <p class="subhead">Host a room</p>
         <button class="btn" id="createRoomBtn" type="button">➕ Create Room</button>
         <div id="hostBox" style="display:none">
@@ -362,6 +386,39 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
     <div class="poolgrid" id="poolGrid"></div>
     <p class="sub" style="margin:8px 0 0">Tap a deck slot, then tap a card to swap it in. Bot decks never deal Berserker OP automatically — he only gets in when you place him by hand.</p>
     <div style="height:12px"></div>
+  </div>
+</div>
+
+<div id="historyOv" role="dialog" aria-label="History and records">
+  <div class="sheet">
+    <div class="builderTop">
+      <h2 style="flex:1;margin:0;align-self:center;font-size:1.2rem">📜 History &amp; Records</h2>
+      <button class="btn ghost" id="historyDoneBtn" type="button" style="width:auto;padding:10px 18px">Done</button>
+    </div>
+    <div class="statbar" id="histStats"></div>
+    <section class="card">
+      <h2>📈 Your Elo</h2>
+      <p class="sub">Starts at 1000 and moves after every bot match (Elo, K=32, against the level's estimated rating; a draw counts as half a win). Saved on this device only: clearing site data or switching device starts fresh. Leaving a match early is not recorded.</p>
+      <canvas id="eloChart" aria-label="Player Elo over time"></canvas>
+      <p class="sub" id="histEmpty" style="margin:6px 0 0">No bot matches yet — battle a bot and your rating line starts here.</p>
+    </section>
+    <section class="card">
+      <h2>🔥 Current streaks</h2>
+      <div class="statbar" id="histStreaks"></div>
+    </section>
+    <section class="card">
+      <h2>🤖 vs Bots</h2>
+      <p class="sub">Wins–losses (–draws) per tier and level · small number = the level's Elo estimate.</p>
+      <div style="overflow-x:auto" id="histBots"></div>
+    </section>
+    <section class="card">
+      <h2>👥 vs Friends</h2>
+      <p class="sub">Listed by the name your friend set under “Your name”. If they didn't set one, the match is listed by room code. Friend matches don't change your Elo.</p>
+      <div id="histFriends"></div>
+    </section>
+    <div style="height:12px"></div>
+    <button class="btn ghost" id="resetRecBtn" type="button">🗑 Reset records</button>
+    <p class="status" id="histMsg"></p>
   </div>
 </div>
 
@@ -542,7 +599,7 @@ var DIFF = { /* Menu tiers + the internal gate benchmark. MEDIUM is
 };
 var MASTER_KEY = "gradfxfull", CHAMP_KEY = "esb3g1", MEDIUM_KEY = "mixg"; // league slots. GEN-6 RESEATING (2026-11-21, owner's naming law; measured on the fixed engine — Gen-6 finals in mr-training/gen6-batch3-20261121/RESULTS.md): ESB3-G1 takes CHAMPION by OWNER OVERRIDE — the Champion gate is now "the best-measured bot sits", a slight measured win counts: esb3-g1 measured best against mixg (screen 0.5319 @408, pooled ≈ 0.524; confirm vs c5l2 0.5233 @600 — the 0.5931 old-physics recovery bar was NOT reached, disclosed in the Gen-6 RESULTS); GRADFXFULL takes MASTER (Nash #1 of the panel, 0.5097; a clear head-to-head beat of the holder ftout2, 0.6071 @168); MIXG drops to MEDIUM — the dethroned champion is still stronger than every other measured bot (Gen-6 panel Nash: mixg 0.5072 vs ftout2 0.4652, ftout 0.4524 — ftout last in every read). Gen-4 seating (superseded): MIXG Champion (Nash 0.5549), FT-2 Master (0.5493), FT Medium (0.5459). Easy stays the fixed learning slot.
 var MASTER_SHORT = "Master", CHAMP_SHORT = "Champion"; // player-facing names are ONLY Easy / Medium / Master / Champion — generation codenames are internal vocabulary and never render
-function difficultyLabel(){ return {easy:"Easy", medium:"Medium", master:MASTER_SHORT, champ:CHAMP_SHORT}[difficulty] || "Master"; }
+function difficultyLabel(){ return ({easy:"Easy", medium:"Medium", master:MASTER_SHORT, champ:CHAMP_SHORT}[difficulty] || "Master") + " L" + (typeof botLevel === "number" ? botLevel : 5); } // Records update: the level rides along (L5 = full strength)
 /* ============ CHAMPION GENERATIONS (generational training) ============
    Every Champion build is a named profile: tier numbers (elixir
    multiplier, think/react cadence, spell bar, push reserve) plus a
@@ -654,6 +711,95 @@ function profForTier(t){
 }
 function profileByName(n){ if(CHAMP_GENS[n]) return CHAMP_GENS[n]; return profForTier(n); }
 function asProf(p){ return (typeof p === "string") ? profileByName(p) : p; } // harness/league pass profile OBJECTS as well as names
+/* ============ RECORDS UPDATE (2026-12-04): bot LEVELS 1-5, player Elo, match history ============
+   Everything here is presentation + bookkeeping on this device only
+   (localStorage "mrl-records" / "mrl-botlevel" / "mrl-name") — no network,
+   no accounts. LEVEL 5 IS THE TIER EXACTLY AS IT SHIPPED: levelProf()
+   returns the tier's own profile object untouched at L5, so the default
+   experience, every bench/league/determinism harness (headless, duel,
+   BENCH_PROF) and every card stat are unchanged. Levels 1-4 only slow
+   the bot's think/react cadence and trim its elixir rate a little.
+   ALL ratings + handicaps live in BOT_RATING — tune them there. */
+var BOT_RATING = {
+  base: 400,        // Easy L1
+  perLevel: 120,    // each level step inside a tier
+  perTier: 540,     // each tier step (Easy -> Medium -> Master -> Champion)
+  /* ANCHOR NOTE (owner decision, 2026-12-04): the original spec's
+     "+300/tier" and "Champion L5 ≈ 2500" could not both hold (they give
+     1780). Ruling: keep base 400 and +120/level, tier step 540, so
+     Easy L1 = 400 and Champion L5 = 400 + 3×540 + 4×120 = 2500 exactly.
+     These are ESTIMATES for the picker and the Elo math, not measured
+     ratings — no bot was re-benchmarked for this update. */
+  tiers: ["easy", "medium", "master", "champ"],
+  playerStart: 1000, K: 32,
+  // per level: react/think = multiplier on the bot's reaction delay + think cadence (higher = slower), eMul = multiplier on its elixir rate
+  /* Handicaps are deliberately small. They touch only the bot's think
+     cadence + emergency reaction delay (react, which also scales think)
+     and its elixir regen (eMul). Brain, doctrine flags, weights, decks and
+     card stats are never touched. L5 = {1,1} = the shipped tier. */
+  handicap: { 1:{react:1.60, eMul:0.92}, 2:{react:1.45, eMul:0.94}, 3:{react:1.30, eMul:0.96}, 4:{react:1.15, eMul:0.98}, 5:{react:1, eMul:1} }
+};
+function levelElo(tier, lvl){ var ti = BOT_RATING.tiers.indexOf(tier); if(ti < 0) ti = 2; return BOT_RATING.base + ti*BOT_RATING.perTier + ((lvl||5)-1)*BOT_RATING.perLevel; }
+var botLevel = 5;
+try{ var savedLvl = parseInt(localStorage.getItem("mrl-botlevel"), 10); if(savedLvl >= 1 && savedLvl <= 5) botLevel = savedLvl; }catch(e){}
+function levelProf(p){
+  if(botLevel >= 5 || window.__HEADLESS || BENCH_PROF || (S && S.duel)) return p; // L5 / harness runs: the tier exactly as shipped
+  var h = BOT_RATING.handicap[botLevel] || BOT_RATING.handicap[5], o = {};
+  for(var k in p) o[k] = p[k];
+  o.react = p.react * h.react; o.think = p.think * h.react; o.eMul = p.eMul * h.eMul;
+  return o;
+}
+/* RECORDS SCHEMA (localStorage "mrl-records", v:1):
+     elo      — the player's current rating (starts at BOT_RATING.playerStart)
+     bots     — {tier:{level:{w,l,d}}} for easy/medium/master/champ × L1-L5
+     friends  — {name:{w,l,d}}; name = the friend's optional "Your name",
+                else "Friend · room CODE" (the game shows no opponent name in
+                PvP, so this update adds an optional name to the handshake)
+     log      — dated entries {t, k:"bot"|"friend", r:"W"|"L"|"D", ...};
+                bot entries carry tier, lvl, opp (level Elo), elo, dElo — the
+                Elo chart and every streak are read from here (capped at 2000)
+   Draws: counted as d, scored 0.5 in Elo. A match abandoned with Leave is
+   never recorded (only finalizeEnd records). Reset wipes this key only —
+   decks, bot level and name are kept. */
+var REC_KEY = "mrl-records";
+function blankRecords(){ var b = {}; BOT_RATING.tiers.forEach(function(t){ b[t] = {}; for(var l=1;l<=5;l++) b[t][l] = {w:0, l:0, d:0}; }); return { v:1, elo:BOT_RATING.playerStart, bots:b, friends:{}, log:[] }; }
+function loadRecords(){
+  var r = null; try{ r = JSON.parse(localStorage.getItem(REC_KEY) || "null"); }catch(e){}
+  var b = blankRecords();
+  if(!r || typeof r !== "object" || r.v !== 1) return b;
+  if(typeof r.elo !== "number" || !isFinite(r.elo)) r.elo = b.elo;
+  if(!r.bots || typeof r.bots !== "object") r.bots = b.bots;
+  BOT_RATING.tiers.forEach(function(t){ if(!r.bots[t]) r.bots[t] = b.bots[t]; for(var l=1;l<=5;l++) if(!r.bots[t][l]) r.bots[t][l] = {w:0, l:0, d:0}; });
+  if(!r.friends || typeof r.friends !== "object") r.friends = {};
+  if(!Array.isArray(r.log)) r.log = [];
+  return r;
+}
+var REC = loadRecords();
+function saveRecords(){ try{ localStorage.setItem(REC_KEY, JSON.stringify(REC)); }catch(e){} }
+function eloExpected(rA, rB){ return 1 / (1 + Math.pow(10, (rB - rA) / 400)); }
+/* one finished match -> records. res: "W" | "L" | "D". Bots move Elo (standard Elo, K=32, vs the level's rating); friends do not. */
+function recordMatch(kind, res, info){
+  var e = { t:Date.now(), k:kind, r:res };
+  if(kind === "bot"){
+    var c = REC.bots[info.tier] && REC.bots[info.tier][info.lvl]; if(!c) return;
+    c[res === "W" ? "w" : res === "L" ? "l" : "d"]++;
+    var opp = levelElo(info.tier, info.lvl), sc = res === "W" ? 1 : res === "L" ? 0 : 0.5;
+    var before = REC.elo; REC.elo = Math.round((REC.elo + BOT_RATING.K * (sc - eloExpected(REC.elo, opp))) * 10) / 10;
+    e.tier = info.tier; e.lvl = info.lvl; e.opp = opp; e.elo = REC.elo; e.dElo = Math.round((REC.elo - before) * 10) / 10;
+  } else {
+    var nm = info.name || "Friend"; var f = REC.friends[nm] || (REC.friends[nm] = {w:0, l:0, d:0});
+    f[res === "W" ? "w" : res === "L" ? "l" : "d"]++; e.name = nm;
+  }
+  REC.log.push(e); if(REC.log.length > 2000) REC.log.splice(0, REC.log.length - 2000);
+  saveRecords();
+  return e;
+}
+function streakOf(filter){ var n = 0, kind = null; for(var i = REC.log.length - 1; i >= 0; i--){ var e = REC.log[i]; if(!filter(e)) continue; if(e.r === "D") break; if(kind === null) kind = e.r; if(e.r !== kind) break; n++; } return n ? (kind === "W" ? "🔥 " + n + " win" + (n>1?"s":"") : "❄️ " + n + " loss" + (n>1?"es":"")) : "—"; }
+/* friend name: optional, sent alongside the deck in the existing handshake (older builds simply ignore the extra field) */
+var myName = ""; try{ myName = (localStorage.getItem("mrl-name") || "").slice(0, 16); }catch(e){}
+var remoteName = "", remoteRoom = "";
+function cleanName(n){ return (typeof n === "string") ? n.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 16) : ""; }
+function friendKey(){ return remoteName || (remoteRoom ? "Friend · room " + remoteRoom : "Friend"); }
 var trophies = 0, sessWins = 0, sessLosses = 0;
 var TRAINING = false; // training/benchmark sims only: lets the bot draft & field Berserker OP so tiers learn to defend him. Shipped matches keep the auto-pick ban (he reaches a real bot deck only via the player's hand-built editor deck).
 /* Challenge Codes (clone parity): same code = same AI deck + same shuffle */
@@ -1933,7 +2079,7 @@ function playCard(side, handIdx, x, y){
    punishes overcommits, and (Champion) split-pressures. It NEVER abuses
    bugs, never splashes a sleeping King, never spell-cycles towers. */
 var BENCH_PROF = null; // training harness only: forces a named doctrine profile for the E-side brain (generational suite runs)
-function aiThink(dt){ if(mode!=="ai" || !S || S.over || ROLLING>0) return; aiBrain(dt, "E", BENCH_PROF ? asProf(BENCH_PROF) : profForTier(difficulty)); }
+function aiThink(dt){ if(mode!=="ai" || !S || S.over || ROLLING>0) return; aiBrain(dt, "E", BENCH_PROF ? asProf(BENCH_PROF) : levelProf(profForTier(difficulty))); } // Records update: levelProf = identity at L5
 /* aiBrain(dt, side, prof): the brain, generalized over side + doctrine
    profile. In shipped matches it only ever runs as side "E" with the
    selected tier's profile — behavior there is the old aiThink's, plus
@@ -2768,7 +2914,7 @@ function step(dt){
   if(S.shake > 0){ S.shake *= Math.pow(0.85, dt*60); if(S.shake < 0.3) S.shake = 0; } // shake decays in the sim (fixed-step), not per rendered frame
   var erate = elixirRate();
   S.elixirP = Math.min(10, S.elixirP + erate*dt * (S.duel ? S.duel.mulP : 1));
-  S.elixirE = Math.min(10, S.elixirE + erate*dt * (mode==="ai" ? (S.duel ? S.duel.mulE : profForTier(difficulty).eMul) : 1));
+  S.elixirE = Math.min(10, S.elixirE + erate*dt * (mode==="ai" ? (S.duel ? S.duel.mulE : levelProf(profForTier(difficulty)).eMul) : 1)); // Records update: levelProf = identity at L5
   S.estP = Math.min(10, S.estP + erate*dt); // AI's estimate of the player's elixir
   S.estE = Math.min(10, (S.estE||0) + erate*dt); // P-side brain's estimate of the E side's elixir (duels)
   // SPELL PROJECTILES (v35): advance traveling spells; on arrival the hit applies exactly as an instant cast used to.
@@ -3325,6 +3471,12 @@ function finalizeEnd(){
   var isDraw = winnerSide!=="P" && winnerSide!=="E"; // batch-6.1 (arbitration #18): a dead-level overtime finish passes "D" — neither side won it
   var iWon = winnerSide===mine;
   var trophyNote = "";
+  var recNote = ""; // Records update: every real finished match (never a headless/duel/bench sim) lands in this device's records
+  if(!window.__HEADLESS && !S.duel && !BENCH_PROF){ try{
+    var recRes = isDraw ? "D" : (iWon ? "W" : "L");
+    if(mode==="ai"){ var recE = recordMatch("bot", recRes, {tier:difficulty, lvl:botLevel}); if(recE) { var recD = Math.round(recE.dElo); recNote = " · Elo " + Math.round(recE.elo) + " (" + (recD > 0 ? "+" + recD : recD < 0 ? "−" + (-recD) : "±0") + ")"; } renderLevelRow(); }
+    else recordMatch("friend", recRes, {name:friendKey()});
+  }catch(e){} }
   if(mode==="ai" && !isDraw){ // session trophies, clone parity (vs AI only); batch-6.1: a draw moves no trophies and no W/L record
     if(iWon){ sessWins++; var delta = difficulty==="champ" ? 40 : difficulty==="master" ? 34 : difficulty==="medium" ? 28 : 22; trophies += delta; trophyNote = " +" + delta + " 🏆"; }
     else { sessLosses++; trophies = Math.max(0, trophies - (difficulty==="easy" ? 18 : 12)); trophyNote = " 🏆"; }
@@ -3336,11 +3488,11 @@ function finalizeEnd(){
   var eo = $("endOverlay"), et = $("endTitle"), es = $("endSub");
   if(eo && et && es){
     et.textContent = isDraw ? "🤝 DRAW" : (iWon ? "🏆 VICTORY!" : "💀 Defeat");
-    es.textContent = "Crowns " + myCrowns + " – " + opCrowns + (S.endReason ? " · " + S.endReason : "") + (trophyNote ? " ·" + trophyNote : "");
+    es.textContent = "Crowns " + myCrowns + " – " + opCrowns + (S.endReason ? " · " + S.endReason : "") + (trophyNote ? " ·" + trophyNote : "") + recNote;
     var rb = $("rematchBtn"); if(rb) rb.textContent = mode==="ai" ? "↻ Rematch vs AI" : "↻ Rematch (same room)";
     /* batch-3 (owner): end-of-match replay packaging removed with the feature */
     /* RELEASE (owner spec): capture the ONE report slot — this match's seed + recorded inputs — for the end screen's "Bug or suggestion." action. One slot, memory only: every match end overwrites it, a successful report clears it, and nothing is ever stored anywhere else. Read-only on S: this writes no sim state. The button resets for the new match. */
-    window.__reportSlot = { seed: (S.seed != null ? S.seed : null), inputs: (S.inputLog || []).slice(), deckP: (typeof myDeck !== "undefined" && myDeck) ? myDeck.slice() : null, deckE: (S.enemyDeck || []).slice(), difficulty: (mode === "ai" ? difficulty : null) }; // batch-5: the slot also carries BOTH decks + the difficulty — batch-4's replay audit proved a payload without them cannot be replayed at full fidelity (28/36 inputs landed); with them an emailed report replays exactly
+    window.__reportSlot = { seed: (S.seed != null ? S.seed : null), inputs: (S.inputLog || []).slice(), deckP: (typeof myDeck !== "undefined" && myDeck) ? myDeck.slice() : null, deckE: (S.enemyDeck || []).slice(), difficulty: (mode === "ai" ? difficulty : null), level: (mode === "ai" ? botLevel : null) }; // batch-5: the slot also carries BOTH decks + the difficulty — batch-4's replay audit proved a payload without them cannot be replayed at full fidelity (28/36 inputs landed); with them an emailed report replays exactly
     var rpBtn = $("reportBtn"); if(rpBtn){ rpBtn.disabled = false; rpBtn.textContent = "Bug or suggestion."; rpBtn.style.opacity = ".85"; }
     var rpPanel = $("reportPanel"); if(rpPanel) rpPanel.style.display = "none";
     var rpNote = $("reportNote"); if(rpNote) rpNote.value = "";
@@ -4486,6 +4638,7 @@ document.addEventListener("touchmove", function(e){ if(e.touches && e.touches.le
     if(tgt && tgt.closest && (tgt.closest("#arenaWrap") || tgt.closest("input") || tgt.closest("select") || tgt.closest("textarea"))) return;
     if(document.body.classList.contains("battling")) return;
     if($("endOverlay") && $("endOverlay").classList.contains("on")) return; // batch-5.1 (item 14b): the end screen is part of the battle flow — no menu swipe leaves it either (the report button lives there)
+    if($("historyOv").classList.contains("on")){ if(dx>0) closeHistory(); return; } // Records update: no builder swipe under the History page
     var bOpen = $("builder").classList.contains("on");
     if(dx<0){ if(bOpen){ var bb=$("builderBattleBtn"); if(bb) bb.click(); } else openBuilder(); }
     else if(bOpen) closeBuilder();
@@ -4511,8 +4664,8 @@ $("rematchBtn").addEventListener("click", function(){
   var eo2 = $("endOverlay"); if(eo2) eo2.classList.remove("on");
   if(mode==="ai"){ newMatch(null); return; }
   if(mode==="host"){
-    if(remoteDeck){ var seed2 = (Math.random()*4294967296)>>>0; if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, seed:seed2, ver:BUILD_VER}); }catch(e){} } startLockstep(seed2, myDeck, remoteDeck); return; }
-    newMatch(aiDeck); if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, ver:BUILD_VER}); }catch(e){} } return;
+    if(remoteDeck){ var seed2 = (Math.random()*4294967296)>>>0; if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, seed:seed2, ver:BUILD_VER, name:myName}); }catch(e){} } startLockstep(seed2, myDeck, remoteDeck); return; }
+    newMatch(aiDeck); if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, ver:BUILD_VER, name:myName}); }catch(e){} } return;
   }
   logLine("Rematch needs the host to restart — or head back to the lobby for a fresh room.");
 });
@@ -4539,7 +4692,7 @@ function reportSetType(t){
   var sd = $("reportSendBtn"); if(sd) sd.addEventListener("click", function(){
     var slot = window.__reportSlot; if(!slot) return;
     var noteEl = $("reportNote");
-    var payload = { kind: "mini-royale-report", type: __reportType, note: noteEl ? noteEl.value.trim() : "", build: "candidate-batch51", seed: slot.seed, inputs: slot.inputs, deckP: slot.deckP || null, deckE: slot.deckE || null, difficulty: (slot.difficulty != null ? slot.difficulty : null) };
+    var payload = { kind: "mini-royale-report", type: __reportType, note: noteEl ? noteEl.value.trim() : "", build: "candidate-batch51", seed: slot.seed, inputs: slot.inputs, deckP: slot.deckP || null, deckE: slot.deckE || null, difficulty: (slot.difficulty != null ? slot.difficulty : null), level: (slot.level != null ? slot.level : null) };
     try{
       var subj = "Mini Royale " + __reportType + " — candidate-batch51";
       // batch-5.1 (owner item 10, final shape): the report action IS the email — tap, note, one Send, the mail app opens composed to nelsonassistant@muse.ai; his copy is his Sent mail. There is NO download anywhere in this flow (no anchor download, no blob, no object URL — grep-proven in the report). The mailto must stay short enough for a phone browser to dispatch: batch-5 embedded the whole match input log unbounded, and an over-long mailto is what his browser failed to hand to the mail app (it surfaced a download prompt instead and the email never opened). Budget ~6000 chars of URL: the note (his words, up to 1000 chars) is NEVER trimmed; seed/decks/difficulty always complete; the input log is trimmed from the middle with an explicit marker + count when it would overflow.
@@ -4568,9 +4721,89 @@ $("diffRow").querySelectorAll("button").forEach(function(b){
   b.addEventListener("click", function(){
     difficulty = b.getAttribute("data-diff");
     $("diffRow").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+    renderLevelRow(); // Records update: the Elo labels follow the tier
     renderDeckPrev();
   });
 });
+/* Records update: level picker (Elo next to each level) */
+function renderLevelRow(){
+  var row = $("lvlRow"); if(!row) return;
+  row.innerHTML = "";
+  for(var l = 1; l <= 5; l++){ (function(lv){
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-lvl", lv);
+    b.textContent = "L" + lv + " · " + levelElo(difficulty, lv);
+    b.title = lv === 5 ? "Full strength" : "Handicapped: slower reactions, a little less elixir";
+    if(lv === botLevel) b.className = "on";
+    b.addEventListener("click", function(){ botLevel = lv; try{ localStorage.setItem("mrl-botlevel", String(lv)); }catch(e){} renderLevelRow(); renderDeckPrev(); });
+    row.appendChild(b);
+  })(l); }
+  var n = $("lvlNote"); if(n) n.textContent = "· your Elo " + Math.round(REC.elo);
+}
+renderLevelRow();
+/* Records update: History page */
+var TIER_NAMES = { easy:"🙂 Easy", medium:"⚔️ Medium", master:"👑 Master", champ:"🏆 Champion" };
+function wlTxt(c){ return c.w + "–" + c.l + (c.d ? "–" + c.d : ""); }
+function escHtml(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); }
+function renderHistory(){
+  var botLog = REC.log.filter(function(e){ return e.k === "bot"; }), frLog = REC.log.filter(function(e){ return e.k === "friend"; });
+  var peak = BOT_RATING.playerStart; botLog.forEach(function(e){ if(e.elo > peak) peak = e.elo; });
+  var tw = 0, tl = 0; botLog.forEach(function(e){ if(e.r === "W") tw++; else if(e.r === "L") tl++; });
+  $("histStats").innerHTML = "<span>📈 Elo " + Math.round(REC.elo) + "</span><span>⛰️ Peak " + Math.round(peak) + "</span><span>🤖 vs Bots " + tw + "–" + tl + "</span><span>🔥 Streak " + streakOf(function(){ return true; }) + "</span>";
+  $("histStreaks").innerHTML = "<span>All matches: " + streakOf(function(){ return true; }) + "</span><span>vs Bots: " + streakOf(function(e){ return e.k === "bot"; }) + "</span><span>vs Friends: " + streakOf(function(e){ return e.k === "friend"; }) + "</span>";
+  var h = "<table class=\"rectable\"><thead><tr><th>Tier</th>";
+  for(var l = 1; l <= 5; l++) h += "<th>L" + l + "</th>";
+  h += "<th>Total</th></tr></thead><tbody>";
+  BOT_RATING.tiers.forEach(function(t){
+    var tot = {w:0, l:0, d:0};
+    h += "<tr><th>" + TIER_NAMES[t] + "</th>";
+    for(var l2 = 1; l2 <= 5; l2++){ var c = REC.bots[t][l2]; tot.w += c.w; tot.l += c.l; tot.d += c.d; h += "<td" + (c.w + c.l + c.d ? "" : " class=\"zero\"") + ">" + wlTxt(c) + "<small>" + levelElo(t, l2) + "</small></td>"; }
+    h += "<td class=\"tot\">" + wlTxt(tot) + "<small>" + streakOf(function(e){ return e.k === "bot" && e.tier === t; }) + "</small></td></tr>";
+  });
+  h += "</tbody></table>";
+  $("histBots").innerHTML = h;
+  var names = Object.keys(REC.friends).sort(function(a, b){ var A = REC.friends[a], B = REC.friends[b]; return (B.w + B.l + B.d) - (A.w + A.l + A.d); });
+  $("histFriends").innerHTML = names.length ? names.map(function(nm){ var f = REC.friends[nm]; return "<div class=\"frow\"><b>" + escHtml(nm) + "</b><span>" + wlTxt(f) + "</span><span class=\"muted\">" + streakOf(function(e){ return e.k === "friend" && e.name === nm; }) + "</span></div>"; }).join("") : "<p class=\"sub\" style=\"margin:0\">No online matches yet — finish a battle with a friend and it shows up here.</p>";
+  $("histEmpty").style.display = botLog.length ? "none" : "block";
+  drawEloChart(botLog);
+  var rb = $("resetRecBtn"); rb.textContent = "🗑 Reset records"; rb.classList.remove("red"); rb.classList.add("ghost"); resetArm = 0;
+}
+function drawEloChart(botLog){
+  var cv = $("eloChart"); if(!cv) return;
+  var dpr = window.devicePixelRatio || 1, cssW = cv.clientWidth || 600, cssH = 200;
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cssW, cssH);
+  var pts = [{elo:BOT_RATING.playerStart, t:botLog.length ? botLog[0].t : Date.now()}].concat(botLog);
+  var lo = Infinity, hi = -Infinity; pts.forEach(function(p){ lo = Math.min(lo, p.elo); hi = Math.max(hi, p.elo); });
+  lo = Math.floor((lo - 20) / 50) * 50; hi = Math.ceil((hi + 20) / 50) * 50; if(hi - lo < 100) hi = lo + 100;
+  var L = 44, R = cssW - 10, T = 10, B = cssH - 24;
+  var css = getComputedStyle(document.documentElement);
+  var cLine = css.getPropertyValue("--line").trim() || "#2e4370", cMuted = css.getPropertyValue("--muted").trim() || "#9fb0d0", cBlue = css.getPropertyValue("--blue").trim() || "#2f7bff", cGold = css.getPropertyValue("--gold").trim() || "#ffc93c";
+  g.font = "700 11px Nunito, system-ui, sans-serif"; g.textBaseline = "middle"; g.textAlign = "right";
+  var step = (hi - lo) > 400 ? 200 : (hi - lo) > 200 ? 100 : 50;
+  for(var v = lo; v <= hi; v += step){ var y = B - (v - lo) / (hi - lo) * (B - T); g.strokeStyle = cLine; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillStyle = cMuted; g.fillText(String(v), L - 6, y); }
+  function X(i){ return pts.length < 2 ? (L + R) / 2 : L + i / (pts.length - 1) * (R - L); }
+  function Y(e){ return B - (e - lo) / (hi - lo) * (B - T); }
+  g.strokeStyle = cBlue; g.lineWidth = 2.5; g.lineJoin = "round"; g.beginPath();
+  pts.forEach(function(p, i){ if(i) g.lineTo(X(i), Y(p.elo)); else g.moveTo(X(i), Y(p.elo)); }); g.stroke();
+  var last = pts[pts.length - 1]; g.fillStyle = cGold; g.beginPath(); g.arc(X(pts.length - 1), Y(last.elo), 4.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = cMuted; g.textBaseline = "alphabetic";
+  function dstr(t){ var d = new Date(t); return d.toLocaleDateString(undefined, {month:"short", day:"numeric"}); }
+  g.textAlign = "left"; g.fillText(botLog.length ? dstr(pts[0].t) : "Start", L, cssH - 6);
+  if(botLog.length){ g.textAlign = "right"; g.fillText(dstr(last.t) + " · " + botLog.length + " match" + (botLog.length > 1 ? "es" : ""), R, cssH - 6); }
+}
+var resetArm = 0;
+function openHistory(){ $("historyOv").classList.add("on"); renderHistory(); }
+function closeHistory(){ $("historyOv").classList.remove("on"); }
+$("openHistoryBtn").addEventListener("click", openHistory);
+$("historyDoneBtn").addEventListener("click", closeHistory);
+$("resetRecBtn").addEventListener("click", function(){
+  var b = $("resetRecBtn");
+  if(!resetArm || Date.now() - resetArm > 5000){ resetArm = Date.now(); b.textContent = "⚠️ Tap again to erase ALL records"; b.classList.remove("ghost"); b.classList.add("red"); return; }
+  REC = blankRecords(); try{ localStorage.removeItem(REC_KEY); }catch(e){}
+  renderHistory(); renderLevelRow(); $("histMsg").textContent = "Records wiped — Elo back to " + BOT_RATING.playerStart + ".";
+});
+window.addEventListener("resize", function(){ if($("historyOv").classList.contains("on")) drawEloChart(REC.log.filter(function(e){ return e.k === "bot"; })); });
+(function(){ var ni = $("myNameInput"); if(!ni) return; ni.value = myName; ni.addEventListener("input", function(){ myName = cleanName(ni.value); try{ localStorage.setItem("mrl-name", myName); }catch(e){} }); })();
 /* Challenge Code wiring */
 function updChallengeUI(){
   $("challengeCode").textContent = challengeCode || "——————";
@@ -4604,7 +4837,7 @@ $("filtRow").querySelectorAll("button").forEach(function(b){
     renderBuilder();
   });
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ if($("builder").classList.contains("on")) closeBuilder(); else if(window.S && S.sel>=0){ S.sel=-1; renderHand(); } } });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ if($("historyOv").classList.contains("on")) closeHistory(); else if($("builder").classList.contains("on")) closeBuilder(); else if(window.S && S.sel>=0){ S.sel=-1; renderHand(); } } });
 /* ================= Loop ================= */
 /* CRASH ARMOR (the clone's pattern): a bad frame can never kill a
    match. step/draw run inside a guard — an exception is logged and
@@ -5745,8 +5978,9 @@ function wireHostConn(c){
     if(d.type==="deck"){
       if(d.ver !== BUILD_VER){ try{ conn.send({type:"verfail"}); }catch(e){} $("hostStatus").textContent="Version mismatch — your friend's game build differs. Both of you reload the page, then create a fresh room."; $("hostStatus").className="status err"; return; }
       remoteDeck = d.deck;
+      remoteName = cleanName(d.name); remoteRoom = ($("hostCode").textContent || "").trim(); // Records update: friend records key. PROTOCOL NOTE: "name" is an optional extra field on deck/start — an older build ignores it and sends none (we then key by room code), so BUILD_VER is deliberately NOT bumped; the field never touches the sim, seed, decks or hashes
       var seed = (Math.random()*4294967296)>>>0;
-      try{ conn.send({type:"start", deck:myDeck, seed:seed, ver:BUILD_VER}); }catch(e){}
+      try{ conn.send({type:"start", deck:myDeck, seed:seed, ver:BUILD_VER, name:myName}); }catch(e){}
       $("hostStatus").textContent="Battle on — " + (transportKind === "mqtt" ? "🛰️ Relayed connection" : "⚡ Direct connection") + " · rollback sync (both devices run the same match).";
       $("hostStatus").className="status ok";
       startLockstep(seed, myDeck, d.deck);
@@ -5923,7 +6157,7 @@ function wireGuestConn(c, st, sess, onConnected){
     if(sess !== joinSession) return;
     if(onConnected) onConnected();
     st.textContent="Connected" + (transportKind === "mqtt" ? " via the relayed backup channel" : "") + "! Sending your deck for the version handshake…"; st.className="status ok";
-    try{ c.send({type:"deck", deck:myDeck, ver:BUILD_VER}); }catch(e){}
+    try{ c.send({type:"deck", deck:myDeck, ver:BUILD_VER, name:myName}); }catch(e){}
     logLine("Connected to host — waiting for the match start…");
   });
   c.on("data", function(d){
@@ -5931,6 +6165,7 @@ function wireGuestConn(c, st, sess, onConnected){
     if(d.type==="start"){
       if(d.ver !== BUILD_VER){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; return; }
       st.textContent="Battle on — " + (transportKind === "mqtt" ? "🛰️ Relayed connection" : "⚡ Direct connection") + " · rollback sync (both devices run the same match)."; st.className="status ok";
+      remoteName = cleanName(d.name); remoteRoom = ($("joinInput").value || "").trim().toUpperCase(); // Records update: friend records key
       startLockstep(d.seed, d.deck, myDeck);
     }
     if(d.type==="verfail"){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; }
