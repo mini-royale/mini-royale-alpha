@@ -228,3 +228,29 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   - evolves: strategy scalars, eval weights, doctrine flags, base net, small last-layer net noise
   - frozen: think/react timing (human-like), lookahead on, Berserker never
   - 12 gens ≈ 7.7k games, then a fresh-seed validation
+- **Segment 3 — A2 Challenger design pass: DONE** (design only; no heavy training started).
+  - **Information model.** Full state, per the owner:
+    - The unmasked lookahead: the house `rollout()` already does exactly this, and it is the reverse of fair.js.
+    - Value-net inputs extended with true foe information: foe hand composition (the same 5 role bits the net uses for its own hand), foe true elixir, foe next card. That is 104 → about 112 inputs, so the net must be retrained (below).
+  - **Human presentation**, all deterministic via `sRand`, so the sim stays reproducible:
+    - REACT_TICKS 19 kept as the perception floor.
+    - The commit delay after a decision is drawn from 0.10–0.45 s, never a fixed frame.
+    - At most 1 card per 0.5 s (a tap-rate cap).
+    - Placements snap to the tile grid with ±1-tile jitter on non-critical drops.
+    - Rule: when two lines score within `tieEps`, take the more "human" one (standard placement, no frame-exact timing).
+  - **Deck auto-selection.**
+    - Candidates: the 10 `AI_DECKS` + archetype rolls (`ARCHETYPES`) with Berserker allowed for Challenger only.
+    - Method: successive halving. Each round plays every surviving deck against random opponent decks from `AI_DECKS`, both seats, vs the sitting Champion; keep the top half and double the games. That is about 16 → 8 → 4 → 2 → 1 candidates, roughly 1.5k games.
+    - Re-pick after each training stage (the deck and the brain co-adapt).
+  - QUESTION FOR MUSE (non-blocking): full-state awareness implies Challenger could counter-pick its deck after seeing the player's deck at match start. My default is ONE fixed strongest deck, which reads more human. Should counter-picking be allowed?
+  - **Training plan** (staged, each stage gated on paired seeds and checkpointed in these notes):
+    1. **S0 baseline:** scaffold + unmasked lookahead + best house net, 200 games each vs Champion and Master.
+    2. **S1 deck search:** as above.
+    3. **S2 gene evolution:** `ga.js` with FAIR off; humanization and timing frozen.
+    4. **S3 net retrain:** about 50k self-play positions with outcome labels via the file's CF_LOG hook (the 112-input net), warm-started from the best house net.
+    5. **S4:** repeat S1–S3 while gains are above noise.
+  - Clean play:
+    - Engine-bug wins are logged as engine tickets and excluded from training data.
+    - Audit counters run on every gate set: spells on a sleeping King; tower-only spell cycling.
+  - **Levels:** Challenger uses the A1 level mechanism. Ladder continuation: L1 2560 … L5 3040 (perTier 540). This depends on A1 being integrated.
+  - **Deliverables** go under `/training/challenger/`: brain + weights, the measured table (≥200 games each vs Champion and Master), and the design summary above.
