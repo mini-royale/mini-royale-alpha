@@ -207,3 +207,24 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   - At n=32 nothing is separable: every CI spans 0.5, and the pool is effectively flat.
   - P seat won 111/185 decisive games (60%), so paired seats are essential.
   - End reasons: tiebreak 74, crowns at whistle 60, King Tower 51, draws 7.
+- **Segment 2a — fairness finding + E1: DONE.**
+  - QUESTION FOR MUSE (non-blocking): the seated scaffold's lookahead (`F.lookahead`, used by esb3-g1, adB-g3 and gradFXfull) reads hidden state. `rollout()` replays the true snapshot, so the foe model plays the foe's real hand and queue, and `evalFor` scores with the foe's real elixir. The value net itself is fair (own hand, `EST()`). Is that accepted for the house line? The Claude-line does not use it.
+  - Claude-line fix: `training/claude-line/fair.js` (training vm only; index.html untouched). During a rollout it swaps the foe's hand, queue and elixir for a belief, then restores the true values:
+    - queue = last 4 perceived plays (19-tick perception delay applied)
+    - hand = seen cards not in the queue, padded with fixed fillers
+    - elixir = `EST()`
+    - Verified: deterministic, and bots without FAIR are byte-identical to the embedded ones.
+  - E1 (seeds 6000–6015, 16 paired seeds per opponent, vs all 4 house bots):
+
+| Variant | Games | Score vs house pool |
+|---|---|---|
+| fair-esb (esb3-g1 net, FAIR lookahead) | 128 | 0.516 |
+| nola-esb (esb3-g1 net, lookahead off) | 128 | 0.453 |
+
+    The fair lookahead costs nothing measurable, so the Claude-line keeps it. Neither difference is significant at n=128.
+- **Segment 2b — A3 mega run: RUNNING** (`ga.js`, run ga1). A (μ+λ) evolution over FAIR profiles:
+  - 8 per generation, 2 elites carried with a running mean
+  - each candidate: 8 paired seeds vs 4 house bots + last generation's best = 80 games
+  - evolves: strategy scalars, eval weights, doctrine flags, base net, small last-layer net noise
+  - frozen: think/react timing (human-like), lookahead on, Berserker never
+  - 12 gens ≈ 7.7k games, then a fresh-seed validation
