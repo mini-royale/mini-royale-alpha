@@ -254,3 +254,43 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
     - Audit counters run on every gate set: spells on a sleeping King; tower-only spell cycling.
   - **Levels:** Challenger uses the A1 level mechanism. Ladder continuation: L1 2560 … L5 3040 (perTier 540). This depends on A1 being integrated.
   - **Deliverables** go under `/training/challenger/`: brain + weights, the measured table (≥200 games each vs Champion and Master), and the design summary above.
+- **Segment 2b — A3 mega run ga1: DONE.**
+  - 12 generations, 7,552 games, 69 min on 4 cores. Engine sha256 cf54f4fc (commit 6016906).
+  - Generation scores are NOT comparable across generations: one opponent is last generation's best, which gets stronger. Best-of-8 selection also inflates them. Only the fresh-seed validation below counts.
+  - Winner `claude-line-g11c5`: esb3-g1 net + last-layer delta (max |Δw3| 0.27), FAIR lookahead.
+    - spellBar 2.92 → 4.54, saveFor 6.43 → 8.64, tieEps 0
+    - W.tower ×1.74, W.crown ×0.55
+    - flags off: gauntlet, counterPush, zerkSwarm (plus the already-off openBook, freezeDisc, prince)
+    - timing frozen; REACT_TICKS 19 untouched
+  - Validation: fresh seeds 50000–50099, 100 paired seeds = 200 games per opponent, mirror `AI_DECKS`, 0 Berserker:
+
+| claude-line vs | Games | W–L–D | Score | 95% CI |
+|---|---|---|---|---|
+| adA-g3 | 200 | 133–63–4 | 0.675 | 0.61–0.74 |
+| adB-g3 (Master) | 200 | 125–74–1 | 0.627 | 0.56–0.69 |
+| esb3-g1 (Champion) | 200 | 130–66–4 | 0.660 | 0.59–0.72 |
+| gradFXfull | 200 | 123–74–3 | 0.623 | 0.55–0.69 |
+| **Pooled** | 800 | 511–277–12 | **0.646** | |
+
+  - Champion criteria (pre-registered):
+    - h2h p̂ 0.660 ≥ 0.55: PASS
+    - lower 95% bound 0.592 > 0.52: PASS
+    - pool score 0.646 vs the best house pooled 0.526 (session-1 baseline): PASS
+    - clean-play audit: PARTIAL. 100 games (seeds 70000–70049): 0 spells on a sleeping King for both bots. Tower-only spells 11/653 (1.7%) vs esb3-g1's 7/738 (0.9%), not significant; Muse to judge. No engine-bug-win detector exists, so that part is unaudited.
+  - Caveats: mirror decks only (house convention); no non-mirror or human-deck test. Not run to a plateau (12 gens).
+  - Shipping needs the fair.js masking added to `rollout()` in index.html (a few lines). Without it the profile would read hidden state.
+  - Muse must re-measure before anything ships.
+  - Files: `training/claude-line/claude-line-g11c5.json` (profile + net, 86 KB), `runs/ga1/` (log, state, per-generation results), `runs/val1*`, `runs/audit1*`, tooling (`engine.js`, `pool.js`, `fair.js`, `audit.js`, `ga.js`, `validate.sh`, `report.py`, `mkjobs.py`).
+
+### Session 2 summary (2026-12-05)
+- **Done:**
+  - A3 setup: Node engine with Chromium parity, 4 pool bots verified, 192-game baseline.
+  - Fairness finding + E1 (256 games).
+  - A3 mega run ga1 (7,552 games) + validation (800) + audit (100). Total 8,900 games.
+  - A2 design pass.
+- **Blocked:** delivery of everything. Branches `claude/a1-records-update` (26fc0fc) and `claude/a3-claude-line` and the notes commits on `main` are local only. The one push attempt this session is recorded below. Delivery goes through Muse's options (bundle via Nelson, or the GitHub App).
+- **Open questions for Muse (non-blocking):** (1) the house lookahead reads hidden state — accepted for the house line? (2) Challenger deck counter-picking after seeing the player's deck — allowed?
+- **Next:**
+  1. ga2: warm-start from g11c5, add claude-line itself and exploiters to the league, 16 paired seeds per opponent, run to a plateau.
+  2. A non-mirror-deck validation.
+  3. Then A2 S0 (Challenger baseline).
