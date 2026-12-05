@@ -1,0 +1,640 @@
+{"i":3,"pair":"g7c0|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":9429,"reason":"King Tower destroyed","zerk":false}
+{"i":0,"pair":"g7c0|adA-g3","seed":11000,"deck":0,"a":"g7c0","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":6946,"hpE":3934,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":2,"pair":"g7c0|adA-g3","seed":11001,"deck":1,"a":"g7c0","b":"adA-g3","winner":"P","cP":2,"cE":1,"hpP":2561,"hpE":2069,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":1,"pair":"g7c0|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":4906,"hpE":7935,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":7,"pair":"g7c0|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g7c0","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":6,"pair":"g7c0|adA-g3","seed":11003,"deck":3,"a":"g7c0","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":4,"pair":"g7c0|adA-g3","seed":11002,"deck":2,"a":"g7c0","b":"adA-g3","winner":"E","cP":1,"cE":1,"hpP":5925,"hpE":6468,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":5,"pair":"g7c0|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":6659,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":8,"pair":"g7c0|adA-g3","seed":11004,"deck":4,"a":"g7c0","b":"adA-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":9,"pair":"g7c0|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":11,"pair":"g7c0|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g7c0","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8295,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":10,"pair":"g7c0|adA-g3","seed":11005,"deck":5,"a":"g7c0","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":12,"pair":"g7c0|adA-g3","seed":11006,"deck":6,"a":"g7c0","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":14,"pair":"g7c0|adA-g3","seed":11007,"deck":7,"a":"g7c0","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":13,"pair":"g7c0|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":16,"pair":"g7c0|adB-g3","seed":11000,"deck":0,"a":"g7c0","b":"adB-g3","winner":"P","cP":0,"cE":0,"hpP":7261,"hpE":7117,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":18,"pair":"g7c0|adB-g3","seed":11001,"deck":1,"a":"g7c0","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":4649,"hpE":809,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":17,"pair":"g7c0|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g7c0","winner":"E","cP":1,"cE":1,"hpP":3843,"hpE":5301,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":22,"pair":"g7c0|adB-g3","seed":11003,"deck":3,"a":"g7c0","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":20,"pair":"g7c0|adB-g3","seed":11002,"deck":2,"a":"g7c0","b":"adB-g3","winner":"E","cP":1,"cE":3,"hpP":2024,"hpE":4397,"ticks":5895,"reason":"King Tower destroyed","zerk":false}
+{"i":15,"pair":"g7c0|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g7c0","winner":"E","cP":0,"cE":2,"hpP":1324,"hpE":8355,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":24,"pair":"g7c0|adB-g3","seed":11004,"deck":4,"a":"g7c0","b":"adB-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":21,"pair":"g7c0|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":25,"pair":"g7c0|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":19,"pair":"g7c0|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":26,"pair":"g7c0|adB-g3","seed":11005,"deck":5,"a":"g7c0","b":"adB-g3","winner":"P","cP":2,"cE":0,"hpP":8791,"hpE":3426,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":28,"pair":"g7c0|adB-g3","seed":11006,"deck":6,"a":"g7c0","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":29,"pair":"g7c0|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g7c0","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8533,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":23,"pair":"g7c0|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g7c0","winner":"E","cP":1,"cE":1,"hpP":3035,"hpE":5094,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":32,"pair":"g7c0|esb3-g1","seed":11000,"deck":0,"a":"g7c0","b":"esb3-g1","winner":"E","cP":1,"cE":1,"hpP":4365,"hpE":6321,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":30,"pair":"g7c0|adB-g3","seed":11007,"deck":7,"a":"g7c0","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":7540,"hpE":310,"ticks":9243,"reason":"King Tower destroyed","zerk":false}
+{"i":33,"pair":"g7c0|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2980,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":34,"pair":"g7c0|esb3-g1","seed":11001,"deck":1,"a":"g7c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":8306,"hpE":2534,"ticks":6003,"reason":"King Tower destroyed","zerk":false}
+{"i":38,"pair":"g7c0|esb3-g1","seed":11003,"deck":3,"a":"g7c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":27,"pair":"g7c0|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g7c0","winner":"E","cP":0,"cE":0,"hpP":8352,"hpE":8580,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":36,"pair":"g7c0|esb3-g1","seed":11002,"deck":2,"a":"g7c0","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":5408,"hpE":3788,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":37,"pair":"g7c0|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":6659,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":40,"pair":"g7c0|esb3-g1","seed":11004,"deck":4,"a":"g7c0","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":42,"pair":"g7c0|esb3-g1","seed":11005,"deck":5,"a":"g7c0","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":8267,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":41,"pair":"g7c0|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g7c0","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":320.9999999999999,"ticks":9854,"reason":"King Tower destroyed","zerk":false}
+{"i":31,"pair":"g7c0|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":44,"pair":"g7c0|esb3-g1","seed":11006,"deck":6,"a":"g7c0","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":7870,"hpE":8895,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":46,"pair":"g7c0|esb3-g1","seed":11007,"deck":7,"a":"g7c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":35,"pair":"g7c0|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":39,"pair":"g7c0|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g7c0","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":45,"pair":"g7c0|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":50,"pair":"g7c0|gradFXfull","seed":11001,"deck":1,"a":"g7c0","b":"gradFXfull","winner":"P","cP":2,"cE":1,"hpP":4490,"hpE":1631,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":48,"pair":"g7c0|gradFXfull","seed":11000,"deck":0,"a":"g7c0","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":2954,"hpE":6331,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":54,"pair":"g7c0|gradFXfull","seed":11003,"deck":3,"a":"g7c0","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":49,"pair":"g7c0|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":4906,"hpE":7935,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":43,"pair":"g7c0|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g7c0","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":52,"pair":"g7c0|gradFXfull","seed":11002,"deck":2,"a":"g7c0","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":5408,"hpE":3788,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":53,"pair":"g7c0|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":6659,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":58,"pair":"g7c0|gradFXfull","seed":11005,"deck":5,"a":"g7c0","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":5065,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":56,"pair":"g7c0|gradFXfull","seed":11004,"deck":4,"a":"g7c0","b":"gradFXfull","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":47,"pair":"g7c0|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":57,"pair":"g7c0|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g7c0","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":320.9999999999999,"ticks":9854,"reason":"King Tower destroyed","zerk":false}
+{"i":51,"pair":"g7c0|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":55,"pair":"g7c0|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g7c0","winner":"E","cP":1,"cE":3,"hpP":2353,"hpE":5637,"ticks":6162,"reason":"King Tower destroyed","zerk":false}
+{"i":60,"pair":"g7c0|gradFXfull","seed":11006,"deck":6,"a":"g7c0","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":61,"pair":"g7c0|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":62,"pair":"g7c0|gradFXfull","seed":11007,"deck":7,"a":"g7c0","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7539,"hpE":1623,"ticks":9256,"reason":"King Tower destroyed","zerk":false}
+{"i":64,"pair":"g7c0|prevBest","seed":11000,"deck":0,"a":"g7c0","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":5613,"hpE":2833,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":59,"pair":"g7c0|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g7c0","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8033,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":65,"pair":"g7c0|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":5613,"hpE":2833,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":66,"pair":"g7c0|prevBest","seed":11001,"deck":1,"a":"g7c0","b":"prevBest","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":70,"pair":"g7c0|prevBest","seed":11003,"deck":3,"a":"g7c0","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":68,"pair":"g7c0|prevBest","seed":11002,"deck":2,"a":"g7c0","b":"prevBest","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":69,"pair":"g7c0|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g7c0","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":72,"pair":"g7c0|prevBest","seed":11004,"deck":4,"a":"g7c0","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":73,"pair":"g7c0|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":63,"pair":"g7c0|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g7c0","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":74,"pair":"g7c0|prevBest","seed":11005,"deck":5,"a":"g7c0","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":76,"pair":"g7c0|prevBest","seed":11006,"deck":6,"a":"g7c0","b":"prevBest","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":67,"pair":"g7c0|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g7c0","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":77,"pair":"g7c0|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g7c0","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":71,"pair":"g7c0|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g7c0","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":78,"pair":"g7c0|prevBest","seed":11007,"deck":7,"a":"g7c0","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":80,"pair":"g9c4|adA-g3","seed":11000,"deck":0,"a":"g9c4","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7247,"hpE":220,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":81,"pair":"g9c4|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g9c4","winner":"P","cP":1,"cE":1,"hpP":5763,"hpE":5637,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":82,"pair":"g9c4|adA-g3","seed":11001,"deck":1,"a":"g9c4","b":"adA-g3","winner":"E","cP":2,"cE":2,"hpP":834,"hpE":1609,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":86,"pair":"g9c4|adA-g3","seed":11003,"deck":3,"a":"g9c4","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":85,"pair":"g9c4|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":75,"pair":"g7c0|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g7c0","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":89,"pair":"g9c4|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g9c4","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3536,"reason":"King Tower destroyed","zerk":false}
+{"i":84,"pair":"g9c4|adA-g3","seed":11002,"deck":2,"a":"g9c4","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7510,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":88,"pair":"g9c4|adA-g3","seed":11004,"deck":4,"a":"g9c4","b":"adA-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":79,"pair":"g7c0|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g7c0","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":90,"pair":"g9c4|adA-g3","seed":11005,"deck":5,"a":"g9c4","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":93,"pair":"g9c4|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":83,"pair":"g9c4|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g9c4","winner":"E","cP":0,"cE":3,"hpP":631,"hpE":6722,"ticks":9197,"reason":"King Tower destroyed","zerk":false}
+{"i":87,"pair":"g9c4|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":94,"pair":"g9c4|adA-g3","seed":11007,"deck":7,"a":"g9c4","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":92,"pair":"g9c4|adA-g3","seed":11006,"deck":6,"a":"g9c4","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":97,"pair":"g9c4|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g9c4","winner":"E","cP":0,"cE":1,"hpP":4974,"hpE":8322,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":98,"pair":"g9c4|adB-g3","seed":11001,"deck":1,"a":"g9c4","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":6058,"hpE":512,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":96,"pair":"g9c4|adB-g3","seed":11000,"deck":0,"a":"g9c4","b":"adB-g3","winner":"P","cP":0,"cE":0,"hpP":7261,"hpE":7117,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":102,"pair":"g9c4|adB-g3","seed":11003,"deck":3,"a":"g9c4","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":101,"pair":"g9c4|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":91,"pair":"g9c4|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g9c4","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8295,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":105,"pair":"g9c4|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g9c4","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3536,"reason":"King Tower destroyed","zerk":false}
+{"i":100,"pair":"g9c4|adB-g3","seed":11002,"deck":2,"a":"g9c4","b":"adB-g3","winner":"P","cP":1,"cE":1,"hpP":5944,"hpE":3653,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":95,"pair":"g9c4|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g9c4","winner":"E","cP":0,"cE":2,"hpP":2140,"hpE":8355,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":106,"pair":"g9c4|adB-g3","seed":11005,"deck":5,"a":"g9c4","b":"adB-g3","winner":"P","cP":2,"cE":0,"hpP":8791,"hpE":3426,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":104,"pair":"g9c4|adB-g3","seed":11004,"deck":4,"a":"g9c4","b":"adB-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":109,"pair":"g9c4|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g9c4","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8533,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":99,"pair":"g9c4|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":103,"pair":"g9c4|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":5094,"ticks":10326,"reason":"King Tower destroyed","zerk":false}
+{"i":113,"pair":"g9c4|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2980,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":108,"pair":"g9c4|adB-g3","seed":11006,"deck":6,"a":"g9c4","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":117,"pair":"g9c4|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":110,"pair":"g9c4|adB-g3","seed":11007,"deck":7,"a":"g9c4","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":7540,"hpE":310,"ticks":9243,"reason":"King Tower destroyed","zerk":false}
+{"i":121,"pair":"g9c4|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4599,"ticks":6763,"reason":"King Tower destroyed","zerk":false}
+{"i":112,"pair":"g9c4|esb3-g1","seed":11000,"deck":0,"a":"g9c4","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":5714,"hpE":4386,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":114,"pair":"g9c4|esb3-g1","seed":11001,"deck":1,"a":"g9c4","b":"esb3-g1","winner":"P","cP":3,"cE":1,"hpP":4731,"hpE":1241,"ticks":10629,"reason":"King Tower destroyed","zerk":false}
+{"i":107,"pair":"g9c4|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g9c4","winner":"E","cP":0,"cE":0,"hpP":8352,"hpE":8580,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":118,"pair":"g9c4|esb3-g1","seed":11003,"deck":3,"a":"g9c4","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":116,"pair":"g9c4|esb3-g1","seed":11002,"deck":2,"a":"g9c4","b":"esb3-g1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4918,"ticks":9194,"reason":"King Tower destroyed","zerk":false}
+{"i":125,"pair":"g9c4|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":120,"pair":"g9c4|esb3-g1","seed":11004,"deck":4,"a":"g9c4","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":122,"pair":"g9c4|esb3-g1","seed":11005,"deck":5,"a":"g9c4","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6447,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":129,"pair":"g9c4|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g9c4","winner":"E","cP":0,"cE":1,"hpP":5637,"hpE":8322,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":111,"pair":"g9c4|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":115,"pair":"g9c4|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":133,"pair":"g9c4|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":119,"pair":"g9c4|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":124,"pair":"g9c4|esb3-g1","seed":11006,"deck":6,"a":"g9c4","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":7870,"hpE":8895,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":126,"pair":"g9c4|esb3-g1","seed":11007,"deck":7,"a":"g9c4","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":137,"pair":"g9c4|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g9c4","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":4008,"ticks":6975,"reason":"King Tower destroyed","zerk":false}
+{"i":130,"pair":"g9c4|gradFXfull","seed":11001,"deck":1,"a":"g9c4","b":"gradFXfull","winner":"P","cP":2,"cE":1,"hpP":3378,"hpE":2083,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":128,"pair":"g9c4|gradFXfull","seed":11000,"deck":0,"a":"g9c4","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":2954,"hpE":6331,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":134,"pair":"g9c4|gradFXfull","seed":11003,"deck":3,"a":"g9c4","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":123,"pair":"g9c4|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g9c4","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":141,"pair":"g9c4|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":132,"pair":"g9c4|gradFXfull","seed":11002,"deck":2,"a":"g9c4","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":1975,"hpE":4844,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":145,"pair":"g9c4|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":138,"pair":"g9c4|gradFXfull","seed":11005,"deck":5,"a":"g9c4","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":8742,"hpE":5566,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":127,"pair":"g9c4|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g9c4","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":136,"pair":"g9c4|gradFXfull","seed":11004,"deck":4,"a":"g9c4","b":"gradFXfull","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":131,"pair":"g9c4|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":149,"pair":"g9c4|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g9c4","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":153,"pair":"g9c4|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":6029,"ticks":7675,"reason":"King Tower destroyed","zerk":false}
+{"i":135,"pair":"g9c4|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g9c4","winner":"E","cP":1,"cE":1,"hpP":2598,"hpE":5637,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":140,"pair":"g9c4|gradFXfull","seed":11006,"deck":6,"a":"g9c4","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":142,"pair":"g9c4|gradFXfull","seed":11007,"deck":7,"a":"g9c4","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7539,"hpE":1623,"ticks":9256,"reason":"King Tower destroyed","zerk":false}
+{"i":157,"pair":"g9c4|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g9c4","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":146,"pair":"g9c4|prevBest","seed":11001,"deck":1,"a":"g9c4","b":"prevBest","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":144,"pair":"g9c4|prevBest","seed":11000,"deck":0,"a":"g9c4","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":6408,"hpE":3537,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":139,"pair":"g9c4|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g9c4","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8033,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":150,"pair":"g9c4|prevBest","seed":11003,"deck":3,"a":"g9c4","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":161,"pair":"g10c0|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c0","winner":"E","cP":0,"cE":1,"hpP":4906,"hpE":7935,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":148,"pair":"g9c4|prevBest","seed":11002,"deck":2,"a":"g9c4","b":"prevBest","winner":"E","cP":1,"cE":1,"hpP":5487,"hpE":6320,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":152,"pair":"g9c4|prevBest","seed":11004,"deck":4,"a":"g9c4","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":165,"pair":"g10c0|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6659,"ticks":9333,"reason":"King Tower destroyed","zerk":false}
+{"i":169,"pair":"g10c0|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":154,"pair":"g9c4|prevBest","seed":11005,"deck":5,"a":"g9c4","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":143,"pair":"g9c4|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g9c4","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":147,"pair":"g9c4|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g9c4","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":158,"pair":"g9c4|prevBest","seed":11007,"deck":7,"a":"g9c4","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":156,"pair":"g9c4|prevBest","seed":11006,"deck":6,"a":"g9c4","b":"prevBest","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":151,"pair":"g9c4|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g9c4","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":173,"pair":"g10c0|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":162,"pair":"g10c0|adA-g3","seed":11001,"deck":1,"a":"g10c0","b":"adA-g3","winner":"P","cP":2,"cE":1,"hpP":4881,"hpE":2252,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":160,"pair":"g10c0|adA-g3","seed":11000,"deck":0,"a":"g10c0","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":6946,"hpE":3934,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":166,"pair":"g10c0|adA-g3","seed":11003,"deck":3,"a":"g10c0","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":155,"pair":"g9c4|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g9c4","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":177,"pair":"g10c0|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c0","winner":null,"cP":1,"cE":1,"hpP":6542,"hpE":6542,"ticks":11400,"reason":"","zerk":false}
+{"i":164,"pair":"g10c0|adA-g3","seed":11002,"deck":2,"a":"g10c0","b":"adA-g3","winner":"E","cP":1,"cE":1,"hpP":5925,"hpE":6468,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":181,"pair":"g10c0|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":168,"pair":"g10c0|adA-g3","seed":11004,"deck":4,"a":"g10c0","b":"adA-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":159,"pair":"g9c4|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g9c4","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":170,"pair":"g10c0|adA-g3","seed":11005,"deck":5,"a":"g10c0","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":185,"pair":"g10c0|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":163,"pair":"g10c0|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":9429,"reason":"King Tower destroyed","zerk":false}
+{"i":167,"pair":"g10c0|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c0","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":174,"pair":"g10c0|adA-g3","seed":11007,"deck":7,"a":"g10c0","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":189,"pair":"g10c0|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c0","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8533,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":172,"pair":"g10c0|adA-g3","seed":11006,"deck":6,"a":"g10c0","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":178,"pair":"g10c0|adB-g3","seed":11001,"deck":1,"a":"g10c0","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":4649,"hpE":809,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":182,"pair":"g10c0|adB-g3","seed":11003,"deck":3,"a":"g10c0","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":176,"pair":"g10c0|adB-g3","seed":11000,"deck":0,"a":"g10c0","b":"adB-g3","winner":"P","cP":0,"cE":0,"hpP":7261,"hpE":7117,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":171,"pair":"g10c0|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c0","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8295,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":193,"pair":"g10c0|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2658,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":180,"pair":"g10c0|adB-g3","seed":11002,"deck":2,"a":"g10c0","b":"adB-g3","winner":"E","cP":1,"cE":3,"hpP":2024,"hpE":4397,"ticks":5895,"reason":"King Tower destroyed","zerk":false}
+{"i":184,"pair":"g10c0|adB-g3","seed":11004,"deck":4,"a":"g10c0","b":"adB-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":186,"pair":"g10c0|adB-g3","seed":11005,"deck":5,"a":"g10c0","b":"adB-g3","winner":"P","cP":2,"cE":0,"hpP":8791,"hpE":3426,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":197,"pair":"g10c0|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6659,"ticks":9333,"reason":"King Tower destroyed","zerk":false}
+{"i":201,"pair":"g10c0|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c0","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":1036,"ticks":9109,"reason":"King Tower destroyed","zerk":false}
+{"i":190,"pair":"g10c0|adB-g3","seed":11007,"deck":7,"a":"g10c0","b":"adB-g3","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8287,"ticks":5914,"reason":"King Tower destroyed","zerk":false}
+{"i":188,"pair":"g10c0|adB-g3","seed":11006,"deck":6,"a":"g10c0","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":194,"pair":"g10c0|esb3-g1","seed":11001,"deck":1,"a":"g10c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":8306,"hpE":2534,"ticks":6003,"reason":"King Tower destroyed","zerk":false}
+{"i":198,"pair":"g10c0|esb3-g1","seed":11003,"deck":3,"a":"g10c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":205,"pair":"g10c0|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":175,"pair":"g10c0|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c0","winner":"E","cP":0,"cE":2,"hpP":1324,"hpE":8355,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":192,"pair":"g10c0|esb3-g1","seed":11000,"deck":0,"a":"g10c0","b":"esb3-g1","winner":"E","cP":1,"cE":1,"hpP":4365,"hpE":6321,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":209,"pair":"g10c0|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c0","winner":"E","cP":0,"cE":1,"hpP":4906,"hpE":7935,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":179,"pair":"g10c0|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":202,"pair":"g10c0|esb3-g1","seed":11005,"deck":5,"a":"g10c0","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":8267,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":196,"pair":"g10c0|esb3-g1","seed":11002,"deck":2,"a":"g10c0","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":5408,"hpE":6616,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":213,"pair":"g10c0|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6659,"ticks":9333,"reason":"King Tower destroyed","zerk":false}
+{"i":200,"pair":"g10c0|esb3-g1","seed":11004,"deck":4,"a":"g10c0","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":183,"pair":"g10c0|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c0","winner":"E","cP":1,"cE":1,"hpP":3035,"hpE":5094,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":206,"pair":"g10c0|esb3-g1","seed":11007,"deck":7,"a":"g10c0","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":217,"pair":"g10c0|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c0","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":1036,"ticks":9109,"reason":"King Tower destroyed","zerk":false}
+{"i":210,"pair":"g10c0|gradFXfull","seed":11001,"deck":1,"a":"g10c0","b":"gradFXfull","winner":"P","cP":2,"cE":1,"hpP":4369,"hpE":571,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":204,"pair":"g10c0|esb3-g1","seed":11006,"deck":6,"a":"g10c0","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":6885,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":214,"pair":"g10c0|gradFXfull","seed":11003,"deck":3,"a":"g10c0","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":187,"pair":"g10c0|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c0","winner":"E","cP":0,"cE":0,"hpP":8352,"hpE":8580,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":221,"pair":"g10c0|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":225,"pair":"g10c0|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c0","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":208,"pair":"g10c0|gradFXfull","seed":11000,"deck":0,"a":"g10c0","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":2954,"hpE":6331,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":218,"pair":"g10c0|gradFXfull","seed":11005,"deck":5,"a":"g10c0","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":5065,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":229,"pair":"g10c0|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c0","winner":"P","cP":1,"cE":1,"hpP":4892,"hpE":1367,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":191,"pair":"g10c0|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":212,"pair":"g10c0|gradFXfull","seed":11002,"deck":2,"a":"g10c0","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":5408,"hpE":6616,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":233,"pair":"g10c0|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":195,"pair":"g10c0|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":199,"pair":"g10c0|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c0","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":216,"pair":"g10c0|gradFXfull","seed":11004,"deck":4,"a":"g10c0","b":"gradFXfull","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":222,"pair":"g10c0|gradFXfull","seed":11007,"deck":7,"a":"g10c0","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7539,"hpE":1623,"ticks":9256,"reason":"King Tower destroyed","zerk":false}
+{"i":237,"pair":"g10c0|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c0","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":226,"pair":"g10c0|prevBest","seed":11001,"deck":1,"a":"g10c0","b":"prevBest","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":203,"pair":"g10c0|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c0","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":230,"pair":"g10c0|prevBest","seed":11003,"deck":3,"a":"g10c0","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":220,"pair":"g10c0|gradFXfull","seed":11006,"deck":6,"a":"g10c0","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":241,"pair":"g10c1|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":7407,"ticks":9096,"reason":"King Tower destroyed","zerk":false}
+{"i":207,"pair":"g10c0|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":245,"pair":"g10c1|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c1","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":4803,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":224,"pair":"g10c0|prevBest","seed":11000,"deck":0,"a":"g10c0","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":5613,"hpE":2833,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":249,"pair":"g10c1|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":4094,"reason":"King Tower destroyed","zerk":false}
+{"i":234,"pair":"g10c0|prevBest","seed":11005,"deck":5,"a":"g10c0","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":211,"pair":"g10c0|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":215,"pair":"g10c0|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c0","winner":"E","cP":1,"cE":3,"hpP":2353,"hpE":5637,"ticks":6162,"reason":"King Tower destroyed","zerk":false}
+{"i":238,"pair":"g10c0|prevBest","seed":11007,"deck":7,"a":"g10c0","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":228,"pair":"g10c0|prevBest","seed":11002,"deck":2,"a":"g10c0","b":"prevBest","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":232,"pair":"g10c0|prevBest","seed":11004,"deck":4,"a":"g10c0","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":242,"pair":"g10c1|adA-g3","seed":11001,"deck":1,"a":"g10c1","b":"adA-g3","winner":"P","cP":0,"cE":0,"hpP":6987,"hpE":6407,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":253,"pair":"g10c1|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":246,"pair":"g10c1|adA-g3","seed":11003,"deck":3,"a":"g10c1","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":257,"pair":"g10c1|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":7407,"ticks":9096,"reason":"King Tower destroyed","zerk":false}
+{"i":219,"pair":"g10c0|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c0","winner":"P","cP":0,"cE":0,"hpP":8162,"hpE":8033,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":236,"pair":"g10c0|prevBest","seed":11006,"deck":6,"a":"g10c0","b":"prevBest","winner":"E","cP":0,"cE":0,"hpP":8312,"hpE":8493,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":250,"pair":"g10c1|adA-g3","seed":11005,"deck":5,"a":"g10c1","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":261,"pair":"g10c1|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":265,"pair":"g10c1|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":4094,"reason":"King Tower destroyed","zerk":false}
+{"i":240,"pair":"g10c1|adA-g3","seed":11000,"deck":0,"a":"g10c1","b":"adA-g3","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":6150,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":223,"pair":"g10c0|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c0","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":254,"pair":"g10c1|adA-g3","seed":11007,"deck":7,"a":"g10c1","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":269,"pair":"g10c1|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c1","winner":"P","cP":0,"cE":0,"hpP":8976,"hpE":8171,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":244,"pair":"g10c1|adA-g3","seed":11002,"deck":2,"a":"g10c1","b":"adA-g3","winner":"E","cP":0,"cE":1,"hpP":4361,"hpE":6708,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":227,"pair":"g10c0|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c0","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":248,"pair":"g10c1|adA-g3","seed":11004,"deck":4,"a":"g10c1","b":"adA-g3","winner":"P","cP":3,"cE":1,"hpP":6073,"hpE":0,"ticks":8341,"reason":"King Tower destroyed","zerk":false}
+{"i":258,"pair":"g10c1|adB-g3","seed":11001,"deck":1,"a":"g10c1","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":3818,"hpE":3026,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":231,"pair":"g10c0|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c0","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":262,"pair":"g10c1|adB-g3","seed":11003,"deck":3,"a":"g10c1","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":273,"pair":"g10c1|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2980,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":235,"pair":"g10c0|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c0","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":277,"pair":"g10c1|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c1","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":4803,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":252,"pair":"g10c1|adA-g3","seed":11006,"deck":6,"a":"g10c1","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":281,"pair":"g10c1|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2050,"hpE":5660,"ticks":5822,"reason":"King Tower destroyed","zerk":false}
+{"i":266,"pair":"g10c1|adB-g3","seed":11005,"deck":5,"a":"g10c1","b":"adB-g3","winner":"P","cP":1,"cE":0,"hpP":8791,"hpE":5394,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":239,"pair":"g10c0|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c0","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":256,"pair":"g10c1|adB-g3","seed":11000,"deck":0,"a":"g10c1","b":"adB-g3","winner":null,"cP":1,"cE":1,"hpP":6542,"hpE":6542,"ticks":11400,"reason":"","zerk":false}
+{"i":243,"pair":"g10c1|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":631,"hpE":6722,"ticks":9198,"reason":"King Tower destroyed","zerk":false}
+{"i":285,"pair":"g10c1|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":247,"pair":"g10c1|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c1","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":260,"pair":"g10c1|adB-g3","seed":11002,"deck":2,"a":"g10c1","b":"adB-g3","winner":"E","cP":1,"cE":3,"hpP":2024,"hpE":3733,"ticks":8399,"reason":"King Tower destroyed","zerk":false}
+{"i":270,"pair":"g10c1|adB-g3","seed":11007,"deck":7,"a":"g10c1","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":7540,"hpE":310,"ticks":9243,"reason":"King Tower destroyed","zerk":false}
+{"i":264,"pair":"g10c1|adB-g3","seed":11004,"deck":4,"a":"g10c1","b":"adB-g3","winner":"P","cP":3,"cE":1,"hpP":6073,"hpE":0,"ticks":8341,"reason":"King Tower destroyed","zerk":false}
+{"i":289,"pair":"g10c1|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":7407,"ticks":9096,"reason":"King Tower destroyed","zerk":false}
+{"i":274,"pair":"g10c1|esb3-g1","seed":11001,"deck":1,"a":"g10c1","b":"esb3-g1","winner":"P","cP":1,"cE":1,"hpP":4286,"hpE":1015,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":278,"pair":"g10c1|esb3-g1","seed":11003,"deck":3,"a":"g10c1","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":251,"pair":"g10c1|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c1","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":9076,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":293,"pair":"g10c1|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c1","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":4803,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":297,"pair":"g10c1|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2050,"hpE":5660,"ticks":5822,"reason":"King Tower destroyed","zerk":false}
+{"i":268,"pair":"g10c1|adB-g3","seed":11006,"deck":6,"a":"g10c1","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":255,"pair":"g10c1|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8614,"ticks":6218,"reason":"King Tower destroyed","zerk":false}
+{"i":272,"pair":"g10c1|esb3-g1","seed":11000,"deck":0,"a":"g10c1","b":"esb3-g1","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":3698,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":259,"pair":"g10c1|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4424,"ticks":9005,"reason":"King Tower destroyed","zerk":false}
+{"i":282,"pair":"g10c1|esb3-g1","seed":11005,"deck":5,"a":"g10c1","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":8100,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":301,"pair":"g10c1|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":263,"pair":"g10c1|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c1","winner":"P","cP":3,"cE":0,"hpP":7219,"hpE":2534,"ticks":9181,"reason":"King Tower destroyed","zerk":false}
+{"i":305,"pair":"g10c1|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c1","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":276,"pair":"g10c1|esb3-g1","seed":11002,"deck":2,"a":"g10c1","b":"esb3-g1","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8361,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":286,"pair":"g10c1|esb3-g1","seed":11007,"deck":7,"a":"g10c1","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":280,"pair":"g10c1|esb3-g1","seed":11004,"deck":4,"a":"g10c1","b":"esb3-g1","winner":"P","cP":3,"cE":1,"hpP":6073,"hpE":0,"ticks":8341,"reason":"King Tower destroyed","zerk":false}
+{"i":290,"pair":"g10c1|gradFXfull","seed":11001,"deck":1,"a":"g10c1","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":6723,"hpE":1647,"ticks":6502,"reason":"King Tower destroyed","zerk":false}
+{"i":294,"pair":"g10c1|gradFXfull","seed":11003,"deck":3,"a":"g10c1","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":309,"pair":"g10c1|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c1","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":313,"pair":"g10c1|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6391,"ticks":7103,"reason":"King Tower destroyed","zerk":false}
+{"i":267,"pair":"g10c1|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c1","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8019,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":284,"pair":"g10c1|esb3-g1","seed":11006,"deck":6,"a":"g10c1","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":7870,"hpE":8895,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":288,"pair":"g10c1|gradFXfull","seed":11000,"deck":0,"a":"g10c1","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":6694,"hpE":197,"ticks":8063,"reason":"King Tower destroyed","zerk":false}
+{"i":298,"pair":"g10c1|gradFXfull","seed":11005,"deck":5,"a":"g10c1","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":8408,"hpE":5357,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":317,"pair":"g10c1|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c1","winner":"P","cP":0,"cE":0,"hpP":7106,"hpE":6543,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":292,"pair":"g10c1|gradFXfull","seed":11002,"deck":2,"a":"g10c1","b":"gradFXfull","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8361,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":321,"pair":"g10c2|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c2","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":5879,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":296,"pair":"g10c1|gradFXfull","seed":11004,"deck":4,"a":"g10c1","b":"gradFXfull","winner":"P","cP":3,"cE":1,"hpP":6073,"hpE":0,"ticks":8341,"reason":"King Tower destroyed","zerk":false}
+{"i":271,"pair":"g10c1|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":302,"pair":"g10c1|gradFXfull","seed":11007,"deck":7,"a":"g10c1","b":"gradFXfull","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":7520,"ticks":9791,"reason":"King Tower destroyed","zerk":false}
+{"i":275,"pair":"g10c1|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4424,"ticks":9005,"reason":"King Tower destroyed","zerk":false}
+{"i":325,"pair":"g10c2|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c2","winner":"P","cP":2,"cE":0,"hpP":5986,"hpE":2819,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":279,"pair":"g10c1|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":329,"pair":"g10c2|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c2","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":306,"pair":"g10c1|prevBest","seed":11001,"deck":1,"a":"g10c1","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6455,"ticks":9431,"reason":"King Tower destroyed","zerk":false}
+{"i":310,"pair":"g10c1|prevBest","seed":11003,"deck":3,"a":"g10c1","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":300,"pair":"g10c1|gradFXfull","seed":11006,"deck":6,"a":"g10c1","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":304,"pair":"g10c1|prevBest","seed":11000,"deck":0,"a":"g10c1","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":6694,"hpE":197,"ticks":8063,"reason":"King Tower destroyed","zerk":false}
+{"i":333,"pair":"g10c2|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":283,"pair":"g10c1|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c1","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":314,"pair":"g10c1|prevBest","seed":11005,"deck":5,"a":"g10c1","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":308,"pair":"g10c1|prevBest","seed":11002,"deck":2,"a":"g10c1","b":"prevBest","winner":"P","cP":1,"cE":1,"hpP":3708,"hpE":2351,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":337,"pair":"g10c2|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c2","winner":"E","cP":0,"cE":1,"hpP":2235,"hpE":7327,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":287,"pair":"g10c1|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":312,"pair":"g10c1|prevBest","seed":11004,"deck":4,"a":"g10c1","b":"prevBest","winner":"P","cP":3,"cE":1,"hpP":6073,"hpE":0,"ticks":8341,"reason":"King Tower destroyed","zerk":false}
+{"i":318,"pair":"g10c1|prevBest","seed":11007,"deck":7,"a":"g10c1","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":291,"pair":"g10c1|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":5894,"ticks":9098,"reason":"King Tower destroyed","zerk":false}
+{"i":341,"pair":"g10c2|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":345,"pair":"g10c2|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c2","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":295,"pair":"g10c1|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c1","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":5637,"ticks":6760,"reason":"King Tower destroyed","zerk":false}
+{"i":322,"pair":"g10c2|adA-g3","seed":11001,"deck":1,"a":"g10c2","b":"adA-g3","winner":"E","cP":1,"cE":1,"hpP":4365,"hpE":5222,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":316,"pair":"g10c1|prevBest","seed":11006,"deck":6,"a":"g10c1","b":"prevBest","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":326,"pair":"g10c2|adA-g3","seed":11003,"deck":3,"a":"g10c2","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":320,"pair":"g10c2|adA-g3","seed":11000,"deck":0,"a":"g10c2","b":"adA-g3","winner":"E","cP":1,"cE":1,"hpP":5087,"hpE":5582,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":349,"pair":"g10c2|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":8976,"hpE":8171,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":299,"pair":"g10c1|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c1","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8019,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":330,"pair":"g10c2|adA-g3","seed":11005,"deck":5,"a":"g10c2","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7598,"hpE":5710,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":324,"pair":"g10c2|adA-g3","seed":11002,"deck":2,"a":"g10c2","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":5950,"hpE":7282,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":353,"pair":"g10c2|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2980,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":328,"pair":"g10c2|adA-g3","seed":11004,"deck":4,"a":"g10c2","b":"adA-g3","winner":"E","cP":1,"cE":2,"hpP":1052,"hpE":5343,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":334,"pair":"g10c2|adA-g3","seed":11007,"deck":7,"a":"g10c2","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":303,"pair":"g10c1|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c1","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":338,"pair":"g10c2|adB-g3","seed":11001,"deck":1,"a":"g10c2","b":"adB-g3","winner":"E","cP":1,"cE":1,"hpP":4440,"hpE":4962,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":342,"pair":"g10c2|adB-g3","seed":11003,"deck":3,"a":"g10c2","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":357,"pair":"g10c2|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c2","winner":"P","cP":2,"cE":0,"hpP":5986,"hpE":2819,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":307,"pair":"g10c1|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c1","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":3744,"ticks":9388,"reason":"King Tower destroyed","zerk":false}
+{"i":332,"pair":"g10c2|adA-g3","seed":11006,"deck":6,"a":"g10c2","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":311,"pair":"g10c1|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":361,"pair":"g10c2|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c2","winner":"P","cP":3,"cE":2,"hpP":2401,"hpE":0,"ticks":8958,"reason":"King Tower destroyed","zerk":false}
+{"i":346,"pair":"g10c2|adB-g3","seed":11005,"deck":5,"a":"g10c2","b":"adB-g3","winner":"P","cP":2,"cE":0,"hpP":8791,"hpE":3426,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":336,"pair":"g10c2|adB-g3","seed":11000,"deck":0,"a":"g10c2","b":"adB-g3","winner":"E","cP":0,"cE":1,"hpP":5401,"hpE":7227,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":315,"pair":"g10c1|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c1","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":365,"pair":"g10c2|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":340,"pair":"g10c2|adB-g3","seed":11002,"deck":2,"a":"g10c2","b":"adB-g3","winner":"P","cP":1,"cE":1,"hpP":5944,"hpE":3653,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":319,"pair":"g10c1|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c1","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":344,"pair":"g10c2|adB-g3","seed":11004,"deck":4,"a":"g10c2","b":"adB-g3","winner":"E","cP":1,"cE":2,"hpP":1052,"hpE":5343,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":350,"pair":"g10c2|adB-g3","seed":11007,"deck":7,"a":"g10c2","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":7540,"hpE":310,"ticks":9243,"reason":"King Tower destroyed","zerk":false}
+{"i":369,"pair":"g10c2|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c2","winner":"E","cP":0,"cE":1,"hpP":1669,"hpE":7186,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":323,"pair":"g10c2|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c2","winner":"P","cP":3,"cE":1,"hpP":4578,"hpE":0,"ticks":10341,"reason":"King Tower destroyed","zerk":false}
+{"i":327,"pair":"g10c2|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c2","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":354,"pair":"g10c2|esb3-g1","seed":11001,"deck":1,"a":"g10c2","b":"esb3-g1","winner":"E","cP":1,"cE":1,"hpP":3026,"hpE":5750,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":358,"pair":"g10c2|esb3-g1","seed":11003,"deck":3,"a":"g10c2","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":373,"pair":"g10c2|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c2","winner":"P","cP":2,"cE":0,"hpP":5986,"hpE":2819,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":348,"pair":"g10c2|adB-g3","seed":11006,"deck":6,"a":"g10c2","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":377,"pair":"g10c2|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c2","winner":"P","cP":2,"cE":2,"hpP":2158,"hpE":1581,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":331,"pair":"g10c2|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6486,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":352,"pair":"g10c2|esb3-g1","seed":11000,"deck":0,"a":"g10c2","b":"esb3-g1","winner":"E","cP":0,"cE":1,"hpP":5127,"hpE":6900,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":362,"pair":"g10c2|esb3-g1","seed":11005,"deck":5,"a":"g10c2","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":356,"pair":"g10c2|esb3-g1","seed":11002,"deck":2,"a":"g10c2","b":"esb3-g1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4918,"ticks":9194,"reason":"King Tower destroyed","zerk":false}
+{"i":381,"pair":"g10c2|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":366,"pair":"g10c2|esb3-g1","seed":11007,"deck":7,"a":"g10c2","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":360,"pair":"g10c2|esb3-g1","seed":11004,"deck":4,"a":"g10c2","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":1052,"hpE":5343,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":370,"pair":"g10c2|gradFXfull","seed":11001,"deck":1,"a":"g10c2","b":"gradFXfull","winner":"P","cP":1,"cE":1,"hpP":5435,"hpE":3491,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":385,"pair":"g10c2|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c2","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":335,"pair":"g10c2|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c2","winner":"E","cP":0,"cE":2,"hpP":1735,"hpE":8355,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":374,"pair":"g10c2|gradFXfull","seed":11003,"deck":3,"a":"g10c2","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":339,"pair":"g10c2|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c2","winner":"P","cP":3,"cE":1,"hpP":5669,"hpE":0,"ticks":8869,"reason":"King Tower destroyed","zerk":false}
+{"i":389,"pair":"g10c2|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c2","winner":"E","cP":1,"cE":3,"hpP":2112,"hpE":4096,"ticks":9637,"reason":"King Tower destroyed","zerk":false}
+{"i":364,"pair":"g10c2|esb3-g1","seed":11006,"deck":6,"a":"g10c2","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":7870,"hpE":8895,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":393,"pair":"g10c2|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c2","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6483,"ticks":7950,"reason":"King Tower destroyed","zerk":false}
+{"i":378,"pair":"g10c2|gradFXfull","seed":11005,"deck":5,"a":"g10c2","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":8886,"hpE":5376,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":343,"pair":"g10c2|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c2","winner":"E","cP":1,"cE":1,"hpP":3035,"hpE":5094,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":368,"pair":"g10c2|gradFXfull","seed":11000,"deck":0,"a":"g10c2","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":2954,"hpE":5909,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":397,"pair":"g10c2|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c2","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":347,"pair":"g10c2|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6486,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":372,"pair":"g10c2|gradFXfull","seed":11002,"deck":2,"a":"g10c2","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":1975,"hpE":4844,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":401,"pair":"g10c3|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c3","winner":"E","cP":0,"cE":1,"hpP":6308,"hpE":7568,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":376,"pair":"g10c2|gradFXfull","seed":11004,"deck":4,"a":"g10c2","b":"gradFXfull","winner":"E","cP":1,"cE":2,"hpP":1052,"hpE":5343,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":382,"pair":"g10c2|gradFXfull","seed":11007,"deck":7,"a":"g10c2","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7539,"hpE":1623,"ticks":9256,"reason":"King Tower destroyed","zerk":false}
+{"i":386,"pair":"g10c2|prevBest","seed":11001,"deck":1,"a":"g10c2","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":1169,"hpE":8212,"ticks":6761,"reason":"King Tower destroyed","zerk":false}
+{"i":351,"pair":"g10c2|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":405,"pair":"g10c3|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c3","winner":"E","cP":0,"cE":1,"hpP":3323,"hpE":6362,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":390,"pair":"g10c2|prevBest","seed":11003,"deck":3,"a":"g10c2","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":409,"pair":"g10c3|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":8411,"ticks":3196,"reason":"King Tower destroyed","zerk":false}
+{"i":380,"pair":"g10c2|gradFXfull","seed":11006,"deck":6,"a":"g10c2","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":355,"pair":"g10c2|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c2","winner":"E","cP":2,"cE":2,"hpP":305,"hpE":2160,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":359,"pair":"g10c2|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c2","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":384,"pair":"g10c2|prevBest","seed":11000,"deck":0,"a":"g10c2","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":5613,"hpE":2833,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":394,"pair":"g10c2|prevBest","seed":11005,"deck":5,"a":"g10c2","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":413,"pair":"g10c3|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":388,"pair":"g10c2|prevBest","seed":11002,"deck":2,"a":"g10c2","b":"prevBest","winner":"E","cP":1,"cE":1,"hpP":5487,"hpE":6320,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":363,"pair":"g10c2|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":392,"pair":"g10c2|prevBest","seed":11004,"deck":4,"a":"g10c2","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":8361,"ticks":7314,"reason":"King Tower destroyed","zerk":false}
+{"i":398,"pair":"g10c2|prevBest","seed":11007,"deck":7,"a":"g10c2","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":417,"pair":"g10c3|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c3","winner":"E","cP":1,"cE":1,"hpP":3969,"hpE":4840,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":367,"pair":"g10c2|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c2","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":402,"pair":"g10c3|adA-g3","seed":11001,"deck":1,"a":"g10c3","b":"adA-g3","winner":"P","cP":1,"cE":1,"hpP":3182,"hpE":1020.9999999999999,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":421,"pair":"g10c3|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c3","winner":"P","cP":1,"cE":1,"hpP":5216,"hpE":4919,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":425,"pair":"g10c3|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":8411,"ticks":3196,"reason":"King Tower destroyed","zerk":false}
+{"i":406,"pair":"g10c3|adA-g3","seed":11003,"deck":3,"a":"g10c3","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":396,"pair":"g10c2|prevBest","seed":11006,"deck":6,"a":"g10c2","b":"prevBest","winner":"E","cP":0,"cE":0,"hpP":7649,"hpE":8061,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":371,"pair":"g10c2|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c2","winner":"P","cP":3,"cE":1,"hpP":4578,"hpE":0,"ticks":10341,"reason":"King Tower destroyed","zerk":false}
+{"i":375,"pair":"g10c2|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c2","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":5637,"ticks":7167,"reason":"King Tower destroyed","zerk":false}
+{"i":400,"pair":"g10c3|adA-g3","seed":11000,"deck":0,"a":"g10c3","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":8714,"hpE":6140,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":429,"pair":"g10c3|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c3","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":7950,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":410,"pair":"g10c3|adA-g3","seed":11005,"deck":5,"a":"g10c3","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":404,"pair":"g10c3|adA-g3","seed":11002,"deck":2,"a":"g10c3","b":"adA-g3","winner":"E","cP":0,"cE":2,"hpP":1313,"hpE":8478,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":379,"pair":"g10c2|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6486,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":408,"pair":"g10c3|adA-g3","seed":11004,"deck":4,"a":"g10c3","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3258,"reason":"King Tower destroyed","zerk":false}
+{"i":433,"pair":"g10c3|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7162,"hpE":2980,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":414,"pair":"g10c3|adA-g3","seed":11007,"deck":7,"a":"g10c3","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":437,"pair":"g10c3|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6664,"ticks":9174,"reason":"King Tower destroyed","zerk":false}
+{"i":418,"pair":"g10c3|adB-g3","seed":11001,"deck":1,"a":"g10c3","b":"adB-g3","winner":"P","cP":3,"cE":1,"hpP":4432,"hpE":360,"ticks":10450,"reason":"King Tower destroyed","zerk":false}
+{"i":441,"pair":"g10c3|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":8411,"ticks":3196,"reason":"King Tower destroyed","zerk":false}
+{"i":422,"pair":"g10c3|adB-g3","seed":11003,"deck":3,"a":"g10c3","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":412,"pair":"g10c3|adA-g3","seed":11006,"deck":6,"a":"g10c3","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":383,"pair":"g10c2|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c2","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":416,"pair":"g10c3|adB-g3","seed":11000,"deck":0,"a":"g10c3","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":7478,"hpE":8192,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":387,"pair":"g10c2|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c2","winner":"E","cP":1,"cE":1,"hpP":3807,"hpE":5363,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":445,"pair":"g10c3|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":391,"pair":"g10c2|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c2","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":426,"pair":"g10c3|adB-g3","seed":11005,"deck":5,"a":"g10c3","b":"adB-g3","winner":"P","cP":1,"cE":0,"hpP":8791,"hpE":6257,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":420,"pair":"g10c3|adB-g3","seed":11002,"deck":2,"a":"g10c3","b":"adB-g3","winner":"P","cP":3,"cE":1,"hpP":6542,"hpE":1542,"ticks":10049,"reason":"King Tower destroyed","zerk":false}
+{"i":424,"pair":"g10c3|adB-g3","seed":11004,"deck":4,"a":"g10c3","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3258,"reason":"King Tower destroyed","zerk":false}
+{"i":449,"pair":"g10c3|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c3","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":5191,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":453,"pair":"g10c3|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c3","winner":"E","cP":1,"cE":2,"hpP":2597,"hpE":4696,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":395,"pair":"g10c2|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c2","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":457,"pair":"g10c3|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":8411,"ticks":3196,"reason":"King Tower destroyed","zerk":false}
+{"i":428,"pair":"g10c3|adB-g3","seed":11006,"deck":6,"a":"g10c3","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":399,"pair":"g10c2|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c2","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":430,"pair":"g10c3|adB-g3","seed":11007,"deck":7,"a":"g10c3","b":"adB-g3","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8671,"ticks":10573,"reason":"King Tower destroyed","zerk":false}
+{"i":432,"pair":"g10c3|esb3-g1","seed":11000,"deck":0,"a":"g10c3","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":7532,"hpE":4703,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":461,"pair":"g10c3|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":403,"pair":"g10c3|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c3","winner":"E","cP":2,"cE":2,"hpP":3238,"hpE":3744,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":407,"pair":"g10c3|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c3","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":434,"pair":"g10c3|esb3-g1","seed":11001,"deck":1,"a":"g10c3","b":"esb3-g1","winner":"P","cP":3,"cE":1,"hpP":4432,"hpE":360,"ticks":10450,"reason":"King Tower destroyed","zerk":false}
+{"i":436,"pair":"g10c3|esb3-g1","seed":11002,"deck":2,"a":"g10c3","b":"esb3-g1","winner":"P","cP":2,"cE":1,"hpP":5398,"hpE":1194,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":438,"pair":"g10c3|esb3-g1","seed":11003,"deck":3,"a":"g10c3","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":440,"pair":"g10c3|esb3-g1","seed":11004,"deck":4,"a":"g10c3","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3258,"reason":"King Tower destroyed","zerk":false}
+{"i":465,"pair":"g10c3|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c3","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":411,"pair":"g10c3|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c3","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8295,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":444,"pair":"g10c3|esb3-g1","seed":11006,"deck":6,"a":"g10c3","b":"esb3-g1","winner":"P","cP":0,"cE":0,"hpP":8855,"hpE":8634,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":469,"pair":"g10c3|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c3","winner":"E","cP":0,"cE":1,"hpP":4462,"hpE":7671,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":473,"pair":"g10c3|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3862,"reason":"King Tower destroyed","zerk":false}
+{"i":442,"pair":"g10c3|esb3-g1","seed":11005,"deck":5,"a":"g10c3","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6162,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":448,"pair":"g10c3|gradFXfull","seed":11000,"deck":0,"a":"g10c3","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":7281,"hpE":8413,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":452,"pair":"g10c3|gradFXfull","seed":11002,"deck":2,"a":"g10c3","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":5635,"hpE":3907,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":456,"pair":"g10c3|gradFXfull","seed":11004,"deck":4,"a":"g10c3","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3258,"reason":"King Tower destroyed","zerk":false}
+{"i":446,"pair":"g10c3|esb3-g1","seed":11007,"deck":7,"a":"g10c3","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":477,"pair":"g10c3|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c3","winner":"E","cP":0,"cE":0,"hpP":6835,"hpE":8855,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":415,"pair":"g10c3|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c3","winner":"E","cP":0,"cE":1,"hpP":5567,"hpE":8252,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":481,"pair":"g10c4|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c4","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8036,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":450,"pair":"g10c3|gradFXfull","seed":11001,"deck":1,"a":"g10c3","b":"gradFXfull","winner":"P","cP":1,"cE":1,"hpP":3182,"hpE":1020.9999999999999,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":454,"pair":"g10c3|gradFXfull","seed":11003,"deck":3,"a":"g10c3","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":460,"pair":"g10c3|gradFXfull","seed":11006,"deck":6,"a":"g10c3","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":419,"pair":"g10c3|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c3","winner":"E","cP":0,"cE":2,"hpP":547,"hpE":5659,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":464,"pair":"g10c3|prevBest","seed":11000,"deck":0,"a":"g10c3","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":6714,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":485,"pair":"g10c4|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c4","winner":"P","cP":1,"cE":0,"hpP":6825,"hpE":1248,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":489,"pair":"g10c4|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":458,"pair":"g10c3|gradFXfull","seed":11005,"deck":5,"a":"g10c3","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":5900,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":423,"pair":"g10c3|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c3","winner":"E","cP":1,"cE":1,"hpP":2739,"hpE":5094,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":468,"pair":"g10c3|prevBest","seed":11002,"deck":2,"a":"g10c3","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":7212,"hpE":3066,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":472,"pair":"g10c3|prevBest","seed":11004,"deck":4,"a":"g10c3","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":3219,"reason":"King Tower destroyed","zerk":false}
+{"i":493,"pair":"g10c4|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":8232,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":462,"pair":"g10c3|gradFXfull","seed":11007,"deck":7,"a":"g10c3","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7702,"hpE":2534,"ticks":7710,"reason":"King Tower destroyed","zerk":false}
+{"i":427,"pair":"g10c3|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c3","winner":"E","cP":0,"cE":0,"hpP":8352,"hpE":8580,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":497,"pair":"g10c4|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c4","winner":"E","cP":0,"cE":1,"hpP":5999,"hpE":7594,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":476,"pair":"g10c3|prevBest","seed":11006,"deck":6,"a":"g10c3","b":"prevBest","winner":"E","cP":0,"cE":0,"hpP":7649,"hpE":7699,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":466,"pair":"g10c3|prevBest","seed":11001,"deck":1,"a":"g10c3","b":"prevBest","winner":"P","cP":2,"cE":1,"hpP":3127,"hpE":1055,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":470,"pair":"g10c3|prevBest","seed":11003,"deck":3,"a":"g10c3","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":480,"pair":"g10c4|adA-g3","seed":11000,"deck":0,"a":"g10c4","b":"adA-g3","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":6542,"ticks":6923,"reason":"King Tower destroyed","zerk":false}
+{"i":501,"pair":"g10c4|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c4","winner":"P","cP":3,"cE":1,"hpP":2751,"hpE":2534,"ticks":9714,"reason":"King Tower destroyed","zerk":false}
+{"i":505,"pair":"g10c4|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3537,"reason":"King Tower destroyed","zerk":false}
+{"i":431,"pair":"g10c3|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":484,"pair":"g10c4|adA-g3","seed":11002,"deck":2,"a":"g10c4","b":"adA-g3","winner":"E","cP":0,"cE":1,"hpP":2940,"hpE":7666,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":474,"pair":"g10c3|prevBest","seed":11005,"deck":5,"a":"g10c3","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":435,"pair":"g10c3|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c3","winner":"E","cP":0,"cE":2,"hpP":547,"hpE":5659,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":439,"pair":"g10c3|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":509,"pair":"g10c4|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":8232,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":488,"pair":"g10c4|adA-g3","seed":11004,"deck":4,"a":"g10c4","b":"adA-g3","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":3282,"ticks":10141,"reason":"King Tower destroyed","zerk":false}
+{"i":478,"pair":"g10c3|prevBest","seed":11007,"deck":7,"a":"g10c3","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":513,"pair":"g10c4|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c4","winner":"E","cP":0,"cE":1,"hpP":5944,"hpE":7403,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":492,"pair":"g10c4|adA-g3","seed":11006,"deck":6,"a":"g10c4","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":8051,"hpE":9076,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":443,"pair":"g10c3|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c3","winner":"P","cP":0,"cE":0,"hpP":7907,"hpE":7177,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":482,"pair":"g10c4|adA-g3","seed":11001,"deck":1,"a":"g10c4","b":"adA-g3","winner":"E","cP":1,"cE":1,"hpP":3176,"hpE":4474,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":517,"pair":"g10c4|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":2386,"hpE":6725,"ticks":9734,"reason":"King Tower destroyed","zerk":false}
+{"i":486,"pair":"g10c4|adA-g3","seed":11003,"deck":3,"a":"g10c4","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":496,"pair":"g10c4|adB-g3","seed":11000,"deck":0,"a":"g10c4","b":"adB-g3","winner":"E","cP":1,"cE":3,"hpP":2172,"hpE":6542,"ticks":6901,"reason":"King Tower destroyed","zerk":false}
+{"i":521,"pair":"g10c4|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6733,"ticks":8228,"reason":"King Tower destroyed","zerk":false}
+{"i":500,"pair":"g10c4|adB-g3","seed":11002,"deck":2,"a":"g10c4","b":"adB-g3","winner":"E","cP":1,"cE":3,"hpP":2024,"hpE":4397,"ticks":5895,"reason":"King Tower destroyed","zerk":false}
+{"i":447,"pair":"g10c3|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":490,"pair":"g10c4|adA-g3","seed":11005,"deck":5,"a":"g10c4","b":"adA-g3","winner":"P","cP":0,"cE":0,"hpP":8981,"hpE":8791,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":525,"pair":"g10c4|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":8232,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":451,"pair":"g10c3|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":882,"hpE":6293,"ticks":9279,"reason":"King Tower destroyed","zerk":false}
+{"i":504,"pair":"g10c4|adB-g3","seed":11004,"deck":4,"a":"g10c4","b":"adB-g3","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":3282,"ticks":10141,"reason":"King Tower destroyed","zerk":false}
+{"i":455,"pair":"g10c3|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c3","winner":"E","cP":1,"cE":3,"hpP":1730,"hpE":5637,"ticks":6383,"reason":"King Tower destroyed","zerk":false}
+{"i":529,"pair":"g10c4|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c4","winner":"E","cP":0,"cE":1,"hpP":5135,"hpE":7614,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":508,"pair":"g10c4|adB-g3","seed":11006,"deck":6,"a":"g10c4","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":8051,"hpE":9076,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":533,"pair":"g10c4|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c4","winner":"E","cP":0,"cE":1,"hpP":2571,"hpE":7082,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":494,"pair":"g10c4|adA-g3","seed":11007,"deck":7,"a":"g10c4","b":"adA-g3","winner":"P","cP":3,"cE":1,"hpP":4369,"hpE":2534,"ticks":9996,"reason":"King Tower destroyed","zerk":false}
+{"i":459,"pair":"g10c3|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c3","winner":"P","cP":0,"cE":0,"hpP":8162,"hpE":8033,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":512,"pair":"g10c4|esb3-g1","seed":11000,"deck":0,"a":"g10c4","b":"esb3-g1","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":6542,"ticks":6923,"reason":"King Tower destroyed","zerk":false}
+{"i":537,"pair":"g10c4|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6733,"ticks":8228,"reason":"King Tower destroyed","zerk":false}
+{"i":498,"pair":"g10c4|adB-g3","seed":11001,"deck":1,"a":"g10c4","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":5687,"hpE":42,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":502,"pair":"g10c4|adB-g3","seed":11003,"deck":3,"a":"g10c4","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":516,"pair":"g10c4|esb3-g1","seed":11002,"deck":2,"a":"g10c4","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":5408,"hpE":3788,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":541,"pair":"g10c4|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":8232,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":520,"pair":"g10c4|esb3-g1","seed":11004,"deck":4,"a":"g10c4","b":"esb3-g1","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":3282,"ticks":10141,"reason":"King Tower destroyed","zerk":false}
+{"i":463,"pair":"g10c3|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c3","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":506,"pair":"g10c4|adB-g3","seed":11005,"deck":5,"a":"g10c4","b":"adB-g3","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8506,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":545,"pair":"g10c4|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c4","winner":"P","cP":1,"cE":0,"hpP":5438,"hpE":2743,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":524,"pair":"g10c4|esb3-g1","seed":11006,"deck":6,"a":"g10c4","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":8051,"hpE":9076,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":467,"pair":"g10c3|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c3","winner":"P","cP":2,"cE":2,"hpP":2424,"hpE":1733,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":549,"pair":"g10c4|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c4","winner":"E","cP":1,"cE":1,"hpP":1371,"hpE":6542,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":528,"pair":"g10c4|gradFXfull","seed":11000,"deck":0,"a":"g10c4","b":"gradFXfull","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":6542,"ticks":6923,"reason":"King Tower destroyed","zerk":false}
+{"i":471,"pair":"g10c3|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":553,"pair":"g10c4|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c4","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6483,"ticks":7950,"reason":"King Tower destroyed","zerk":false}
+{"i":532,"pair":"g10c4|gradFXfull","seed":11002,"deck":2,"a":"g10c4","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":5408,"hpE":3788,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":510,"pair":"g10c4|adB-g3","seed":11007,"deck":7,"a":"g10c4","b":"adB-g3","winner":"P","cP":3,"cE":1,"hpP":4369,"hpE":2534,"ticks":9996,"reason":"King Tower destroyed","zerk":false}
+{"i":536,"pair":"g10c4|gradFXfull","seed":11004,"deck":4,"a":"g10c4","b":"gradFXfull","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":3282,"ticks":10141,"reason":"King Tower destroyed","zerk":false}
+{"i":475,"pair":"g10c3|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c3","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":514,"pair":"g10c4|esb3-g1","seed":11001,"deck":1,"a":"g10c4","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":1098,"hpE":5222,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":557,"pair":"g10c4|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c4","winner":"P","cP":1,"cE":0,"hpP":8343,"hpE":5085,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":518,"pair":"g10c4|esb3-g1","seed":11003,"deck":3,"a":"g10c4","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":479,"pair":"g10c3|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c3","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":540,"pair":"g10c4|gradFXfull","seed":11006,"deck":6,"a":"g10c4","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":8051,"hpE":9076,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":561,"pair":"g10c5|adA-g3","seed":11000,"deck":0,"a":"adA-g3","b":"g10c5","winner":"E","cP":1,"cE":1,"hpP":3026,"hpE":5637,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":483,"pair":"g10c4|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c4","winner":"E","cP":2,"cE":2,"hpP":1533,"hpE":3216,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":565,"pair":"g10c5|adA-g3","seed":11002,"deck":2,"a":"adA-g3","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":487,"pair":"g10c4|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":522,"pair":"g10c4|esb3-g1","seed":11005,"deck":5,"a":"g10c4","b":"esb3-g1","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8601,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":569,"pair":"g10c5|adA-g3","seed":11004,"deck":4,"a":"adA-g3","b":"g10c5","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3536,"reason":"King Tower destroyed","zerk":false}
+{"i":544,"pair":"g10c4|prevBest","seed":11000,"deck":0,"a":"g10c4","b":"prevBest","winner":"P","cP":1,"cE":1,"hpP":5060,"hpE":2872,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":548,"pair":"g10c4|prevBest","seed":11002,"deck":2,"a":"g10c4","b":"prevBest","winner":"E","cP":1,"cE":2,"hpP":4008,"hpE":3262,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":491,"pair":"g10c4|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":7907,"hpE":8881,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":552,"pair":"g10c4|prevBest","seed":11004,"deck":4,"a":"g10c4","b":"prevBest","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4324,"ticks":8686,"reason":"King Tower destroyed","zerk":false}
+{"i":573,"pair":"g10c5|adA-g3","seed":11006,"deck":6,"a":"adA-g3","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":526,"pair":"g10c4|esb3-g1","seed":11007,"deck":7,"a":"g10c4","b":"esb3-g1","winner":"P","cP":3,"cE":1,"hpP":4369,"hpE":2534,"ticks":9996,"reason":"King Tower destroyed","zerk":false}
+{"i":495,"pair":"g10c4|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":8038,"hpE":2534,"ticks":7577,"reason":"King Tower destroyed","zerk":false}
+{"i":577,"pair":"g10c5|adB-g3","seed":11000,"deck":0,"a":"adB-g3","b":"g10c5","winner":"E","cP":0,"cE":1,"hpP":4974,"hpE":8322,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":530,"pair":"g10c4|gradFXfull","seed":11001,"deck":1,"a":"g10c4","b":"gradFXfull","winner":"P","cP":1,"cE":1,"hpP":3972,"hpE":3593,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":534,"pair":"g10c4|gradFXfull","seed":11003,"deck":3,"a":"g10c4","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":499,"pair":"g10c4|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c4","winner":"E","cP":2,"cE":2,"hpP":252,"hpE":2525,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":556,"pair":"g10c4|prevBest","seed":11006,"deck":6,"a":"g10c4","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":581,"pair":"g10c5|adB-g3","seed":11002,"deck":2,"a":"adB-g3","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":8369,"hpE":4881,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":585,"pair":"g10c5|adB-g3","seed":11004,"deck":4,"a":"adB-g3","b":"g10c5","winner":"E","cP":0,"cE":3,"hpP":844,"hpE":9076,"ticks":3536,"reason":"King Tower destroyed","zerk":false}
+{"i":503,"pair":"g10c4|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c4","winner":"E","cP":1,"cE":1,"hpP":3035,"hpE":5094,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":560,"pair":"g10c5|adA-g3","seed":11000,"deck":0,"a":"g10c5","b":"adA-g3","winner":"P","cP":2,"cE":0,"hpP":8443,"hpE":1368,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":538,"pair":"g10c4|gradFXfull","seed":11005,"deck":5,"a":"g10c4","b":"gradFXfull","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8601,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":589,"pair":"g10c5|adB-g3","seed":11006,"deck":6,"a":"adB-g3","b":"g10c5","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":8533,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":507,"pair":"g10c4|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c4","winner":"P","cP":1,"cE":0,"hpP":8886,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":564,"pair":"g10c5|adA-g3","seed":11002,"deck":2,"a":"g10c5","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7510,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":593,"pair":"g10c5|esb3-g1","seed":11000,"deck":0,"a":"esb3-g1","b":"g10c5","winner":"P","cP":1,"cE":1,"hpP":6542,"hpE":3879,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":597,"pair":"g10c5|esb3-g1","seed":11002,"deck":2,"a":"esb3-g1","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":568,"pair":"g10c5|adA-g3","seed":11004,"deck":4,"a":"g10c5","b":"adA-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":511,"pair":"g10c4|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":8038,"hpE":2534,"ticks":7577,"reason":"King Tower destroyed","zerk":false}
+{"i":542,"pair":"g10c4|gradFXfull","seed":11007,"deck":7,"a":"g10c4","b":"gradFXfull","winner":"P","cP":3,"cE":1,"hpP":4369,"hpE":2534,"ticks":9996,"reason":"King Tower destroyed","zerk":false}
+{"i":601,"pair":"g10c5|esb3-g1","seed":11004,"deck":4,"a":"esb3-g1","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4599,"ticks":6763,"reason":"King Tower destroyed","zerk":false}
+{"i":546,"pair":"g10c4|prevBest","seed":11001,"deck":1,"a":"g10c4","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":7805,"ticks":8678,"reason":"King Tower destroyed","zerk":false}
+{"i":515,"pair":"g10c4|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c4","winner":"E","cP":1,"cE":2,"hpP":2732,"hpE":3087,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":550,"pair":"g10c4|prevBest","seed":11003,"deck":3,"a":"g10c4","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":519,"pair":"g10c4|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":2302,"reason":"King Tower destroyed","zerk":false}
+{"i":572,"pair":"g10c5|adA-g3","seed":11006,"deck":6,"a":"g10c5","b":"adA-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":605,"pair":"g10c5|esb3-g1","seed":11006,"deck":6,"a":"esb3-g1","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":523,"pair":"g10c4|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c4","winner":"P","cP":1,"cE":0,"hpP":8886,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":609,"pair":"g10c5|gradFXfull","seed":11000,"deck":0,"a":"gradFXfull","b":"g10c5","winner":"E","cP":0,"cE":1,"hpP":5637,"hpE":8322,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":576,"pair":"g10c5|adB-g3","seed":11000,"deck":0,"a":"g10c5","b":"adB-g3","winner":"P","cP":0,"cE":0,"hpP":7207,"hpE":7130,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":554,"pair":"g10c4|prevBest","seed":11005,"deck":5,"a":"g10c4","b":"prevBest","winner":"E","cP":0,"cE":0,"hpP":8494,"hpE":8981,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":613,"pair":"g10c5|gradFXfull","seed":11002,"deck":2,"a":"gradFXfull","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":7071,"hpE":2534,"ticks":7303,"reason":"King Tower destroyed","zerk":false}
+{"i":617,"pair":"g10c5|gradFXfull","seed":11004,"deck":4,"a":"gradFXfull","b":"g10c5","winner":"E","cP":2,"cE":3,"hpP":0,"hpE":4008,"ticks":6975,"reason":"King Tower destroyed","zerk":false}
+{"i":558,"pair":"g10c4|prevBest","seed":11007,"deck":7,"a":"g10c4","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2172,"hpE":8567,"ticks":4293,"reason":"King Tower destroyed","zerk":false}
+{"i":580,"pair":"g10c5|adB-g3","seed":11002,"deck":2,"a":"g10c5","b":"adB-g3","winner":"P","cP":1,"cE":1,"hpP":5944,"hpE":3653,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":584,"pair":"g10c5|adB-g3","seed":11004,"deck":4,"a":"g10c5","b":"adB-g3","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":562,"pair":"g10c5|adA-g3","seed":11001,"deck":1,"a":"g10c5","b":"adA-g3","winner":"E","cP":2,"cE":2,"hpP":834,"hpE":1609,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":566,"pair":"g10c5|adA-g3","seed":11003,"deck":3,"a":"g10c5","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":621,"pair":"g10c5|gradFXfull","seed":11006,"deck":6,"a":"gradFXfull","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":7428,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":527,"pair":"g10c4|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c4","winner":"P","cP":1,"cE":1,"hpP":5497,"hpE":2543,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":588,"pair":"g10c5|adB-g3","seed":11006,"deck":6,"a":"g10c5","b":"adB-g3","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":625,"pair":"g10c5|prevBest","seed":11000,"deck":0,"a":"prevBest","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":5613,"hpE":1177,"ticks":10069,"reason":"King Tower destroyed","zerk":false}
+{"i":531,"pair":"g10c4|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c4","winner":"P","cP":2,"cE":1,"hpP":2482,"hpE":1783,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":570,"pair":"g10c5|adA-g3","seed":11005,"deck":5,"a":"g10c5","b":"adA-g3","winner":"P","cP":1,"cE":0,"hpP":7236,"hpE":4843,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":592,"pair":"g10c5|esb3-g1","seed":11000,"deck":0,"a":"g10c5","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":5714,"hpE":4386,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":535,"pair":"g10c4|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c4","winner":"E","cP":1,"cE":3,"hpP":2353,"hpE":5637,"ticks":6162,"reason":"King Tower destroyed","zerk":false}
+{"i":629,"pair":"g10c5|prevBest","seed":11002,"deck":2,"a":"prevBest","b":"g10c5","winner":"P","cP":2,"cE":0,"hpP":4868,"hpE":1108,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":633,"pair":"g10c5|prevBest","seed":11004,"deck":4,"a":"prevBest","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":6029,"ticks":7675,"reason":"King Tower destroyed","zerk":false}
+{"i":574,"pair":"g10c5|adA-g3","seed":11007,"deck":7,"a":"g10c5","b":"adA-g3","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":596,"pair":"g10c5|esb3-g1","seed":11002,"deck":2,"a":"g10c5","b":"esb3-g1","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4918,"ticks":9194,"reason":"King Tower destroyed","zerk":false}
+{"i":539,"pair":"g10c4|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":7907,"hpE":8881,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":600,"pair":"g10c5|esb3-g1","seed":11004,"deck":4,"a":"g10c5","b":"esb3-g1","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":578,"pair":"g10c5|adB-g3","seed":11001,"deck":1,"a":"g10c5","b":"adB-g3","winner":"P","cP":2,"cE":1,"hpP":5651,"hpE":1546,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":637,"pair":"g10c5|prevBest","seed":11006,"deck":6,"a":"prevBest","b":"g10c5","winner":"E","cP":0,"cE":1,"hpP":6542,"hpE":8714,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":582,"pair":"g10c5|adB-g3","seed":11003,"deck":3,"a":"g10c5","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":543,"pair":"g10c4|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":8038,"hpE":2534,"ticks":7577,"reason":"King Tower destroyed","zerk":false}
+{"i":604,"pair":"g10c5|esb3-g1","seed":11006,"deck":6,"a":"g10c5","b":"esb3-g1","winner":"E","cP":0,"cE":0,"hpP":7870,"hpE":8895,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":547,"pair":"g10c4|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c4","winner":"P","cP":3,"cE":2,"hpP":3744,"hpE":0,"ticks":10212,"reason":"King Tower destroyed","zerk":false}
+{"i":586,"pair":"g10c5|adB-g3","seed":11005,"deck":5,"a":"g10c5","b":"adB-g3","winner":"P","cP":2,"cE":0,"hpP":8791,"hpE":3426,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":551,"pair":"g10c4|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c4","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":608,"pair":"g10c5|gradFXfull","seed":11000,"deck":0,"a":"g10c5","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":2954,"hpE":6331,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":555,"pair":"g10c4|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c4","winner":"E","cP":0,"cE":0,"hpP":6571,"hpE":8742,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":612,"pair":"g10c5|gradFXfull","seed":11002,"deck":2,"a":"g10c5","b":"gradFXfull","winner":"E","cP":1,"cE":1,"hpP":1975,"hpE":4844,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":590,"pair":"g10c5|adB-g3","seed":11007,"deck":7,"a":"g10c5","b":"adB-g3","winner":"P","cP":3,"cE":0,"hpP":7540,"hpE":310,"ticks":9243,"reason":"King Tower destroyed","zerk":false}
+{"i":616,"pair":"g10c5|gradFXfull","seed":11004,"deck":4,"a":"g10c5","b":"gradFXfull","winner":"E","cP":1,"cE":2,"hpP":2281,"hpE":3808,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":594,"pair":"g10c5|esb3-g1","seed":11001,"deck":1,"a":"g10c5","b":"esb3-g1","winner":"E","cP":1,"cE":1,"hpP":2671,"hpE":3596,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":598,"pair":"g10c5|esb3-g1","seed":11003,"deck":3,"a":"g10c5","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":620,"pair":"g10c5|gradFXfull","seed":11006,"deck":6,"a":"g10c5","b":"gradFXfull","winner":"E","cP":0,"cE":0,"hpP":6575,"hpE":8714,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":559,"pair":"g10c4|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c4","winner":"E","cP":1,"cE":3,"hpP":1604,"hpE":5119,"ticks":10126,"reason":"King Tower destroyed","zerk":false}
+{"i":563,"pair":"g10c5|adA-g3","seed":11001,"deck":1,"a":"adA-g3","b":"g10c5","winner":"E","cP":0,"cE":3,"hpP":631,"hpE":6722,"ticks":9197,"reason":"King Tower destroyed","zerk":false}
+{"i":624,"pair":"g10c5|prevBest","seed":11000,"deck":0,"a":"g10c5","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":6408,"hpE":3537,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":567,"pair":"g10c5|adA-g3","seed":11003,"deck":3,"a":"adA-g3","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":8293,"hpE":2534,"ticks":4495,"reason":"King Tower destroyed","zerk":false}
+{"i":602,"pair":"g10c5|esb3-g1","seed":11005,"deck":5,"a":"g10c5","b":"esb3-g1","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":628,"pair":"g10c5|prevBest","seed":11002,"deck":2,"a":"g10c5","b":"prevBest","winner":"E","cP":0,"cE":1,"hpP":3313,"hpE":7342,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":632,"pair":"g10c5|prevBest","seed":11004,"deck":4,"a":"g10c5","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":0,"hpE":6212,"ticks":7910,"reason":"King Tower destroyed","zerk":false}
+{"i":571,"pair":"g10c5|adA-g3","seed":11005,"deck":5,"a":"adA-g3","b":"g10c5","winner":"P","cP":0,"cE":0,"hpP":8352,"hpE":8200,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":606,"pair":"g10c5|esb3-g1","seed":11007,"deck":7,"a":"g10c5","b":"esb3-g1","winner":"P","cP":3,"cE":0,"hpP":6661,"hpE":2534,"ticks":7553,"reason":"King Tower destroyed","zerk":false}
+{"i":610,"pair":"g10c5|gradFXfull","seed":11001,"deck":1,"a":"g10c5","b":"gradFXfull","winner":"P","cP":2,"cE":1,"hpP":2843,"hpE":1962,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":614,"pair":"g10c5|gradFXfull","seed":11003,"deck":3,"a":"g10c5","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":636,"pair":"g10c5|prevBest","seed":11006,"deck":6,"a":"g10c5","b":"prevBest","winner":"P","cP":0,"cE":0,"hpP":8855,"hpE":8453,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":575,"pair":"g10c5|adA-g3","seed":11007,"deck":7,"a":"adA-g3","b":"g10c5","winner":"E","cP":0,"cE":2,"hpP":2140,"hpE":8355,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":579,"pair":"g10c5|adB-g3","seed":11001,"deck":1,"a":"adB-g3","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":583,"pair":"g10c5|adB-g3","seed":11003,"deck":3,"a":"adB-g3","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":2534,"hpE":5094,"ticks":10326,"reason":"King Tower destroyed","zerk":false}
+{"i":618,"pair":"g10c5|gradFXfull","seed":11005,"deck":5,"a":"g10c5","b":"gradFXfull","winner":"P","cP":1,"cE":0,"hpP":8742,"hpE":5566,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":587,"pair":"g10c5|adB-g3","seed":11005,"deck":5,"a":"adB-g3","b":"g10c5","winner":"E","cP":0,"cE":0,"hpP":8352,"hpE":8580,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":622,"pair":"g10c5|gradFXfull","seed":11007,"deck":7,"a":"g10c5","b":"gradFXfull","winner":"P","cP":3,"cE":0,"hpP":7539,"hpE":1623,"ticks":9256,"reason":"King Tower destroyed","zerk":false}
+{"i":626,"pair":"g10c5|prevBest","seed":11001,"deck":1,"a":"g10c5","b":"prevBest","winner":"E","cP":1,"cE":3,"hpP":0,"hpE":4465,"ticks":10456,"reason":"King Tower destroyed","zerk":false}
+{"i":630,"pair":"g10c5|prevBest","seed":11003,"deck":3,"a":"g10c5","b":"prevBest","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":2534,"ticks":4140,"reason":"King Tower destroyed","zerk":false}
+{"i":591,"pair":"g10c5|adB-g3","seed":11007,"deck":7,"a":"adB-g3","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":595,"pair":"g10c5|esb3-g1","seed":11001,"deck":1,"a":"esb3-g1","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":634,"pair":"g10c5|prevBest","seed":11005,"deck":5,"a":"g10c5","b":"prevBest","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6041,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":599,"pair":"g10c5|esb3-g1","seed":11003,"deck":3,"a":"esb3-g1","b":"g10c5","winner":"E","cP":1,"cE":1,"hpP":1300,"hpE":4050,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":638,"pair":"g10c5|prevBest","seed":11007,"deck":7,"a":"g10c5","b":"prevBest","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":603,"pair":"g10c5|esb3-g1","seed":11005,"deck":5,"a":"esb3-g1","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":9076,"hpE":6542,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":607,"pair":"g10c5|esb3-g1","seed":11007,"deck":7,"a":"esb3-g1","b":"g10c5","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}
+{"i":611,"pair":"g10c5|gradFXfull","seed":11001,"deck":1,"a":"gradFXfull","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":615,"pair":"g10c5|gradFXfull","seed":11003,"deck":3,"a":"gradFXfull","b":"g10c5","winner":"E","cP":1,"cE":1,"hpP":2598,"hpE":5637,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":619,"pair":"g10c5|gradFXfull","seed":11005,"deck":5,"a":"gradFXfull","b":"g10c5","winner":"P","cP":0,"cE":0,"hpP":8162,"hpE":8033,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":623,"pair":"g10c5|gradFXfull","seed":11007,"deck":7,"a":"gradFXfull","b":"g10c5","winner":"P","cP":1,"cE":0,"hpP":7531,"hpE":1029,"ticks":10800,"reason":"Most crowns at the whistle","zerk":false}
+{"i":627,"pair":"g10c5|prevBest","seed":11001,"deck":1,"a":"prevBest","b":"g10c5","winner":"E","cP":1,"cE":3,"hpP":994,"hpE":5368,"ticks":8534,"reason":"King Tower destroyed","zerk":false}
+{"i":631,"pair":"g10c5|prevBest","seed":11003,"deck":3,"a":"prevBest","b":"g10c5","winner":"P","cP":3,"cE":0,"hpP":9076,"hpE":1810,"ticks":4599,"reason":"King Tower destroyed","zerk":false}
+{"i":635,"pair":"g10c5|prevBest","seed":11005,"deck":5,"a":"prevBest","b":"g10c5","winner":"P","cP":0,"cE":0,"hpP":9076,"hpE":6175,"ticks":10800,"reason":"Tower HP tiebreak","zerk":false}
+{"i":639,"pair":"g10c5|prevBest","seed":11007,"deck":7,"a":"prevBest","b":"g10c5","winner":"E","cP":0,"cE":3,"hpP":2534,"hpE":8479,"ticks":6071,"reason":"King Tower destroyed","zerk":false}

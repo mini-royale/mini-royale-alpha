@@ -1,0 +1,13 @@
+gen 0: games 512 (total 512, 4 min) | best g0c6 mean 0.563 over 64 (this gen 0.563) | pop mean 0.468
+gen 1: games 640 (total 1152, 9 min) | best g1c2 mean 0.544 over 80 (this gen 0.544) | pop mean 0.471
+gen 2: games 640 (total 1792, 15 min) | best g2c5 mean 0.637 over 80 (this gen 0.637) | pop mean 0.545
+gen 3: games 640 (total 2432, 22 min) | best g3c2 mean 0.706 over 80 (this gen 0.706) | pop mean 0.585
+gen 4: games 640 (total 3072, 29 min) | best g3c2 mean 0.659 over 160 (this gen 0.613) | pop mean 0.608
+gen 5: games 640 (total 3712, 36 min) | best g3c2 mean 0.648 over 240 (this gen 0.625) | pop mean 0.575
+gen 6: games 640 (total 4352, 41 min) | best g6c1 mean 0.669 over 80 (this gen 0.669) | pop mean 0.588
+gen 7: games 640 (total 4992, 47 min) | best g7c0 mean 0.738 over 80 (this gen 0.738) | pop mean 0.666
+gen 8: games 640 (total 5632, 52 min) | best g7c0 mean 0.575 over 160 (this gen 0.412) | pop mean 0.453
+gen 9: games 640 (total 6272, 57 min) | best g7c0 mean 0.563 over 240 (this gen 0.537) | pop mean 0.497
+gen 10: games 640 (total 6912, 62 min) | best g10c3 mean 0.662 over 80 (this gen 0.662) | pop mean 0.552
+gen 11: games 640 (total 7552, 69 min) | best g11c5 mean 0.669 over 80 (this gen 0.669) | pop mean 0.614
+DONE
