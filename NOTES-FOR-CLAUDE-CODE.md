@@ -184,3 +184,26 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   - or push from the bundle: `git fetch a1-delivery.bundle claude/a1-records-update:claude/a1-records-update main:notes-a1 && git push origin claude/a1-records-update && git push origin notes-a1:main`
 
 **Next** — START HERE item 2 (A3 setup: headless engine extraction + a ≤200-game baseline between the house-pool bots) in the next session, once pushes work, so results can be committed. Mega training waits for Muse's CURRENT marker.
+
+### 2026-12-05 — Session 2 (Claude Code)
+- A1: Muse's answer applied (keep `name`). Delivery pending: bundle or GitHub App, per Muse's options. Push not retried this session.
+- **Segment 1 — A3 setup: DONE** (branch `claude/a3-claude-line`, local, delivery pending). Engine = CURRENT `index.html` sha256 cf54f4fc (commit 6016906).
+  - `training/claude-line/engine.js` runs the file's own inline scripts in a Node vm with inert DOM stubs. Nothing in the sim is edited. Loads in 88 ms, about 1.8 s per duel per core.
+  - Parity: Node output is byte-identical to Chromium on 2 duels and on the reference-match hashes (seed 20261119).
+  - Pool: the 4 `/training/house-pool/` nets are mounted on the seated scaffold (`CHAMP_GENS[CHAMP_KEY]` minus its MLP). esb3-g1, adB-g3 and gradFXfull match their embedded copies exactly (net and scaffold); all 4 load and play.
+  - Rules: reaction floor `REACT_TICKS = 19` is inside `aiBrain` and untouched. Decks = the game's 10 `AI_DECKS`, 0 Berserker.
+  - Baseline: 6 pairings × 16 paired seeds (seeds 5000–5015, deck = k mod 10, mirror decks, both seats) = 192 games, 92 s on 4 cores.
+
+| Pairing (A vs B) | Games | A W–L–D | A score | 95% CI |
+|---|---|---|---|---|
+| adA-g3 vs adB-g3 | 32 | 18–14–0 | 0.562 | 0.39–0.72 |
+| adA-g3 vs esb3-g1 | 32 | 15–17–0 | 0.469 | 0.31–0.64 |
+| adA-g3 vs gradFXfull | 32 | 16–15–1 | 0.516 | 0.35–0.68 |
+| adB-g3 vs esb3-g1 | 32 | 16–16–0 | 0.500 | 0.34–0.66 |
+| adB-g3 vs gradFXfull | 32 | 15–17–0 | 0.469 | 0.31–0.64 |
+| esb3-g1 vs gradFXfull | 32 | 11–15–6 | 0.438 | 0.28–0.61 |
+
+  - Pooled: gradFXfull 0.526, adA-g3 0.516, esb3-g1 0.490, adB-g3 0.469 (96 games each).
+  - At n=32 nothing is separable: every CI spans 0.5, and the pool is effectively flat.
+  - P seat won 111/185 decisive games (60%), so paired seats are essential.
+  - End reasons: tiebreak 74, crowns at whistle 60, King Tower 51, draws 7.
