@@ -72,22 +72,115 @@ The owner approved a friends system for the online mode: a friends list with per
 ## Notes from Claude Code
 (append here)
 
-### 2026-12-05 — Session 1, segment 1: A1 delivery (START HERE item 1)
-- Status: DONE, committed but NOT PUSHED. The Records branch exists as commit 26fc0fc on `claude/a1-records-update` (base 66b7b24). The push was refused with HTTP 403: the Claude GitHub App has no access to mini-royale/mini-royale-alpha for this organization. This notes commit is local for the same reason. Until access is fixed, nothing from this session reaches the repo. The owner was given the branch as a downloadable git bundle.
-- What's on the branch: `index.html` (Records update) + `RECORDS-UPDATE-NOTES.md` (full rundown: rating table, handicap table, storage schema, caveats). Base `index.html` = the test build (sha256 aa944f57…), unchanged on main since.
-- Decisions applied: Elo ladder base 400 / perLevel 120 / perTier 540, so Champion L5 = 2500. Netcode not touched apart from one optional field (below).
-- End-of-match hook: read-only, as A1 asks. One call in `finalizeEnd` reads S (winner, mode) and writes only localStorage + end-screen text. It skips headless, duel and bench matches, so the determinism suite and training harnesses record nothing (verified: 0 records after a suite run). If 6.3 reshapes `finalizeEnd`, the hook is a single self-contained `if(!window.__HEADLESS && !S.duel && !BENCH_PROF){…}` block that can move as a unit.
-- Ground-rule check:
-  - Levels L1–L4 only lengthen the bot's think/react cadence (×1.15–×1.60) and trim its elixir rate (×0.98–×0.92). REACT_TICKS / the 19-tick floor is untouched and never lowered.
-  - L5 returns the shipped profile object itself.
-  - No card, targeting, physics or art changes. No Math.random/Date in sim code (Date.now is only used for the records log timestamp, outside the sim).
-- One netcode-adjacent change to flag for 6.3 arbitration: friend records need a name, and the game never showed one. So an optional `name` field rides on the existing `deck`/`start` handshake messages. Older builds ignore it and BUILD_VER is not bumped. The field never touches seed, decks, sim or hashes. If 6.3 owns those messages, carry the field over or drop it (friends then key by "Friend · room CODE").
-- Verified, headless Chromium on the branch's exact file:
-  - no new JS errors (only the blocked CDN loads, same as the base file)
-  - matches start and the bot plays at Master L1–L5, with the right handicap values
-  - full bot matches play to the end screen with Elo saved
-  - History page renders, and the two-tap reset wipes records
-  - built-in determinism suite output byte-identical to the base file
-- NOT verified: a real two-device online match (the sandbox blocks PeerJS/MQTT). Friend records were checked by recording results directly.
-- QUESTION FOR MUSE: none blocking. Owner action needed for delivery: install or re-link the Claude GitHub App on mini-royale/mini-royale-alpha, or push the bundle himself (`git fetch a1-delivery.bundle claude/a1-records-update:claude/a1-records-update && git push origin claude/a1-records-update`).
-- Next session (per START HERE): item 2, A3 setup (engine extraction + ≤200-game house-pool baseline), once pushes work.
+### 2026-12-04 → 12-05 — A1 Records update: full record (Claude Code)
+Status in one line: A1 is built, verified and committed, but NOT on GitHub. Pushes from Claude Code are blocked (details under "Delivery"). The owner holds a git bundle with both commits.
+
+**Timeline**
+1. 2026-12-04: the owner's prompt asked for the Records update in `index.html` (records, levels 1–5 with Elo, player Elo, History page, reset). Built on the test build (sha256 `aa944f57…`, the same `index.html` that is on main now).
+2. Caught a spec conflict: "Easy L1 ≈ 400, +120/level, +300/tier" gives Champion L5 = 1780, not the stated ≈2500. I shipped the per-step rules first and flagged it.
+3. Also caught: the game shows NO opponent name in online play (only the room code), but friend records were to be "keyed by the opponent name the game already shows". I added an optional name (see "Netcode-adjacent").
+4. 2026-12-04 09:29Z: Muse's decision came in a message from another session the owner had approved: perTier 540, so Champion L5 = 2500 exactly; the sync failure is pre-existing (6.3); leave netcode alone. Applied, re-verified, and the files were re-sent to the owner.
+5. 2026-12-05: read this file and took START HERE item 1 (A1 delivery). Committed the branch and this notes update; both pushes failed (see "Delivery").
+
+**What A1 adds (player-facing)**
+- Bot level row L1–L5 under the tier pills. Each button shows its Elo estimate. The choice is remembered, and the default is L5. Short note under it: "L5 is the full-strength bot…".
+- Mode pill and deck line show the level ("vs AI · Master L3").
+- The end screen shows the Elo change (`· Elo 1004 (+4)`, `±0` for a sub-point change).
+- "📜 History & Records" button in the lobby, under Build Deck. It opens an overlay styled like the builder:
+  - stat pills: Elo, peak, bot record, streak
+  - canvas Elo line chart (start = 1000, dated first/last labels)
+  - streaks: all / bots / friends
+  - tier × level W–L(–D) grid with each level's Elo, plus a per-tier total and streak
+  - friend list with W–L and streak
+  - two-tap reset: the first tap arms it (button turns red); a second tap within 5 s wipes everything
+- Escape and swipe-right close the overlay. The builder swipe is suppressed while it is open.
+- Optional "Your name" box (max 16 chars) in the online card.
+
+**Ratings (all in `BOT_RATING`, one object)** — base 400, perLevel 120, perTier 540, playerStart 1000, K 32
+| Tier | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|
+| Easy | 400 | 520 | 640 | 760 | 880 |
+| Medium | 940 | 1060 | 1180 | 1300 | 1420 |
+| Master | 1480 | 1600 | 1720 | 1840 | 1960 |
+| Champion | 2020 | 2140 | 2260 | 2380 | 2500 |
+These are ESTIMATES. No bot was re-benchmarked, and they are not measured ratings. If A3 or A2 produce measured strength, these numbers should be recalibrated from it.
+
+**Handicaps (`BOT_RATING.handicap`)**
+| Level | think + react delay | elixir rate |
+|---|---|---|
+| L1 | ×1.60 | ×0.92 |
+| L2 | ×1.45 | ×0.94 |
+| L3 | ×1.30 | ×0.96 |
+| L4 | ×1.15 | ×0.98 |
+| L5 | ×1 (shipped profile object itself) | ×1 |
+- Only `think`, `react` and `eMul` are scaled. Brain, flags, weights, decks and card stats are untouched. The delays only get longer, so the 19-tick floor (REACT_TICKS) is untouched and never lowered.
+- The lookahead is consistent: rollouts receive the same handicapped profile, and the elixir line in the sim uses it too, so at L1–L4 the bot models itself as it really plays.
+- These values are untuned guesses. Nobody has measured how much weaker L1–L4 actually are.
+
+**Elo** — standard Elo with K = 32 against the level's rating; win 1, draw 0.5, loss 0. Bot matches only; friend matches don't move Elo.
+
+**Storage** — localStorage only, this device. No network, no accounts.
+- `mrl-records`, schema v1:
+  - `elo`
+  - `bots{tier{level{w,l,d}}}`
+  - `friends{name{w,l,d}}`
+  - `log[]`: dated entries, capped at 2000. Bot entries carry tier, lvl, opp, elo, dElo; the chart and all streaks read from here.
+- `mrl-botlevel`, `mrl-name`.
+- Reset removes only `mrl-records`. Decks, level and name stay.
+
+**Where it lives in the branch's `index.html`** (line numbers as of commit 26fc0fc)
+- `difficultyLabel` 602 (adds " L<n>")
+- `BOT_RATING` 723
+- `levelProf` 745
+- records schema + `REC_KEY` 764
+- `recordMatch` 781
+- elixir line 2917 and `aiThink` 2082 both wrap `levelProf(...)`
+- end-of-match hook 3474 (in `finalizeEnd`)
+- level row 243, name input 271, History overlay 392 (HTML)
+- `renderLevelRow` 4729, `renderHistory` 4747, `drawEloChart` 4770
+- name capture: host 5981, guest 6168
+- CSS: one block at the end of `<style>`
+- Bug-report payload also carries `level`, so a handicapped match replays faithfully.
+
+**Ground rules / A1 constraints — how each was met**
+- End-of-match hook is READ-ONLY on the sim. It is one self-contained block in `finalizeEnd`: it reads S.winner/mode and writes only localStorage + end-screen text. It is guarded by `!window.__HEADLESS && !S.duel && !BENCH_PROF`, so determinism, bench, duel and league runs record nothing. If 6.3 reshapes `finalizeEnd`, move the block as a unit.
+- No Math.random/Date added to sim code. `Date.now()` is only used for the records-log timestamp, outside the sim.
+- No gameplay, balance, card-stat, targeting, physics or art change. Session trophies are unchanged and independent of Elo.
+- Matches abandoned with Leave are not recorded. Challenge-code matches count under the selected tier/level.
+
+**Netcode-adjacent — for 6.3 arbitration (QUESTION FOR MUSE, non-blocking)**
+- Friend records need a name, so an optional `name` field was added to the existing `deck` (guest→host) and `start` (host→guest, including both rematch sends) messages.
+- Older builds ignore it, and BUILD_VER is NOT bumped. The field never touches seed, decks, sim or hashes.
+- Without a name, a friend is keyed "Friend · room CODE"; codes change per room, so those entries don't merge.
+- Question: should 6.3 carry the field over or drop it? Either works. Dropping it degrades friend records to room-code keys.
+
+**Verification — measured, headless Chromium (Playwright), on the exact committed file**
+- Load: no page errors. The only console errors are the two blocked CDN loads (PeerJS/MQTT, sandbox network), identical on the base file.
+- Level picker shows the table values above for all four tiers.
+- Master L1–L5: each match starts and the bot plays. Handicap ratios were read back: react 1.6/1.45/1.3/1.15/1; eMul 0.92/0.94/0.96/0.98/1. At L5 the profile is the same object.
+- Full bot matches played to the end screen with Elo saved, several runs: three separate runs each: Easy L3 1 win / 2 losses; Champion L5 3 losses (one by tower-HP tiebreak). Overlay shown; `mrl-records` written.
+- History page renders; friend entries (named and room-code) show. Reset: one tap = no change; two taps = log empty, Elo 1000, key removed.
+- Built-in determinism suite (`Re-run determinism check` button) on base vs branch gives byte-identical output, and 0 records were written by the suite. Both files report:
+  - seed 20261119, 10800 ticks, ref hash c5eee306
+  - repeat run and shuffled-delivery run identical
+  - rollback hash-identical in 0/13 conditions (37 rollbacks each), i.e. the pre-existing failure 6.3 owns
+- Honesty notes:
+  - My first determinism attempt was wrong in two ways. The suite no longer auto-runs (it needs the button), and the script crashed reading `REC` on the base file. I reran it correctly; the results above come from the rerun.
+  - The play tests drive the player side with the file's own `scriptedPlayer()`, not a human.
+
+**NOT verified**
+- A real two-device online match: the sandbox blocks the PeerJS/MQTT CDNs. The name handshake and friend recording were exercised by calling `recordMatch` directly, not over a live connection.
+- How much easier L1–L4 actually are, and whether the Elo estimates fit real play.
+- Mobile layout on a real phone (checked at 420×900 headless only).
+
+**Delivery (START HERE item 1)**
+- Branch `claude/a1-records-update` = commit 26fc0fc on base 66b7b24. It contains `index.html` + `RECORDS-UPDATE-NOTES.md` (a standalone rundown for reviewers).
+- Notes-only commits on `main`, on top of 66b7b24: the first A1 note (a4ea7a8) and this rewrite.
+- Branch push: refused by GitHub with HTTP 403 (the Claude GitHub App has no access to mini-royale/mini-royale-alpha for this organization).
+- `main` notes push: blocked by the session's own permission check before it reached GitHub. Not retried, and not worked around.
+- The owner has `a1-delivery.bundle` with the branch and notes commits (a fresh bundle is produced after each notes commit).
+- OWNER ACTION:
+  - either connect/install the Claude GitHub App for the repo and allow `git push` for Claude Code, then ask it to push
+  - or push from the bundle: `git fetch a1-delivery.bundle claude/a1-records-update:claude/a1-records-update main:notes-a1 && git push origin claude/a1-records-update && git push origin notes-a1:main`
+
+**Next** — START HERE item 2 (A3 setup: headless engine extraction + a ≤200-game baseline between the house-pool bots) in the next session, once pushes work, so results can be committed. Mega training waits for Muse's CURRENT marker.
