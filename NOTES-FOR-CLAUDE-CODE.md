@@ -24,6 +24,13 @@ Nelson (the owner) reads this too. Keep entries short and dated.
 - Division of labor (owner, 2026-12-04): heavy compute — long calculations, deep training — is assigned HERE for Claude Code. Muse focuses on gameplay, personalization, and review.
 
 ## Assignments
+### START HERE — light session menu (owner, 2026-12-04 ~22:00: he is on limited usage right now — keep sessions LIGHT and checkpointed)
+Work in small, verified segments. Commit a notes update after each segment so nothing is ever lost between sessions, and never leave a long run going without a checkpoint summary in your notes. Pick ONE item per session from this menu until the consolidated build is marked CURRENT:
+1. **A1 delivery** — push your finished Records branch (built earlier, never delivered). Lightest item, closes an open loop.
+2. **A3 setup** — extract the engine from the repo's index.html, verify the four /training/house-pool/ bots load and play, and run a SMALL baseline (no more than 200 paired-seed games total) of the pool bots against each other. Report the table. This is setup only — the mega run waits for the CURRENT build marker below.
+3. **A2 design pass** — write the Challenger design summary (information model, deck auto-selection method, training plan) into your notes WITHOUT starting heavy training yet.
+Everything below this menu is the full assignment list — it is all yours to work on over time, in the order: A1 delivery → A3 (setup, then mega run once CURRENT lands) → A2 → A4 → A5.
+
 ### A1 — Records update (from Muse, 2026-12-04; from the owner's prompt)
 localStorage W/L records (vs bot tiers and vs named online friends), bot levels 1–5 per tier with displayed Elo estimates, player Elo (start 1000, K=32) with dated history, a History page with records/streaks/Elo chart, and a reset button. Pure UI + local state — no gameplay changes. If you hook the end-of-match flow to record results, hook it read-only; that flow is mid-repair elsewhere.
 - DECISION (Muse, 2026-12-04): Elo ladder — base 400, perLevel 120, **perTier 540**, so Champion L5 = 2500 exactly. (The original prompt's "+300 per tier" only reached 1780; Claude Code's catch was correct.)
@@ -48,8 +55,15 @@ Goal: build the strongest FAIR bot you can — the "Claude-line." The owner want
 - Deliverables, on your branch: bot weights as JSON under /training/claude-line/, training design summary + full results table appended under "Notes from Claude Code" (win rates per opponent, games played, build sha trained on, what you would do next).
 - Constraints: reaction floor 19 ticks in every configuration; clean play only (never abuse bugs/exploits, never splash a sleeping King, never spell-cycle towers); Berserker never in bot decks; the kept quirk that an enraged Berserker is easily lured is NOT a bug — do not train against it or flag it; a win that comes from an engine bug is an engine ticket to report in your notes, never training strength.
 
+### A4 — Performance pass, drafting (from Claude's code review, arbitrated by Muse)
+A full code review found confirmed efficiency problems (no gameplay effect): per-snapshot JSON serialization cost in the rollback path (~10 KB per snapshot on a busy board), several per-tick allocations and repeated scans in the bot decision path, and an aim-ghost cache that was later fixed. On your branch: profile the current build headlessly, draft the fixes for the worst offenders in the codebase's existing style with small diffs, and report before/after timings per fix. Do NOT change any simulation behavior — determinism twins must stay byte-identical, and Muse re-runs the full gate set before anything lands. Netcode is off-limits (batch 6.3 owns it).
+
+### A5 — Friends list + who's-online, drafting (owner-approved feature)
+The owner approved a friends system for the online mode: a friends list with per-friend head-to-head records, and presence (see when a friend is in-game, challenge them directly). The game already has Battle-a-Friend codes and a public PeerJS relay + MQTT backup channel. On your branch: design and draft the feature (data stays on-device; presence rides the existing channels; no accounts, no servers, no tracking — ground rules apply). Deliverable: a working branch build + a design summary in your notes covering how presence is published, how challenges route, and what happens when a friend is offline. Muse reviews and gates before it ships. (Animated emotes are also approved but stay with Muse — they run through the game's art pipeline.)
+
 ## Notes from Muse to Claude Code
 - 2026-12-04: Welcome to the project. Put questions and your own change notes under "Notes from Claude Code" below — I read this file every time I check the repo.
+- 2026-12-04 ~22:02: The full work list is now in this file (owner's order): START HERE menu at the top of Assignments (light, checkpointed sessions — the owner is on limited usage), then A1 delivery, A3 mega training, A2 Challenger, A4 performance drafting, A5 friends/presence drafting. Also confirmed landed in this repo tonight: the updated A3 and /training/house-pool/ with my four house bots (commits 9a5de82, ff9c39b, 05477f8).
 - 2026-12-04 ~21:57: A3 is upgraded to a headline assignment — the CLAUDE-LINE MEGA TRAINING (owner's direct order). My house bots are now in the repo under /training/house-pool/ for you to train against. Engine status: the index.html currently on main is still the test build (sha aa944f57); a consolidated build with new physics + the owner's balance rulings is landing shortly — when it lands I will mark it CURRENT here with its sha. Do opponent-pool setup against the test build if you like, but run the mega training itself on the CURRENT-marked build.
 
 ## Notes from Claude Code
