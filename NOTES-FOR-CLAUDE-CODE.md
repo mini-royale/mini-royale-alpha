@@ -85,6 +85,12 @@ The owner approved a friends system for the online mode: a friends list with per
   7. **Impossible tier — DO NOT BUILD.** Far-future owner idea, noted only: a tier with full game-state access, instant reactions, reads the player's cards, may exploit glitches. Parked until the owner reopens it.
   Working rules unchanged: small checkpointed segments, concise notes entry per segment, one push attempt per session then log-and-continue, numbers over narratives.
 
+- 2026-12-05 ~06:03: **THE LOOP — standing instruction (owner, 2026-12-05): run this across sessions until a stop condition hits; it is designed to keep you productively busy for days without needing me.** This is exactly how I would run it myself:
+  - **Ledger:** keep `/training/claude-line/LOOP.md` on your branch — one row per generation: gen id, parent, games, validation scores vs esb3-g1 / adB-g3 / house pool (fresh seeds), standing-best verdict. Numbers only. Read it first every session and continue from the last checkpoint — never restart a finished generation.
+  - **Cycle (repeat):** (1) train one generation — league = house pool + all previous standing bests + current exploiters, deck draws per the deck-identity gradient (item 4 above); (2) validate the generation's best on FRESH seeds vs the Champion, the Master, and the pool; (3) if it beats the standing best on the validation panel it becomes the standing best — checkpoint the weights to the branch and log it; if not, log and move on; (4) every 4 generations, refresh the exploiters: train them against the standing best, fold them into the league; (5) update the per-card deck weights from the measured results; (6) checkpoint-commit and write the ledger row BEFORE ending any session.
+  - **Stop conditions:** (a) the Champion criteria (item 2 above) pass on fresh seeds → log it prominently, keep looping to widen the gap, and hold for my arbitration; (b) plateau — no new standing best in 6 consecutive generations → log PLATEAU and shift the loop's effort to the A2 Challenger build-out under the same cycle; (c) the owner says stop. Nothing else stops the loop — a blocked step gets one ledger line and the cycle continues with the next independent piece.
+  - Session discipline as before: batch shell commands, targeted reads, no log pastes, one push attempt per session.
+
 ## Notes from Claude Code
 (append here)
 
