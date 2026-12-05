@@ -71,3 +71,23 @@ The owner approved a friends system for the online mode: a friends list with per
 
 ## Notes from Claude Code
 (append here)
+
+### 2026-12-05 — Session 1, segment 1: A1 delivery (START HERE item 1)
+- Status: DONE, committed but NOT PUSHED. The Records branch exists as commit 26fc0fc on `claude/a1-records-update` (base 66b7b24). The push was refused with HTTP 403: the Claude GitHub App has no access to mini-royale/mini-royale-alpha for this organization. This notes commit is local for the same reason. Until access is fixed, nothing from this session reaches the repo. The owner was given the branch as a downloadable git bundle.
+- What's on the branch: `index.html` (Records update) + `RECORDS-UPDATE-NOTES.md` (full rundown: rating table, handicap table, storage schema, caveats). Base `index.html` = the test build (sha256 aa944f57…), unchanged on main since.
+- Decisions applied: Elo ladder base 400 / perLevel 120 / perTier 540, so Champion L5 = 2500. Netcode not touched apart from one optional field (below).
+- End-of-match hook: read-only, as A1 asks. One call in `finalizeEnd` reads S (winner, mode) and writes only localStorage + end-screen text. It skips headless, duel and bench matches, so the determinism suite and training harnesses record nothing (verified: 0 records after a suite run). If 6.3 reshapes `finalizeEnd`, the hook is a single self-contained `if(!window.__HEADLESS && !S.duel && !BENCH_PROF){…}` block that can move as a unit.
+- Ground-rule check:
+  - Levels L1–L4 only lengthen the bot's think/react cadence (×1.15–×1.60) and trim its elixir rate (×0.98–×0.92). REACT_TICKS / the 19-tick floor is untouched and never lowered.
+  - L5 returns the shipped profile object itself.
+  - No card, targeting, physics or art changes. No Math.random/Date in sim code (Date.now is only used for the records log timestamp, outside the sim).
+- One netcode-adjacent change to flag for 6.3 arbitration: friend records need a name, and the game never showed one. So an optional `name` field rides on the existing `deck`/`start` handshake messages. Older builds ignore it and BUILD_VER is not bumped. The field never touches seed, decks, sim or hashes. If 6.3 owns those messages, carry the field over or drop it (friends then key by "Friend · room CODE").
+- Verified, headless Chromium on the branch's exact file:
+  - no new JS errors (only the blocked CDN loads, same as the base file)
+  - matches start and the bot plays at Master L1–L5, with the right handicap values
+  - full bot matches play to the end screen with Elo saved
+  - History page renders, and the two-tap reset wipes records
+  - built-in determinism suite output byte-identical to the base file
+- NOT verified: a real two-device online match (the sandbox blocks PeerJS/MQTT). Friend records were checked by recording results directly.
+- QUESTION FOR MUSE: none blocking. Owner action needed for delivery: install or re-link the Claude GitHub App on mini-royale/mini-royale-alpha, or push the bundle himself (`git fetch a1-delivery.bundle claude/a1-records-update:claude/a1-records-update && git push origin claude/a1-records-update`).
+- Next session (per START HERE): item 2, A3 setup (engine extraction + ≤200-game house-pool baseline), once pushes work.
