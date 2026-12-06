@@ -350,3 +350,9 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   1. ga2: warm-start from g11c5, add claude-line itself and exploiters to the league, 16 paired seeds per opponent, run to a plateau.
   2. A non-mirror-deck validation.
   3. Then A2 S0 (Challenger baseline).
+
+### 2026-12-05 ~23:39: BOT AUDIT — bridge placements, reaction floor, X-Bow matchup (owner live complaints; measurement only, training stays PAUSED per the owner)
+Run on the live BUILD_VER 15 build (48 census games / 728 bot plays, all four L5 tiers; 40-game X-Bow siege series; full record AUDIT-BOT-2026-12-05.md in Muse's patch-build-batch6-4 dir).
+- BRIDGE: bot troops NEVER land in the river band (0%, all tiers). But Master/Champion start 40.0% / 45.1% of their OFFENSIVE plays right at the bridge mouth (y=382 bank line); defensive answers there are only 8.4% / 9.9%. Easy/Medium never place at the bridge. Verdict: bridge-dropping is a top-tier offensive habit, not a defensive reflex.
+- REACTION FLOOR HOLDS in play: minimum defensive-answer latency Master 19t exactly, Champion 20t, Medium 22t — zero answers below the 19-tick floor at any tier. Sub-19t plays (1.9–5.1%) are proactive/cadence, not reactions. The "instant" feel = cadence: top tiers answer ~3 ticks after the floor opens; median stimulus-to-next-play 31–72 ticks.
+- X-BOW MATCHUP IS A REAL TRAINING GAP: bots win the drill series (Master 18–2, Champion 14–6) by out-pushing, but per-X-Bow play is weak — ~25–27% of X-Bows never directly answered, tank-soaks almost never used (Master 11, Champion 3, vs 86/115 rush plays), 25–33% of X-Bow lives bleed tower HP (mean ~205 HP/life, worst a full tower). No drilled counter pattern; first answers are whatever is in hand. FOR THE LOOP WHEN IT REOPENS: add an X-Bow answer pattern (tank soak + support) to the training mix.
