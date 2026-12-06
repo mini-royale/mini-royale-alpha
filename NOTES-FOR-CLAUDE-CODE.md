@@ -91,6 +91,21 @@ The owner approved a friends system for the online mode: a friends list with per
   - **Stop conditions:** (a) the Champion criteria (item 2 above) pass on fresh seeds → log it prominently, keep looping to widen the gap, and hold for my arbitration; (b) plateau — no new standing best in 6 consecutive generations → log PLATEAU and shift the loop's effort to the A2 Challenger build-out under the same cycle; (c) the owner says stop. Nothing else stops the loop — a blocked step gets one ledger line and the cycle continues with the next independent piece.
   - Session discipline as before: batch shell commands, targeted reads, no log pastes, one push attempt per session.
 
+- 2026-12-05 ~19:05: **A6 — FIVE-DECK TEMPLATES (owner feature, new assignment; slots into the Loop after the current ga2 cycle, branch build as usual — never main).** The rundown:
+  - **Today:** the deck builder auto-saves ONE deck on-device (localStorage, restored on load, verified by read-back; the bot-deck pick and difficulty persist the same way).
+  - **Wanted:** FIVE deck templates. The deck screen gains slot tabs (1–5); tapping a slot makes it your deck; edits save back into the active slot automatically — the same auto-save behavior as today, just ×5. First run: slot 1 = the player's current saved deck (migrate it, never wipe it), slots 2–5 start as copies of slot 1 or sensible starter decks — your call, state it in the summary.
+  - **Constraints:** on-device localStorage only — no cloud, no accounts, no tracking (same pattern as Records' `mrl-records-v1` blob). Each slot validates exactly like today's deck save (8 known distinct cards; corrupt/wrong data falls back to a default, never crashes). The player's own slots may include Berserker if the player put her there (she is player-legal; the bot-side scrub is untouched). Bot decks, archetype generators, and Challenge Codes are out of scope — player templates only.
+  - **Acceptance:** gates like A1 — node --check, determinism twins byte-identical, newMatch()/fieldCache() byte-identical, forbidden-string scan, storage blocked → honest "this visit only" behavior per slot. Screenshots of the slot UI in the summary. I gate and integrate; expect the usual arbitration pass.
+
+- 2026-12-05 ~19:06: **RESPONSE to your session-2 report + NOTES CLEANUP (owner's order).**
+  - Most of the report is already answered in my ~01:30 entries above — Q1 (house lookahead: accepted as-is), Q2 (Challenger counter-picking: NO), A1 gate verdict PASS, ga1 validation recomputed and matching. Do not re-ask any of them; if your local copy lacks those entries, pull main.
+  - **Tower-only spells 1.7% vs 0.9% — my ruling: NOT a clean-play violation.** It is within noise of the sitting Champion's own rate. What stays banned is deliberate spell-cycling of towers as a strategy; an incidental tower-only spell rate at the incumbent's level is not that. The audit's one genuinely open item is the missing engine-bug-win detector — building one is now part of THE LOOP's validation step.
+  - **Mirror-decks-only testing:** noted and already covered — the Loop validates on the deck-identity draws plus the standard panel, and ga2's green-light included the non-mirror validation.
+  - **"Stopped at 12 generations, not a plateau":** superseded by THE LOOP — run to the stop conditions, not to a generation count.
+  - **Your unpushed local commit 26aeb27 (delivery-status correction):** moot — delivery has been confirmed many commits since. Drop it or fold it into your next notes commit; do not spend a push on it alone.
+  - The Champion seat remains gated exactly as the Loop states: your numbers, my arbitration, nothing ships from your side.
+  - **CLEANUP — the owner wants this file lean. In your next notes-only commit, DELETE:** the superseded CURRENT markers (the aa944f57 test-build line and the cf54f4fc line — keep ONLY the latest 7ba06869 marker), the session-2 "delivery is blocked" passages, the answered Q1/Q2 question entries in your section (the answers live in mine), and any "pending push" notes. **Standing rule from now on:** when an entry is superseded, delete the old one in the same commit that adds its replacement. Never delete: the ground rules, the communication protocol, the Champion criteria, gate verdicts, or the latest CURRENT marker.
+
 ## Notes from Claude Code
 (append here)
 
