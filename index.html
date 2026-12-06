@@ -111,6 +111,38 @@ canvas#arena{display:block;width:100%;height:auto;touch-action:none;cursor:point
 }
 #emoteBtn{position:absolute;right:10px;bottom:10px;z-index:6;width:52px;height:52px;min-height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(10,16,32,.85);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #emoteBtn:active{transform:scale(.94)}
+/* sound-build: battle button column, overlays, builder sort/search, compact deck strip */
+#mrBtnCol{position:absolute;left:10px;bottom:10px;z-index:6;display:none;flex-direction:column;gap:8px}
+.mrIconBtn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,14,28,.72);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.mrIconBtn:active{transform:scale(.94)}
+#fsBtn{position:fixed;top:10px;right:10px;z-index:65;width:40px;height:40px;font-size:18px;opacity:.85}
+.mrOverlay{position:absolute;inset:0;display:none;place-items:center;background:rgba(8,12,24,.62);z-index:7;padding:16px}
+.mrOverlay.on{display:grid}
+.mrOverlay .box{background:var(--panel);color:var(--ink);border-radius:18px;border:2px solid var(--gold);padding:20px 18px;text-align:center;max-width:340px;width:100%;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.mrOverlay h2{margin:0 0 4px;font-size:1.35rem}
+.mrOverlay p{margin:4px 0 12px;font-weight:700;color:var(--muted)}
+.mrOverlay .btn{margin:3px 0;width:100%}
+#cdOverlay{background:rgba(8,12,24,.45);z-index:8}
+#cdOverlay .cdNum{font-size:4.2rem;font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#navOverlay{position:fixed;z-index:70}
+.sortrow{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin:8px 0 2px}
+.sortrow .sortlbl{font-weight:800;color:var(--muted);font-size:.8rem}
+.sortrow button{border:1px solid var(--gold);background:rgba(0,0,0,.2);color:var(--ink);border-radius:999px;padding:4px 7px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.sortrow button.on{background:var(--gold);color:#231a04}
+#mrPoolSearch{flex:1;min-width:0;box-sizing:border-box;padding:5px 8px;border-radius:999px;border:1px solid var(--gold);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:.82rem}
+#builder .archrow button, #builder .filtrow button{padding:5px 8px;font-size:.8rem}
+#builder .statbar{font-size:.8rem}
+#builderSlots{gap:5px}
+#builderSlots .slot{padding:3px 2px 2px}
+#builderSlots .slot canvas{width:68%;margin:0 auto;display:block}
+#builderSlots .slot .nm{font-size:.62rem;min-height:1.4em}
+#builder .poolgrid{display:block;columns:4;column-gap:6px}
+#builder .poolcard{display:block;width:100%;margin:0 0 6px;padding:4px 3px 3px;break-inside:avoid}
+#builder .poolcard canvas{width:76%;margin:0 auto;display:block}
+#builder .poolcard .ds{min-height:0}
+#builder .sheet{padding:10px}
+#builder .archrow{margin:6px 0}
+#builder .statbar{margin:5px 0}
 #emoteBtn.cd{filter:grayscale(.8) brightness(.6)}
 #emotePanel{position:absolute;right:10px;bottom:70px;z-index:6;display:none;background:rgba(10,16,32,.92);border:2px solid var(--gold);border-radius:16px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #emotePanel.on{display:block}
@@ -263,6 +295,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <button class="btn ghost" id="openBuilderBtn" type="button">🃏 Build Deck</button>
         <div style="height:8px"></div>
         <button class="btn ghost" id="historyBtn" type="button">📊 Stats &amp; Records</button>
+        <button class="btn ghost" id="sndBtnMenu" type="button">🔊 Sound: On</button>
         <details class="setup">
           <summary>🎯 Same-Match Challenge Code (vs AI duels)</summary>
           <p class="sub" style="margin-top:8px">Same code = same AI deck and opening shuffle for both duel runs. Live room matches ignore codes.</p>
@@ -339,12 +372,21 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <div id="banner"></div>
         <button id="emoteBtn" type="button" aria-label="Emotes">😀</button>
         <div id="emotePanel" role="dialog" aria-label="Emotes"><div class="ehead"><span>Emotes</span><button id="emoteSfxBtn" type="button" aria-label="Toggle emote sound">🔊</button></div><div class="egrid"></div></div>
+        <div id="mrBtnCol">
+          <button class="mrIconBtn" id="pauseBtn" type="button" title="Pause">⏸</button>
+          <button class="mrIconBtn" id="sndBtnBattle" type="button" title="Sound on/off">🔊</button>
+        </div>
+        <div class="mrOverlay" id="pauseOverlay"><div class="box"><h2 id="pauseTitle">⏸ Paused</h2><p id="pauseSub"></p><button class="btn gold" id="pauseResumeBtn" type="button">▶ Resume</button><button class="btn" id="pauseContinueBtn" type="button">Continue without them</button><button class="btn ghost" id="pauseEndBtn" type="button">End match</button></div></div>
+        <div class="mrOverlay" id="dcOverlay"><div class="box"><h2 id="dcTitle">Opponent disconnected — game paused</h2><p id="dcNote">Their side plays no new cards; troops already out keep fighting.</p><p id="dcWait">Waiting for them to return… <span id="dcElapsed">0:00</span></p><button class="btn" id="dcWaitBtn" type="button">⏳ Wait for them</button><button class="btn gold" id="dcContinueBtn" type="button">Continue without them</button><button class="btn ghost" id="dcEndBtn" type="button">End match</button></div></div>
+        <div class="mrOverlay" id="cdOverlay"><div class="cdNum" id="cdNum">3</div></div>
+        <div class="mrOverlay" id="navOverlay"><div class="box"><h2>Leave this match?</h2><p>You're in a live online match. Leaving ends your part in it — your opponent will be told right away.</p><button class="btn gold" id="navLeaveBtn" type="button">Leave match</button><button class="btn ghost" id="navStayBtn" type="button">Stay in match</button></div></div>
         <div id="endOverlay" role="dialog" aria-label="Match result">
           <div class="box">
             <h2 id="endTitle">🏆 VICTORY!</h2>
             <p id="endSub"></p>
             <div id="mrEndBlock" style="display:none"></div>
             <button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>
+            <button class="btn ghost" id="rematchNoBtn" type="button" style="display:none">✖ Decline rematch</button>
             <div class="row">
               <button class="btn ghost" id="endLobbyBtn" type="button">Back to Lobby</button>
             </div>
@@ -381,7 +423,8 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
   </div>
 </div>
 
-<div id="historyPage" role="dialog" aria-label="History and records">
+<button class="mrIconBtn" id="fsBtn" type="button" title="Fullscreen">⛶</button>
+  <div id="historyPage" role="dialog" aria-label="History and records">
   <div class="sheet">
     <div class="builderTop">
       <h2 style="flex:1;margin:0;font-size:1.15rem">📜 History &amp; Records</h2>
@@ -423,6 +466,13 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       <button type="button" data-filt="spell">Spells</button>
       <button type="button" data-filt="air">Hits air ✈️</button>
       <button type="button" data-filt="cheap">Cheap ≤3</button>
+    </div>
+    <div class="sortrow" id="mrSortRow">
+      <span class="sortlbl">Sort</span>
+      <button type="button" data-mrsort="elixir">⚡ Elixir</button>
+      <button type="button" data-mrsort="az">A–Z</button>
+      <button type="button" data-mrsort="type">Type</button>
+      <input id="mrPoolSearch" type="search" placeholder="🔎 Search cards" autocomplete="off">
     </div>
     <div class="poolgrid" id="poolGrid"></div>
     <p class="sub" style="margin:8px 0 0">Tap a deck slot, then tap a card to swap it in. Bot decks never deal Berserker OP automatically — he only gets in when you place him by hand.</p>
@@ -1047,6 +1097,7 @@ function renderDeckPrev(){
 }
 var builderTab = "mine", builderSlot = 0, builderFilt = "all";
 function openBuilder(tab, slot){
+  if(window.__mrNavLock && window.__mrNavLock(function(){ openBuilder(tab, slot); })) return; // sound-build item 6: no silent exits from a live online match
   builderTab = tab || "mine"; if(typeof slot === "number") builderSlot = slot;
   var bldEl = $("builder"); bldEl.classList.add("on"); window.scrollTo(0,0); bldEl.scrollTop = 0; renderBuilder(); // v37 (owner item 15): the builder overlay is its OWN scroller — v36 reset only the window, so reopening could land mid-collection with the deck slots scrolled out of view (the "decks hidden" glitch). The deck now always opens at the top, CR-style.
 }
@@ -1116,7 +1167,7 @@ function renderBuilder(){
     var s = document.createElement("span"); s.textContent = pair[0]; $("builderStats").appendChild(s);
   });
   var pg = $("poolGrid"); pg.innerHTML="";
-  POOL.slice().sort(function(a, b){ var dc = CARDS[a].cost - CARDS[b].cost; if(dc) return dc; return CARDS[a].name < CARDS[b].name ? -1 : 1; }).forEach(function(key){ // v37fix (owner): the collection sorts BY ELIXIR (cost ascending, name breaks ties)
+  mrPoolOrder().forEach(function(key){ // sound-build item 5: pool order/search now live in mrPoolOrder (elixir default = the order this inline sort used to produce) // v37fix (owner): the collection sorts BY ELIXIR (cost ascending, name breaks ties)
     var c = CARDS[key];
     if(builderFilt==="troop" && c.spell) return;
     if(builderFilt==="spell" && !c.spell) return;
@@ -1137,12 +1188,12 @@ function renderBuilder(){
       persistDecks(); renderBuilder();
     }, { inDeck: deck.indexOf(key) >= 0, desc: true }));
   });
-  if(!pg.children.length){ var none = document.createElement("p"); none.className="sub"; none.textContent = "No cards match that filter."; pg.appendChild(none); }
+  if(!pg.children.length){ var none = document.createElement("p"); none.className="sub"; none.textContent = window.__mrPoolSearch ? "No cards match \"" + window.__mrPoolSearch + "\"." : "No cards match that filter."; pg.appendChild(none); }
   if(bldScrollEl) bldScrollEl.scrollTop = bldScrollKeep; // batch-2 (owner item 13): his scroll position, restored exactly
 }
 $("openBuilderBtn").addEventListener("click", function(){ openBuilder("mine", 0); });
 $("builderDoneTopBtn").addEventListener("click", closeBuilder);
-$("builderBattleBtn").addEventListener("click", function(){ closeBuilder(); mode="ai"; isHost=false; newMatch(null); }); // battle from the TOP of the builder — no scrolling to Done first (owner UX note, PvP convenience)
+$("builderBattleBtn").addEventListener("click", function(){ if(window.__mrNavLock && window.__mrNavLock(function(){ $("builderBattleBtn").click(); })) return; closeBuilder(); mode="ai"; isHost=false; newMatch(null); }); // battle from the TOP of the builder — no scrolling to Done first (owner UX note, PvP convenience)
 $("tabMine").addEventListener("click", function(){ builderTab="mine"; renderBuilder(); });
 $("tabAi").addEventListener("click", function(){ builderTab="ai"; renderBuilder(); });
 renderDeckPrev();
@@ -1280,7 +1331,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 13; // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 14; // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -1489,7 +1540,7 @@ var emoteSfxOn = true;
 try{ emoteSfxOn = localStorage.getItem("mrEmoteSfx") !== "0"; }catch(e){}
 var emoteCtx = null, emoteMaster = null;
 function emoteAudio(){
-  if(!emoteSfxOn) return null;
+  if(!emoteSfxOn || !mrSndOn) return null; // sound-build item 1: the master mute (localStorage mrSound) gates emote sounds too — checked at the emote audio entry point; the emote system itself is untouched
   try{
     if(!emoteCtx){
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -2280,7 +2331,7 @@ function playCard(side, handIdx, x, y){
 
   hand[handIdx] = queue.shift(); queue.push(key);
   if(side==="P" && UI_PLAY){ S.sel=-1; if(!ROLLING) renderHand(); } // batch-6.1 (#19): selection clearing lives at the UI/commit layer — commitPlay flags its own direct call with UI_PLAY; every other P play leaves the human's selection untouched (the guest applying the host's inputs, and lookahead rollouts, used to wipe it)
-  if(!ROLLING) updateHUD();
+  if(!ROLLING){ updateHUD(); try{ if(!window.__HEADLESS) mrSfxPlay(key); }catch(e){} } // sound-build item 1: deploy pop / spell cast on live plays only (ROLLING excludes rollouts and re-sims)
   return true;
 }
 /* AI — clone-parity brain, clean play only: counts the player's elixir,
@@ -3717,7 +3768,7 @@ function finalizeEnd(){
   }
   if(mode === "host" && netMode === "interp"){ hostTick = 1; try{ hostBroadcast(); }catch(e){} } // batch-6.3 (B3): the final state goes on the wire BEFORE the end — timer ends returned out of step() before its broadcast tail and king kills sent "end" mid-step, so the guest finalized on a state one broadcast stale and never received the true final towers
   try{ if(conn && conn.open) conn.send({type:"end", winner:winnerSide, tick:S.tick, hash:stateHash(), sd:(LS ? LS.seed : (S.seed || 0)), quit:(S.endReason === "left") ? 1 : 0}); }catch(e){} // batch-6.3 (B1/B9a): the end names the tick and hash it ended at and the match seed it belongs to — the rollback handshake verifies against them; interp receivers ignore the extra fields
-  try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} // A1 (Records): read-only records hook — finalizeEnd runs exactly once per match (S.endSent latch), bot and online alike; it records the outcome and never touches sim state or the trophy math above
+  try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} try{ mrOnFinalize(isDraw, iWon); }catch(e){} // sound-build: end jingle + rematch reset — every end path funnels through finalizeEnd, so fallback ends get both too // A1 (Records): read-only records hook — finalizeEnd runs exactly once per match (S.endSent latch), bot and online alike; it records the outcome and never touches sim state or the trophy math above
 }
 
 /* ================= Records & History (A1) =================
@@ -3916,6 +3967,7 @@ function draw(){
   for(var ct65 = 0; ct65 < all65.length; ct65++){ var tw65 = all65[ct65]; var was65 = crownPrev65[tw65.id]; crownPrev65[tw65.id] = tw65.alive;
     if(was65 === true && !tw65.alive){
       buzz65(20);
+      try{ mrSfxTower(tw65.king); }catch(e){} // sound-build item 1: tower-fall explosion (King bigger) at the same render-side watcher as the haptic
       if(tw65.king && !crownCam65){ crownCam65 = { x: tw65.x, y: tw65.y, until: performance.now() + 1000, slow: true, matchRef: S, prev: { z: cam.z, cx: cam.cx, cy: cam.cy } }; cam.z = 1.5; cam.cx = Math.max(AW / 3, Math.min(AW - AW / 3, tw65.x)); cam.cy = Math.max(AH / 3, Math.min(AH - AH / 3, tw65.y)); }
     }
   }
@@ -3930,6 +3982,7 @@ function draw(){
     ag.drawImage(fcV, 0, 0, ebV * fsc, AH * fsc, -exL, 0, ebV, AH);
     ag.drawImage(fcV, (AW - ebV) * fsc, 0, ebV * fsc, AH * fsc, AW, 0, exL, AH);
   } else ag.setTransform(SS,0,0,SS,0,0); // supersampled backing store (see SS note)
+  if(S.shake>0 && (S.over || window.__mrPaused)){ S.shake *= 0.82; if(S.shake < 0.3) S.shake = 0; } /* sound-build item 7: the sim stops stepping at match end (and during a pause), so the in-sim decay never runs and the King-fall shake (9) jittered the end screen forever — decay render-side once the sim is no longer stepping; the celebration plays once, then settles */
   if(S.shake>0){ ag.translate((Math.random()-0.5)*S.shake,(Math.random()-0.5)*S.shake); } // shake magnitude decays in the sim/guest step (time-based), never per rendered frame
   if(cam.z !== 1){ ag.translate(AW/2, AH/2); ag.scale(cam.z, cam.z); ag.translate(-cam.cx, -cam.cy); } // pinch-zoom camera: the game's OWN render transform (see cam below); z=1 = full-field fit, identity
   // field — pre-rendered detailed cache, blitted 1:1 (PvP/clone recipe)
@@ -4516,6 +4569,7 @@ var pendingPlay = null; // batch-5.1 (owner item 6, 2026-11-21 ~23:45): the pend
 function clearPendingPlay(){ if(!pendingPlay) return; pendingPlay = null; }
 function armPendingPlay(hand, key, x, y){ pendingPlay = { hand: hand, key: key, x: x, y: y }; }
 function tryFirePendingPlay(){
+  try{ mrTickHook(); }catch(e){} // sound-build: agreed-tick pause engagement + clean-boundary resync sends
   if(!pendingPlay || !S || S.over) return;
   if(mode !== "ai"){ clearPendingPlay(); return; }
   if(S.handP[pendingPlay.hand] !== pendingPlay.key){ clearPendingPlay(); return; }
@@ -4576,6 +4630,7 @@ function updateHUD(){
   $("elixirNum").textContent = Math.floor(elix);
   if(S.elixPulse){ S.elixPulse = 0; var ebp = $("elixirBar"); if(ebp){ ebp.classList.remove("gain"); void ebp.offsetWidth; ebp.classList.add("gain"); } } // Collector gain: the BAR pulses (v35)
   if(S.sel >= 0){ var hk65 = (mode==="guest" && guestHand) ? guestHand.hand[S.sel] : S.handP[S.sel]; var hc65 = hk65 ? CARDS[hk65] : null; var aff65 = hc65 ? (elix >= hc65.cost) : false; var key65 = S.sel + ":" + hk65; if(aff65 && affordBuzz65.k === key65 && affordBuzz65.aff === false) buzz65(8); affordBuzz65 = { k:key65, aff:aff65 }; } else if(affordBuzz65.k !== null) affordBuzz65 = { k:null, aff:false }; // batch-6.5 haptics: the tiny tick lands on the unaffordable→affordable EDGE of the currently selected card only — once per wait, never per frame, never for a card that was already affordable when selected. updateHUD never runs inside rollouts (its own ROLLING guard), so this is live-play only
+  try{ mrElixEdge(elix); }catch(e){} // sound-build item 1: elixir-full soft ding, edge-triggered here beside the 6.5 afford haptic (updateHUD is live-play only)
   paintHand(); // v35: affordability/selection classes track LIVE elixir every step — never a stale snapshot
 }
 /* arena tap-to-select / tap-to-place, with press-drag aim ghost (clone parity) */
@@ -4746,6 +4801,7 @@ function drawAimGhost(){
 }
 function commitPlay(p){
   if(!S || S.over || S.sel<0) return;
+  if(window.__mrPaused) return; // sound-build: while paused, inputs are neither accepted nor queued
   var key = (mode==="guest" && guestHand) ? guestHand.hand[S.sel] : S.handP[S.sel];
   var c = CARDS[key]; if(!c) return;
   var myElix = (mode==="guest" && guestHand) ? guestHand.elixir : S.elixirP;
@@ -5076,17 +5132,9 @@ $("quitBtn").addEventListener("click", function(){
   mode="ai"; isHost=false; guestHand=null; LS=null; remoteDeck=null; netMode="rollback";
   $("hostBox").style.display="none"; $("joinStatus").textContent="";
 });
-$("vsAiBtn").addEventListener("click", function(){ mode="ai"; isHost=false; newMatch(null); });
-$("rematchBtn").addEventListener("click", function(){
-  var eo2 = $("endOverlay"); if(eo2) eo2.classList.remove("on");
-  if(mode==="ai"){ newMatch(null); return; }
-  if(mode==="host"){
-    if(remoteDeck){ var seed2 = (Math.random()*4294967296)>>>0; if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, seed:seed2, ver:BUILD_VER}); }catch(e){} } startLockstep(seed2, myDeck, remoteDeck); return; }
-    newMatch(aiDeck); if(conn && conn.open){ try{ conn.send({type:"start", deck:myDeck, ver:BUILD_VER}); }catch(e){} } return;
-  }
-  logLine("Rematch needs the host to restart — or head back to the lobby for a fresh room.");
-});
-$("endLobbyBtn").addEventListener("click", function(){ $("quitBtn").click(); });
+$("vsAiBtn").addEventListener("click", function(){ if(window.__mrNavLock && window.__mrNavLock(function(){ $("vsAiBtn").click(); })) return; mode="ai"; isHost=false; newMatch(null); });
+$("rematchBtn").addEventListener("click", function(){ mrRematchClick(); }); // sound-build item 8: mutual-consent rematch (the old host-only instant restart is replaced)
+$("endLobbyBtn").addEventListener("click", function(){ try{ mrRematchLeave(); }catch(e){} $("quitBtn").click(); }); // sound-build item 8: leaving with a rematch pending tells the opponent (decline)
 /* RELEASE (owner spec) + batch-5 (owner, 2026-11-21): BUG-OR-SUGGESTION wiring — end screen only, nothing on the battle screen, no viewer. Tap "Bug or suggestion." -> pick Bug or Suggestion -> optional one-line note -> Send opens the player's own mail app with a PREFILLED email to nelsonassistant@muse.ai carrying the whole report (type + note + build id + seed + recorded inputs + both decks + difficulty); the player's only step is tapping Send in their mail app. The batch-4 download flow is gone — downloaded files stranded on friends' devices where Muse could never see them. The button flips to "Reported" (disabled) and the slot clears. */
 var __reportType = "Bug";
 function reportSetType(t){
@@ -5106,25 +5154,7 @@ function reportSetType(t){
   var bb = $("reportBugBtn"); if(bb) bb.addEventListener("click", function(){ reportSetType("Bug"); });
   var sb = $("reportSugBtn"); if(sb) sb.addEventListener("click", function(){ reportSetType("Suggestion"); });
   var cb = $("reportCancelBtn"); if(cb) cb.addEventListener("click", function(){ var p = $("reportPanel"); if(p) p.style.display = "none"; });
-  var sd = $("reportSendBtn"); if(sd) sd.addEventListener("click", function(){
-    var slot = window.__reportSlot; if(!slot) return;
-    var noteEl = $("reportNote");
-    var payload = { kind: "mini-royale-report", type: __reportType, note: noteEl ? noteEl.value.trim() : "", build: "candidate-batch51", seed: slot.seed, inputs: slot.inputs, deckP: slot.deckP || null, deckE: slot.deckE || null, difficulty: (slot.difficulty != null ? slot.difficulty : null) };
-    try{
-      var subj = "Mini Royale " + __reportType + " — candidate-batch51";
-      // batch-5.1 (owner item 10, final shape): the report action IS the email — tap, note, one Send, the mail app opens composed to nelsonassistant@muse.ai; his copy is his Sent mail. There is NO download anywhere in this flow (no anchor download, no blob, no object URL — grep-proven in the report). The mailto must stay short enough for a phone browser to dispatch: batch-5 embedded the whole match input log unbounded, and an over-long mailto is what his browser failed to hand to the mail app (it surfaced a download prompt instead and the email never opened). Budget ~6000 chars of URL: the note (his words, up to 1000 chars) is NEVER trimmed; seed/decks/difficulty always complete; the input log is trimmed from the middle with an explicit marker + count when it would overflow.
-      var url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload));
-      if(url51.length > 6000 && Array.isArray(payload.inputs) && payload.inputs.length > 8){
-        payload.inputsTruncated = slot.inputs ? slot.inputs.length : 0;
-        while(url51.length > 6000 && payload.inputs.length > 9){ var cut51 = Math.max(1, Math.floor(payload.inputs.length / 4)); payload.inputs.splice(Math.floor((payload.inputs.length - cut51) / 2), cut51); url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload)); }
-        if(url51.length > 6000){ payload.inputs = payload.inputs.slice(0, 4).concat(["... inputs omitted for mail length ..."], payload.inputs.slice(-4)); url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload)); }
-      }
-      window.location.href = url51; // synchronous inside the tap — no async chain a mobile browser can swallow
-    }catch(e){}
-    window.__reportSlot = null; // the slot clears — the emailed report in Muse's inbox is the copy of record
-    b.disabled = true; b.textContent = "Reported"; b.style.opacity = ".55";
-    var p = $("reportPanel"); if(p) p.style.display = "none";
-  });
+  var sd = $("reportSendBtn"); if(sd) sd.addEventListener("click", function(){ mrReportSend(b); }); // sound-build item 9: MQTT publish first, the original mailto flow (preserved inside mrReportSend) as fallback
 })();
 /* batch-5.1 (owner item 10): the report note must stay VISIBLE while typing — on his phone the on-screen keyboard covered the field (the end overlay could not scroll and the layout viewport did not resize with the keyboard). The viewport meta now carries interactive-widget=resizes-content (the stage shrinks as the keyboard opens), the overlay scrolls, and focusing/opening the panel scrolls the note into the visible middle. */
 (function(){
@@ -5211,7 +5241,7 @@ function adaptRes(dtMs){
   if(frameEma > 19 && SS > 1.25){ SS = Math.max(1.25, SS - 0.25); applySS(); }
   else if(frameEma < 10.5 && SS < 2){ SS = Math.min(2, SS + 0.25); applySS(); }
 }
-function startLoop(){ if(typeof window!=="undefined" && window.__HEADLESS){ stopLoop(); return; } stopLoop(); lastTs=performance.now(); simAcc=0; var loop=function(ts){ var dt=Math.min(0.1,(ts-lastTs)/1000); lastTs=ts; adaptRes(dt*1000); try{ if(crownCam65 && performance.now() > crownCam65.until){ if(S && S === crownCam65.matchRef){ cam.z = crownCam65.prev.z; cam.cx = crownCam65.prev.cx; cam.cy = crownCam65.prev.cy; } crownCam65 = null; } /* batch-6.5: crown-cam expiry — the pre-fall camera returns EXACTLY, and only into the same match; if a rematch or quit already replaced the state, newMatch's own camReset stays in charge and nothing is restored */ if(mode==="guest" && netMode!=="rollback"){ guestStep(dt); } else { simAcc += dt * ((crownCam65 && crownCam65.slow && S === crownCam65.matchRef) ? 0.3 : 1); /* batch-drop (owner ruling B): the crown slow-mo paces the step feed in EVERY mode, online included — the gate is the captured slow flag + the window still belonging to the match that triggered it (a rematch replaces S, so a stale window can never pace a new match). Safety: the trigger is a King fall and the match ends on that same tick, so the pacing lives entirely in the post-match window; per-tick sim math is untouched — the factor only changes how many SIM_H steps a frame buys, never what a step computes. Online per-tick identity + end-claim agreement are proven in the drop gate (tests/probe_online_b.mjs) */ var nSteps=0; var stepCap63 = (LS && netMode==="rollback" && (mode==="host" || mode==="guest")) ? 15 : 5; while(simAcc >= SIM_H && nSteps < stepCap63){ if(LS && netMode==="rollback" && (mode==="host" || mode==="guest")) lsTick(); else step(SIM_H); tryFirePendingPlay(); simAcc -= SIM_H; nSteps++; if(!S || S.over){ simAcc = 0; break; } } if((nSteps >= stepCap63 && stepCap63 === 5) || (S && S.over) || simAcc > SIM_H * 30) simAcc = 0; /* batch-6.3 (B5): rollback mode may spend up to 15 steps a frame catching up and carries a modest backlog instead of discarding it — a slow phone used to fall behind unboundedly (dt clamp + 5-step cap + discard), and that skew decided how much of the tail B1's forced end cut off. Offline pacing is unchanged (cap 5, discard on cap, exactly as before) and per-tick sim math is untouched either way */ if(mode==="guest" && LS && netMode==="rollback") lsSyncGuestHand(); } draw(); }catch(err){ if(window.console && console.warn) console.warn("Mini Royale: frame skipped after error:", err); } rafId=requestAnimationFrame(loop); }; rafId=requestAnimationFrame(loop); }
+function startLoop(){ if(typeof window!=="undefined" && window.__HEADLESS){ stopLoop(); return; } stopLoop(); lastTs=performance.now(); simAcc=0; var loop=function(ts){ var dt=Math.min(0.1,(ts-lastTs)/1000); lastTs=ts; adaptRes(dt*1000); try{ if(crownCam65 && performance.now() > crownCam65.until){ if(S && S === crownCam65.matchRef){ cam.z = crownCam65.prev.z; cam.cx = crownCam65.prev.cx; cam.cy = crownCam65.prev.cy; } crownCam65 = null; } /* batch-6.5: crown-cam expiry — the pre-fall camera returns EXACTLY, and only into the same match; if a rematch or quit already replaced the state, newMatch's own camReset stays in charge and nothing is restored */ if(mode==="guest" && netMode!=="rollback"){ if(!window.__mrPaused) guestStep(dt); } /* sound-build: interp guest freezes too while paused */ else { simAcc += dt * ((crownCam65 && crownCam65.slow && S === crownCam65.matchRef) ? 0.3 : 1) * (window.__mrPaused ? 0 : 1); /* sound-build: pause starves the step feed (wall-clock pacing only — per-tick sim math untouched) */ /* batch-drop (owner ruling B): the crown slow-mo paces the step feed in EVERY mode, online included — the gate is the captured slow flag + the window still belonging to the match that triggered it (a rematch replaces S, so a stale window can never pace a new match). Safety: the trigger is a King fall and the match ends on that same tick, so the pacing lives entirely in the post-match window; per-tick sim math is untouched — the factor only changes how many SIM_H steps a frame buys, never what a step computes. Online per-tick identity + end-claim agreement are proven in the drop gate (tests/probe_online_b.mjs) */ var nSteps=0; var stepCap63 = (LS && netMode==="rollback" && (mode==="host" || mode==="guest")) ? 15 : 5; while(simAcc >= SIM_H && nSteps < stepCap63){ if(LS && netMode==="rollback" && (mode==="host" || mode==="guest")) lsTick(); else step(SIM_H); tryFirePendingPlay(); simAcc -= SIM_H; nSteps++; if(!S || S.over){ simAcc = 0; break; } } if((nSteps >= stepCap63 && stepCap63 === 5) || (S && S.over) || simAcc > SIM_H * 30) simAcc = 0; /* batch-6.3 (B5): rollback mode may spend up to 15 steps a frame catching up and carries a modest backlog instead of discarding it — a slow phone used to fall behind unboundedly (dt clamp + 5-step cap + discard), and that skew decided how much of the tail B1's forced end cut off. Offline pacing is unchanged (cap 5, discard on cap, exactly as before) and per-tick sim math is untouched either way */ if(mode==="guest" && LS && netMode==="rollback") lsSyncGuestHand(); } draw(); }catch(err){ if(window.console && console.warn) console.warn("Mini Royale: frame skipped after error:", err); } rafId=requestAnimationFrame(loop); }; rafId=requestAnimationFrame(loop); }
 function stopLoop(){ if(rafId) cancelAnimationFrame(rafId); rafId=null; }
 /* v37 TAB-SWITCH STABILITY (owner item 16): a hidden tab stops rAF
    entirely; on return the old loop woke to a stale timestamp and a
@@ -5455,6 +5485,7 @@ function lsTick(){
     if(LS.pendingEnd && nowMs63 - LS.pendingEnd.at > 3000){ LS.pendingEnd = null; if(window.console && console.warn) console.warn("Mini Royale: end confirmation timed out — finalized on this device's result."); logLine("End unconfirmed by your friend's device — finalizing on this screen's result."); finalizeEnd(); }
     else if(!LS.pendingEnd && LS.remoteEnd && nowMs63 - LS.remoteEnd.at > 12000){ var rw63 = LS.remoteEnd.winner; LS.remoteEnd = null; LS.forceEnd = true; endMatch(rw63, "Opponent ended the match"); }
     if(!S.over && LS.lastHashTick > 0 && (S.tick || 0) - LS.lastHashTick > 360) lsFallback("no sync checks from your friend's device for 6 seconds");
+    if(S.over && !S.endSent){ if(!LS.overAt64) LS.overAt64 = nowMs63; else if(nowMs63 - LS.overAt64 > 12000){ LS.overAt64 = 0; LS.forceEnd = true; logLine("End confirmation never completed — showing this screen's result."); finalizeEnd(); } } // sound-build item 4: hard bound on the end-confirmation wait — a lost claim can no longer freeze a peer in the battle view; agreeing claims and the disagreement path resolve long before 12s and are untouched
   }
   if(!S || S.over) return;
   lsApplyKnown(S.tick || 0);
@@ -5472,6 +5503,7 @@ function lsTick(){
 }
 function lsCheckRemoteHash(tick){
   if(!LS || netMode!=="rollback") return;
+  if(LS.__mrAway) return; // sound-build: while a peer is away (continue-solo / rejoin pending) there is no live peer to hash-check against; normal checks resume on rejoin
   var rh = LS.remoteHashes[tick];
   if(rh == null || LS.hashes[tick] == null) return;
   var sus = LS.suspect || (LS.suspect = {});
@@ -6382,6 +6414,8 @@ function wireHostConn(c){
   conn.on("data", function(d){
     if(!d) return;
     if(d.type==="deck"){
+      if(window.__mrRejoinWanted){ try{ conn.send({type:"rejoin-check", sd:window.__mrRejoinWanted.seed}); }catch(e){} return; } // sound-build: this host is itself rejoining — ask the staying guest for a resync instead of auto-starting a fresh match
+      if(S && LS && !S.over && window.__mrPaused){ try{ mrHandleRejoin({ sd:LS.seed }); }catch(e){} return; } // sound-build: a rejoining guest re-sends its deck — mid-match that means resync, not a fresh start
       if(d.ver !== BUILD_VER){ try{ conn.send({type:"verfail"}); }catch(e){} $("hostStatus").textContent="Version mismatch — your friend's game build differs. Both of you reload the page, then create a fresh room."; $("hostStatus").className="status err"; return; }
       remoteDeck = d.deck;
       var seed = (Math.random()*4294967296)>>>0;
@@ -6391,6 +6425,7 @@ function wireHostConn(c){
       startLockstep(seed, myDeck, d.deck);
     }
     if(d.type==="emote") receiveEmote("E", d);
+    try{ mrNetMsg(d, "host"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
     if(d.type==="fallback" && !(LS && d.sd != null && d.sd !== LS.seed)) lsFallback("friend's device reported a desync"); // batch-6.3 (B9a): a stale fallback from a previous match must not flip this one to interp
@@ -6398,11 +6433,11 @@ function wireHostConn(c){
       if(LS && d.sd != null && d.sd !== LS.seed){ /* stale end from a previous match in this room */ }
       else if(LS && netMode === "rollback" && !d.quit) lsOnRemoteEnd(d);
       else if(!S.over){ if(LS) LS.forceEnd = true; endMatch(d.winner, "Opponent ended the match"); if(LS) LS.forceEnd = false; }
-      else if(LS && LS.pendingEnd){ LS.pendingEnd = null; finalizeEnd(); }
+      else if(!S.endSent){ if(S.winner == null) S.winner = d.winner; if(LS && LS.pendingEnd) LS.pendingEnd = null; finalizeEnd(); } // sound-build item 4: an end reaching a peer whose sim already ended (interp state-first race) or whose claim bookkeeping is empty used to match NO branch and freeze in the battle view forever — finalize now (wire winner only if the local sim has none)
     } // batch-6.1 (arbitration #25): the host had NO "end" case — when the guest's match ended (or the guest quit), the host played on against a frozen board with no result; the sender's result now stands
     if(d.type==="play" && S && !S.over && netMode==="interp"){ var okA = (!d.key || S.handE[d.hand] === d.key) ? playCard("E", d.hand, d.x, d.y) : false; try{ conn.send({type:"playack", ok: okA ? 1 : 0, hand: d.hand}); }catch(e){} } // batch-6.1 (#20): a play whose slot cycled since the tap is refused (and the playack reports it) instead of deploying an unseen card. batch-6 (netcode fix, NETCODE-ANALYSIS B2): interp plays are ACKed — a host-refused play (short elixir, cycled slot) used to vanish with no trace on the guest; the guest now learns of the refusal and surfaces it (see wireGuestConn)
   });
-  conn.on("close", function(){ logLine("Friend disconnected."); });
+  conn.on("close", function(){ logLine("Friend disconnected."); try{ mrOnConnDrop(); }catch(e){} }); // sound-build item 3b: a dropped conn auto-pauses the match
 }
 var hostRegRetried = false; // registration watchdog gets ONE fresh retry — same broker, same config (see newPeer)
 function registerHost(code){
@@ -6472,6 +6507,7 @@ function registerHost(code){
   });
 }
 $("createRoomBtn").addEventListener("click", function(){
+  if(window.__mrNavLock && window.__mrNavLock(function(){ $("createRoomBtn").click(); })) return;
   if(!window.Peer && !window.mqtt){ $("hostStatus").textContent="Neither connection script loaded — check connection and reload."; $("hostStatus").className="status err"; return; }
   joinSession++; // hosting cancels any in-progress join retries
   hostProbeRetried = false; hostRegRetried = false;
@@ -6568,7 +6604,7 @@ function wireGuestConn(c, st, sess, onConnected){
     if(sess !== joinSession) return;
     if(onConnected) onConnected();
     st.textContent="Connected" + (transportKind === "mqtt" ? " via the relayed backup channel" : "") + "! Sending your deck for the version handshake…"; st.className="status ok";
-    try{ c.send({type:"deck", deck:myDeck, ver:BUILD_VER}); }catch(e){}
+    try{ if(window.__mrRejoinWanted){ c.send({type:"rejoin", sd:window.__mrRejoinWanted.seed}); } else { c.send({type:"deck", deck:myDeck, ver:BUILD_VER}); } }catch(e){} // sound-build item 3b: a rejoining guest announces the rejoin instead of a fresh deck
     logLine("Connected to host — waiting for the match start…");
   });
   c.on("data", function(d){
@@ -6580,6 +6616,7 @@ function wireGuestConn(c, st, sess, onConnected){
     }
     if(d.type==="verfail"){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; }
     if(d.type==="emote") receiveEmote("P", d);
+    try{ mrNetMsg(d, "guest"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
     if(d.type==="fallback" && !(LS && d.sd != null && d.sd !== LS.seed)) lsFallback("host reported a desync"); // batch-6.3 (B9a)
@@ -6589,10 +6626,10 @@ function wireGuestConn(c, st, sess, onConnected){
       if(LS && d.sd != null && d.sd !== LS.seed){ /* stale end from a previous match in this room */ }
       else if(LS && netMode === "rollback" && !d.quit) lsOnRemoteEnd(d);
       else if(!S.over){ if(LS) LS.forceEnd = true; endMatch(d.winner, "Opponent ended the match"); if(LS) LS.forceEnd = false; }
-      else if(LS && LS.pendingEnd){ LS.pendingEnd = null; finalizeEnd(); }
+      else if(!S.endSent){ if(S.winner == null) S.winner = d.winner; if(LS && LS.pendingEnd) LS.pendingEnd = null; finalizeEnd(); } // sound-build item 4: an end reaching a peer whose sim already ended (interp state-first race) or whose claim bookkeeping is empty used to match NO branch and freeze in the battle view forever — finalize now (wire winner only if the local sim has none)
     } // batch-6.1 (arbitration #25): was a no-op comment — in rollback mode both sims normally end together (S.over already set, so this stays a no-op then), but if the host's match ended without the guest's sim following (quit, divergence), the guest played a frozen match to no result; the sender's result now ends it
   });
-  c.on("close", function(){ logLine("Host disconnected."); });
+  c.on("close", function(){ logLine("Host disconnected."); try{ mrOnConnDrop(); }catch(e){} }); // sound-build item 3b: a dropped conn auto-pauses the match
 }
 /* joinAttempt: the DIRECT (WebRTC) join. All three attempts register
    and dial with the SAME broker and the SAME ICE config the host
@@ -6722,7 +6759,7 @@ function joinViaMqtt(code, sess, directFailNote){
   client.on("close", function(){ if(mc.open){ mc._wasOpen = true; mc.open = false; mc._emit("close"); } });
   wireGuestConn(mc, st, sess, function(){ setNet(true, "Relayed connection (MQTT backup)"); });
 }
-$("joinRoomBtn").addEventListener("click", function(){ doJoinRoom($("joinInput").value); });
+$("joinRoomBtn").addEventListener("click", function(){ if(window.__mrNavLock && window.__mrNavLock(function(){ $("joinRoomBtn").click(); })) return; doJoinRoom($("joinInput").value); });
 /* AUTO-JOIN from an invite link: ?room=CODE in the address joins on
    load — the friend taps one link and lands in the match lobby
    already connecting. Runs once, only when the param is present. */
@@ -6736,6 +6773,790 @@ $("joinRoomBtn").addEventListener("click", function(){ doJoinRoom($("joinInput")
     }
   }catch(e){}
 })();
+
+/* ================================================================
+   SOUND BUILD module (items 1-9) — appended at the end of script 2.
+   Everything here is UI / audio / transport-edge state. NOTHING in
+   this module writes sim state on S except where a hook explicitly
+   mirrors an existing game action (documented per call site), and
+   nothing here is ever read by stateHash. Audio state, pause state,
+   rematch state and rejoin state live in page globals only — the
+   emote rule: never on S, never hashed.
+   ================================================================ */
+
+/* ---------- item 1: sound engine (WebAudio synth only, no assets) ---------- */
+var mrSndOn = true;
+try{ mrSndOn = localStorage.getItem("mrSound") !== "0"; }catch(e){}
+var mrCtx = null, mrMusicBus = null, mrSfxBus = null, mrNoiseBuf = null;
+var mrMusTimer = null, mrMusStep = 0, mrMusNextT = 0, mrMusBattle = false;
+var mrLastSfx = {};
+var mrElixWasFull = false;
+
+function mrAudio(){
+  if(!mrSndOn) return null;
+  if(mrCtx){ if(mrCtx.state === "suspended"){ try{ mrCtx.resume(); }catch(e){} } return mrCtx; }
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    mrCtx = new AC();
+    mrMusicBus = mrCtx.createGain(); mrMusicBus.gain.value = 0.42; mrMusicBus.connect(mrCtx.destination);
+    mrSfxBus = mrCtx.createGain(); mrSfxBus.gain.value = 0.9; mrSfxBus.connect(mrCtx.destination);
+    mrNoiseBuf = mrCtx.createBuffer(1, mrCtx.sampleRate, mrCtx.sampleRate);
+    var d = mrNoiseBuf.getChannelData(0);
+    for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }catch(e){ mrCtx = null; }
+  return mrCtx;
+}
+function mrTone(o){
+  if(!mrAudio()) return;
+  var t = (o.t != null) ? o.t : mrCtx.currentTime + (o.at || 0);
+  var osc = mrCtx.createOscillator(), g = mrCtx.createGain();
+  osc.type = o.type || "sine";
+  osc.frequency.setValueAtTime(o.f0, t);
+  if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + o.dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(o.vol, t + (o.a || 0.008));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+  osc.connect(g); g.connect(o.bus || mrSfxBus);
+  osc.start(t); osc.stop(t + o.dur + 0.05);
+}
+function mrNoise(o){
+  if(!mrAudio() || !mrNoiseBuf) return;
+  var t = (o.t != null) ? o.t : mrCtx.currentTime + (o.at || 0);
+  var src = mrCtx.createBufferSource(); src.buffer = mrNoiseBuf; src.loop = true;
+  var f = mrCtx.createBiquadFilter(); f.type = o.hp ? "highpass" : "lowpass";
+  f.frequency.setValueAtTime(o.f0 || 1000, t);
+  if(o.f1) f.frequency.exponentialRampToValueAtTime(Math.max(30, o.f1), t + o.dur);
+  var g = mrCtx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(o.vol, t + (o.a || 0.01));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+  src.connect(f); f.connect(g); g.connect(o.bus || mrSfxBus);
+  src.start(t); src.stop(t + o.dur + 0.05);
+}
+
+/* Music: an 8-bar cheerful loop (C C G G Am Am F G), eighth-note lookahead
+   scheduler. Long on purpose — two melodic phrases with a lifted ending, so
+   repeats do not grate. Battle state adds hats + a bass fifth (more drive),
+   same theme. Music bus sits well under the SFX bus. */
+var MR_MEL = [
+  [76,0,79,0,81,0,79,0], [76,0,74,0,76,0,0,0],
+  [74,0,79,0,83,0,79,0], [79,0,74,0,71,0,0,0],
+  [76,0,81,0,84,0,81,0], [81,0,76,0,72,0,0,0],
+  [77,0,81,0,84,0,81,0], [79,0,83,0,86,0,83,0]
+];
+var MR_BASS = [48, 48, 43, 43, 45, 45, 41, 43];
+function mrMtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function mrMusSchedule(step, t){
+  var bar = Math.floor(step / 8) % 8, idx = step % 8;
+  var mel = MR_MEL[bar][idx];
+  if(mel) mrTone({ t:t, type:"triangle", f0:mrMtof(mel), dur:0.24, vol:(mrMusBattle ? 0.115 : 0.095), bus:mrMusicBus });
+  if(idx === 0 || idx === 4){
+    mrTone({ t:t, type:"sine", f0:mrMtof(MR_BASS[bar] - 12), dur:0.5, vol:(mrMusBattle ? 0.16 : 0.12), bus:mrMusicBus });
+    if(mrMusBattle && idx === 4) mrTone({ t:t, type:"sine", f0:mrMtof(MR_BASS[bar] - 5), dur:0.34, vol:0.09, bus:mrMusicBus });
+  }
+  if(mrMusBattle && idx % 2 === 1) mrNoise({ t:t, hp:true, f0:7000, dur:0.03, vol:0.026, bus:mrMusicBus });
+}
+function mrMusTick(){
+  if(!mrCtx || !mrSndOn){ mrMusicStop(); return; }
+  if(mrMusNextT < mrCtx.currentTime - 0.5) mrMusNextT = mrCtx.currentTime + 0.06;
+  var ahead = mrCtx.currentTime + 0.22;
+  while(mrMusNextT < ahead){ mrMusSchedule(mrMusStep, mrMusNextT); mrMusStep++; mrMusNextT += 0.2586; }
+}
+function mrMusicEnsure(){
+  if(!mrSndOn || mrMusTimer) return;
+  if(!mrAudio()) return;
+  mrMusStep = 0; mrMusNextT = mrCtx.currentTime + 0.06;
+  mrMusTimer = setInterval(mrMusTick, 100);
+}
+function mrMusicStop(){ if(mrMusTimer){ clearInterval(mrMusTimer); mrMusTimer = null; } }
+
+/* SFX — short synth recipes, modest volumes, per-type rate limits so a busy
+   fight can never stack them into noise. No per-hit attack sounds. */
+function mrSfxRate(k, ms){ var n = performance.now(); if(mrLastSfx[k] && n - mrLastSfx[k] < ms) return true; mrLastSfx[k] = n; return false; }
+function mrSfxClick(){ if(mrSfxRate("click", 50)) return; mrTone({ type:"square", f0:640, f1:480, dur:0.05, vol:0.07 }); }
+function mrSfxDeploy(){
+  if(mrSfxRate("deploy", 45)) return;
+  mrTone({ type:"sine", f0:180, f1:65, dur:0.13, vol:0.5 });
+  mrNoise({ f0:900, f1:300, dur:0.06, vol:0.15 });
+}
+function mrSfxCast(big){
+  if(mrSfxRate("cast", 60)) return;
+  if(big){ mrNoise({ f0:1600, f1:120, dur:0.38, vol:0.5 }); mrTone({ type:"sine", f0:130, f1:38, dur:0.34, vol:0.55 }); }
+  else { mrTone({ type:"triangle", f0:520, f1:990, dur:0.15, vol:0.22 }); mrNoise({ f0:2400, f1:900, dur:0.1, vol:0.08 }); }
+}
+function mrSfxPlay(key){
+  var c = CARDS[key]; if(!c) return;
+  if(c.spell) mrSfxCast((c.dmg || 0) >= 400 || key === "lightning");
+  else mrSfxDeploy();
+}
+function mrSfxTower(king){
+  if(king){
+    mrNoise({ f0:1800, f1:90, dur:0.75, vol:0.6 });
+    mrTone({ type:"sine", f0:95, f1:28, dur:0.7, vol:0.7 });
+    mrTone({ type:"triangle", f0:392, dur:0.3, vol:0.13, at:0.05 });
+    mrTone({ type:"triangle", f0:311, dur:0.42, vol:0.13, at:0.13 });
+  } else {
+    mrNoise({ f0:1500, f1:150, dur:0.45, vol:0.45 });
+    mrTone({ type:"sine", f0:150, f1:45, dur:0.4, vol:0.5 });
+  }
+}
+function mrSfxEnd(isDraw, iWon){
+  if(isDraw){
+    mrTone({ type:"triangle", f0:523, dur:0.22, vol:0.22 });
+    mrTone({ type:"triangle", f0:523, dur:0.34, vol:0.22, at:0.2 });
+  } else if(iWon){
+    var seq = [523, 659, 784, 1047];
+    for(var i = 0; i < 4; i++) mrTone({ type:"triangle", f0:seq[i], dur:0.34, vol:0.26, at:i * 0.11 });
+    mrTone({ type:"triangle", f0:1319, dur:0.5, vol:0.2, at:0.44 });
+  } else {
+    mrTone({ type:"triangle", f0:392, dur:0.3, vol:0.24 });
+    mrTone({ type:"triangle", f0:330, dur:0.3, vol:0.24, at:0.18 });
+    mrTone({ type:"triangle", f0:262, dur:0.5, vol:0.24, at:0.36 });
+  }
+}
+/* Elixir-full ding: edge-triggered at the same live-play spot as the 6.5
+   afford haptic (updateHUD, live play only — never inside rollouts). */
+function mrElixEdge(elix){
+  var full = elix >= 9.99;
+  if(full && !mrElixWasFull){
+    mrTone({ type:"sine", f0:1318, dur:0.14, vol:0.085 });
+    mrTone({ type:"sine", f0:1976, dur:0.18, vol:0.045, at:0.05 });
+  }
+  mrElixWasFull = full;
+}
+function mrPaintSndBtns(){
+  var m = $("sndBtnMenu"); if(m) m.textContent = mrSndOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+  var b = $("sndBtnBattle"); if(b) b.textContent = mrSndOn ? "🔊" : "🔇";
+}
+function mrToggleSnd(){
+  mrSndOn = !mrSndOn;
+  try{ localStorage.setItem("mrSound", mrSndOn ? "1" : "0"); }catch(e){}
+  mrPaintSndBtns();
+  if(mrSndOn){ mrAudio(); mrMusicEnsure(); } else { mrMusicStop(); }
+}
+
+/* ---------- item 2: fullscreen ---------- */
+function mrToggleFs(){
+  try{
+    if(document.fullscreenElement){ var p = document.exitFullscreen(); if(p && p.catch) p.catch(function(){}); }
+    else if(document.documentElement.requestFullscreen){ var r = document.documentElement.requestFullscreen(); if(r && r.catch) r.catch(function(){}); }
+  }catch(e){}
+}
+
+/* ---------- items 3a/3b/6: pause, disconnect auto-pause, rejoin/resync ----------
+   Pause state is transport/UI state only (page globals + window.__mrPaused,
+   which the main loop reads to starve the step feed). Never on S, never hashed.
+   Online there is NO manual pause button: the pause menu appears only on
+   events — a peer disconnect/exit, or a peer stepping away (their away signal,
+   or ~3s of peer silence against the hash heartbeat). */
+window.__mrPaused = false;
+window.__mrRejoinWanted = null;
+var mrPause = { on:false, flavor:"", reason:"", since:0, dcSince:0, pendingAt:-1,
+  resyncSend:false, resyncTries:0, resyncAckWait:0, resumeWait:0,
+  counting:false, countdownEnd:0, lastPeerAct:0, seenSeed:null, backSent:false,
+  blurAt:0, stored:false, redialAt:0 };
+var mrRematch = { seed:null, mine:false, theirs:false, since:0, done:false };
+var mrNavBypass = false, mrNavPending = null;
+
+function mrOnline(){ return (mode === "host" || mode === "guest") && !!LS; }
+function mrLiveMatch(){ return !!S && !S.over && !S.endSent; }
+function mrSend(o){
+  try{
+    if(conn && conn.open){ o.sd = LS ? LS.seed : (S ? (S.seed || 0) : 0); conn.send(o); }
+  }catch(e){}
+}
+function mrSetPaused(on, flavor){
+  window.__mrPaused = on; mrPause.on = on;
+  if(on){
+    if(flavor) mrPause.flavor = flavor;
+    if(!mrPause.since) mrPause.since = performance.now();
+  } else {
+    mrPause.since = 0; mrPause.dcSince = 0; mrPause.pendingAt = -1; mrPause.resumeWait = 0;
+    mrPause.lastPeerAct = performance.now(); /* a resume restarts the silence clock: the peer gets a full window to be heard from again (a long pause must not read as fresh silence) */
+    mrCancelCountdown();
+  }
+  mrPaintPause();
+}
+function mrPaintPause(){
+  var po = $("pauseOverlay"), dc = $("dcOverlay");
+  if(!po || !dc) return;
+  if(!mrPause.on){ po.classList.remove("on"); dc.classList.remove("on"); return; }
+  var f = mrPause.flavor;
+  if(f === "gone" || f === "rejoin"){
+    po.classList.remove("on"); dc.classList.add("on");
+    var t = $("dcTitle");
+    if(t) t.textContent = f === "rejoin" ? "Opponent is rejoining…"
+      : (mrPause.reason === "left" ? "Opponent left the match — game paused" : "Opponent disconnected — game paused");
+    var dis = (mode === "guest" && netMode !== "rollback");
+    var ctn = $("dcContinueBtn");
+    if(ctn){ ctn.disabled = dis; ctn.style.opacity = dis ? ".45" : "1"; }
+    var note = $("dcNote");
+    if(note) note.textContent = dis
+      ? "Continuing solo isn't available on the relay view — you can wait for their return or end the match."
+      : "Their side plays no new cards; troops already out keep fighting.";
+    var wp = $("dcWait"); if(wp) wp.style.display = f === "rejoin" ? "none" : "";
+    var wb = $("dcWaitBtn"); if(wb) wb.style.display = f === "rejoin" ? "none" : "";
+  } else {
+    dc.classList.remove("on"); po.classList.add("on");
+    var ti = $("pauseTitle"), su = $("pauseSub");
+    if(f === "ai"){ if(ti) ti.textContent = "⏸ Paused"; if(su) su.textContent = ""; }
+    else if(f === "selfaway"){ if(ti) ti.textContent = "⏸ You stepped away"; if(su) su.textContent = "The match is paused for both players."; }
+    else { if(ti) ti.textContent = "⏸ Opponent stepped away"; if(su) su.textContent = "The match is paused. Resume when they're back, continue without them, or end it."; }
+    var cb = $("pauseContinueBtn"); if(cb) cb.style.display = (f === "ai") ? "none" : "";
+    var eb = $("pauseEndBtn"); if(eb) eb.style.display = (f === "ai") ? "none" : "";
+  }
+}
+function mrStartCountdown(){
+  if(!mrPause.on || mrPause.counting) return;
+  mrPause.counting = true;
+  mrPause.countdownEnd = performance.now() + 1800;
+  var cd = $("cdOverlay"); if(cd) cd.classList.add("on");
+  var n = $("cdNum"); if(n) n.textContent = "3";
+}
+function mrCancelCountdown(){
+  mrPause.counting = false;
+  var cd = $("cdOverlay"); if(cd) cd.classList.remove("on");
+}
+/* Engage a pause. anchorTick is the tick both sims must agree on: if it is
+   ahead of me I hold when I reach it (mrTickHook); if it is behind me I roll
+   back to my snapshot at that tick (my later inputs stay queued in LS.known
+   and re-apply on resume); with no anchor I hold where I stand. */
+function mrEngagePause(flavor, anchorTick){
+  if(!mrLiveMatch() || mrPause.on) return;
+  if(anchorTick != null && S && anchorTick > (S.tick || 0)){ mrPause.pendingAt = anchorTick; mrPause.flavor = flavor; return; }
+  if(anchorTick != null && S && anchorTick < (S.tick || 0) && LS && LS.snaps && LS.snaps[anchorTick]){
+    try{
+      restoreState(LS.snaps[anchorTick]);
+      if(mode === "guest"){ try{ lsSyncGuestHand(); }catch(e){} }
+      LS.lastHashTick = S.tick || 0;
+    }catch(e){}
+  }
+  mrSetPaused(true, flavor);
+}
+/* Per-step hook (called from tryFirePendingPlay): drives agreed-tick pause
+   engagement and clean-tick-boundary resync snapshot sends. Flag checks only
+   on the hot path. */
+function mrTickHook(){
+  if(mrPause.resyncSend && S && LS){
+    mrPause.resyncSend = false;
+    mrSendResyncNow();
+    return;
+  }
+  if(mrPause.pendingAt >= 0 && S && (S.tick || 0) >= mrPause.pendingAt){
+    var f = mrPause.flavor || "away";
+    mrPause.pendingAt = -1;
+    mrSetPaused(true, f);
+  }
+}
+function mrRequestResume(){
+  if(!mrOnline()){ mrSetPaused(false); return; }
+  mrPause.resumeWait = performance.now();
+  mrSend({ type:"resume" });
+}
+function mrContinueSolo(){
+  if(LS){ LS.__mrAway = true; LS.lastHashTick = 0; LS.suspect = {}; }
+  mrSend({ type:"continue" });
+  mrSetPaused(false);
+  mrPause.flavor = "solo";
+  logLine("Continuing without your opponent — their side plays no new cards.");
+}
+function mrEndForfeit(){
+  mrSetPaused(false);
+  mrPause.flavor = "";
+  endMatch(mode === "guest" ? "E" : "P", "left"); // the existing opponent-quit path: immediate end, finalizeEnd exactly once
+}
+function mrPeerGone(reason){
+  if(!mrLiveMatch() || !mrOnline()) return;
+  if(mrPause.on && mrPause.flavor === "gone") return;
+  mrPause.dcSince = performance.now();
+  mrPause.backSent = false;
+  mrPause.redialAt = performance.now() + 4000; // a stayer's redial waits a beat — the disconnect menu gets its moment first
+  mrPause.reason = reason || "dc";
+  mrSetPaused(true, "gone");
+}
+function mrOnConnDrop(){ mrPeerGone("dc"); }
+
+/* Rejoin with resync: the staying peer sends a full snapState snapshot at a
+   clean tick boundary; the returner restoreState()s it and answers with its
+   stateHash; one retry on mismatch, then an honest couldn't-resync exit. */
+function mrSendResyncNow(){
+  if(!S || !LS) return;
+  mrSend({ type:"resync", tick:(S.tick || 0), snap:snapState() });
+  mrSetPaused(true, "rejoin");
+  mrPause.resyncAckWait = performance.now();
+}
+function mrHandleRejoin(d){
+  if(!mrLiveMatch() || !LS || netMode !== "rollback"){ mrSend({ type:"resync-no" }); return; }
+  if(d.sd != null && d.sd !== LS.seed){ mrSend({ type:"resync-no" }); return; }
+  mrPause.resyncTries = 1;
+  if(mrPause.on) mrSendResyncNow();
+  else mrPause.resyncSend = true; // snapshot goes out at the next tick boundary, then the pause lands
+}
+function mrHandleResync(d){
+  var want = window.__mrRejoinWanted;
+  var ok = (want && d.sd === want.seed) || (LS && d.sd === LS.seed && mrPause.on && mrPause.flavor === "gone");
+  if(!ok || !d.snap) return;
+  try{
+    startLockstep(d.sd, myDeck, myDeck); // placeholder decks — the snapshot overwrites hands/queues/state
+    restoreState(d.snap);
+    if(mode === "guest"){ try{ lsSyncGuestHand(); }catch(e){} }
+    LS.snaps[S.tick] = snapState();
+    LS.hashes[S.tick] = stateHash();
+    LS.lastHashTick = S.tick;
+    mrSetPaused(true, "rejoin");
+    mrSend({ type:"resync-ack", tick:S.tick, hash:stateHash() });
+  }catch(e){}
+}
+function mrHandleResyncAck(d){
+  if(!LS || !mrPause.resyncAckWait) return;
+  var mine = (d.tick === (S ? (S.tick || 0) : -1)) ? stateHash() : LS.hashes[d.tick];
+  if(mine != null && mine === d.hash){
+    mrPause.resyncAckWait = 0;
+    mrSend({ type:"resync-ok" });
+    if(LS.__mrAway) LS.__mrAway = false;
+    LS.lastHashTick = S.tick; LS.suspect = {};
+    mrStartCountdown();
+  } else if(mrPause.resyncTries < 2){
+    mrPause.resyncTries++;
+    mrSendResyncNow();
+  } else {
+    mrPause.resyncAckWait = 0;
+    mrSend({ type:"resync-no" });
+    mrSetPaused(true, "gone");
+    logLine("Rejoin failed — the returning device couldn't verify the match state.");
+  }
+}
+
+/* All sound-build wire messages route here (one added line in each conn data
+   handler, next to the emote route — it runs for every message type, which
+   also makes it the peer-activity stamp for silence detection). Messages are
+   seed-tagged; stale cross-match signals drop, like emotes. */
+function mrNetMsg(d, side){
+  if(!d || !d.type) return;
+  if(mrOnline()){
+    mrPause.lastPeerAct = performance.now();
+    if(mrPause.flavor === "solo" && LS && LS.__mrAway && (d.type === "input" || d.type === "hash")){
+      LS.__mrAway = false; LS.lastHashTick = S ? (S.tick || 0) : 0; mrPause.flavor = "";
+      logLine("Opponent is back — full sync resumed.");
+    }
+  }
+  var t = d.type;
+  if(t === "resync"){ mrHandleResync(d); return; }
+  if(d.sd != null && LS && d.sd !== LS.seed) return; // stale cross-match signal
+  if(t === "away"){
+    if(d.kind === "leave") mrPeerGone("left");
+    else if(mrLiveMatch() && !mrPause.on && mrPause.flavor !== "solo"){
+      mrSend({ type:"pause", tick:(S.tick || 0), why:d.kind || "away" });
+      mrEngagePause("away", (S.tick || 0));
+    }
+    return;
+  }
+  if(t === "pause"){ if(mrLiveMatch() && mrPause.flavor !== "solo") mrEngagePause("away", (typeof d.tick === "number") ? d.tick : null); return; }
+  if(t === "resume"){
+    if(mrPause.on && (mrPause.flavor === "away" || mrPause.flavor === "selfaway")){ mrSend({ type:"resume-ack" }); mrStartCountdown(); }
+    return;
+  }
+  if(t === "resume-ack"){ if(mrPause.on && mrPause.resumeWait){ mrPause.resumeWait = 0; mrStartCountdown(); } return; }
+  if(t === "continue"){
+    if(mrPause.on){
+      mrSetPaused(false);
+      if(LS && LS.__mrAway){ LS.__mrAway = false; LS.lastHashTick = S ? (S.tick || 0) : 0; }
+      showBanner("Opponent continued the match");
+    }
+    return;
+  }
+  if(t === "back"){
+    if(mrPause.on && mrPause.flavor === "gone"){
+      if(d.tick === (S ? (S.tick || 0) : 0)) mrStartCountdown();
+      else if(mode === "host"){ mrPause.resyncTries = 1; mrSendResyncNow(); }
+      else mrSend({ type:"rejoin" });
+    }
+    return;
+  }
+  if(t === "rejoin" || t === "rejoin-check"){ mrHandleRejoin(d); return; }
+  if(t === "resync-ack"){ mrHandleResyncAck(d); return; }
+  if(t === "resync-ok"){
+    if(window.__mrRejoinWanted || (mrPause.on && mrPause.flavor === "rejoin")){ window.__mrRejoinWanted = null; mrStartCountdown(); }
+    return;
+  }
+  if(t === "resync-no"){
+    if(window.__mrRejoinWanted){
+      window.__mrRejoinWanted = null;
+      try{ sessionStorage.removeItem("mrRejoin"); }catch(e){}
+      showBanner("Couldn't resync — the match couldn't be rejoined");
+      logLine("Rejoin failed: the other device couldn't verify the match state.");
+      try{ $("quitBtn").click(); }catch(e){}
+    }
+    return;
+  }
+  if(t === "rematch-accept"){
+    if(S && S.endSent && mrRematch.seed != null && d.sd === mrRematch.seed){
+      mrRematch.theirs = true;
+      if(!mrRematch.since) mrRematch.since = performance.now();
+      mrPaintRematch(); mrRematchMaybeStart();
+    }
+    return;
+  }
+  if(t === "rematch-decline"){
+    if(S && S.endSent && !mrRematch.done && mrRematch.seed != null && d.sd === mrRematch.seed)
+      mrRematchResolve("Opponent declined the rematch — back to the menu.");
+    return;
+  }
+}
+
+/* ---------- item 6: navigation lock during a live online match ----------
+   Between matches, navigation is completely free. During a live online
+   match, deck builder / other battle buttons / room buttons cannot silently
+   navigate: they raise an explicit Leave confirm, and leaving fires the
+   away/leave signal BEFORE the teardown so the opponent resolves at once.
+   The silence auto-pause remains the backstop for crashes/killed tabs. */
+window.__mrNavLock = function(cont){
+  if(mrLiveMatch() && mrOnline() && !mrNavBypass){
+    mrNavPending = cont;
+    var no = $("navOverlay"); if(no) no.classList.add("on");
+    return true;
+  }
+  return false;
+};
+function mrNavStay(){ var no = $("navOverlay"); if(no) no.classList.remove("on"); mrNavPending = null; }
+function mrNavLeave(){
+  var no = $("navOverlay"); if(no) no.classList.remove("on");
+  try{ mrSend({ type:"away", kind:"leave", tick:(S ? (S.tick || 0) : 0) }); }catch(e){}
+  var cont = mrNavPending; mrNavPending = null;
+  try{ $("quitBtn").click(); }catch(e){} // full session teardown — no zombie room/match state
+  if(cont){ mrNavBypass = true; try{ cont(); }catch(e){} mrNavBypass = false; }
+}
+
+/* ---------- item 8: rematch — both players confirm ---------- */
+function mrRematchReset(){
+  mrRematch = { seed:(LS ? LS.seed : (S ? (S.seed || null) : null)), mine:false, theirs:false, since:0, done:false };
+  mrPaintRematch();
+}
+function mrPaintRematch(){
+  var rb = $("rematchBtn"), nb = $("rematchNoBtn");
+  if(!rb) return;
+  if(mode === "ai"){ rb.textContent = "↻ Rematch vs AI"; rb.disabled = false; if(nb) nb.style.display = "none"; return; }
+  if(nb) nb.style.display = (mrRematch.theirs && !mrRematch.mine && !mrRematch.done) ? "" : "none";
+  if(mrRematch.mine && mrRematch.theirs){ rb.textContent = "↻ Starting rematch…"; rb.disabled = true; }
+  else if(mrRematch.mine){ rb.textContent = "✓ You accepted — waiting for opponent…"; rb.disabled = true; }
+  else if(mrRematch.theirs){ rb.textContent = "↻ Opponent wants a rematch — accept?"; rb.disabled = false; }
+  else { rb.textContent = "↻ Rematch (same room)"; rb.disabled = false; }
+}
+function mrRematchClick(){
+  if(mode === "ai"){ var eo2 = $("endOverlay"); if(eo2) eo2.classList.remove("on"); newMatch(null); return; }
+  if(mrRematch.done || mrRematch.mine) return;
+  mrRematch.mine = true;
+  if(!mrRematch.since) mrRematch.since = performance.now();
+  mrSend({ type:"rematch-accept" });
+  mrPaintRematch();
+  mrRematchMaybeStart();
+}
+function mrRematchMaybeStart(){
+  if(!mrRematch.mine || !mrRematch.theirs || mrRematch.done) return;
+  mrRematch.done = true;
+  mrPaintRematch();
+  if(mode !== "host") return; // the guest starts when the host's "start" lands (existing flow)
+  var eo2 = $("endOverlay"); if(eo2) eo2.classList.remove("on");
+  if(remoteDeck){
+    var seed2 = (Math.random() * 4294967296) >>> 0;
+    if(conn && conn.open){ try{ conn.send({ type:"start", deck:myDeck, seed:seed2, ver:BUILD_VER }); }catch(e){} }
+    startLockstep(seed2, myDeck, remoteDeck);
+  } else {
+    newMatch(aiDeck);
+    if(conn && conn.open){ try{ conn.send({ type:"start", deck:myDeck, ver:BUILD_VER }); }catch(e){} }
+  }
+}
+function mrRematchResolve(note){
+  if(mrRematch.done) return;
+  mrRematch.done = true;
+  var wasMode = mode;
+  logLine(note);
+  try{ $("quitBtn").click(); }catch(e){}
+  var el = $(wasMode === "host" ? "hostStatus" : "guestStatus");
+  if(el) el.textContent = note;
+}
+function mrRematchDecline(){
+  mrSend({ type:"rematch-decline" });
+  mrRematchResolve("You declined the rematch — back to the menu.");
+}
+function mrRematchLeave(){
+  if(mrOnline() && S && S.endSent && !mrRematch.done && (mrRematch.mine || mrRematch.theirs))
+    mrSend({ type:"rematch-decline" });
+}
+
+/* ---------- item 9: direct bug report over MQTT (mailto fallback) ----------
+   Send publishes {build, note, ts, platform} to the reports topic on the
+   game's own broker stack. Publish confirmed within ~3s → "Report sent ✓".
+   Anything else → the original mailto flow, byte-for-byte (payload build,
+   6000-char URL trimming, slot clear, button state) so a report is never lost. */
+function mrReportSend(reportBtnEl){
+  var slot = window.__reportSlot; if(!slot) return;
+  var noteEl = $("reportNote");
+  var note = noteEl ? noteEl.value.trim() : "";
+  var sdBtn = $("reportSendBtn");
+  function finish(sentLabel){
+    window.__reportSlot = null;
+    if(reportBtnEl){ reportBtnEl.disabled = true; reportBtnEl.textContent = sentLabel; reportBtnEl.style.opacity = ".55"; }
+    var p = $("reportPanel"); if(p) p.style.display = "none";
+    if(sdBtn){ sdBtn.disabled = false; sdBtn.textContent = "Send"; }
+  }
+  function mailtoFallback(){
+    var payload = { kind:"mini-royale-report", type:__reportType, note:note, build:"candidate-batch51", seed:slot.seed, inputs:slot.inputs, deckP:slot.deckP || null, deckE:slot.deckE || null, difficulty:(slot.difficulty != null ? slot.difficulty : null) };
+    try{
+      var subj = "Mini Royale " + __reportType + " — candidate-batch51";
+      var url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload));
+      if(url51.length > 6000 && Array.isArray(payload.inputs) && payload.inputs.length > 8){
+        payload.inputsTruncated = slot.inputs ? slot.inputs.length : 0;
+        while(url51.length > 6000 && payload.inputs.length > 9){ var cut51 = Math.max(1, Math.floor(payload.inputs.length / 4)); payload.inputs.splice(Math.floor((payload.inputs.length - cut51) / 2), cut51); url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload)); }
+        if(url51.length > 6000){ payload.inputs = payload.inputs.slice(0, 4).concat(["... inputs omitted for mail length ..."], payload.inputs.slice(-4)); url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload)); }
+      }
+      window.location.href = url51;
+    }catch(e){}
+    finish("Reported");
+  }
+  if(sdBtn){ sdBtn.disabled = true; sdBtn.textContent = "Sending…"; }
+  var settled = false, client = null;
+  var to = setTimeout(function(){
+    if(settled) return; settled = true;
+    try{ if(client) client.end(true); }catch(e){}
+    mailtoFallback();
+  }, 3000);
+  try{
+    if(typeof mqtt === "undefined" || !mqtt.connect) throw new Error("mqtt unavailable");
+    client = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-report-" + Math.random().toString(36).slice(2, 10), clean:true, reconnectPeriod:0, connectTimeout:3000 });
+    client.on("connect", function(){
+      try{
+        client.publish("mr-reports-7f3a/nelson", JSON.stringify({ build:BUILD_VER, note:note.slice(0, 1000), ts:Date.now(), platform:(navigator.platform || "") }), { qos:1 }, function(err){
+          if(settled) return; settled = true; clearTimeout(to);
+          try{ client.end(); }catch(e){}
+          if(err) mailtoFallback(); else finish("Report sent ✓");
+        });
+      }catch(e){ if(!settled){ settled = true; clearTimeout(to); mailtoFallback(); } }
+    });
+    client.on("error", function(){ /* the 3s timer drives the fallback */ });
+  }catch(e){
+    if(!settled){ settled = true; clearTimeout(to); mailtoFallback(); }
+  }
+}
+
+/* ---------- item 5: deck-builder pool sort + search ---------- */
+var mrPoolSort = "elixir";
+try{ var mps = localStorage.getItem("mrPoolSort"); if(mps === "az" || mps === "type" || mps === "elixir") mrPoolSort = mps; }catch(e){}
+window.__mrPoolSearch = "";
+function mrPoolOrder(){
+  var q = (window.__mrPoolSearch || "").toLowerCase();
+  var arr = POOL.slice();
+  if(q) arr = arr.filter(function(k){ return CARDS[k].name.toLowerCase().indexOf(q) >= 0; });
+  if(mrPoolSort === "az"){
+    arr.sort(function(a, b){ if(CARDS[a].name !== CARDS[b].name) return CARDS[a].name < CARDS[b].name ? -1 : 1; return CARDS[a].cost - CARDS[b].cost; });
+  } else if(mrPoolSort === "type"){
+    var rank = function(k){ var c = CARDS[k]; return c.spell ? 1 : (c.building ? 2 : 0); };
+    arr.sort(function(a, b){ var r = rank(a) - rank(b); if(r) return r; var dc = CARDS[a].cost - CARDS[b].cost; if(dc) return dc; return CARDS[a].name < CARDS[b].name ? -1 : 1; });
+  } else {
+    arr.sort(function(a, b){ var dc = CARDS[a].cost - CARDS[b].cost; if(dc) return dc; return CARDS[a].name < CARDS[b].name ? -1 : 1; });
+  }
+  return arr;
+}
+function mrPaintSortBtns(){
+  var btns = document.querySelectorAll("#mrSortRow button[data-mrsort]");
+  for(var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-mrsort") === mrPoolSort);
+}
+
+/* ---------- finalize hook (item 1 jingles + item 8 reset) ---------- */
+function mrOnFinalize(isDraw, iWon){
+  mrSfxEnd(isDraw, iWon);
+  if(mrOnline()) mrRematchReset();
+}
+
+/* ---------- item 4 (interp half): a guest on the relay view whose host
+   ended the match but whose end message never landed must still reach the
+   end screen. Rollback's hard bound is patched into lsTick itself; this
+   covers the interp guest from the module watchdog. ---------- */
+var mrInterpOverAt = 0;
+function mrInterpWinner(){
+  var cp = S.crownsP || 0, ce = S.crownsE || 0;
+  if(cp !== ce) return cp > ce ? "P" : "E";
+  var hp = function(arr){ var s = 0; if(arr) for(var i = 0; i < arr.length; i++) s += Math.max(0, arr[i].hp || 0); return s; };
+  var a = hp(S.towersP), b = hp(S.towersE);
+  if(a !== b) return a > b ? "P" : "E";
+  return "D";
+}
+
+/* ---------- sessionStorage rejoin offer ---------- */
+function mrStoreRejoin(){
+  try{
+    if(mrLiveMatch() && mrOnline()){
+      if(mrPause.stored === LS.seed) return;
+      var code = "";
+      if(mode === "host"){ var hc = $("hostCode"); code = hc ? hc.textContent.trim() : ""; }
+      else { var ji = $("joinInput"); code = ji ? ji.value.trim() : ""; }
+      if(code){
+        sessionStorage.setItem("mrRejoin", JSON.stringify({ code:code, seed:(LS ? LS.seed : 0), side:mode }));
+        mrPause.stored = LS.seed;
+      }
+    } else if(mrPause.stored && (!S || S.endSent)){
+      sessionStorage.removeItem("mrRejoin");
+      mrPause.stored = false;
+      var rb = $("mrRejoinBtn"); if(rb && rb.parentNode) rb.parentNode.removeChild(rb);
+    }
+  }catch(e){}
+}
+
+/* ---------- the 250ms watchdog ---------- */
+function mrWatchdog(){
+  var now = performance.now();
+  /* music state: battle drive only while a live, unpaused match is on screen */
+  var battling = document.body.classList.contains("battling");
+  mrMusBattle = !!(battling && S && !S.over && !window.__mrPaused);
+  if(mrSndOn && mrCtx) mrMusicEnsure();
+  /* battle button column visibility; the pause button is vs-AI only (item 3a) */
+  var col = $("mrBtnCol");
+  if(col) col.style.display = battling ? "flex" : "none";
+  var pb = $("pauseBtn");
+  if(pb) pb.style.display = (battling && mode === "ai" && S && !S.over) ? "" : "none";
+  /* countdown paint + completion */
+  if(mrPause.counting){
+    var left = mrPause.countdownEnd - now;
+    var n = $("cdNum"); if(n) n.textContent = String(Math.max(1, Math.ceil(left / 600)));
+    if(left <= 0){ mrCancelCountdown(); mrSetPaused(false); mrPause.flavor = ""; }
+  }
+  /* resume-answer timeout */
+  if(mrPause.on && mrPause.resumeWait && now - mrPause.resumeWait > 3000){
+    mrPause.resumeWait = 0;
+    var su = $("pauseSub"); if(su) su.textContent = "Opponent hasn't answered yet — still paused.";
+  }
+  /* resync ack timeout: one retry, then back to the disconnect menu */
+  if(mrPause.resyncAckWait && now - mrPause.resyncAckWait > 6000){
+    if(mrPause.resyncTries < 2){ mrPause.resyncTries++; mrSendResyncNow(); }
+    else { mrPause.resyncAckWait = 0; mrSetPaused(true, "gone"); logLine("Rejoin timed out — still waiting on the disconnect screen."); }
+  }
+  /* disconnect-pause safety cap: 3 minutes untouched in the PAUSED state
+     falls through to END MATCH (Muse's addition, flagged for owner veto).
+     Applies to the paused state only — never to CONTINUE/solo mode. */
+  if(mrPause.on && (mrPause.flavor === "gone" || mrPause.flavor === "away")){
+    var base = (mrPause.flavor === "gone") ? (mrPause.dcSince || mrPause.since) : mrPause.since; // the cap clock belongs to THIS pause — an old disconnect stamp must never end a later away-pause
+    if(base && now - base > 180000){
+      logLine("Pause timed out after 3 minutes — match ended.");
+      mrEndForfeit();
+    }
+    if(mrPause.flavor === "gone"){
+      var el = $("dcElapsed");
+      if(el && mrPause.dcSince){ var s = Math.floor((now - mrPause.dcSince) / 1000); el.textContent = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+      /* same-page reconnect (transport resumed on its own): exchange ticks */
+      if(conn && conn.open && !mrPause.backSent){ mrPause.backSent = true; mrSend({ type:"back", tick:(S ? (S.tick || 0) : 0) }); }
+      /* guest-stayer redial loop (direct transport): try to re-reach a returned host */
+      if(mode === "guest" && (!conn || !conn.open) && transportKind !== "mqtt" && now > mrPause.redialAt){
+        mrPause.redialAt = now + 10000;
+        try{ var ji2 = $("joinInput"); if(ji2 && ji2.value.trim()) doJoinRoom(ji2.value); }catch(e){}
+      }
+    }
+  }
+  /* peer-silence auto-pause (rollback): no peer message for ~3s while a live
+     match runs unpaused — the hash heartbeat makes this a reliable signal.
+     The backstop for every silent exit (crash, killed tab, missed signal). */
+  if(mrOnline() && netMode === "rollback"){
+    if(LS && LS.seed !== mrPause.seenSeed){ mrPause.seenSeed = LS.seed; mrPause.lastPeerAct = now; if(!mrPause.on) mrPause.flavor = ""; }
+    if(mrLiveMatch() && !mrPause.on && mrPause.flavor !== "solo" && !document.hidden
+       && mrPause.lastPeerAct && now - mrPause.lastPeerAct > 3000 && (S.tick || 0) > 200){
+      mrSend({ type:"pause", tick:(S.tick || 0), why:"silence" });
+      mrEngagePause("away", (S.tick || 0));
+    }
+    /* peer object reports disconnected while the data conn is dead */
+    if(mrLiveMatch() && typeof peer !== "undefined" && peer && peer.disconnected && (!conn || !conn.open)) mrPeerGone("dc");
+  }
+  /* interp guest stuck-over finalize (item 4) */
+  if(mode === "guest" && netMode === "interp" && S && S.over && !S.endSent){
+    if(!mrInterpOverAt) mrInterpOverAt = now;
+    else if(now - mrInterpOverAt > 5000){
+      mrInterpOverAt = 0;
+      if(S.winner == null) S.winner = mrInterpWinner();
+      if(!S.endReason) S.endReason = "Match ended (confirmed on this screen)";
+      finalizeEnd();
+    }
+  } else if(!S || !S.over) mrInterpOverAt = 0;
+  /* rematch: 30s no-answer timeout + silent reset once a new match runs */
+  if(mrRematch.since && !mrRematch.done && S && S.endSent && now - mrRematch.since > 30000){
+    mrSend({ type:"rematch-decline", why:"timeout" });
+    mrRematchResolve("Rematch timed out — back to the menu.");
+  }
+  if(S && !S.over && (mrRematch.mine || mrRematch.theirs || mrRematch.done))
+    mrRematch = { seed:null, mine:false, theirs:false, since:0, done:false };
+  mrStoreRejoin();
+}
+
+/* ---------- wiring ---------- */
+(function mrInit(){
+  mrPaintSndBtns();
+  mrPaintSortBtns();
+  var mb = $("sndBtnMenu"); if(mb) mb.addEventListener("click", function(){ mrToggleSnd(); });
+  var bb = $("sndBtnBattle"); if(bb) bb.addEventListener("click", function(){ mrToggleSnd(); });
+  var fb = $("fsBtn"); if(fb) fb.addEventListener("click", function(){ mrToggleFs(); });
+  var pb = $("pauseBtn");
+  if(pb) pb.addEventListener("click", function(){
+    if(mode !== "ai" || !S || S.over) return; // online has no manual pause (item 3a)
+    if(mrPause.on) mrSetPaused(false); else mrSetPaused(true, "ai");
+  });
+  var pr = $("pauseResumeBtn"); if(pr) pr.addEventListener("click", function(){ if(mrPause.flavor === "ai") mrSetPaused(false); else mrRequestResume(); });
+  var pc = $("pauseContinueBtn"); if(pc) pc.addEventListener("click", function(){ mrContinueSolo(); });
+  var pe = $("pauseEndBtn"); if(pe) pe.addEventListener("click", function(){ mrEndForfeit(); });
+  var dw = $("dcWaitBtn"); if(dw) dw.addEventListener("click", function(){ mrPause.dcSince = performance.now(); mrPause.since = performance.now(); });
+  var dc2 = $("dcContinueBtn"); if(dc2) dc2.addEventListener("click", function(){ mrContinueSolo(); });
+  var de = $("dcEndBtn"); if(de) de.addEventListener("click", function(){ mrEndForfeit(); });
+  var nl = $("navLeaveBtn"); if(nl) nl.addEventListener("click", function(){ mrNavLeave(); });
+  var ns = $("navStayBtn"); if(ns) ns.addEventListener("click", function(){ mrNavStay(); });
+  var rn = $("rematchNoBtn"); if(rn) rn.addEventListener("click", function(){ mrRematchDecline(); });
+  var sb = document.querySelectorAll("#mrSortRow button[data-mrsort]");
+  for(var i = 0; i < sb.length; i++) sb[i].addEventListener("click", function(){
+    mrPoolSort = this.getAttribute("data-mrsort");
+    try{ localStorage.setItem("mrPoolSort", mrPoolSort); }catch(e){}
+    mrPaintSortBtns();
+    renderBuilder();
+  });
+  var si = $("mrPoolSearch");
+  if(si) si.addEventListener("input", function(){ window.__mrPoolSearch = si.value; renderBuilder(); });
+  /* first gesture creates the audio context (autoplay rule) */
+  document.addEventListener("pointerdown", function(){ mrAudio(); mrMusicEnsure(); }, false);
+  document.addEventListener("keydown", function(){ mrAudio(); mrMusicEnsure(); }, false);
+  /* soft UI click on any button */
+  document.addEventListener("click", function(e){ var t = e.target; if(t && t.closest && t.closest("button")) mrSfxClick(); }, false);
+  /* stepping away: best-effort away signal on hide/blur; leaving the page
+     entirely sends the leave signal (the silence net covers a missed one) */
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ if(mrLiveMatch() && mrOnline()) mrSend({ type:"away", kind:"hide", tick:(S.tick || 0) }); }
+    else mrPause.lastPeerAct = performance.now();
+  });
+  window.addEventListener("blur", function(){
+    var n = performance.now();
+    if(n - (mrPause.blurAt || 0) < 5000) return;
+    mrPause.blurAt = n;
+    if(mrLiveMatch() && mrOnline()) mrSend({ type:"away", kind:"blur", tick:(S.tick || 0) });
+  });
+  window.addEventListener("pagehide", function(){
+    if(mrLiveMatch() && mrOnline()) mrSend({ type:"away", kind:"leave", tick:(S.tick || 0) });
+  });
+  /* reopened page with a stored match → offer the rejoin directly */
+  try{
+    var rj = sessionStorage.getItem("mrRejoin");
+    if(rj){
+      var data = JSON.parse(rj);
+      var oc = $("onlineCard");
+      if(data && data.code && oc){
+        var btn = document.createElement("button");
+        btn.className = "btn gold"; btn.id = "mrRejoinBtn"; btn.type = "button";
+        btn.textContent = "↩ Rejoin match (room " + data.code + ")";
+        btn.addEventListener("click", function(){
+          window.__mrRejoinWanted = data;
+          if(data.side === "host") registerHost(data.code);
+          else doJoinRoom(data.code);
+        });
+        oc.appendChild(btn);
+      }
+    }
+  }catch(e){}
+  setInterval(mrWatchdog, 250);
+})();
+
 </script>
 <script>
 "use strict";
