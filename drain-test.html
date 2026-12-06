@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>mr drain test</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script></head>
+<body><pre id="log">starting</pre><script>
+var logEl = document.getElementById('log');
+function L(s){ logEl.textContent += '\n' + new Date().toISOString() + ' ' + s; }
+var URL = 'wss://broker.emqx.io:8084/mqtt', TOPIC = 'mr-reports-7f3a/nelson', CID = 'mr-report-watcher-nelson-01';
+var TEST = 'DRAINTEST-' + Date.now();
+function connect(tag, cb){
+  var c = mqtt.connect(URL, { clientId: CID, clean: false, reconnectPeriod: 0, connectTimeout: 8000 });
+  c.on('connect', function(){ L(tag + ' connected'); c.subscribe(TOPIC, { qos: 1 }, function(e){ L(tag + ' subscribed err=' + (e && e.message || 'none')); cb && cb(c); }); });
+  c.on('message', function(t, m){ L('MESSAGE on ' + t + ': ' + m.toString().slice(0, 300)); });
+  c.on('error', function(e){ L(tag + ' error ' + e.message); });
+  return c;
+}
+try {
+  var c1 = connect('phase1', function(c){
+    setTimeout(function(){
+      c.publish(TOPIC, JSON.stringify({ test: TEST, note: 'durable queue test' }), { qos: 1 }, function(){
+        L('phase1 published ' + TEST + ' — disconnecting now');
+        c.end(true, function(){
+          setTimeout(function(){
+            L('phase2 reconnecting (message should arrive from the broker queue if durable sessions work)');
+            connect('phase2', function(){ setTimeout(function(){ L('DONE — if a MESSAGE line above shows ' + TEST + ', the durable queue works'); }, 6000); });
+          }, 4000);
+        });
+      });
+    }, 1500);
+  });
+} catch(e){ L('fatal ' + e.message); }
+</script></body></html>
