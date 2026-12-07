@@ -325,7 +325,14 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       <section class="card" id="onlineCard">
         <h2>👥 Battle a Friend — Online</h2>
         <p class="sub"><strong>Host:</strong> create a room and send your friend the 5-letter code. <strong>Friend:</strong> enter the code under “Join a room” and you're in. No accounts — rooms vanish when the battle ends.</p>
+        <label for="playerTagInput" style="font-weight:800;font-size:.85rem">Your player tag <span class="sub" style="font-weight:600">(shown to your opponent · saved on this device)</span></label>
+        <input id="playerTagInput" maxlength="16" placeholder="e.g. Nelson" autocomplete="off" style="width:100%;box-sizing:border-box;padding:8px;border-radius:10px;font-weight:800">
         <p class="subhead">Host a room</p>
+        <div class="row" style="gap:8px">
+          <input id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off" style="flex:2;min-width:0;padding:8px;border-radius:10px;font-weight:700">
+          <input class="code" id="roomCodeInput" maxlength="5" placeholder="Code (opt.)" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0">
+        </div>
+        <div style="height:8px"></div>
         <button class="btn" id="createRoomBtn" type="button">➕ Create Room</button>
         <div id="hostBox" style="display:none">
           <div class="bigcode" id="hostCode">-----</div>
@@ -348,6 +355,11 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <div style="height:8px"></div>
         <button class="btn red" id="joinRoomBtn" type="button">⚔️ Join Room &amp; Battle</button>
         <p class="status" id="joinStatus"></p>
+        <details class="setup" id="openRoomsBox">
+          <summary>🔎 Open rooms</summary>
+          <p class="sub" id="openRoomsMsg" style="margin-top:8px">Looking for open rooms…</p>
+          <div id="openRoomsList"></div>
+        </details>
         <details class="setup">
           <summary>ℹ️ How online play works</summary>
           <p class="sub" style="margin-top:8px">Rooms are peer-to-peer with a relay fallback — no accounts, nothing to sign up for. Both phones run the same simulation from the same plays, so the battle stays in sync; vs AI is fully offline.</p>
@@ -3944,7 +3956,7 @@ function mrRoomCode(){
   }catch(e){}
   return "ROOM?";
 }
-function mrFriendName(r, code){ return (r.names && r.names[code]) || ("Room " + code); }
+function mrFriendName(r, code){ return (r.names && r.names[code]) || (r.tags && r.tags[code] ? "vs " + r.tags[code] : ("Room " + code)); } // next-build: manual name wins; else the opponent's player tag (handshake); else the room code
 function mrRecMatchEnd(winnerSide, isDraw, iWon){
   var result = isDraw ? "D" : (iWon ? "W" : "L");
   var eb0 = $("mrEndBlock"); if(eb0) eb0.style.display = "none"; // PT2-11: never show a stale block for an unrecorded end
@@ -3964,6 +3976,7 @@ function mrRecMatchEnd(winnerSide, isDraw, iWon){
     var f = rec.friends[code] || (rec.friends[code] = { w: 0, l: 0, d: 0 });
     if(result === "W") f.w++; else if(result === "L") f.l++; else f.d++;
     oppElo = 1000; // A1: online friends rate against a neutral 1000 baseline
+    if(mrOppTag){ rec.tags = rec.tags || {}; rec.tags[code] = mrOppTag; }
     oppLabel = mrFriendName(rec, code);
     tag = { code: code };
   } else return;
@@ -5431,6 +5444,58 @@ window.addEventListener("pageshow", function(){ if(S){ try{ fitArena(); draw(); 
 /* ================= PvP via outside relay (PeerJS Cloud) ================= */
 function setNet(ok, txt){ $("netDot").className="dot "+(ok?"on":"off"); $("netTxt").textContent=txt; }
 if(window.Peer){ setNet(true,"Direct relay ready (PeerJS) · backup channel " + (window.mqtt ? "ready" : "blocked")); } else if(window.mqtt){ setNet(true,"Backup channel ready (MQTT) — direct script blocked"); } else setNet(false,"Connection scripts blocked — vs AI still works");
+/* NEXT-BUILD (owner directive): player tags + named rooms + open-room list.
+   Display-only, no server, no accounts. The tag lives on this device
+   (mrl-playertag-v1) and is sent as {type:"tag"} when a connection
+   opens; older builds ignore unknown message types. Open rooms are
+   RETAINED messages on the existing MQTT broker under
+   <topicPrefix>lobby/<CODE>: the host republishes every 20 s and clears
+   the retained message (empty payload) when the room starts or is
+   cancelled; listings older than 75 s are hidden. Nothing here touches
+   the simulation. */
+var MR_TAG_KEY = "mrl-playertag-v1", mrOppTag = "", mrLobbyCli = null, mrLobbyRooms = {}, mrAnnCode = null, mrAnnName = "", mrAnnTimer = null, MR_LOBBY_STALE_MS = 75000;
+function mrCleanTag(t){ return String(t == null ? "" : t).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 16); }
+function mrMyTag(){ try{ return mrCleanTag(localStorage.getItem(MR_TAG_KEY) || ""); }catch(e){ return ""; } }
+function mrSendTag(c){ var t = mrMyTag(); if(t && c){ try{ c.send({ type:"tag", tag:t }); }catch(e){} } }
+function mrLobbyTopic(code){ return MQTT_CONFIG.topicPrefix + "lobby/" + (code || "+"); }
+function mrLobby(){
+  if(mrLobbyCli || window.__HEADLESS || !window.mqtt) return mrLobbyCli;
+  try{ mrLobbyCli = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-lobby-" + Math.random().toString(36).slice(2, 10), reconnectPeriod:5000, connectTimeout:10000, clean:true }); }catch(e){ mrLobbyCli = null; return null; }
+  mrLobbyCli.on("connect", function(){ try{ mrLobbyCli.subscribe(mrLobbyTopic(), { qos:0 }); }catch(e){} if(mrAnnCode) mrAnnounce(); mrRenderRooms(); });
+  mrLobbyCli.on("message", function(topic, payload){
+    var code = String(topic).split("/").pop().toUpperCase(), txt = payload ? payload.toString() : "";
+    if(!/^[A-Z]{5}$/.test(code)) return;
+    if(!txt){ delete mrLobbyRooms[code]; mrRenderRooms(); return; }
+    var r = null; try{ r = JSON.parse(txt); }catch(e){ return; }
+    if(!r || r.open !== true || r.ver !== BUILD_VER){ delete mrLobbyRooms[code]; mrRenderRooms(); return; }
+    mrLobbyRooms[code] = { code:code, name:mrCleanTag(String(r.name || "").slice(0, 24)) || ("Room " + code), tag:mrCleanTag(r.tag), ts:+r.ts || 0, seen:Date.now() };
+    mrRenderRooms();
+  });
+  return mrLobbyCli;
+}
+function mrAnnounce(){
+  var cli = mrLobby(); if(!cli || !mrAnnCode || !cli.connected) return;
+  try{ cli.publish(mrLobbyTopic(mrAnnCode), JSON.stringify({ open:true, ver:BUILD_VER, name:mrAnnName, tag:mrMyTag(), ts:Date.now() }), { qos:0, retain:true }); }catch(e){}
+}
+function mrAnnounceStart(code, name){
+  mrAnnounceStop(); mrAnnCode = code; mrAnnName = String(name || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 24);
+  mrAnnounce(); mrAnnTimer = setInterval(mrAnnounce, 20000);
+}
+function mrAnnounceStop(){
+  if(mrAnnTimer){ clearInterval(mrAnnTimer); mrAnnTimer = null; }
+  if(mrAnnCode && mrLobbyCli && mrLobbyCli.connected){ try{ mrLobbyCli.publish(mrLobbyTopic(mrAnnCode), "", { qos:0, retain:true }); }catch(e){} }
+  mrAnnCode = null;
+}
+function mrRenderRooms(){
+  var box = $("openRoomsList"), msg = $("openRoomsMsg"); if(!box) return;
+  var now = Date.now(), list = [];
+  for(var k in mrLobbyRooms){ var r = mrLobbyRooms[k]; if(now - r.seen > MR_LOBBY_STALE_MS || (r.ts && Math.abs(now - r.ts) > 600000)) { delete mrLobbyRooms[k]; continue; } if(k !== mrAnnCode) list.push(r); }
+  list.sort(function(a, b){ return b.seen - a.seen; });
+  box.innerHTML = list.map(function(r){
+    return "<div class=\"mrrow\"><span><span class=\"mrwho\">" + mrEsc(r.name) + "</span><br><span class=\"mrsub\">" + (r.tag ? "host " + mrEsc(r.tag) + " · " : "") + "code " + r.code + "</span></span><button class=\"btn red\" type=\"button\" style=\"width:auto;padding:6px 14px\" data-joinroom=\"" + r.code + "\">JOIN</button></div>";
+  }).join("");
+  if(msg) msg.textContent = !window.mqtt ? "The relay script didn't load — open rooms can't be listed here; join with a code." : (!(mrLobbyCli && mrLobbyCli.connected) ? "Connecting to the room list…" : (list.length ? list.length + " open room" + (list.length > 1 ? "s" : "") + " on this build:" : "No open rooms right now — host one above, or join with a code."));
+}
 function makeCode(){ var L="ABCDEFGHJKMNPQRSTUVWXYZ"; var s=""; for(var i=0;i<5;i++) s+=L[Math.floor(Math.random()*L.length)]; return s; }
 function newPeer(id){
   /* ICE SERVERS, HARDENED (2026-11-19): the media path no longer rides
@@ -5733,6 +5798,7 @@ function lsFallback(reason){
   }
 }
 function startLockstep(seed, deckP, deckE){
+  try{ mrAnnounceStop(); }catch(e){} // next-build: a started room leaves the open-room list
   netMode = "rollback";
   /* The relayed (MQTT) transport adds broker latency the direct path
      doesn't have: widen the lockstep input delay for relayed sessions
@@ -6578,7 +6644,7 @@ function wireHostConn(c){
     if((s==="failed" || s==="disconnected") && !S){ $("hostStatus").textContent="A friend's connection is struggling at the network stage (ICE: "+s+") — their game will switch to the relayed backup channel if the direct path can't recover."; $("hostStatus").className="status err"; }
   });
   conn.on("open", function(){
-    guestOpened = true; clearTimeout(openWatch);
+    guestOpened = true; clearTimeout(openWatch); mrSendTag(conn);
     $("hostStatus").textContent="Friend connected" + (c.__mqtt ? " via the relayed channel" : "") + "! Handshaking (version + decks)…";
     $("hostStatus").className="status";
   });
@@ -6596,6 +6662,7 @@ function wireHostConn(c){
       startLockstep(seed, myDeck, d.deck);
     }
     if(d.type==="emote") receiveEmote("E", d);
+    if(d.type==="tag") mrOppTag = mrCleanTag(d.tag);
     try{ mrNetMsg(d, "host"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
@@ -6682,9 +6749,12 @@ $("createRoomBtn").addEventListener("click", function(){
   if(!window.Peer && !window.mqtt){ $("hostStatus").textContent="Neither connection script loaded — check connection and reload."; $("hostStatus").className="status err"; return; }
   joinSession++; // hosting cancels any in-progress join retries
   hostProbeRetried = false; hostRegRetried = false;
-  var code = makeCode();
+  var cc = ($("roomCodeInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+  if(cc && cc.length !== 5){ $("hostBox").style.display="block"; $("hostStatus").textContent="Custom room code must be exactly 5 letters (A–Z) — or leave it blank for a random one."; $("hostStatus").className="status err"; return; }
+  var code = cc || makeCode(); mrOppTag = "";
   $("hostBox").style.display="block"; $("hostCode").textContent=code; refreshInviteLink();
   $("hostStatus").textContent="Creating room — registering with the relay…"; $("hostStatus").className="status";
+  mrAnnounceStart(code, $("roomNameInput").value);
   if(window.Peer){ registerHost(code); }
   else { // PeerJS script blocked but MQTT loaded: the room lives on the relayed channel alone
     hostSession++; startHostMqtt(code);
@@ -6692,7 +6762,14 @@ $("createRoomBtn").addEventListener("click", function(){
     $("hostStatus").className="status ok"; setNet(true,"Relayed channel: listening (host)");
   }
 });
-$("cancelRoomBtn").addEventListener("click", function(){ hostSession++; joinSession++; clearTimeout(hostRegWatch); if(hostWaitWatch){ clearInterval(hostWaitWatch); hostWaitWatch = null; } if(peer){try{peer.destroy();}catch(e){}} peer=null; if(conn){ try{conn.close();}catch(e){} conn=null; } stopHostMqtt(); setTransport(null); mode="ai"; $("hostBox").style.display="none"; });
+$("cancelRoomBtn").addEventListener("click", function(){ mrAnnounceStop(); hostSession++; joinSession++; clearTimeout(hostRegWatch); if(hostWaitWatch){ clearInterval(hostWaitWatch); hostWaitWatch = null; } if(peer){try{peer.destroy();}catch(e){}} peer=null; if(conn){ try{conn.close();}catch(e){} conn=null; } stopHostMqtt(); setTransport(null); mode="ai"; $("hostBox").style.display="none"; });
+(function(){ // next-build: player tag field + open-room list wiring
+  var ti = $("playerTagInput"); if(ti){ ti.value = mrMyTag(); ti.addEventListener("change", function(){ var t = mrCleanTag(ti.value); ti.value = t; try{ if(t) localStorage.setItem(MR_TAG_KEY, t); else localStorage.removeItem(MR_TAG_KEY); }catch(e){} }); }
+  var ob = $("openRoomsBox"), rt = null;
+  if(ob) ob.addEventListener("toggle", function(){ if(ob.open){ mrLobby(); mrRenderRooms(); if(!rt) rt = setInterval(mrRenderRooms, 5000); } else if(rt){ clearInterval(rt); rt = null; } });
+  var ol = $("openRoomsList");
+  if(ol) ol.addEventListener("click", function(ev){ var b = ev.target && ev.target.closest && ev.target.closest("[data-joinroom]"); if(!b) return; var c = b.getAttribute("data-joinroom"); $("joinInput").value = c; $("joinRoomBtn").click(); });
+})();
 /* INVITE SHARING (owner's explicit, standing order — restored):
    the host box shows the 5-letter room code AND the full invite
    link (this page's address + ?room=CODE) in a tap-to-select field,
@@ -6765,7 +6842,7 @@ function joinFailText(kind, code, detail){
 }
 var joinSession = 0; // bumped per join series; stale async callbacks from dead attempts check it and stop
 var guestMqtt = null;  // the guest's MQTT client while on the relayed transport
-function doJoinRoom(rawCode){ joinSession++; joinAttempt((rawCode || "").trim().toUpperCase(), 1, joinSession); }
+function doJoinRoom(rawCode){ mrOppTag = ""; joinSession++; joinAttempt((rawCode || "").trim().toUpperCase(), 1, joinSession); }
 /* wireGuestConn(c, st, sess, onConnected): the guest-side wiring for a
    bound host connection, SHARED by both transports — the deck
    handshake, the match start, lockstep inputs/hashes and the interp
@@ -6774,6 +6851,7 @@ function wireGuestConn(c, st, sess, onConnected){
   c.on("open", function(){
     if(sess !== joinSession) return;
     if(onConnected) onConnected();
+    mrSendTag(c);
     st.textContent="Connected" + (transportKind === "mqtt" ? " via the relayed backup channel" : "") + "! Sending your deck for the version handshake…"; st.className="status ok";
     try{ if(window.__mrRejoinWanted){ c.send({type:"rejoin", sd:window.__mrRejoinWanted.seed}); } else { c.send({type:"deck", deck:myDeck, ver:BUILD_VER}); } }catch(e){} // sound-build item 3b: a rejoining guest announces the rejoin instead of a fresh deck
     logLine("Connected to host — waiting for the match start…");
@@ -6787,6 +6865,7 @@ function wireGuestConn(c, st, sess, onConnected){
     }
     if(d.type==="verfail"){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; }
     if(d.type==="emote") receiveEmote("P", d);
+    if(d.type==="tag") mrOppTag = mrCleanTag(d.tag);
     try{ mrNetMsg(d, "guest"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
