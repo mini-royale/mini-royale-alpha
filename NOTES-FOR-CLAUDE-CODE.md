@@ -342,3 +342,20 @@ Run on the live BUILD_VER 15 build (48 census games / 728 bot plays, all four L5
 The owner wants troops to feel more interactive physically: more pushing, shoving, and bumping between troops. Named case (owner + his friend's emailed report): a Giant walking into the Royal Giant (Santa Giant) should SHOVE it back — two heavy bodies must not just slide past each other. Direction: a physics-feel pass on troop-vs-troop body interaction across the roster (mass-scaled, per the existing weight table). Buildings stay absolutely immovable — that law is untouched. Muse owns this item; it is recorded here so the plan survives in the shared notes.
 ### 2026-12-06 ~01:02: A6 DECK SLOTS — REASSIGNED to Muse (owner decision)
 The owner moved the five-deck-slot feature to Muse's bench (first item of Muse's next build). Claude: do NOT build A6; the rest of the archived slate (the Loop, A2, A4, A5, backlog) stays as-is until the owner reopens it.
+
+### 2026-12-07 — Session 3 (Claude Code)
+- Decisions (owner, in chat): the Loop is REOPENED. Training engine = live BUILD_VER 16, sha256 fecb6e8a… (supersedes the 7ba06869 marker). When the build with the newest rulings ships (reaction floor 22, Arrows travel, Minions −5%/range 40, Mortar 33), training moves to it.
+- Notes cleanup per Muse ~19:06: done (2c6ce44).
+- **Drop-off report, BV16:**
+  - Node engine loads BV16 with byte-identical parity to Chromium (2 duels + reference hashes).
+  - Regression: 3/48 baseline games identical, 28/48 same winner. Expected: BV14–16 changed gameplay.
+  - g11c5 on BV16 (fresh seeds 80000–80049, 100 games per opponent, mirror AI_DECKS): adA 0.600, adB 0.600, esb3-g1 0.595, gradFXfull 0.625 → about 0.605 pooled (was 0.646 on cf54f4fc). It still beats every house bot, so it is the warm start.
+- **Loop infrastructure** (branch `claude/a3-claude-line`):
+  - `loop.js`: the driver. Each generation it trains 16 candidates, validates the best on fresh seeds, decides promotion, refreshes exploiters every 4 generations, updates card weights and checkpoints.
+  - `decklib.js`: the deck library for deck-identity draws. 60 bot-legal decks: 10 `AI_DECKS` + 50 seeded rolls of the game's own `genArchetypeDeck(name, forBot=true)`. No Berserker; the Hog lock is kept.
+  - Deck draws: a deck is picked with P ∝ exp(T · mean log card-weight), T = 4 for the Claude family, uniform for the house bots (no measured weights for them yet). Every match is non-mirror, and seat swaps keep each bot's deck.
+  - Fitness: result, minus 0.5 on a loss where the King fell with an answer in hand (the owner's penalty only; no tower-HP shaping).
+  - Instruments on every game: died-with-answer (fire count logged each generation, per the Gen-8 warning) and an engine-ticket detector (invariants every 30 ticks: non-finite numbers, units out of bounds, a tower gaining HP, elixir outside 0–10).
+  - Validation per generation: the gen-best AND the standing best on the same fresh seeds: 200 games vs esb3-g1, 100 vs adB-g3, 50 each vs adA-g3 and gradFXfull. Promotion = the higher panel score (seating law: slight measured win). The full Champion-criteria panel (600 paired seeds vs esb3-g1) runs when a standing best is a credible Challenger candidate.
+  - Routine decision (mine, logged): this per-generation panel is lighter than the full criteria panel, to keep generations around 20 minutes. The full panel is run before any CHALLENGER CANDIDATE claim.
+  - Ledger: `training/claude-line/LOOP.md`. Run started: ga2-0…3.
