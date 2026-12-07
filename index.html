@@ -370,17 +370,17 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <span class="stars" id="crownsP" aria-label="Your crowns">☆☆☆</span>
         <span class="hudStatus"><span id="modePill">🤖 vs AI</span> <span id="transportPill" style="display:none"></span></span>
         <button class="btn ghost" id="quitBtn" type="button" style="display:none">Surrender</button>
+        <button class="mrIconBtn" id="menuBtn" type="button" title="Menu" style="width:auto;height:34px;border-radius:999px;padding:0 12px;font-size:.72rem;font-weight:800;letter-spacing:.04em">☰ MENU</button><!-- next build (owner): MENU sits at the very top of the battle screen, where the old Leave button was -->
       </div>
       <div id="arenaWrap">
         <canvas id="arena" width="1080" height="1640"></canvas>
         <div id="banner"></div>
         <button id="emoteBtn" type="button" aria-label="Emotes">😀</button>
         <div id="emotePanel" role="dialog" aria-label="Emotes"><div class="ehead"><span>Emotes</span><button id="emoteSfxBtn" type="button" aria-label="Toggle emote sound">🔊</button></div><div class="egrid"></div></div>
-        <div id="mrBtnCol">
-          <button class="mrIconBtn" id="menuBtn" type="button" title="Menu" style="width:auto;border-radius:999px;padding:0 12px;font-size:.72rem;font-weight:800;letter-spacing:.04em">☰ MENU</button>
-        </div>
-        <div class="mrOverlay" id="pauseOverlay"><div class="box"><h2 id="pauseTitle">⏸ Paused</h2><p id="pauseSub"></p><button class="btn gold" id="pauseResumeBtn" type="button">▶ Resume</button><button class="btn" id="pauseContinueBtn" type="button">Continue without them</button><button class="btn ghost" id="pauseEndBtn" type="button">End match</button><button class="btn ghost" id="pauseSurrenderBtn" type="button" style="display:none">🏳 Surrender</button><div class="mrAud"><div class="mrAudRow"><span>🎵 Music</span><input type="range" class="mrAudMusic" min="0" max="100" step="1" value="100"></div><div class="mrAudRow"><span>🔊 Effects</span><input type="range" class="mrAudSfx" min="0" max="100" step="1" value="100"></div><button class="btn ghost mrAudMute" type="button">🔊 Sound: On</button></div></div></div>
+        <div id="mrBtnCol"></div>
+        <div class="mrOverlay" id="pauseOverlay"><div class="box"><h2 id="pauseTitle">⏸ Paused</h2><p id="pauseSub"></p><button class="btn gold" id="pauseResumeBtn" type="button">▶ Resume</button><button class="btn" id="pauseContinueBtn" type="button">Continue without them</button><button class="btn ghost" id="pauseEndBtn" type="button">End match</button><button class="btn ghost" id="pauseSurrenderBtn" type="button" style="display:none">🏳 Surrender</button><button class="btn ghost" id="pauseRestartBtn" type="button" style="display:none">↻ Restart</button><div class="mrAud"><div class="mrAudRow"><span>🎵 Music</span><input type="range" class="mrAudMusic" min="0" max="100" step="1" value="100"></div><div class="mrAudRow"><span>🔊 Effects</span><input type="range" class="mrAudSfx" min="0" max="100" step="1" value="100"></div><button class="btn ghost mrAudMute" type="button">🔊 Sound: On</button></div></div></div>
         <div class="mrOverlay" id="dcOverlay"><div class="box"><h2 id="dcTitle">Opponent disconnected — game paused</h2><p id="dcNote">Their side plays no new cards; troops already out keep fighting.</p><p id="dcWait">Waiting for them to return… <span id="dcElapsed">0:00</span></p><button class="btn" id="dcWaitBtn" type="button">⏳ Wait for them</button><button class="btn gold" id="dcContinueBtn" type="button">Continue without them</button><button class="btn ghost" id="dcEndBtn" type="button">End match</button><div class="mrAud"><div class="mrAudRow"><span>🎵 Music</span><input type="range" class="mrAudMusic" min="0" max="100" step="1" value="100"></div><div class="mrAudRow"><span>🔊 Effects</span><input type="range" class="mrAudSfx" min="0" max="100" step="1" value="100"></div><button class="btn ghost mrAudMute" type="button">🔊 Sound: On</button></div></div></div>
+        <div class="mrOverlay" id="restartOverlay"><div class="box"><h2>↻ Restart?</h2><p>Are you sure? Game will be counted as a loss.</p><button class="btn gold" id="restartYesBtn" type="button">↻ Restart</button><button class="btn ghost" id="restartNoBtn" type="button">Cancel</button></div></div>
         <div class="mrOverlay" id="cdOverlay"><div class="cdNum" id="cdNum">3</div></div>
         <div class="mrOverlay" id="navOverlay"><div class="box"><h2>Surrender this match?</h2><p>You're in a live online match. Surrendering ends the match for you — your opponent will be told right away.</p><button class="btn gold" id="navLeaveBtn" type="button">Surrender</button><button class="btn ghost" id="navStayBtn" type="button">Stay in match</button></div></div>
         <div id="endOverlay" role="dialog" aria-label="Match result">
@@ -7254,6 +7254,7 @@ function mrPaintPause(){
     else { if(ti) ti.textContent = "⏸ Opponent stepped away"; if(su) su.textContent = "The match is paused. Resume when they're back, continue without them, or end it."; }
     var cb = $("pauseContinueBtn"); if(cb) cb.style.display = (f === "ai") ? "none" : "";
     var eb = $("pauseEndBtn"); if(eb) eb.style.display = (f === "ai") ? "none" : "";
+    var rs52 = $("pauseRestartBtn"); if(rs52) rs52.style.display = (f === "ai") ? "" : "none"; // next build: Restart is vs-AI only (an online restart would need the peer's consent — that is Rematch)
     var sb52 = $("pauseSurrenderBtn"); if(sb52) sb52.style.display = (f === "ai") ? "" : "none"; // LASERBOW2 item D: Surrender lives in the player's own pause/menu — the event flavors keep End match as their exit
     if(f === "ai" && !window.__mrMenuOpen){ var tiA = $("pauseTitle"); if(tiA) tiA.textContent = "⏸ Paused"; var rbA = $("pauseResumeBtn"); if(rbA) rbA.textContent = "▶ Resume"; }
     mrPaintAudio();
@@ -7767,6 +7768,7 @@ function mrPaintMenu(){
     if(cb) cb.style.display = "none";
     if(eb) eb.style.display = "none";
     if(sb) sb.style.display = "";
+    var rs0 = $("pauseRestartBtn"); if(rs0) rs0.style.display = "none";
   } else if(window.__mrMenuOpen && mode === "ai" && mrPause.on){
     if(ti) ti.textContent = "☰ Menu";
     if(su) su.textContent = "Game paused.";
@@ -7776,6 +7778,22 @@ function mrPaintMenu(){
     if(!mrPause.on) po.classList.remove("on");
   }
   mrPaintAudio();
+}
+/* RESTART (owner, next build): inside the Menu, vs AI. Confirming records the
+   match as a loss through the existing concede path (endMatch → finalizeEnd:
+   records, Elo, streak exactly as a surrender) and starts a fresh match with
+   the same settings — the AI Rematch path. Coexists with Rematch and Surrender. */
+function mrRestartAsk(){ var o = $("restartOverlay"); if(o) o.classList.add("on"); }
+function mrRestartNo(){ var o = $("restartOverlay"); if(o) o.classList.remove("on"); }
+function mrRestartYes(){
+  mrRestartNo();
+  if(mode !== "ai" || !S || S.over) return;
+  window.__mrMenuOpen = false;
+  if(mrPause.on) mrSetPaused(false);
+  var po = $("pauseOverlay"); if(po) po.classList.remove("on");
+  try{ endMatch("E", "left"); }catch(e){}
+  var eo = $("endOverlay"); if(eo) eo.classList.remove("on");
+  newMatch(null);
 }
 function mrSurrender(){
   window.__mrMenuOpen = false;
@@ -7796,6 +7814,9 @@ function mrSurrender(){
   if(pb) pb.addEventListener("click", function(){ mrOpenMenu(); });
   var pr = $("pauseResumeBtn"); if(pr) pr.addEventListener("click", function(){ if(window.__mrMenuOpen && !mrPause.on){ mrCloseMenu(); return; } if(mrPause.flavor === "ai"){ window.__mrMenuOpen = false; mrSetPaused(false); } else mrRequestResume(); });
   var ps = $("pauseSurrenderBtn"); if(ps) ps.addEventListener("click", function(){ mrSurrender(); });
+  var prs = $("pauseRestartBtn"); if(prs) prs.addEventListener("click", function(){ mrRestartAsk(); });
+  var ry = $("restartYesBtn"); if(ry) ry.addEventListener("click", function(){ mrRestartYes(); });
+  var rno = $("restartNoBtn"); if(rno) rno.addEventListener("click", function(){ mrRestartNo(); });
   var msl = document.querySelectorAll(".mrAudMusic"); for(var mi = 0; mi < msl.length; mi++) msl[mi].addEventListener("input", function(){ mrMusicVol = +this.value; mrApplyAudio(); mrSaveAudio(); mrPaintAudio(); });
   var ssl = document.querySelectorAll(".mrAudSfx"), mrBlipAt = 0;
   for(var si = 0; si < ssl.length; si++) ssl[si].addEventListener("input", function(){ mrSfxVol = +this.value; mrApplyAudio(); mrSaveAudio(); mrPaintAudio(); var nw = performance.now(); if(nw - mrBlipAt > 140){ mrBlipAt = nw; try{ mrTone({ type: "sine", f0: 660, f1: 990, dur: 0.09, vol: 0.22 }); }catch(e){} } }); // a short blip at the new level (through the SFX bus, so mute/volume apply); the pause state does not gate the audio context
