@@ -463,6 +463,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       <button type="button" id="tabMine" class="on">🃏 Your Deck</button>
       <button type="button" id="tabAi">🤖 AI Deck</button>
     </div>
+    <div class="diffrow" id="deckSlotRow" role="tablist" aria-label="Deck slots" style="align-items:center;margin:8px 0 0"></div>
     <div class="archrow" id="archRow"></div>
     <p class="status" id="builderMsg"></p>
     <div class="deckprev" id="builderSlots" style="margin-bottom:6px"></div>
@@ -898,7 +899,54 @@ myDeck = stripBerserkerBoot(myDeck); aiDeck = stripBerserkerBoot(aiDeck);
    remembered across sessions, restored on load. */
 var builderPick = { mine:"custom", ai:"pool" };
 try{ var saved2 = JSON.parse(localStorage.getItem("mrl-decks")||"null"); if(saved2){ if(typeof saved2.pickM === "string") builderPick.mine = saved2.pickM; if(typeof saved2.pickA === "string") builderPick.ai = saved2.pickA; } }catch(e){}
-function persistDecks(){ try{ localStorage.setItem("mrl-decks", JSON.stringify({m:myDeck, a:aiDeck, mode:aiDeckMode, pickM:builderPick.mine, pickA:builderPick.ai})); }catch(e){} }
+function persistDecks(){ try{ localStorage.setItem("mrl-decks", JSON.stringify({m:myDeck, a:aiDeck, mode:aiDeckMode, pickM:builderPick.mine, pickA:builderPick.ai})); }catch(e){} deckSlotsSave(); }
+/* DECK SLOTS (owner feature, next build): five deck templates for YOUR deck.
+   Slot tabs 1–5 in the builder; tapping a slot makes it your deck; every edit
+   auto-saves into the active slot (persistDecks → deckSlotsSave). First run:
+   slot 1 = your current saved deck, slots 2–5 = the starter deck. On-device
+   only ("mrl-deckslots-v1", the mrl-decks pattern); every slot validates like
+   the deck save (8 known distinct cards) and falls back to the starter deck.
+   Storage blocked → slots still work, labelled "this visit only". UI only. */
+var DECK_SLOT_N = 5, DECK_SLOT_KEY = "mrl-deckslots-v1", DECK_STARTER = ["knight","archers","musketeer","giant","minipekka","babydrag","fireball","skeletons"];
+var deckSlots = { active:0, slots:[] }, deckSlotsStored = true;
+(function(){
+  var raw = null; try{ raw = JSON.parse(localStorage.getItem(DECK_SLOT_KEY) || "null"); }catch(e){ raw = null; }
+  var fresh = !(raw && Array.isArray(raw.slots));
+  for(var i = 0; i < DECK_SLOT_N; i++){
+    var d = (!fresh && raw.slots[i] && validDeck(raw.slots[i])) ? stripBerserkerBoot(raw.slots[i].slice()) : null;
+    deckSlots.slots.push(d || (fresh && i === 0 ? myDeck.slice() : DECK_STARTER.slice()));
+  }
+  deckSlots.active = (!fresh && raw.active >= 0 && raw.active < DECK_SLOT_N) ? (raw.active | 0) : 0;
+  if(!fresh) myDeck = deckSlots.slots[deckSlots.active].slice();
+  deckSlotsSave();
+})();
+function deckSlotsSave(){
+  if(validDeck(myDeck)) deckSlots.slots[deckSlots.active] = myDeck.slice();
+  try{ localStorage.setItem(DECK_SLOT_KEY, JSON.stringify(deckSlots)); deckSlotsStored = (JSON.parse(localStorage.getItem(DECK_SLOT_KEY) || "null") || {}).active === deckSlots.active; }catch(e){ deckSlotsStored = false; }
+}
+function deckSlotPick(i){
+  if(i === deckSlots.active || i < 0 || i >= DECK_SLOT_N) return;
+  deckSlotsSave(); // the slot you leave keeps its edits
+  deckSlots.active = i; myDeck = deckSlots.slots[i].slice();
+  persistDecks();
+  if(typeof renderBuilder === "function") renderBuilder();
+  if(typeof renderDeckPrev === "function") renderDeckPrev();
+}
+function renderDeckSlotRow(){
+  var row = $("deckSlotRow"); if(!row) return;
+  row.style.display = (builderTab === "mine") ? "flex" : "none";
+  row.innerHTML = "";
+  var lab = document.createElement("span"); lab.className = "lvlLab"; lab.textContent = "Deck slot"; lab.style.marginRight = "4px"; row.appendChild(lab);
+  for(var i = 0; i < DECK_SLOT_N; i++){ (function(i){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = String(i + 1); b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "Deck slot " + (i + 1)); b.setAttribute("aria-selected", i === deckSlots.active ? "true" : "false");
+    if(i === deckSlots.active) b.className = "on";
+    b.style.minWidth = "40px";
+    b.addEventListener("click", function(){ deckSlotPick(i); });
+    row.appendChild(b);
+  })(i); }
+  if(!deckSlotsStored){ var n = document.createElement("span"); n.className = "lvlLab"; n.textContent = "· storage blocked — this visit only"; row.appendChild(n); }
+}
 
 /* ---------------- Portraits (vector, drawn — matches clone style) ---------------- */
 var spriteImgs = [];
@@ -1157,6 +1205,7 @@ function renderBuilder(){
   var pick = builderPick[builderTab];
   $("tabMine").classList.toggle("on", builderTab==="mine");
   $("tabAi").classList.toggle("on", builderTab!=="mine");
+  renderDeckSlotRow();
   var pickLabel = pick==="shuffle" ? "🔀 Shuffle" : pick==="pool" ? "🎲 AI Pool" : pick==="custom" ? "✏️ Custom (hand-built)" : (ARCHETYPES[pick] ? ARCHETYPES[pick].label : pick);
   $("builderMsg").textContent = (builderTab==="mine" ? "Your deck" : "Bot deck — " + (aiDeckMode==="pool" && pick==="pool" ? "AI Pool mode: a random pro deck each match" : "plays exactly this deck")) + " · Mode: " + pickLabel + " · Changing slot " + (builderSlot+1) + ": " + CARDS[deck[builderSlot]].name + " — tap a card below to swap it in.";
   /* Category row: the active category / Shuffle / AI Pool LIGHTS UP and
