@@ -3212,13 +3212,20 @@ function fling(att, v, power){
   var dx = v.x-att.x, dy = v.y-att.y, dd = Math.hypot(dx, dy) || 1;
   var mfF = mf85(MASS[v.key] || 3); // v37fix (owner): displacement is strictly weight physics — launch velocity scales with the VICTIM's mass: light units fly, heavy units barely budge but still move under enough force. Proportional and deterministic, no random bouncing.
   var p = power * 3.6 * mfF;
-  v.kbx = (v.kbx||0) + (dx/dd)*p + (sRand()*54 - 27);
-  v.kby = (v.kby||0) + (dy/dd)*p - 39 * mfF; // the pop obeys the same mass law
-  v.spinT = 0.55;
-  v.stun = Math.max(v.stun||0, small ? 0.35 : 0.12);
-  v.targetRef = null; v.pushedT = 0.45; // PUSHED (clone): a flung unit's target lock breaks — it re-reads the fight where it lands
+  var fq = { v:v, kx:(dx/dd)*p + (sRand()*54 - 27), ky:(dy/dd)*p - 39 * mfF, stun:(small ? 0.35 : 0.12) }; // the pop obeys the same mass law
+  if(FLING_Q) FLING_Q.push(fq); else flingApply(fq); // next build (knockback probe): inside the unit pass the launch is QUEUED and lands after every unit has acted, so a mutual exchange resolves the same whichever unit the array updates first (the probe found the second-updated Berserker always flung first)
   return true;
 }
+var FLING_Q = null; // transient within one step() — always empty between ticks, never sim state
+function flingApply(fq){
+  var v = fq.v;
+  v.kbx = (v.kbx||0) + fq.kx;
+  v.kby = (v.kby||0) + fq.ky;
+  v.spinT = 0.55;
+  v.stun = Math.max(v.stun||0, fq.stun);
+  v.targetRef = null; v.pushedT = 0.45; // PUSHED (clone): a flung unit's target lock breaks — it re-reads the fight where it lands
+}
+function flingFlush(){ var q = FLING_Q; FLING_Q = null; if(q) for(var i = 0; i < q.length; i++) flingApply(q[i]); }
 function hitShove(u, v){
   // batch-4 (owner weight law): a HEAVY HITTER's landed blow physically
   // shoves the victim — the heavy-and-hard-hitting class (CR mass 4+ and
@@ -3368,6 +3375,7 @@ function step(dt){
     if(tt && t.cd<=0){ if(!S.projs) S.projs = []; var adist = Math.hypot(tt.x-t.x, tt.y-(t.y-26)); S.projs.push({key:"arrow", side:t.side, fromKey:(t.king ? "king" : "princess"), x0:t.x, y0:t.y-26, x1:tt.x, y1:tt.y, x:t.x, y:t.y-26, h:0, t:0, dur: Math.max(0.12, Math.min(0.9, adist/560)), dmg:t.dmg, splash:0, tgt:tt}); t.cd=t.atkSpd; S.parts.push({x:t.x, y:t.y-26, t:0.12, col:"#fff7cc"}); }
   });
   // units
+  FLING_Q = []; // next build (knockback probe): launches found during the unit pass land together after it — see fling()
   S.units.forEach(function(u){
     if(u.hp<=0) return;
     if(u.pendingHit && (S.tick||0) >= u.pendingHit.at){
@@ -3436,6 +3444,7 @@ function step(dt){
       if(u.charging) return;
     }
     if(u.frozen>0||u.stun>0) return;
+    if((u.spinT||0) > 0 || Math.hypot(u.kbx||0, u.kby||0) > 60){ u.atkT = 0; return; } // next build (Berserker knockback probe, owner): a unit in knockback flight — launched (spin) or sliding fast — neither swings nor runs its attack timer; an in-progress wind-up is cancelled. The probe found her landing 2–3 hits mid-flight under Fireball / Mini P.E.K.K.A shoves and while spinning from a smack.
     u.cd -= dt;
     if(u.firstT>0) u.firstT -= dt; // v37: the first-shot timer (Mortar) ticks down alongside the cooldown
     var c = CARDS[u.key];
@@ -3647,6 +3656,7 @@ function step(dt){
      jitter.) Planted buildings never slide. Opposing pairs also get
      the clone's HEAD-ON SLIDE: nose-to-nose pairs slip sideways past
      each other instead of pushing to a standstill on a bridge. */
+  flingFlush();
   S.units.forEach(function(u){ u.dispX = (u.dispX || 0) * 0.85; u.dispY = (u.dispY || 0) * 0.85; }); // v37 (steer I + final targeting model): separation displacement ACCUMULATES over a short window (x0.85 decay per tick instead of a hard reset) — a sustained one-direction push (a heavy unit walking through a light one, ~1.3px/tick) builds past the signal threshold, while ordinary melee jostle (sub-pixel, alternating directions) cancels itself out and never signals
   for(var sepI=0; sepI<S.units.length; sepI++){
     for(var sepJ=sepI+1; sepJ<S.units.length; sepJ++){
