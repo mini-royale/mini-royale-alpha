@@ -1,7 +1,7 @@
 #!/bin/bash
 # overnight.sh — supervisor for THE LOOP (owner's overnight rules, 2026-12-07).
 # Idempotent: re-run after a container restart; it discards the half-finished generation and relaunches.
-# Stops on: PLATEAU, a Champion check passing all 4 criteria, or a hard failure. Then writes the summary and exits.
+# Stops on: PLATEAU or a hard failure (criteria passes are logged, run continues). Checks report died-with-answer losses (owner: the hard fail line); no tower-spell rule. Then writes the summary and exits.
 cd "$(dirname "$0")"
 ENGINE_SHA=fecb6e8a; START_GEN=19; SEED0=1200000
 ST=runs/overnight-state.txt LOG=runs/overnight.log Q=runs/cpqueue.txt SUM=runs/overnight-summary.md
@@ -55,10 +55,8 @@ while :; do
       python3 cverdict.py runs/$t.jsonl > runs/$t-verdict.txt 2>&1; np=$(grep -c "\-> PASS" runs/$t-verdict.txt)
       h=$(grep -oE "^\(1\) h2h [0-9.]+" runs/$t-verdict.txt | cut -d' ' -f3); lb=$(grep -oE "lower 95% [0-9.]+" runs/$t-verdict.txt | cut -d' ' -f3)
       pl=$(grep -oE "candidate [0-9.]+ vs esb3-g1 [0-9.]+" runs/$t-verdict.txt)
-      to=$(grep -oE "audit CAND: spells [0-9]+, sleeping-King [0-9]+, tower-only [0-9]+ \([0-9.]+\)" runs/$t-verdict.txt | grep -oE "tower-only.*")
-      re=$(grep -oE "audit esb3-g1: .*tower-only [0-9]+ \(([0-9.]+)\)" runs/$t-verdict.txt | grep -oE "\([0-9.]+\)" | tr -d '()'); rc=$(echo "$to" | grep -oE "\([0-9.]+\)" | tr -d '()')
-      fl=$(python3 -c "print('FLAG tower-spells above esb3-g1' if $rc>1.5*$re else 'tower-spells ok')" 2>/dev/null)
-      say "$t $name: h2h $h (LB $lb), pool $pl, criteria passed $np/4, $to vs esb3-g1 $re, $fl"
+      dw=$(grep -oE "^\(dwa\) .*" runs/$t-verdict.txt | sed 's/^(dwa) h2h //')
+      say "$t $name: h2h $h (LB $lb), pool $pl, criteria passed $np/4, died-with-answer (hard fail line) — $dw"
       MSG="$t: Champion check $name — $np/4 criteria"; gc runs/$t.jsonl runs/$t-verdict.txt
       [ "$np" = 4 ] && say "CRITERIA PASS logged: $name ($t) — run continues (owner standing order)"
     elif pgrep -f "run.sh $t\$" >/dev/null; then running=$t

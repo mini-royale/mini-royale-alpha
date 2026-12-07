@@ -10,3 +10,4 @@
 12:17 summary written; supervisor exit
 16:26 startup recovery: discarded half-finished ga2-19, relaunch on same seeds
 16:26 started Champion check cp5
+17:05 owner rule: no tower-spell rule; checks report died-with-answer losses (hard fail line). Supervisor restarted.

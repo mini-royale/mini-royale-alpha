@@ -14,3 +14,4 @@
     audit adB-g3: spells 2127, sleeping-King 0, tower-only 16 (0.008)
     audit gradFXfull: spells 2213, sleeping-King 0, tower-only 26 (0.012)
 (4) audit: sleeping-King spells by candidate = 0 -> PASS; engine tickets (invariant trips) 0/2400; died-with-answer 72/901
+(dwa) h2h King losses with an answer in hand: CAND 17/170, esb3-g1 16/287

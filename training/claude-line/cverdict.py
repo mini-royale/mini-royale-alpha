@@ -19,3 +19,10 @@ print(f"(2) lower 95% {lo:.3f} -> {'PASS' if lo > 0.52 else 'FAIL'}")
 print(f"(3) pool vs adA/adB/grad: candidate {cp:.3f} vs esb3-g1 {ep:.3f} -> {'PASS' if cp >= ep else 'FAIL'}")
 for lab, c in au.items(): print(f"    audit {lab}: spells {c['spells']}, sleeping-King {c['sleepingKing']}, tower-only {c['towerOnly']} ({c['towerOnly']/max(1,c['spells']):.3f})")
 print(f"(4) audit: sleeping-King spells by candidate = {au['CAND']['sleepingKing']} -> {'PASS' if au['CAND']['sleepingKing'] == 0 else 'FAIL'}; engine tickets (invariant trips) {inv}/{len(rows)}; died-with-answer {dwa['hit']}/{dwa['n']}")
+# Owner 2026-12-07: no tower-spell rule. Died-with-answer losses (King fell while the loser held elixir >= its cheapest card) are the hard fail line — reported per bot.
+dd = collections.defaultdict(lambda: [0, 0])
+for r in rows:
+    d = r.get("dwa")
+    if r["pair"] != "CAND|esb3-g1" or not d: continue
+    who = r["a"] if d["side"] == "P" else r["b"]; dd[who][0] += d["hit"]; dd[who][1] += 1
+print(f"(dwa) h2h King losses with an answer in hand: CAND {dd['CAND'][0]}/{dd['CAND'][1]}, esb3-g1 {dd['esb3-g1'][0]}/{dd['esb3-g1'][1]}")
