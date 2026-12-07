@@ -34,7 +34,7 @@ PENDING=""
 while :; do
   # 1) new generation lines
   while read -r line; do
-    n=$(echo "$line" | grep -oE "ga2-[0-9]+:" | grep -oE "[0-9]+"); [ -z "$n" ] || [ "$n" -le "$LASTG" ] && continue
+    n=$(echo "$line" | sed -nE "s/.*ga2-([0-9]+):.*/\1/p"); [ -z "$n" ] || [ "$n" -le "$LASTG" ] && continue
     v=$(echo "$line" | grep -oE "val cand [0-9.]+ \(esb [0-9.]+\) vs standing [0-9.]+ \| [^|]+" | sed 's/ *$//')
     say "ga2-$n: $v | noImprove $(echo "$line" | grep -oE 'noImprove [0-9]+' | cut -d' ' -f2)"
     echo "$line" | grep -q "NEW STANDING BEST" && PENDING="claude-line-$(echo "$line" | grep -oE 'top ga2-[0-9]+c[0-9]+' | cut -d' ' -f2)"
