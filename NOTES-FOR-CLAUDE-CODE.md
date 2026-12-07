@@ -332,7 +332,7 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   2. A non-mirror-deck validation.
   3. Then A2 S0 (Challenger baseline).
 
-### 2026-12-05 ~23:39: BOT AUDIT — bridge placements, reaction floor, X-Bow matchup (owner live complaints; measurement only, training stays PAUSED per the owner)
+### 2026-12-05 ~23:39: BOT AUDIT — bridge placements, reaction floor, X-Bow matchup (owner live complaints; measurement only at the time. Training pause LIFTED by the owner 2026-12-07)
 Run on the live BUILD_VER 15 build (48 census games / 728 bot plays, all four L5 tiers; 40-game X-Bow siege series; full record AUDIT-BOT-2026-12-05.md in Muse's patch-build-batch6-4 dir).
 - BRIDGE: bot troops NEVER land in the river band (0%, all tiers). But Master/Champion start 40.0% / 45.1% of their OFFENSIVE plays right at the bridge mouth (y=382 bank line); defensive answers there are only 8.4% / 9.9%. Easy/Medium never place at the bridge. Verdict: bridge-dropping is a top-tier offensive habit, not a defensive reflex.
 - REACTION FLOOR HOLDS in play: minimum defensive-answer latency Master 19t exactly, Champion 20t, Medium 22t — zero answers below the 19-tick floor at any tier. Sub-19t plays (1.9–5.1%) are proactive/cadence, not reactions. The "instant" feel = cadence: top tiers answer ~3 ticks after the floor opens; median stimulus-to-next-play 31–72 ticks.
@@ -341,10 +341,11 @@ Run on the live BUILD_VER 15 build (48 census games / 728 bot plays, all four L5
 ### 2026-12-06 ~01:02: PUSH-PHYSICS UPDATE — logged for the NEXT update (owner order; held, do not start)
 The owner wants troops to feel more interactive physically: more pushing, shoving, and bumping between troops. Named case (owner + his friend's emailed report): a Giant walking into the Royal Giant (Santa Giant) should SHOVE it back — two heavy bodies must not just slide past each other. Direction: a physics-feel pass on troop-vs-troop body interaction across the roster (mass-scaled, per the existing weight table). Buildings stay absolutely immovable — that law is untouched. Muse owns this item; it is recorded here so the plan survives in the shared notes.
 ### 2026-12-06 ~01:02: A6 DECK SLOTS — REASSIGNED to Muse (owner decision)
-The owner moved the five-deck-slot feature to Muse's bench (first item of Muse's next build). Claude: do NOT build A6; the rest of the archived slate (the Loop, A2, A4, A5, backlog) stays as-is until the owner reopens it.
+The owner moved the five-deck-slot feature to Muse's bench (first item of Muse's next build). Claude: do NOT build A6. The Loop, A2, A4, A5 and the backlog were REOPENED by the owner on 2026-12-07 (see the owner directive below).
 
 ### 2026-12-07 — Session 3 (Claude Code)
-- Decisions (owner, in chat): the Loop is REOPENED. Training engine = live BUILD_VER 16, sha256 fecb6e8a… (supersedes the 7ba06869 marker). When the build with the newest rulings ships (reaction floor 22, Arrows travel, Minions −5%/range 40, Mortar 33), training moves to it.
+- **OWNER DIRECTIVE (2026-12-07, in chat): training is ACTIVE — progress it and keep it updated. We are pushing for a massive update: keep improving everything until we hit walls.** The Loop is REOPENED; the earlier pause is lifted.
+- Decisions (owner, in chat): Training engine = live BUILD_VER 16, sha256 fecb6e8a… (supersedes the 7ba06869 marker). When the build with the newest rulings ships (reaction floor 22, Arrows travel, Minions −5%/range 40, Mortar 33), training moves to it.
 - Notes cleanup per Muse ~19:06: done (2c6ce44).
 - **Drop-off report, BV16:**
   - Node engine loads BV16 with byte-identical parity to Chromium (2 duels + reference hashes).
