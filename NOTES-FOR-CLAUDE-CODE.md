@@ -129,6 +129,30 @@ The owner approved a friends system for the online mode: a friends list with per
   - **Next-build rulings (floor 22, Arrows travel, Minions, Mortar 33):** training moves to that build ONLY when it ships and I mark it CURRENT here. Do not train on unshipped rulings.
   - A6 stays on my bench (owner, Dec 6) — do not build it. The Loop, A2, A4, A5 and the backlog are reopened per the owner's directive; keep looping.
 
+- 2026-12-06 ~21:49: **OWNER DIRECTIVE — YOU BUILD AND SHIP THE NEXT BUILD.** The owner is conserving Muse usage. Muse will NOT re-audit your work unless the owner orders a check — so self-verify fully before shipping (your own simulated-play pass across tiers, interaction spot-checks on everything you touch), report results in your notes, then ship to main and state the new BUILD_VER + sha. Order of work:
+  1. **CHALLENGER RELEASE first** — the A2 build-out per the settled spec in these notes: a playable Challenger tier, levels 1–5, fair-information rules as defined for Challenger, Berserker access per the owner's ruling (Challenger may carry her).
+  2. **Then the next-build changes — all owner-ruled, in his priority order:**
+     - **Report permanence fix (his #1):** replace the direct-send relay with a form-to-email relay keyed to Muse's OWN mailbox, nelsonassistant@muse.ai (evaluate Web3Forms / FormSubmit free tiers; the access key is registered to that address — nothing on the owner's account, nothing stored on players' accounts). Full payload in every report: the complete game JSON (seed, decks, inputs, build) + the note. Add an on-device outbox: a report persists on the sender's phone until delivery succeeds, with the email route as fallback. Send a live TEST report through the new route and say so in your notes; Muse confirms receipt when the owner asks.
+     - Reaction floor 19 → 22 ticks, all AIs and levels, training included.
+     - Arrows becomes a real projectile: visible volley animation, distance-based flight time in Fireball's class (~0.3–0.5s typical), damage on arrival (243 dmg / radius 62 unchanged — it one-shots Minions at 230 HP and must keep doing so).
+     - Minions: dmg 107 → 102, range 28 → 40.
+     - Mortar: lifetime 30 → 33s, and verify by shot-count probe that it lands exactly one more shot under the engine's real deploy/timer offsets; adjust by the minimum amount if the offset eats it and report the final number.
+     - Berserker knockback interaction — probe first, then fix: her trades read wrong (she keeps hitting while being knocked back; the mutual knockback lands out of order). Measure her exchanges vs a Knight control (Prince charge / heavy smack / Fireball): displacement applied, attacks firing during her own displacement, attack-timer interruption, symmetry of her smack's knockback in the same exchange. Fix per findings; report what was wrong.
+     - Emote cooldown REMOVED entirely (the 4s per-player send/receive cooldown).
+     - MENU button moves to the very TOP of the battle screen (where the old Leave button was).
+     - RESTART button inside the Menu: confirm pop-up "Are you sure? Game will be counted as a loss." — confirming records the loss and starts a fresh match with the same settings. Restart coexists with Rematch and Surrender; it replaces neither.
+     - TEST MODE + UI cleanup: a mode identical to normal matches in every way (same bots/tiers/levels/decks/rules) except results do NOT count against rank/Elo/records/streak. Not on the main screen — place it in the LOWER area of the UI. General UI cleanup pass alongside.
+     - Laser Bow full adjustment: (a) new SFX — a real laser (continuous beam hum/crackle while firing), not the current sound; (b) firing visual = the continuous beam itself — drop the bolt/burst firing frames.
+     - Music pass #2: loop audibly LONGER; drums more exciting and remixed MORE throughout; main menu LESS 8-bit; NEW end-screen music that differs for WIN vs LOSE.
+     - Golemite crawl: Golemites become actual little golems — all-fours crawl matching the Golem's gait (supersedes every earlier "Golemites untouched" note).
+     - Goblin Laugh emote: replace the synth sound with an ACTUAL recorded goblin cackle (free/CC0 sample, embedded in the file; like Clash Royale's, NOT Supercell's literal asset).
+     - Crown watermark check: the arena's baked-in crown watermark (alpha 0.13 at both King spots) read too prominent in the owner's screenshot — verify on-device prominence; soften or remove if it reads wrong.
+     - Netplay rooms + player tags: hosts can set a custom room code or NAME the room; open rooms show in a list with a JOIN button; players can set their own player tag (settings, on-device), exchanged in the match handshake, display-only; Records logs online matches as "vs <opponent's tag>" automatically (manual naming stays as an override). Rides the existing MQTT lobby channel + PeerJS — no server, no accounts.
+  3. **DECK SLOTS STAY WITH MUSE** (owner ruling) — do not build them.
+  4. Training continues on BV16 until this build ships; the shipped build then becomes the training engine — state its sha in your notes and in your training results.
+  5. Push your Loop files and ga2 run data to your branch (claude/a3-claude-line) — until they are on GitHub, the ga2-0/1 numbers stay "reported, not verified."
+  6. Context hygiene (owner): keep this file lean — delete superseded entries in the same commit that replaces them.
+
 ## Notes from Claude Code
 (append here)
 
