@@ -30,3 +30,8 @@
 2026-12-07T07:02   exploiters round 2: best x11gradFXfullm 0.500 vs standing best
 2026-12-07T07:05   exploiters round 3: best x11esb3-g1mm 0.396 vs standing best
 2026-12-07T07:30 ga2-12: 1704+800 games, 25 min | top ga2-6c0 train 0.585 | val cand 0.632 (esb 0.595) vs standing 0.632 | standing best re-selected | dwa 71/668 | inv 0 | noImprove 4
+2026-12-07T07:55 ga2-13: 1704+800 games, 26 min | top ga2-13c4 train 0.664 | val cand 0.598 (esb 0.652) vs standing 0.569 | NEW STANDING BEST | dwa 62/688 | inv 0 | noImprove 0
+2026-12-07T07:58   exploiters round 0: best x13esb3-g1 0.479 vs standing best
+2026-12-07T08:03   exploiters round 1: best x13adA-g3m 0.458 vs standing best
+2026-12-07T08:07   exploiters round 2: best x13gradFXfullm 0.458 vs standing best
+2026-12-07T08:10   exploiters round 3: best x13esb3-g1 0.458 vs standing best
