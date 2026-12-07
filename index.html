@@ -882,7 +882,7 @@ function chlgProf(lv){
    (manual), so she plays whenever a Challenger deck carries her. */
 var CHLG_DECKS = [["balloon", "giantskel", "witch", "barbarians", "babydrag", "tombstone", "fireball", "zap"], ["golem", "witch", "minions", "barbarians", "musketeer", "tombstone", "lightning", "zap"], ["fireball", "pump", "barbarians", "minipekka", "skeletons", "pekka", "bombtower", "witch"], ["arrows", "skeletons", "balloon", "tombstone", "xbow", "minions", "barbarians", "babydrag"], ["lightning", "barbarians", "skeletons", "bombtower", "babydrag", "musketeer", "witch", "pekka"], ["fireball", "valkyrie", "barbarians", "royalgiant", "minipekka", "bombtower", "witch", "babydrag"]];
 var CHLG_DECK_W = [0.069, 0.063, 0.042, 0.038, 0.031, 0.031];
-var CHLG_ELO = [0, 0, 0, 0, 0]; // PENDING-MEASUREMENT
+var CHLG_ELO = [2580, 2580, 2580, 2580, 2580]; // MEASURED (runs/chl.jsonl, 200 games/level vs esb3-g1 = Champion Lv5 2520, BV16 harness): Lv1 0.613, Lv2 0.560, Lv3 0.583, Lv4 0.570, Lv5 0.625, each ±0.07 — the cadence levels are NOT separable at this sample, so every level carries the pooled value (0.590 -> 2520 + 400*log10(0.590/0.410) = 2583 -> 2580). Honest label until a real level spread is built.
 function profForTier(t){
   var bl = BOT_LEVELS[t]; if(bl) return bl[botLevel - 1](); // bot-levels: menu tiers resolve through the level table; every other name keeps the original routing below
   if(t === "champ") return CHAMP_GENS[CHAMP_KEY];
