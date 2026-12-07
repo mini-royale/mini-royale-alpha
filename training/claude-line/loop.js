@@ -32,12 +32,14 @@ function drawDeck(st, bot, seed){ const fam = st.family[bot] || "house", w = st.
   for(let i = 0; i < LIB.length; i++){ u -= sc[i] / tot; if(u <= 0) return i; } return LIB.length - 1; }
 function jobsFor(st, pairs, seed0, n){ const jobs = []; pairs.forEach(([a, b]) => { for(let k = 0; k < n; k++){ const seed = seed0 + k, dA = drawDeck(st, a, seed), dB = drawDeck(st, b, seed);
   jobs.push({ pair: a + "|" + b, seed, a, b, dA, dB, deckP: LIB[dA], deckE: LIB[dB] }, { pair: a + "|" + b, seed, a: b, b: a, dA, dB, deckP: LIB[dB], deckE: LIB[dA] }); } }); return jobs; }
-function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.json"), vf = path.join(D, tag + "-variants.json"), of = path.join(D, tag + ".jsonl");
+function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.json"), vf = path.join(D, tag + "-variants.json"), of = path.join(D, tag + ".jsonl.part");
   fs.writeFileSync(jf, JSON.stringify(jobs)); fs.writeFileSync(vf, JSON.stringify(variants)); try{ fs.unlinkSync(of); }catch(e){}
   const ps = [0, 1, 2, 3].map(s => cp.spawn("node", [path.join(__dirname, "pool.js"), jf, of, String(s), "4", vf], { stdio: ["ignore", "ignore", "pipe"] }));
   return Promise.all(ps.map(p => new Promise(r => { let e = ""; p.stderr.on("data", d => e += d); p.on("close", c => r(c ? e.slice(0, 300) : "")); })))
     .then(errs => { const bad = errs.filter(Boolean); if(bad.length) throw new Error("worker failed: " + bad[0]);
-      const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); return rows; }); }
+      const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); fs.renameSync(of, of.slice(0, -5)); return rows; }); }
+// auto-checkpoint: commit this generation's ledger row, state and results to the local branch (never pushes)
+function commitGen(tag, verdict){ try{ cp.execSync(`git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ${tag}: ${verdict} (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"`, { cwd: __dirname, stdio: "ignore" }); }catch(e){ log("auto-commit skipped: " + e.message.split("\n")[0]); } }
 function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
 function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E"; return s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0); }
 function scoreOf(rows, A, B){ let s = 0, n = 0; rows.forEach(r => { const [x, y] = r.pair.split("|"); if(x !== A || (B && y !== B)) return; s += res(r, A); n++; }); return n ? s / n : NaN; }
@@ -91,7 +93,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
         if(r2 < 3) for(let i = 2; i < xp.length; i++) xp[i] = { id: xp[i].id + "m", g: mutate(xp[i % 2].g, 1.5) }; }
       st.exploiters = xp.slice(0, 2).map(x => ({ id: x.id, g: x.g, s: x.s })); }
     st.elites = pop.slice(0, ELITE).map(p => ({ id: p.id, g: p.g, sc: p.sc, n: p.n })); st.gen++; st.rs = rs;
-    fs.writeFileSync(sf, JSON.stringify(st));
+    fs.writeFileSync(sf, JSON.stringify(st)); commitGen(tag, verdict);
     if(st.noImprove >= 6){ log("PLATEAU: no new standing best in 6 consecutive generations"); break; }
   }
   log("STOP after gen " + (st.gen - 1) + ", total games " + st.totalGames);
