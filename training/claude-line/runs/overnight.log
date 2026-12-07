@@ -7,3 +7,4 @@
 12:13 ga2-19: val cand 0.561 (esb 0.590) vs standing 0.578 | no improvement | noImprove 3
 12:16 cp4 claude-line-ga2-13c4: h2h 0.586 (LB 0.558), pool candidate 0.533 vs esb3-g1 0.491, criteria passed 4/4
 12:17 STOP: criteria-passing candidate: claude-line-ga2-13c4 (cp4); Loop stopped, half-finished ga2-19 discarded
+12:17 summary written; supervisor exit
