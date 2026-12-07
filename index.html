@@ -1396,7 +1396,7 @@ function fieldCache(){
     for(i2=0;i2<5;i2++) g.fillRect(pd[0]-27+i2*13.5, pd[1]-30, 3, 60);
   });
   [[270,205],[270,615]].forEach(function(cp){
-    g.save(); g.globalAlpha=0.13; g.fillStyle="#ffffff";
+    g.save(); g.globalAlpha=0.06; g.fillStyle="#ffffff"; // next build (owner crown-watermark check): the emoji draws in full colour, so 0.13 read as a solid yellow crown on the King spots in the owner's screenshot (confirmed in a 2x render) — softened to 0.06, a faint ghost
     g.font="96px serif"; g.textAlign="center"; g.textBaseline="middle";
     g.fillText("👑", cp[0], cp[1]); g.restore();
     g.strokeStyle="rgba(255,255,255,0.10)"; g.lineWidth=3;
