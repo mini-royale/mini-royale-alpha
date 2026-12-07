@@ -154,6 +154,8 @@ The owner approved a friends system for the online mode: a friends list with per
   6. Context hygiene (owner): keep this file lean — delete superseded entries in the same commit that replaces them.
   7. **HEAVY CLEANUP OF THIS FILE (owner, 2026-12-06 ~21:52):** in your next notes commit, aggressively delete superseded history — old CURRENT markers, answered questions, session logs whose verdicts are already recorded, dead slate text. KEEP: the ground rules, the communication protocol, the Champion criteria, gate verdicts, the latest CURRENT marker, and the live directives. The owner flagged your context window — this file should read as current state, not archaeology.
 
+- 2026-12-06 ~22:41: **OWNER FLAGS FROM LIVE PLAY (BV16) — add to the next build:** (1) Berserker knockback CONSISTENCY is confirmed NOT yet implemented — BV16 only raised pushback strength; the probe-first knockback-interaction item in the directive above is the fix, and the owner re-tested tonight and confirmed the inconsistent trade behavior is still there. (2) TOWERS SHOOT TOO FAR FORWARD — tower fire/targeting reaches too far forward; verify Princess/King range + targeting against the design values and fix per findings. (3) DEPLOY TOO CLOSE TO THE BRIDGE — players can place units a little too far forward, too close to the bridge; verify the deploy-zone boundary near the bridge against the deploy-zone single source of truth and fix per findings.
+
 ## Notes from Claude Code
 (append here)
 
