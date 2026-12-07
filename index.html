@@ -315,6 +315,11 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
           <button class="btn" id="applyCodeBtn" type="button">Apply Code</button>
           <p class="status" id="codeMsg"></p>
         </details>
+        <details class="setup" id="testModeBox">
+          <summary>🧪 Test Mode (practice — not counted)</summary>
+          <p class="sub" style="margin-top:8px">Same bots, tiers, levels, decks and rules as a normal match — but the result does NOT count toward trophies, Elo, records or streaks. Stays on for this visit only.</p>
+          <label style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;cursor:pointer"><input type="checkbox" id="testModeChk" style="width:22px;height:22px"> Test Mode on</label>
+        </details>
 
       </section>
       <section class="card" id="onlineCard">
@@ -1476,7 +1481,7 @@ function newMatch(enemyDeck){
   tryFullscreen(); // battle-start tap is a user gesture — go full-screen where the platform allows
   if(window.requestAnimationFrame) requestAnimationFrame(fitArena);
   setTimeout(fitArena, 90); setTimeout(fitArena, 300);
-  $("modePill").textContent = mode==="ai" ? (challengeCode ? "🎯 Code " + challengeCode : "🤖 vs AI · " + difficultyLabel()) : (isHost ? "🌐 Live PvP — you host (bottom)" : "🌐 Live PvP — you are top, shown at bottom");
+  $("modePill").textContent = mode==="ai" ? (mrTestMode ? "🧪 Test · " : "") + (challengeCode ? "🎯 Code " + challengeCode : "🤖 vs AI · " + difficultyLabel()) : (isHost ? "🌐 Live PvP — you host (bottom)" : "🌐 Live PvP — you are top, shown at bottom");
   renderHand(); updateHUD();
   logLine(""); // no coaching text in battle — the deploy highlight shows where cards go, nothing pops up telling the player what to do
   startLoop();
@@ -3797,7 +3802,9 @@ function finalizeEnd(){
   var isDraw = winnerSide!=="P" && winnerSide!=="E"; // batch-6.1 (arbitration #18): a dead-level overtime finish passes "D" — neither side won it
   var iWon = winnerSide===mine;
   var trophyNote = "";
-  if(mode==="ai" && !isDraw){ // session trophies, clone parity (vs AI only); batch-6.1: a draw moves no trophies and no W/L record
+  var testM = (mode === "ai" && mrTestMode); // next build (owner): TEST MODE — the match plays exactly as normal; only the counting below is skipped
+  if(testM) trophyNote = " 🧪 Test match — not counted";
+  if(mode==="ai" && !isDraw && !testM){ // session trophies, clone parity (vs AI only); batch-6.1: a draw moves no trophies and no W/L record
     if(iWon){ sessWins++; sessStreak65++; var delta = difficulty==="chlg" ? 46 : difficulty==="champ" ? 40 : difficulty==="master" ? 34 : difficulty==="medium" ? 28 : 22; trophies += delta; trophyNote = " +" + delta + " 🏆"; }
     else { sessLosses++; sessStreak65 = 0; trophies = Math.max(0, trophies - (difficulty==="easy" ? 18 : 12)); trophyNote = " 🏆"; }
     var tl = $("trophyLine"); if(tl) tl.textContent = "🏆 Trophies " + trophies + " · Record " + sessWins + "–" + sessLosses + " (this session, vs AI)" + (sessStreak65 >= 2 ? " · 🔥×" + sessStreak65 + " win streak" : ""); // batch-6.5: the streak flame rides the existing trophy line, display only — a streak under 2 is not a streak and shows nothing
@@ -3820,7 +3827,7 @@ function finalizeEnd(){
   }
   if(mode === "host" && netMode === "interp"){ hostTick = 1; try{ hostBroadcast(); }catch(e){} } // batch-6.3 (B3): the final state goes on the wire BEFORE the end — timer ends returned out of step() before its broadcast tail and king kills sent "end" mid-step, so the guest finalized on a state one broadcast stale and never received the true final towers
   try{ if(conn && conn.open) conn.send({type:"end", winner:winnerSide, tick:S.tick, hash:stateHash(), sd:(LS ? LS.seed : (S.seed || 0)), quit:(S.endReason === "left") ? 1 : 0}); }catch(e){} // batch-6.3 (B1/B9a): the end names the tick and hash it ended at and the match seed it belongs to — the rollback handshake verifies against them; interp receivers ignore the extra fields
-  try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} try{ mrOnFinalize(isDraw, iWon); }catch(e){} // sound-build: end jingle + rematch reset — every end path funnels through finalizeEnd, so fallback ends get both too // A1 (Records): read-only records hook — finalizeEnd runs exactly once per match (S.endSent latch), bot and online alike; it records the outcome and never touches sim state or the trophy math above
+  if(!testM){ try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} } try{ mrOnFinalize(isDraw, iWon); }catch(e){} // sound-build: end jingle + rematch reset — every end path funnels through finalizeEnd, so fallback ends get both too // A1 (Records): read-only records hook — finalizeEnd runs exactly once per match (S.endSent latch), bot and online alike; it records the outcome and never touches sim state or the trophy math above
 }
 
 /* ================= Records & History (A1) =================
@@ -5244,6 +5251,9 @@ function reportSetType(t){
   note.addEventListener("focus", function(){ setTimeout(keepVisible, 250); setTimeout(keepVisible, 650); });
   if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){ var p = $("reportPanel"); if(p && p.style.display !== "none" && document.activeElement === note) keepVisible(); });
 })();
+/* TEST MODE toggle (owner, next build): visit-only, never stored */
+var mrTestMode = false;
+(function(){ var c = $("testModeChk"); if(c) c.addEventListener("change", function(){ mrTestMode = !!c.checked; renderDeckPrev(); }); })();
 /* Difficulty pills */
 $("diffRow").querySelectorAll("button").forEach(function(b){
   b.addEventListener("click", function(){
