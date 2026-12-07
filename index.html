@@ -1296,7 +1296,7 @@ $("tabAi").addEventListener("click", function(){ builderTab="ai"; renderBuilder(
 renderDeckPrev();
 
 /* ================= Engine ================= */
-var AW=540, AH=820, RIVER=410;
+var AW=540, AH=820, RIVER=410, DEPLOY_BANK=28 /* next build (owner flag: deploys too close to the bridge): the own-half deploy edge is the river BANK, RIVER±28 — past the water (±24) and level with the bridge ends (±30); it was RIVER±2, the river centre line. Same line the bots were already held to. */;
 /* Arena supersample (image-fidelity fix): the arena canvas backing
    store is AW*SS x AH*SS (1080x1640) and draw() renders in arena
    coordinates through a SS transform — the PvP app's exact approach
@@ -1437,8 +1437,8 @@ var remoteDeck = null; // the friend's deck (host side), for rematches
 function makeTowers(side){
   var yK = side==="P" ? 712 : 108, yP = side==="P" ? 600 : 220;
   return [
-    {id:side+"L", side:side, isTower:true, x:118, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:175, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
-    {id:side+"R", side:side, isTower:true, x:422, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:175, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
+    {id:side+"L", side:side, isTower:true, x:118, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:160 /* next build (owner flag: towers shoot too far forward): back to the batch-6.4 design value 160 — at 175, measured to the unit edge, a Princess tower acquired foes AT the river line (y≈412); at 160 it stops ~17px short of the water, Clash-style */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
+    {id:side+"R", side:side, isTower:true, x:422, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:160 /* next build (owner flag: towers shoot too far forward): back to the batch-6.4 design value 160 — at 175, measured to the unit edge, a Princess tower acquired foes AT the river line (y≈412); at 160 it stops ~17px short of the water, Clash-style */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
     {id:side+"K", side:side, isTower:true, x:270, y:yK, hp:4008, max:4008, r:44, king:true, dmg:109, range:140, atkSpd:1.0, cd:0, frozen:0, stun:0, alive:true, active:false, targetRef:null}
   ];
 }
@@ -4837,7 +4837,7 @@ var aim = null; // {x, y} in arena coords while a placement press is live
    draw inline) and the copies could drift — the highlight could
    light a spot the enforcement rejected. Bounds transcribed exactly
    from the rules the working build already enforced:
-     · own half: P deploys y > RIVER+2, E deploys y < RIVER-2;
+     · own half: P deploys y >= RIVER+DEPLOY_BANK, E deploys y <= RIVER-DEPLOY_BANK (next build: was RIVER±2);
      · deep drop: once a lane's enemy Princess has fallen, that lane
        opens up to the river — P: 240 <= y < RIVER, E: RIVER < y <= 580
        (580 = AH-240, the mirrored bound);
@@ -4858,12 +4858,12 @@ function deployRectsFor(side){
   var bothDown = foe && foe[0] && foe[1] && !foe[0].alive && !foe[1].alive;
   if(side==="P"){
     var pkP = bothDown ? 260 : 225; // batch-5.2: pocket edges pulled back (see the note above)
-    rs.push({x:0, y:RIVER+2, w:AW, h:AH-RIVER-2});
+    rs.push({x:0, y:RIVER+DEPLOY_BANK, w:AW, h:AH-RIVER-DEPLOY_BANK});
     if(foe && foe[0] && !foe[0].alive) rs.push({x:0, y:pkP, w:AW/2, h:RIVER-pkP});
     if(foe && foe[1] && !foe[1].alive) rs.push({x:AW/2, y:pkP, w:AW/2, h:RIVER-pkP});
   } else {
     var pkE = bothDown ? 560 : 595; // batch-5.2: mirrors (820 - 260 / 820 - 225)
-    rs.push({x:0, y:0, w:AW, h:RIVER-2});
+    rs.push({x:0, y:0, w:AW, h:RIVER-DEPLOY_BANK});
     if(foe && foe[0] && !foe[0].alive) rs.push({x:0, y:RIVER, w:AW/2, h:pkE-RIVER});
     if(foe && foe[1] && !foe[1].alive) rs.push({x:AW/2, y:RIVER, w:AW/2, h:pkE-RIVER});
   }
@@ -4873,11 +4873,11 @@ function deployLegalFor(side, key, x, y){
   var c = CARDS[key]; if(!c || c.spell) return true;
   if(c.miner) return true; // MINER (v35): exempt from the deploy zone entirely — anywhere on the arena, like Clash Royale
   if(side==="P"){
-    if(y > RIVER+2) return true;
+    if(y >= RIVER+DEPLOY_BANK) return true;
     if(y < RIVER){ var etP = S.towersE, liP = x < 270 ? 0 : 1, edP = (etP && etP[0] && etP[1] && !etP[0].alive && !etP[1].alive) ? 260 : 225; if(y >= edP && etP && etP[liP] && !etP[liP].alive) return true; } // batch-5.2: pocket far edge pulled back again — 225 with one Princess down, 260 with both down (batch-5 had 212/235; a flat 190 before that)
     return false;
   }
-  if(y < RIVER-2) return true;
+  if(y <= RIVER-DEPLOY_BANK) return true;
   if(y > RIVER){ var etE = S.towersP, liE = x < 270 ? 0 : 1, edE = (etE && etE[0] && etE[1] && !etE[0].alive && !etE[1].alive) ? 560 : 595; if(y <= edE && etE && etE[liE] && !etE[liE].alive) return true; } // batch-5.2: mirror pullback — 595 one down, 560 both down (batch-5 had 608/585; a flat 630 before that)
   return false;
 }
@@ -4892,7 +4892,7 @@ function clampDeploy(x, y, key){
   if(legalDeploy(x, y, key)){ if(c.building){ var rsE = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, x, (mode==="guest") ? AH - y : y); if(rsE) return (mode==="guest") ? {x:rsE.x, y:AH - rsE.y} : rsE; return { x:tileCenter(x, 17), y:tileCenter(y, 26) }; } return {x:x, y:y}; } // v37fix (owner): no free tile — the ghost shows the SNAPPED aim (mirrors the fallback below), never the raw aim; the play itself fails cleanly, no spend // v37 (steer G): the ghost previews the tile-snapped spot the building will actually occupy — playCard resolves identically
   var et = (mode==="guest") ? S.towersP : S.towersE;
   var bx = Math.max(10, Math.min(AW-10, x));
-  var best = {x:bx, y:RIVER+5}, bd = Math.hypot(bx-x, RIVER+5-y);
+  var best = {x:bx, y:RIVER+DEPLOY_BANK}, bd = Math.hypot(bx-x, RIVER+DEPLOY_BANK-y); // next build: the shallowest clamp candidate is the bank line itself (was RIVER+5, on the water)
   for(var i=0;i<2;i++){
     if(et[i] && !et[i].alive){
       var lx = i===0 ? 0 : AW/2;
