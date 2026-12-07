@@ -14,3 +14,9 @@
 17:24 ga2-19: val cand 0.561 (esb 0.590) vs standing 0.578 | no improvement | noImprove 3
 17:38 owner rule: idle tower loss penalty (-0.25/tower, nothing placed in prior 10 s) added to fitness; Loop restarted after ga2-19 commit
 17:38 startup recovery: discarded half-finished ga2-20, relaunch on same seeds
+18:54 cp5 claude-line-ga2-15c1: h2h 0.578 (LB 0.550), pool candidate 0.577 vs esb3-g1 0.491, criteria passed 4/4, died-with-answer (hard fail line) — King losses with an answer in hand: CAND 12/169, esb3-g1 40/309; idle tower losses — (idle) not recorded in this run (pre-2026-12-07 rows)
+18:54 CRITERIA PASS logged: claude-line-ga2-15c1 (cp5) — run continues (owner standing order)
+19:03 ga2-20: val cand 0.641 (esb 0.645) vs standing 0.555 | NEW STANDING BEST | noImprove 0
+19:03 queued Champion check cp6 for claude-line-ga2-20c1
+19:03 started Champion check cp6
+19:42 ga2-21: val cand 0.596 (esb 0.615) vs standing 0.522 | standing best re-selected | noImprove 1
