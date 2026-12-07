@@ -81,14 +81,15 @@ The owner has put Challenger in your control: your job is the strongest model th
 - **Training:** THE LOOP on BV16 fecb6e8a, supervised by training/claude-line/overnight.sh (auto-commit per gen; restart = drop partial gen, resume from last commit on the same seeds). Gens ga2-0…ga2-18 committed. Ledger: training/claude-line/LOOP.md.
 - **Champion checks (600 paired seeds h2h vs esb3-g1 + 100-seed pool panel, seed base 1200000) — all 4 criteria PASS:**
 
-| check | bot | h2h (LB) | pool (esb3-g1 0.491) | tower-only | dwa |
-|---|---|---|---|---|---|
-| cp1 | ga2-4c3 | 0.565 (0.537) | 0.552 | 0 | 63/912 |
-| cp2 | ga2-3c1 | 0.560 (0.531) | 0.575 | 0 | 78/894 |
-| cp3 | ga2-6c0 | **0.588 (0.559)** | 0.560 | 0 | 82/925 |
-| cp4 | ga2-13c4 | 0.586 (0.558) | 0.533 | **2.2% ⚠ (esb3-g1 0.8%)** | 72/901 |
+| check | bot | h2h (LB) | pool (esb3-g1 0.491) | died-with-answer h2h King losses: cand / esb3-g1 |
+|---|---|---|---|---|
+| cp1 | ga2-4c3 | 0.565 (0.537) | 0.552 | 10/172 (5.8%) / 14/296 (4.7%) |
+| cp2 | ga2-3c1 | 0.560 (0.531) | 0.575 | 12/179 (6.7%) / 27/298 (9.1%) |
+| cp3 | ga2-6c0 | **0.588 (0.559)** | 0.560 | 12/174 (6.9%) / 24/308 (7.8%) |
+| cp4 | ga2-13c4 | 0.586 (0.558) | 0.533 | **17/170 (10.0%)** / 16/287 (5.6%) |
 
-- **CHALLENGER CANDIDATE (best-measured, clean): claude-line-ga2-6c0.** ga2-13c4 flagged for tower-only rate (2.6× esb3-g1). 0 sleeping-King spells and 0 engine tickets in all four.
+- **Owner rule 2026-12-07: no tower-spell rule (spell use is the bots' business). Died-with-answer losses are the hard fail line; winning the majority is what counts.** cp4's earlier tower-only flag withdrawn; cp4 has the most died-with-answer losses (17, 10.0%).
+- **CHALLENGER (shipped in BV17): claude-line-ga2-6c0** — highest h2h, died-with-answer 6.9% (below esb3-g1's 7.8%). 0 sleeping-King spells, 0 engine tickets in all four.
 - Standing best now ga2-15c1 (val 0.630, esb 0.640); its check cp5 is running.
 - **Delivery pending:** training branch claude/a3-claude-line and notes commits are local; push refused earlier this session, not retried (one attempt per session). Until pushed, all ga2 numbers are "reported, not verified".
 - **Next build = BV17, built + self-verified on branch claude/next-build (17 commits on BV16 main, local; delivery pending — push refused this session):**
