@@ -1,5 +1,4 @@
-LASTG=19
+LASTG=18
 RESTARTS=0
-STOP="criteria-passing candidate: claude-line-ga2-13c4 (cp4)"
+STOP=""
 NEXTCP=6
-# gen=19 best=claude-line-ga2-15c1 noImprove=2 push=refused-earlier-this-session(not-retried) updated=12:17
