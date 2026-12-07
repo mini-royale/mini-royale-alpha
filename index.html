@@ -822,12 +822,12 @@ var BOT_LEVELS = {
     function(){ return lvlBrain0("Easy Lv4", 0.78, 0.95, 2.7); },
     function(){ var de = DIFF.easy; return { label:"easy", eMul:de.eMul, think:de.think, react:de.react, brain:de.brain, spellBar:de.spellBar, saveFor:de.saveFor, playGap:2.0, F:{gauntlet:false, prince:false, zerkSwarm:false, openHold:false, freezeDisc:false} }; }
   ],
-  medium: [
-    function(){ return lvlBrain0("Medium Lv1", 0.78, 0.95, 2.3); },
-    function(){ return lvlBrain0("Medium Lv2", 0.76, 0.97, 1.7); },
-    function(){ return lvlBrain0("Medium Lv3", 0.76, 0.95, 1.3); },
-    function(){ return lvlBrain0("Medium Lv4", 0.78, 0.90, 0.7); },
-    function(){ var dm = DIFF.easy; return { label:"medium", eMul:dm.eMul, think:dm.think, react:dm.react, brain:dm.brain, spellBar:dm.spellBar, saveFor:dm.saveFor, F:{gauntlet:false, prince:false, zerkSwarm:false, openHold:false, freezeDisc:false} }; }
+  medium: [ // BV17 Medium micro-buff (owner direction, one knob): eMul +0.02 at every level. Paired seeds, 200 games each: Med5 vs Easy5 0.485 -> 0.540 (+0.055 ±0.05), Med3 vs Easy3 0.530 -> 0.550, Med1 vs Easy5 0.475 -> 0.490, Med5 vs Master1 0.080 -> 0.105 (still far below). Label: only the L5 shift is significant -> Medium Lv5 1750 -> 1790.
+    function(){ return lvlBrain0("Medium Lv1", 0.80, 0.95, 2.3); },
+    function(){ return lvlBrain0("Medium Lv2", 0.78, 0.97, 1.7); },
+    function(){ return lvlBrain0("Medium Lv3", 0.78, 0.95, 1.3); },
+    function(){ return lvlBrain0("Medium Lv4", 0.80, 0.90, 0.7); },
+    function(){ var dm = DIFF.easy; return { label:"medium", eMul:Math.round((dm.eMul + 0.02) * 1000) / 1000, think:dm.think, react:dm.react, brain:dm.brain, spellBar:dm.spellBar, saveFor:dm.saveFor, F:{gauntlet:false, prince:false, zerkSwarm:false, openHold:false, freezeDisc:false} }; }
   ],
   master: [
     function(){ return CHAMP_GENS.gen0; },
@@ -3929,7 +3929,7 @@ function finalizeEnd(){
 var MR_REC_KEY = "mrl-records-v1";
 var MR_TIERS = ["easy", "medium", "master", "champ", "chlg"];
 var MR_TIER_LABEL = { easy: "🙂 Easy", medium: "⚔️ Medium", master: "👑 Master", champ: "🏆 Champion", chlg: "💎 Challenger" };
-var MR_ELO_TABLE = [[1290,1460,1530,1660,1690],[1670,1730,1740,1750,1750],[2350,2440,2470,2470,2530],[2440,2440,2480,2520,2520],CHLG_ELO]; // fitted ratings (ELO-FIT: Bradley-Terry over the Levels pairing data; ONE shared table with the Levels labels — tier order easy/medium/master/champ)
+var MR_ELO_TABLE = [[1290,1460,1530,1660,1690],[1670,1730,1740,1750,1790],[2350,2440,2470,2470,2530],[2440,2440,2480,2520,2520],CHLG_ELO]; // fitted ratings (ELO-FIT: Bradley-Terry over the Levels pairing data; ONE shared table with the Levels labels — tier order easy/medium/master/champ)
 function mrBotElo(tierIdx, level){ return MR_ELO_TABLE[tierIdx][level - 1]; }
 function mrBotLevel(){
   // The bot level the match was played at. The separate Levels build owns
@@ -5366,7 +5366,7 @@ $("diffRow").querySelectorAll("button").forEach(function(b){
    Display only: no player-Elo state lives here. The native range
    input handles touch drag and taps. */
 var TIER_ELO_IDX = {easy:0, medium:1, master:2, champ:3, chlg:4};
-var BOT_ELO_TABLE = { easy:[1290,1460,1530,1660,1690], medium:[1670,1730,1740,1750,1750], master:[2350,2440,2470,2470,2530], champ:[2440,2440,2480,2520,2520], chlg:CHLG_ELO }; // fitted labels (ELO-FIT: Bradley-Terry over the Levels pairing data, Champion L5 anchored 2500 pre-smoothing, isotonic within tier; champ L4/L5 pool 2520)
+var BOT_ELO_TABLE = { easy:[1290,1460,1530,1660,1690], medium:[1670,1730,1740,1750,1790], master:[2350,2440,2470,2470,2530], champ:[2440,2440,2480,2520,2520], chlg:CHLG_ELO }; // fitted labels (ELO-FIT: Bradley-Terry over the Levels pairing data, Champion L5 anchored 2500 pre-smoothing, isotonic within tier; champ L4/L5 pool 2520)
 function botElo(diff, lv){ var row = BOT_ELO_TABLE[diff]; return row ? row[lv - 1] : 400; }
 function updLevelUI(){ var s = $("lvlSlider"); if(!s) return; botLevel = Math.min(5, Math.max(1, parseInt(s.value, 10) || 5)); $("lvlVal").textContent = "Lv " + botLevel + " · Elo ≈ " + botElo(difficulty, botLevel); if(typeof renderDeckPrev === "function") renderDeckPrev(); }
 $("lvlSlider").addEventListener("input", updLevelUI);
