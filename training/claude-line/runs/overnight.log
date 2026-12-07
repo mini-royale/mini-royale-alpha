@@ -11,3 +11,6 @@
 16:26 startup recovery: discarded half-finished ga2-19, relaunch on same seeds
 16:26 started Champion check cp5
 17:05 owner rule: no tower-spell rule; checks report died-with-answer losses (hard fail line). Supervisor restarted.
+17:24 ga2-19: val cand 0.561 (esb 0.590) vs standing 0.578 | no improvement | noImprove 3
+17:38 owner rule: idle tower loss penalty (-0.25/tower, nothing placed in prior 10 s) added to fitness; Loop restarted after ga2-19 commit
+17:38 startup recovery: discarded half-finished ga2-20, relaunch on same seeds
