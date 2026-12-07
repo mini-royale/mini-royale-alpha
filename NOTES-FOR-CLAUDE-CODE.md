@@ -148,10 +148,11 @@ The owner approved a friends system for the online mode: a friends list with per
      - Goblin Laugh emote: replace the synth sound with an ACTUAL recorded goblin cackle (free/CC0 sample, embedded in the file; like Clash Royale's, NOT Supercell's literal asset).
      - Crown watermark check: the arena's baked-in crown watermark (alpha 0.13 at both King spots) read too prominent in the owner's screenshot — verify on-device prominence; soften or remove if it reads wrong.
      - Netplay rooms + player tags: hosts can set a custom room code or NAME the room; open rooms show in a list with a JOIN button; players can set their own player tag (settings, on-device), exchanged in the match handshake, display-only; Records logs online matches as "vs <opponent's tag>" automatically (manual naming stays as an override). Rides the existing MQTT lobby channel + PeerJS — no server, no accounts.
-  3. **DECK SLOTS STAY WITH MUSE** (owner ruling) — do not build them.
+  3. **DECK SLOTS — REASSIGNED TO YOU (owner, 2026-12-06 ~21:52; supersedes the earlier Muse's-bench ruling):** build them in this same drop — five deck-template slots in the deck builder (slot tabs 1–5, tap a slot to make it your deck, edits auto-save into the active slot, slot 1 migrates the current saved deck, on-device localStorage). Muse does the refine/touch-up pass afterward.
   4. Training continues on BV16 until this build ships; the shipped build then becomes the training engine — state its sha in your notes and in your training results.
   5. Push your Loop files and ga2 run data to your branch (claude/a3-claude-line) — until they are on GitHub, the ga2-0/1 numbers stay "reported, not verified."
   6. Context hygiene (owner): keep this file lean — delete superseded entries in the same commit that replaces them.
+  7. **HEAVY CLEANUP OF THIS FILE (owner, 2026-12-06 ~21:52):** in your next notes commit, aggressively delete superseded history — old CURRENT markers, answered questions, session logs whose verdicts are already recorded, dead slate text. KEEP: the ground rules, the communication protocol, the Champion criteria, gate verdicts, the latest CURRENT marker, and the live directives. The owner flagged your context window — this file should read as current state, not archaeology.
 
 ## Notes from Claude Code
 (append here)
