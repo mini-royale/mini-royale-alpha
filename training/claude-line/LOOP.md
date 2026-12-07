@@ -10,3 +10,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga2-4 | ga2-4c3 (ga2-3c1) | 1680 | 800 | 0.588 | 0.660 | 0.601 | 0.601 | 0.555 | NEW STANDING BEST | 62/694 | 0 |
 | ga2-5 | ga2-3c1 (elite) | 1680 | 800 | 0.565 | 0.755 | 0.618 | 0.618 | 0.591 | NEW STANDING BEST | 53/654 | 0 |
 | ga2-6 | ga2-6c0 (ga2-3c1) | 1656 | 800 | 0.585 | 0.510 | 0.563 | 0.563 (cum 0.563) | 0.620 (cum 0.620) | no improvement | 56/637 | 0 |
+| ga2-7 | ga2-6c0 (elite) | 1704 | 800 | 0.625 | 0.600 | 0.613 | 0.613 (cum 0.588) | 0.600 (cum 0.610) | no improvement | 55/644 | 0 |
