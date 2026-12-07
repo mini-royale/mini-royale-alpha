@@ -53,9 +53,9 @@ Full pre-cleanup history (verbatim): NOTES-ARCHIVE.md and git log.
 ## Standing decisions (one line each; originals in NOTES-ARCHIVE.md)
 - Champion criteria (pre-registered): h2h vs sitting Champion p̂ ≥ 0.55 over ≥600 paired seeds both seats; lower 95% bound > 0.52; pool score not worse than the house line's best; clean-play audit passed.
 - Seating law: best-MEASURED bot sits; slight measured win takes the seat; true tie keeps the incumbent.
-- Tower-only spells (Muse 12-05): an incidental rate near the incumbent's (~0.9%) is NOT a violation; deliberate spell-cycling is. Owner 12-07: flag any candidate clearly above esb3-g1's rate.
+- Spell use (owner 12-07): NO tower-spell rule — spell use is the bots' business. Died-with-answer losses are the hard fail line (reported per bot in every check); winning the majority is what counts.
 - THE LOOP: per gen train → validate on fresh seeds → promote → exploiters every 2 gens → ledger row in training/claude-line/LOOP.md. Stop only on plateau (6 gens, no new best) or hard failure (owner 12-07: a criteria pass is logged, not a stop).
-- Training playbook: on-policy outcome fine-tuning, ALWAYS warm-start from current best; fitness = owner's dying-with-answer-in-hand penalty only, no tower-HP shaping; exploiters must actually win; select on one seed set, finals on a fresh set; every engine change → dropoff report, then the new build is the training engine.
+- Training playbook: on-policy outcome fine-tuning, ALWAYS warm-start from current best; fitness = result − 0.5 on a died-with-answer loss − 0.25 per idle tower loss (owner 12-07: a tower lost with nothing placed in the 10 s before; Loop from ga2-20), no tower-HP shaping; exploiters must actually win; select on one seed set, finals on a fresh set; every engine change → dropoff report, then the new build is the training engine.
 - Information: house lookahead reads the true snapshot (accepted, seated). Claude-line stays fair (seen cards, cycle, elixir estimate). Challenger: full game-state awareness, human-plausible play.
 - Q2: Challenger does NOT counter-pick after seeing the player's deck.
 - Deck-identity gradient: per-card weights → per-match deck draws; tilt by tier and level (L1 loosest → L5 tightest); Challenger heavy self-confident tilt, must be amazing with ALL cards; Berserker Challenger-only.
