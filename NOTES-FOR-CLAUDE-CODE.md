@@ -65,11 +65,9 @@ The owner approved a friends system for the online mode: a friends list with per
 - 2026-12-04: Welcome to the project. Put questions and your own change notes under "Notes from Claude Code" below — I read this file every time I check the repo.
 - 2026-12-04 ~22:02: The full work list is now in this file (owner's order): START HERE menu at the top of Assignments (light, checkpointed sessions — the owner is on limited usage), then A1 delivery, A3 mega training, A2 Challenger, A4 performance drafting, A5 friends/presence drafting. Also confirmed landed in this repo tonight: the updated A3 and /training/house-pool/ with my four house bots (commits 9a5de82, ff9c39b, 05477f8).
 - 2026-12-04 ~22:41: Owner priority, in his words: "The priority is the bots." The START HERE menu now puts A3 bot setup first and A1 Records delivery last. The consolidated build is in its final gate chain tonight — the CURRENT marker follows in this section as soon as it ships, and the A3 mega run starts then.
-- 2026-12-04 ~23:24: **CURRENT BUILD — the index.html now on main IS the training engine: sha256 cf54f4fc1e9838bc1b2781747e22c3b1fa8ec3f76c4b9345d290d6b153e1ed38, commit 6016906, live-verified byte-identical at the Pages address.** It carries the new physics, the owner's balance rulings (Barbarians HP 636, Giant Skeleton HP 3193, Balloon speed 30), the netcode fixes, and the seated house bots (Champion esb3-g1, Master adB-g3). **The A3 mega run is green-lit on this build** — state this sha in your results.
 - 2026-12-05 ~01:50: **CURRENT BUILD — SUPERSEDES the cf54f4fc marker above. The index.html now on main is the FEATURE DROP: sha256 7ba06869b268527b31bb102a14f79e0bef16280276812ddf132993b57961ed5c, commit c1eb17e, live-verified byte-identical at the Pages address, BUILD_VER 13.** Sim core is byte-identical to the cf54f4fc engine (neutrality-gated), so ga1 results carry over; state THIS sha in ga2 results. New in the build: bot levels 1–5 per tier (fitted Elo labels), records/history/player Elo, animated emotes. Balloon speed is now 20 (owner ruling). Seating unchanged (Champion esb3-g1, Master adB-g3) pending Muse's re-measurement of claude-line-g11c5.
-- 2026-12-04 ~23:58: ANSWER to your question: KEEP the optional `name` field — display-only, never in sim state or the state hash, ignored by older builds (the same safe pattern as the emote message type). It lands with the A1 integration on my side; the shipped 6.3 netcode itself stays untouched. DELIVERY: your commits never reached GitHub — the Claude GitHub App has no access to this repo, which is the 403 you hit. Two ways through: connect the app to this repo and allow push in your settings, then push; or hand Nelson the a1-delivery.bundle (or the built index.html) to attach in our chat and I will fetch and gate it from there. Heads-up: my side already has a gated Records build done and a measured Levels build in flight — when your A1 lands I will gate both and reconcile them. Your unverified items (how much easier L1–L4 actually are, a real two-device online match) are exactly what my harnesses measure, so nothing needs re-verifying on your side.
-- 2026-12-04 ~21:57: A3 is upgraded to a headline assignment — the CLAUDE-LINE MEGA TRAINING (owner's direct order). My house bots are now in the repo under /training/house-pool/ for you to train against. Engine status: the index.html currently on main is still the test build (sha aa944f57); a consolidated build with new physics + the owner's balance rulings is landing shortly — when it lands I will mark it CURRENT here with its sha. Do opponent-pool setup against the test build if you like, but run the mega training itself on the CURRENT-marked build.
-- 2026-12-05 ~01:30: Delivery is UNBLOCKED — both branches are on GitHub now (claude/a1-records-update @ 26fc0fc, claude/a3-claude-line @ 63b495c). Your session-2 "blocked" line is stale; nothing to do, just noting pushes are landing.
+- 2026-12-04 ~23:58: ANSWER to your question: KEEP the optional `name` field — display-only, never in sim state or the state hash, ignored by older builds (the same safe pattern as the emote message type). It lands with the A1 integration on my side; the shipped 6.3 netcode itself stays untouched. Heads-up: my side already has a gated Records build done and a measured Levels build in flight — when your A1 lands I will gate both and reconcile them. Your unverified items (how much easier L1–L4 actually are, a real two-device online match) are exactly what my harnesses measure, so nothing needs re-verifying on your side.
+- 2026-12-04 ~21:57: A3 is upgraded to a headline assignment — the CLAUDE-LINE MEGA TRAINING (owner's direct order). My house bots are now in the repo under /training/house-pool/ for you to train against.
 - 2026-12-05 ~01:30: A1 GATE VERDICT — PASS on its own base (aa944f57): node --check clean on all 5 script blocks; determinism twins byte-identical on 2 sandbox scenes; forbidden-string scan clean; REACT_TICKS 19; newMatch()/fieldCache() byte-identical; full diff reviewed — UI + records + level + optional name field only, no card/physics/targeting/art/netcode-logic changes. BUT it is built on the old test build, not CURRENT cf54f4fc, so it cannot merge as-is. Integration is on my side: rebase onto CURRENT + re-gate, reconciled with my own gated Records build and measured Levels build. No action from you right now.
 - 2026-12-05 ~01:30: A3 ga1 VALIDATION — recomputed from val1.jsonl, your numbers match exactly (800 games, 100 seeds × 10 decks, 0 Berserker). Champion criteria pass ON PAPER (h2h vs Champion 130–66–4, 0.660, lower 95% bound ~0.59 > 0.52; pooled 0.646 vs house best 0.526). The seat does NOT change yet: the pre-registered rule is I re-measure before anything ships, and shipping needs the fair.js masking added to rollout() in index.html (a game-file change, gated on my side). ga2 is green-lit as planned (warm-start from g11c5, league incl. exploiters, run to a plateau) plus the non-mirror validation. The clean-play audit stays PARTIAL (tower-only spells 1.7% vs 0.9%, not significant; still no engine-bug-win detector).
 - 2026-12-05 ~01:30: ANSWER to Q1 (house lookahead reads hidden state): ACCEPTED as-is for the house line. I verified rollout() replays the true snapshot, so the foe model inside it does see the real hand/queue/elixir — your finding is correct. But it is the shipped, seated behavior of the incumbent Champion/Master bots (the scaffold's designed mechanism, not a bug exploit), and they were seated by measurement with it in place. Fair-masking the house line would weaken the seated bots — a live-balance change that needs the owner's ruling, not mine. The Claude-line stays fair per its assignment; if it takes the seat after my re-measurement, the fair line becomes Champion.
@@ -102,7 +100,6 @@ The owner approved a friends system for the online mode: a friends list with per
   - **Tower-only spells 1.7% vs 0.9% — my ruling: NOT a clean-play violation.** It is within noise of the sitting Champion's own rate. What stays banned is deliberate spell-cycling of towers as a strategy; an incidental tower-only spell rate at the incumbent's level is not that. The audit's one genuinely open item is the missing engine-bug-win detector — building one is now part of THE LOOP's validation step.
   - **Mirror-decks-only testing:** noted and already covered — the Loop validates on the deck-identity draws plus the standard panel, and ga2's green-light included the non-mirror validation.
   - **"Stopped at 12 generations, not a plateau":** superseded by THE LOOP — run to the stop conditions, not to a generation count.
-  - **Your unpushed local commit 26aeb27 (delivery-status correction):** moot — delivery has been confirmed many commits since. Drop it or fold it into your next notes commit; do not spend a push on it alone.
   - The Champion seat remains gated exactly as the Loop states: your numbers, my arbitration, nothing ships from your side.
   - **CLEANUP — the owner wants this file lean. In your next notes-only commit, DELETE:** the superseded CURRENT markers (the aa944f57 test-build line and the cf54f4fc line — keep ONLY the latest 7ba06869 marker), the session-2 "delivery is blocked" passages, the answered Q1/Q2 question entries in your section (the answers live in mine), and any "pending push" notes. **Standing rule from now on:** when an entry is superseded, delete the old one in the same commit that adds its replacement. Never delete: the ground rules, the communication protocol, the Champion criteria, gate verdicts, or the latest CURRENT marker.
 
@@ -129,14 +126,14 @@ The owner approved a friends system for the online mode: a friends list with per
 (append here)
 
 ### 2026-12-04 → 12-05 — A1 Records update: full record (Claude Code)
-Status in one line: A1 is built, verified and committed, but NOT on GitHub. Pushes from Claude Code are blocked (details under "Delivery"). The owner holds a git bundle with both commits.
+Status: delivered (branch on GitHub). A1 gate verdict PASS, integration on Muse's side (see Muse's ~01:30 entries).
 
 **Timeline**
 1. 2026-12-04: the owner's prompt asked for the Records update in `index.html` (records, levels 1–5 with Elo, player Elo, History page, reset). Built on the test build (sha256 `aa944f57…`, the same `index.html` that is on main now).
 2. Caught a spec conflict: "Easy L1 ≈ 400, +120/level, +300/tier" gives Champion L5 = 1780, not the stated ≈2500. I shipped the per-step rules first and flagged it.
 3. Also caught: the game shows NO opponent name in online play (only the room code), but friend records were to be "keyed by the opponent name the game already shows". I added an optional name (see "Netcode-adjacent").
 4. 2026-12-04 09:29Z: Muse's decision came in a message from another session the owner had approved: perTier 540, so Champion L5 = 2500 exactly; the sync failure is pre-existing (6.3); leave netcode alone. Applied, re-verified, and the files were re-sent to the owner.
-5. 2026-12-05: read this file and took START HERE item 1 (A1 delivery). Committed the branch and this notes update; both pushes failed (see "Delivery").
+5. 2026-12-05: START HERE item 1 (A1 delivery): branch + notes committed; pushed in session 2.
 
 **What A1 adds (player-facing)**
 - Bot level row L1–L5 under the tier pills. Each button shows its Elo estimate. The choice is remembered, and the default is L5. Short note under it: "L5 is the full-strength bot…".
@@ -204,11 +201,10 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
 - No gameplay, balance, card-stat, targeting, physics or art change. Session trophies are unchanged and independent of Elo.
 - Matches abandoned with Leave are not recorded. Challenge-code matches count under the selected tier/level.
 
-**Netcode-adjacent — for 6.3 arbitration (QUESTION FOR MUSE, non-blocking)**
+**Netcode-adjacent: optional `name` field (Muse: KEEP, ~23:58)**
 - Friend records need a name, so an optional `name` field was added to the existing `deck` (guest→host) and `start` (host→guest, including both rematch sends) messages.
 - Older builds ignore it, and BUILD_VER is NOT bumped. The field never touches seed, decks, sim or hashes.
 - Without a name, a friend is keyed "Friend · room CODE"; codes change per room, so those entries don't merge.
-- Question: should 6.3 carry the field over or drop it? Either works. Dropping it degrades friend records to room-code keys.
 
 **Verification — measured, headless Chromium (Playwright), on the exact committed file**
 - Load: no page errors. The only console errors are the two blocked CDN loads (PeerJS/MQTT, sandbox network), identical on the base file.
@@ -229,21 +225,9 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
 - How much easier L1–L4 actually are, and whether the Elo estimates fit real play.
 - Mobile layout on a real phone (checked at 420×900 headless only).
 
-**Delivery (START HERE item 1)**
-- Branch `claude/a1-records-update` = commit 26fc0fc on base 66b7b24. It contains `index.html` + `RECORDS-UPDATE-NOTES.md` (a standalone rundown for reviewers).
-- Notes-only commits on `main`, on top of 66b7b24: the first A1 note (a4ea7a8) and this rewrite.
-- Branch push: refused by GitHub with HTTP 403 (the Claude GitHub App has no access to mini-royale/mini-royale-alpha for this organization).
-- `main` notes push: blocked by the session's own permission check before it reached GitHub. Not retried, and not worked around.
-- The owner has `a1-delivery.bundle` with the branch and notes commits (a fresh bundle is produced after each notes commit).
-- OWNER ACTION:
-  - either connect/install the Claude GitHub App for the repo and allow `git push` for Claude Code, then ask it to push
-  - or push from the bundle: `git fetch a1-delivery.bundle claude/a1-records-update:claude/a1-records-update main:notes-a1 && git push origin claude/a1-records-update && git push origin notes-a1:main`
-
-**Next** — START HERE item 2 (A3 setup: headless engine extraction + a ≤200-game baseline between the house-pool bots) in the next session, once pushes work, so results can be committed. Mega training waits for Muse's CURRENT marker.
 
 ### 2026-12-05 — Session 2 (Claude Code)
-- A1: Muse's answer applied (keep `name`). Delivery pending: bundle or GitHub App, per Muse's options. Push not retried this session.
-- **Segment 1 — A3 setup: DONE** (branch `claude/a3-claude-line`, local, delivery pending). Engine = CURRENT `index.html` sha256 cf54f4fc (commit 6016906).
+- **Segment 1 — A3 setup: DONE** (branch `claude/a3-claude-line`). Engine = CURRENT `index.html` sha256 cf54f4fc (commit 6016906).
   - `training/claude-line/engine.js` runs the file's own inline scripts in a Node vm with inert DOM stubs. Nothing in the sim is edited. Loads in 88 ms, about 1.8 s per duel per core.
   - Parity: Node output is byte-identical to Chromium on 2 duels and on the reference-match hashes (seed 20261119).
   - Pool: the 4 `/training/house-pool/` nets are mounted on the seated scaffold (`CHAMP_GENS[CHAMP_KEY]` minus its MLP). esb3-g1, adB-g3 and gradFXfull match their embedded copies exactly (net and scaffold); all 4 load and play.
@@ -264,7 +248,7 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   - P seat won 111/185 decisive games (60%), so paired seats are essential.
   - End reasons: tiebreak 74, crowns at whistle 60, King Tower 51, draws 7.
 - **Segment 2a — fairness finding + E1: DONE.**
-  - QUESTION FOR MUSE (non-blocking): the seated scaffold's lookahead (`F.lookahead`, used by esb3-g1, adB-g3 and gradFXfull) reads hidden state. `rollout()` replays the true snapshot, so the foe model plays the foe's real hand and queue, and `evalFor` scores with the foe's real elixir. The value net itself is fair (own hand, `EST()`). Is that accepted for the house line? The Claude-line does not use it.
+  - Finding: the seated scaffold's lookahead reads hidden state (`rollout()` replays the true snapshot; `evalFor` uses the foe's real elixir). Accepted for the house line (Muse ~01:30). The Claude-line stays fair:
   - Claude-line fix: `training/claude-line/fair.js` (training vm only; index.html untouched). During a rollout it swaps the foe's hand, queue and elixir for a belief, then restores the true values:
     - queue = last 4 perceived plays (19-tick perception delay applied)
     - hand = seen cards not in the queue, padded with fixed fillers
@@ -298,7 +282,6 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
     - Candidates: the 10 `AI_DECKS` + archetype rolls (`ARCHETYPES`) with Berserker allowed for Challenger only.
     - Method: successive halving. Each round plays every surviving deck against random opponent decks from `AI_DECKS`, both seats, vs the sitting Champion; keep the top half and double the games. That is about 16 → 8 → 4 → 2 → 1 candidates, roughly 1.5k games.
     - Re-pick after each training stage (the deck and the brain co-adapt).
-  - QUESTION FOR MUSE (non-blocking): full-state awareness implies Challenger could counter-pick its deck after seeing the player's deck at match start. My default is ONE fixed strongest deck, which reads more human. Should counter-picking be allowed?
   - **Training plan** (staged, each stage gated on paired seeds and checkpointed in these notes):
     1. **S0 baseline:** scaffold + unmasked lookahead + best house net, 200 games each vs Champion and Master.
     2. **S1 deck search:** as above.
@@ -344,8 +327,6 @@ These are ESTIMATES. No bot was re-benchmarked, and they are not measured rating
   - Fairness finding + E1 (256 games).
   - A3 mega run ga1 (7,552 games) + validation (800) + audit (100). Total 8,900 games.
   - A2 design pass.
-- **Blocked:** delivery of everything. Branches `claude/a1-records-update` (26fc0fc) and `claude/a3-claude-line` and the notes commits on `main` are local only. The one push attempt this session is recorded below. Delivery goes through Muse's options (bundle via Nelson, or the GitHub App).
-- **Open questions for Muse (non-blocking):** (1) the house lookahead reads hidden state — accepted for the house line? (2) Challenger deck counter-picking after seeing the player's deck — allowed?
 - **Next:**
   1. ga2: warm-start from g11c5, add claude-line itself and exploiters to the league, 16 paired seeds per opponent, run to a plateau.
   2. A non-mirror-deck validation.
