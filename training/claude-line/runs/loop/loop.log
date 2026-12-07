@@ -24,3 +24,8 @@
 2026-12-07T06:08   exploiters round 2: best x9gradFXfullm 0.625 vs standing best
 2026-12-07T06:10   exploiters round 3: best x9adB-g3mm 0.563 vs standing best
 2026-12-07T06:32 ga2-10: 1704+800 games, 23 min | top ga2-10c2 train 0.704 | val cand 0.615 (esb 0.590) vs standing 0.630 | no improvement | dwa 77/667 | inv 0 | noImprove 2
+2026-12-07T06:56 ga2-11: 1704+800 games, 23 min | top ga2-10c2 train 0.634 | val cand 0.570 (esb 0.575) vs standing 0.531 | no improvement | dwa 66/650 | inv 0 | noImprove 3
+2026-12-07T06:58   exploiters round 0: best x11gradFXfull 0.458 vs standing best
+2026-12-07T07:00   exploiters round 1: best x11adA-g3m 0.563 vs standing best
+2026-12-07T07:02   exploiters round 2: best x11gradFXfullm 0.500 vs standing best
+2026-12-07T07:05   exploiters round 3: best x11esb3-g1mm 0.396 vs standing best
