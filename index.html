@@ -2173,6 +2173,17 @@ function castSpell(side, key, x, y){
     S.projs.push({ key:"fireball", side:side, x0:sx, y0:sy, x1:x, y1:y, x:sx, y:sy, h:0, t:0, dur:dur });
     return;
   }
+  if(key === "arrows"){
+    /* ARROWS PROJECTILE (owner ruling, next build): a real volley from the caster's King tower — distance-based flight
+       in Fireball's class (~800px/s: ~0.3–0.5s at typical ranges, clamped 0.30–0.90s), damage only on arrival.
+       Damage/radius unchanged (243 / 62 — still one-shots Minions at 230 HP). Plain sim state, like the Fireball. */
+    if(!S.projs) S.projs = [];
+    var akt = (side==="P" ? S.towersP : S.towersE)[2];
+    var asx = akt ? akt.x : 270, asy = akt ? akt.y : (side==="P" ? 712 : 108);
+    var aDur = Math.max(0.30, Math.min(0.90, Math.hypot(x-asx, y-asy)/800));
+    S.projs.push({ key:"arrows", side:side, x0:asx, y0:asy, x1:x, y1:y, x:asx, y:asy, h:0, t:0, dur:aDur });
+    return;
+  }
   if(key === "lightning"){ applyLightning(side, x, y); return; } // batch-6.2: Lightning does NOT use the area hit — it picks its victims by HP
   applySpellHit(side, key, x, y);
 }
@@ -3295,11 +3306,12 @@ function step(dt){
       if(pr.key === "arrow" || pr.key === "bolt" || pr.key === "cball" || pr.key === "tsplash"){ if(pr.tgt && (pr.tgt.isTower ? pr.tgt.alive : (pr.tgt.hp > 0 && !pr.tgt.burrowed))){ pr.x1 = pr.tgt.x; pr.y1 = pr.tgt.y; } } // v37: the cannonball and the troop splash shots home too — they LAND on the unit they hit // homing: track the live target; if it died mid-flight x1/y1 freeze at its last point and the shot fizzles there with NO damage
       pr.x = pr.x0 + (pr.x1 - pr.x0) * pk;
       pr.y = pr.y0 + (pr.y1 - pr.y0) * pk;
-      pr.h = Math.sin(pk * Math.PI) * (pr.key === "shell" ? 70 : pr.key === "bomb" ? (pr.drop ? 0 : 55) : pr.key === "arrow" ? 10 : pr.key === "bolt" ? 5 : pr.key === "cball" ? 14 : pr.key === "tsplash" ? 26 : 40); // the arc — shell lob 70, bomb lob 55, arrow/bolt near-flat, fireball keeps its v35 40
+      pr.h = Math.sin(pk * Math.PI) * (pr.key === "shell" ? 70 : pr.key === "bomb" ? (pr.drop ? 0 : 55) : pr.key === "arrow" ? 10 : pr.key === "bolt" ? 5 : pr.key === "cball" ? 14 : pr.key === "tsplash" ? 26 : pr.key === "arrows" ? 34 : 40); // the arc — shell lob 70, bomb lob 55, arrow/bolt near-flat, fireball keeps its v35 40
       if(pr.t >= pr.dur){ S.projs.splice(pj, 1);
         if(pr.key === "arrow" || pr.key === "bolt" || pr.key === "cball"){ if(pr.tgt && (pr.tgt.isTower ? pr.tgt.alive : (pr.tgt.hp > 0 && !pr.tgt.burrowed))){ if(pr.tgt.isTower) damageTower(pr.tgt, pr.dmg, pr.side); else { if(pr.srcUid != null){ pr.tgt.lastHitBy = pr.srcUid; pr.tgt.lastHitT = S.tick; } damage(pr.tgt, pr.dmg, pr.side); } } } // batch-5: a landed troop projectile stamps its victim with the shooter (the Musketeer peel is the owner's own example) — anchor extended over the line's closing braces so this comment cannot eat them; the braced else adds one more close than the original bare else had
         else if(pr.key === "tsplash"){ var pa37 = {key:pr.fromKey, side:pr.side, canAir:CARDS[pr.fromKey] ? CARDS[pr.fromKey].canAir : undefined, flying:CARDS[pr.fromKey] ? CARDS[pr.fromKey].flying : undefined}; S.units.filter(function(o){ return o.side!==pr.side && o.hp>0 && Math.hypot(o.x-pr.x1,o.y-pr.y1)<=pr.splash+(o.r||13) && canTarget(pa37,o); }).forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); }); if(pr.tgt && pr.tgt.isTower && pr.tgt.alive) damageTower(pr.tgt, pr.dmg, pr.side); S.parts.push({x:pr.x1, y:pr.y1, t:0.3, col: pr.fromKey==="bomber" ? "#ffb020" : (pr.fromKey==="witch" ? "#e93fd8" : "#ff7a29"), ring:pr.splash}); } // v37: troop splash lands where the shot lands (homed to the target's position at arrival) — splash victims, tower damage and the impact ring all resolve here, never at fire time
         else if(pr.key === "shell" || pr.key === "bomb"){ var pa36 = {key:pr.fromKey, side:pr.side, canAir:CARDS[pr.fromKey] ? CARDS[pr.fromKey].canAir : undefined, flying:CARDS[pr.fromKey] ? CARDS[pr.fromKey].flying : undefined}; var dzR = (CARDS[pr.fromKey] && CARDS[pr.fromKey].minRange) || 0; S.units.filter(function(o){ return o.side!==pr.side && o.hp>0 && Math.hypot(o.x-pr.x1,o.y-pr.y1)<=pr.splash+(o.r||13) && Math.hypot(o.x-pr.x0, o.y-pr.y0) >= dzR && canTarget(pa36,o); }).forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); }); /* v37 (owner steer N): the dead zone is now REAL — targeting already skipped it, but the shell is a fixed-point shot whose splash used to spill into the zone and onto targets that had walked in during the flight. A victim whose center is inside the firing building's minRange of ITS position (the shot's origin) takes nothing. Only the Mortar carries minRange; the Bomb Tower's bomb is unaffected (dzR = 0). */ if(pr.tgt && pr.tgt.isTower) damageTower(pr.tgt, pr.dmg, pr.side); S.parts.push({x:pr.x1, y:pr.y1, t:0.32, col:"#ffb020", ring:pr.splash}); }
+        else if(pr.key === "arrows"){ for(var pa=0; pa<8; pa++) S.parts.push({x:pr.x1+(sRand()*60-30), y:pr.y1+(sRand()*44-22), t:0.3, col: pa%2 ? "#c89b62" : "#e8e2d0"}); applySpellHit(pr.side, pr.key, pr.x1, pr.y1); } // next build: the volley lands — same hit as the old instant cast
         else { for(var pf=0; pf<8; pf++) S.parts.push({x:pr.x1+(sRand()*36-18), y:pr.y1+(sRand()*28-14), t:0.35, col: pf%2 ? "#ff7a29" : "#ffc93c"}); applySpellHit(pr.side, pr.key, pr.x1, pr.y1); }
       }
     }
@@ -4522,6 +4534,15 @@ function draw(){
     else { ag.fillStyle=p.col; ag.globalAlpha=Math.max(0,p.t*2.4); ag.beginPath(); ag.arc(p.x,p.y,9,0,7); ag.fill(); ag.globalAlpha=1; }
   });
   (view.projs || []).forEach(function(p){ // FIREBALL in flight (v35): glowing ball riding its arc, flame smear behind it
+    if(p.key === "arrows"){ // next build: ARROWS volley in flight — a loose cluster of shafts riding a shallow arc (render only, fixed offsets)
+      var vAng = Math.atan2(p.y1-p.y0, p.x1-p.x0), vx = p.x, vy = p.y - (p.h||0), vOff = [[0,0],[-14,-9],[12,-11],[-8,10],[15,8],[-20,2],[5,-19],[2,17],[21,-3]];
+      ag.save(); ag.translate(vx, vy); ag.rotate(vAng);
+      for(var vi = 0; vi < vOff.length; vi++){ var ox = vOff[vi][0], oy = vOff[vi][1];
+        ag.strokeStyle = "#7a5230"; ag.lineWidth = 2; ag.beginPath(); ag.moveTo(ox-11, oy); ag.lineTo(ox+6, oy); ag.stroke();
+        ag.fillStyle = "#e8e2d0"; ag.beginPath(); ag.moveTo(ox+10, oy); ag.lineTo(ox+5, oy-3); ag.lineTo(ox+5, oy+3); ag.closePath(); ag.fill();
+        ag.strokeStyle = "#d9534f"; ag.lineWidth = 1.5; ag.beginPath(); ag.moveTo(ox-11, oy-2.5); ag.lineTo(ox-8, oy); ag.lineTo(ox-11, oy+2.5); ag.stroke(); }
+      ag.restore(); ag.lineWidth = 1; return;
+    }
     if(p.key && p.key!=="fireball"){
       var qx = p.x, qy = p.y - (p.h||0), qAng = Math.atan2(p.y1-p.y0, p.x1-p.x0);
       ag.save();
