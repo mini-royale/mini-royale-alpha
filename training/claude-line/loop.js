@@ -75,10 +75,13 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     const vr = await runBatch(tag + "-val", vv, vp); vr.forEach(r => { if(r.inv && r.inv.bad) inv++; });
     const panel = x => scoreOf(vr, x), c = { e: scoreOf(vr, "CAND", "esb3-g1"), a: scoreOf(vr, "CAND", "adB-g3"), p: panel("CAND") }, sp = panel("STAND");
     // (3) promote
-    let verdict; if(top.id !== best.id && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST"; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: "fecb6e8a", buildVer: 16, profile: toVariant(top.g) })); }
+    // cumulative validation tallies per bot id: every re-validation adds evidence instead of replacing it
+    st.valT = st.valT || {}; const tally = (id, x) => { const t = st.valT[id] || (st.valT[id] = [0, 0]); vr.forEach(r => { if(r.pair.split("|")[0] === x){ t[0] += res(r, x); t[1]++; } }); return t[0] / t[1]; };
+    const cumC = tally(top.id, "CAND"), cumS = top.id === best.id ? cumC : tally(best.id, "STAND");
+    let verdict; if(top.id !== best.id && cumC > cumS && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST"; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: "fecb6e8a", buildVer: 16, profile: toVariant(top.g) })); }
     else { st.noImprove++; verdict = top.id === best.id ? "standing best re-selected" : "no improvement"; }
     st.totalGames += rows.length + vr.length;
-    ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} | ${sp.toFixed(3)} | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
+    ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} (cum ${cumC.toFixed(3)}) | ${sp.toFixed(3)} (cum ${cumS.toFixed(3)}) | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
     log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | inv ${inv} | noImprove ${st.noImprove}`);
     // (4) exploiters every 2 gens (playbook scale-up), 4 rounds x 24 paired seeds: a short evolution vs the standing best only, from each house net
     if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) }));
