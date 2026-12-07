@@ -4,3 +4,6 @@ runs/loop/*-variants.json
 runs/loop/*-jobs.json
 *.part
 runs/*-jobs.json.tmp
+runs/*-jobs.json
+runs/*-variants.json
+runs/*-err.txt
