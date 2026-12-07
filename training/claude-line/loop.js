@@ -9,7 +9,7 @@ const D = path.join(__dirname, "runs", "loop"), HOUSE = ["adA-g3", "adB-g3", "es
 fs.mkdirSync(D, { recursive: true });
 const ROOT = path.join(__dirname, "..", ".."), NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
 const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json")));
-const POP = 16, ELITE = 4, SPO = 6, VAL_ESB = 100, VAL_ADB = 50, VAL_OTH = 25, TILT = 4;
+const POP = 8, ELITE = 3, SPO = 12, VAL_ESB = 100, VAL_ADB = 50, VAL_OTH = 25, TILT = 4;
 let rs; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
 const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
 const SCAL = ["spellBar", "saveFor", "holdBias", "tieEps"], WK = ["tower", "elixir", "unit", "threat", "crown"];
