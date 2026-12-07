@@ -360,3 +360,11 @@ The owner moved the five-deck-slot feature to Muse's bench (first item of Muse's
   - Validation per generation: the gen-best AND the standing best on the same fresh seeds: 200 games vs esb3-g1, 100 vs adB-g3, 50 each vs adA-g3 and gradFXfull. Promotion = the higher panel score (seating law: slight measured win). The full Champion-criteria panel (600 paired seeds vs esb3-g1) runs when a standing best is a credible Challenger candidate.
   - Routine decision (mine, logged): this per-generation panel is lighter than the full criteria panel, to keep generations around 20 minutes. The full panel is run before any CHALLENGER CANDIDATE claim.
   - Ledger: `training/claude-line/LOOP.md`. Run started: ga2-0…3.
+- **Loop progress** (ledger: `training/claude-line/LOOP.md`):
+  - ga2-0: standing best g11c5 scores a panel of 0.564 on fresh non-mirror seeds. Gen-best 0.522: its training score of 0.700 was selection noise (16 candidates × ~60 games).
+  - Fix (routine decision): 8 candidates × 12 paired seeds per opponent.
+  - ga2-1: gen-best 0.535 (0.565 vs esb3-g1) vs standing 0.559 → no improvement.
+  - Died-with-answer fires as designed: 33/367 and 90/795 King deaths (≈0.09–0.11, the house reference is ≈0.09).
+  - Engine-invariant trips: 0 in 4,417 games.
+  - Incident: on the restart my kill pattern missed 4 old worker processes. They added 60 stray games to each of 5 ga2-1 candidates, which made one training selection noisier. Validation was unaffected. Fixed: kills now match full paths.
+  - The run continues to 40 generations or a plateau.
