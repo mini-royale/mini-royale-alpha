@@ -87,10 +87,11 @@ The owner has put Challenger in your control: your job is the strongest model th
 | cp2 | ga2-3c1 | 0.560 (0.531) | 0.575 | 12/179 (6.7%) / 27/298 (9.1%) |
 | cp3 | ga2-6c0 | **0.588 (0.559)** | 0.560 | 12/174 (6.9%) / 24/308 (7.8%) |
 | cp4 | ga2-13c4 | 0.586 (0.558) | 0.533 | **17/170 (10.0%)** / 16/287 (5.6%) |
+| cp5 | ga2-15c1 | 0.578 (0.550) | **0.577** | 12/169 (7.1%) / 40/309 (12.9%) |
 
 - **Owner rule 2026-12-07: no tower-spell rule (spell use is the bots' business). Died-with-answer losses are the hard fail line; winning the majority is what counts.** cp4's earlier tower-only flag withdrawn; cp4 has the most died-with-answer losses (17, 10.0%).
 - **CHALLENGER (shipped in BV17): claude-line-ga2-6c0** — highest h2h, died-with-answer 6.9% (below esb3-g1's 7.8%). 0 sleeping-King spells, 0 engine tickets in all four.
-- Standing best now ga2-15c1 (val 0.630, esb 0.640); its check cp5 is running.
+- cp5 (ga2-15c1, standing best): 4/4 criteria, best pool score so far; Challenger stays ga2-6c0 (highest h2h). Idle-tower-loss counts start with the next check (cp5 rows predate the detector).
 - **Push 2nd try 2026-12-07 ~18:00 (after owner said GitHub is connected): blocked by the session permission guard before reaching GitHub.**
 - **Delivery pending:** training branch claude/a3-claude-line and notes commits are local; push refused earlier this session, not retried (one attempt per session). Until pushed, all ga2 numbers are "reported, not verified".
 - **Next build = BV17, built + self-verified on branch claude/next-build (17 commits on BV16 main, local; delivery pending — push refused this session):**
