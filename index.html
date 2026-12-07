@@ -356,6 +356,13 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
           <p class="sub" id="openRoomsMsg" style="margin-top:8px">Looking for open rooms…</p>
           <div id="openRoomsList"></div>
         </details>
+        <details class="setup" id="friendsBox">
+          <summary>👫 Friends</summary>
+          <p class="sub" id="friendsMsg" style="margin-top:8px"></p>
+          <div id="friendsList"></div>
+          <p class="subhead" id="recentHead" style="display:none">Recent opponents</p>
+          <div id="recentList"></div>
+        </details>
         <details class="setup">
           <summary>ℹ️ How online play works</summary>
           <p class="sub" style="margin-top:8px">Rooms are peer-to-peer with a relay fallback — no accounts, nothing to sign up for. Both phones run the same simulation from the same plays, so the battle stays in sync; vs AI is fully offline.</p>
@@ -504,6 +511,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
   </div>
 </div>
 
+<div id="mrChallengeBar" style="display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#1b2a55;border:2px solid #ffd257;border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5);color:#fff;font-weight:800;max-width:92vw;text-align:center"><div id="mrChallengeText"></div><div class="row" style="gap:8px;margin-top:8px;justify-content:center"><button class="btn gold" id="mrChallengeYes" type="button" style="width:auto;padding:6px 16px">Accept</button><button class="btn ghost" id="mrChallengeNo" type="button" style="width:auto;padding:6px 16px">Decline</button></div></div>
 <footer>Mini Royale Live · 3-minute battles · Double elixir in the final minute · First tower wins overtime. · Build <span id="footBuild">v37</span></footer>
 
 <script>
@@ -3982,6 +3990,7 @@ function mrRecMatchEnd(winnerSide, isDraw, iWon){
     if(result === "W") f.w++; else if(result === "L") f.l++; else f.d++;
     oppElo = 1000; // A1: online friends rate against a neutral 1000 baseline
     if(mrOppTag){ rec.tags = rec.tags || {}; rec.tags[code] = mrOppTag; }
+    try{ mrFrResult(mrOppPid, result); }catch(e){}
     oppLabel = mrFriendName(rec, code);
     tag = { code: code };
   } else return;
@@ -5449,6 +5458,99 @@ window.addEventListener("pageshow", function(){ if(S){ try{ fitArena(); draw(); 
 /* ================= PvP via outside relay (PeerJS Cloud) ================= */
 function setNet(ok, txt){ $("netDot").className="dot "+(ok?"on":"off"); $("netTxt").textContent=txt; }
 if(window.Peer){ setNet(true,"Direct relay ready (PeerJS) · backup channel " + (window.mqtt ? "ready" : "blocked")); } else if(window.mqtt){ setNet(true,"Backup channel ready (MQTT) — direct script blocked"); } else setNet(false,"Connection scripts blocked — vs AI still works");
+/* A5 — FRIENDS + WHO'S ONLINE (drafting branch; owner-approved feature, Muse gates before it ships).
+   On-device only, no accounts, no server. Identity = a random 10-char player id made on this device
+   (mrl-pid-v1), exchanged with the player tag in the match handshake. Every online opponent lands in
+   "Recent opponents"; ➕ makes them a friend (mrl-friends-v1, with a per-friend head-to-head record).
+   Presence rides the existing MQTT broker: while this page is open and you have friends, it keeps a
+   RETAINED message on <prefix>presence/<pid> = {tag, st:"menu"|"battle", ts}, refreshed every 30 s and
+   cleared by the broker's last-will when the page goes away. Friends' presence topics are subscribed;
+   older than 75 s = offline. Challenge = host a PRIVATE room (not in the open-room list) and post
+   {code, tag, from} to the friend's <prefix>inbox/<pid>; only ids on YOUR friends list can challenge you.
+   Offline friend: the Challenge button is disabled (shows last seen). Nothing touches the simulation. */
+var MR_PID_KEY = "mrl-pid-v1", MR_FR_KEY = "mrl-friends-v1", mrOppPid = "", mrFrPres = {}, mrFrTimer = null, mrFrSubbed = {}, mrChallengeFrom = null, MR_PRES_STALE = 75000;
+function mrPidOk(p){ return typeof p === "string" && /^[a-z0-9]{10}$/.test(p); }
+function mrMyPid(){
+  var mk = function(){ var a = "abcdefghijklmnopqrstuvwxyz0123456789", o = ""; for(var i = 0; i < 10; i++) o += a[Math.floor(Math.random() * 36)]; return o; };
+  try{ var p = localStorage.getItem(MR_PID_KEY); if(!mrPidOk(p)){ p = mk(); localStorage.setItem(MR_PID_KEY, p); } return p; }catch(e){ return window.__mrPidTmp || (window.__mrPidTmp = mk()); }
+}
+function mrPresTopic(pid){ return MQTT_CONFIG.topicPrefix + "presence/" + pid; }
+function mrInboxTopic(pid){ return MQTT_CONFIG.topicPrefix + "inbox/" + pid; }
+function mrFrLoad(){ try{ var f = JSON.parse(localStorage.getItem(MR_FR_KEY) || "null"); if(f && f.v === 1 && f.list) return f; }catch(e){} return { v:1, list:{} }; }
+function mrFrSave(f){ try{ localStorage.setItem(MR_FR_KEY, JSON.stringify(f)); }catch(e){} }
+function mrFrFavs(f){ return Object.keys((f || mrFrLoad()).list).filter(function(k){ return (f || mrFrLoad()).list[k].fav; }); }
+function mrFrMet(pid, tag){ // every online opponent becomes a recent opponent (the 10 latest non-friends are kept)
+  if(!mrPidOk(pid) || pid === mrMyPid()) return;
+  var f = mrFrLoad(), e = f.list[pid] || (f.list[pid] = { tag:"", fav:false, w:0, l:0, d:0 });
+  if(tag) e.tag = tag; e.met = Date.now();
+  var rec = Object.keys(f.list).filter(function(k){ return !f.list[k].fav; }).sort(function(a, b){ return (f.list[b].met || 0) - (f.list[a].met || 0); });
+  rec.slice(10).forEach(function(k){ delete f.list[k]; });
+  mrFrSave(f); mrFrRender();
+}
+function mrFrResult(pid, result){ if(!mrPidOk(pid)) return; var f = mrFrLoad(), e = f.list[pid]; if(!e) return; if(result === "W") e.w++; else if(result === "L") e.l++; else e.d++; mrFrSave(f); }
+function mrFrPublish(){
+  var cli = mrLobbyCli; if(!cli || !cli.connected) return;
+  var st = (window.__battleLive || (typeof S !== "undefined" && S && !S.over && mode !== "ai" && mode !== "demo")) ? "battle" : "menu";
+  try{ cli.publish(mrPresTopic(mrMyPid()), JSON.stringify({ tag:mrMyTag(), st:st, ts:Date.now(), ver:BUILD_VER }), { qos:0, retain:true }); }catch(e){}
+}
+function mrFrConnected(){ // (re)subscribe presence of every friend + our own inbox; start the presence heartbeat
+  var cli = mrLobbyCli; if(!cli) return; mrFrSubbed = {};
+  try{ cli.subscribe(mrInboxTopic(mrMyPid()), { qos:0 }); }catch(e){}
+  mrFrFavs().forEach(function(k){ try{ cli.subscribe(mrPresTopic(k), { qos:0 }); mrFrSubbed[k] = 1; }catch(e){} });
+  mrFrPublish(); if(!mrFrTimer) mrFrTimer = setInterval(function(){ mrFrPublish(); mrFrRender(); }, 30000);
+  mrFrRender();
+}
+function mrFrStart(){ if(mrFrFavs().length && !window.__HEADLESS) mrLobby(); } // presence runs only for players who have friends
+function mrFrMessage(topic, txt){
+  var parts = topic.split("/"), pid = parts.pop(), kind = parts.pop();
+  if(kind === "presence"){
+    if(!txt){ delete mrFrPres[pid]; mrFrRender(); return; }
+    var r = null; try{ r = JSON.parse(txt); }catch(e){ return; }
+    mrFrPres[pid] = { st:r.st === "battle" ? "battle" : "menu", ver:r.ver, seen:Date.now(), tag:mrCleanTag(r.tag) };
+    var f = mrFrLoad(); if(f.list[pid] && r.tag && f.list[pid].tag !== mrCleanTag(r.tag)){ f.list[pid].tag = mrCleanTag(r.tag); mrFrSave(f); }
+    mrFrRender(); return;
+  }
+  if(kind === "inbox" && pid === mrMyPid() && txt){
+    var m = null; try{ m = JSON.parse(txt); }catch(e){ return; }
+    if(!m || !mrPidOk(m.from)) return;
+    var fl = mrFrLoad().list, fe = fl[m.from]; if(!fe || !fe.fav) return; // only friends can challenge you
+    var who = mrCleanTag(m.tag) || fe.tag || "A friend";
+    if(m.decline){ var hs = $("hostStatus"); if(hs){ hs.textContent = who + " declined the challenge."; hs.className = "status err"; } return; }
+    if(m.ver !== BUILD_VER || !/^[A-Z]{5}$/.test(m.code || "")) return;
+    if(window.__battleLive) return; // busy in a battle: the challenger sees "in battle" on presence anyway
+    mrChallengeFrom = { pid:m.from, code:m.code, tag:who, t:Date.now() };
+    $("mrChallengeText").textContent = "⚔️ " + who + " challenges you to a battle!";
+    $("mrChallengeBar").style.display = "block";
+    setTimeout(function(){ if(mrChallengeFrom && Date.now() - mrChallengeFrom.t >= 59000){ $("mrChallengeBar").style.display = "none"; mrChallengeFrom = null; } }, 60000);
+  }
+}
+function mrFrOnline(pid){ var p = mrFrPres[pid]; return p && Date.now() - p.seen <= MR_PRES_STALE && p.ver === BUILD_VER ? p : null; }
+function mrFrChallenge(pid){
+  var cli = mrLobbyCli, f = mrFrLoad(), e = f.list[pid]; if(!e || !cli || !cli.connected || !mrFrOnline(pid)) return;
+  $("roomCodeInput").value = ""; window.__mrPrivateRoom = true;
+  try{ $("createRoomBtn").click(); }finally{ window.__mrPrivateRoom = false; }
+  var code = ($("hostCode").textContent || "").trim();
+  if(!/^[A-Z]{5}$/.test(code)) return;
+  try{ cli.publish(mrInboxTopic(pid), JSON.stringify({ from:mrMyPid(), tag:mrMyTag(), code:code, ver:BUILD_VER, ts:Date.now() }), { qos:1 }); }catch(err){}
+  var hs = $("hostStatus"); if(hs){ hs.textContent = "Challenge sent to " + (e.tag || "your friend") + " — waiting for them to accept…"; hs.className = "status"; }
+}
+function mrFrRender(){
+  var box = $("friendsList"), rbox = $("recentList"), msg = $("friendsMsg"); if(!box) return;
+  var f = mrFrLoad(), favs = [], rec = [];
+  Object.keys(f.list).forEach(function(k){ (f.list[k].fav ? favs : rec).push(k); });
+  favs.sort(function(a, b){ return (mrFrOnline(b) ? 1 : 0) - (mrFrOnline(a) ? 1 : 0) || String(f.list[a].tag).localeCompare(String(f.list[b].tag)); });
+  rec.sort(function(a, b){ return (f.list[b].met || 0) - (f.list[a].met || 0); });
+  box.innerHTML = favs.map(function(k){
+    var e = f.list[k], on = mrFrOnline(k), dot = on ? (on.st === "battle" ? "🟡 in a battle" : "🟢 online") : "⚪ offline";
+    var can = on && on.st === "menu" && mrLobbyCli && mrLobbyCli.connected;
+    return "<div class=\"mrrow\"><span><span class=\"mrwho\">" + mrEsc(e.tag || "Player " + k.slice(0, 4)) + "</span><br><span class=\"mrsub\">" + dot + " · you " + e.w + "–" + e.l + (e.d ? "–" + e.d : "") + "</span></span><span style=\"display:flex;gap:6px\"><button class=\"btn red\" type=\"button\" style=\"width:auto;padding:6px 12px\" data-frch=\"" + k + "\"" + (can ? "" : " disabled") + ">Challenge</button><button class=\"btn ghost\" type=\"button\" style=\"width:auto;padding:6px 10px\" data-frrm=\"" + k + "\" title=\"Remove friend\">✕</button></span></div>";
+  }).join("");
+  rbox.innerHTML = rec.map(function(k){ var e = f.list[k];
+    return "<div class=\"mrrow\"><span><span class=\"mrwho\">" + mrEsc(e.tag || "Player " + k.slice(0, 4)) + "</span><br><span class=\"mrsub\">played " + new Date(e.met || 0).toLocaleDateString() + "</span></span><button class=\"btn gold\" type=\"button\" style=\"width:auto;padding:6px 12px\" data-fradd=\"" + k + "\">➕ Friend</button></div>"; }).join("");
+  $("recentHead").style.display = rec.length ? "" : "none";
+  if(msg) msg.textContent = favs.length ? (!window.mqtt ? "The relay script didn't load — online status can't be shown here." : (mrLobbyCli && mrLobbyCli.connected ? "Online status is live." : "Connecting for online status…"))
+    : "No friends yet. Everyone you battle online shows up under Recent opponents — tap ➕ Friend to add them. Friends see when you're online and can challenge you directly.";
+}
 /* NEXT-BUILD (owner directive): player tags + named rooms + open-room list.
    Display-only, no server, no accounts. The tag lives on this device
    (mrl-playertag-v1) and is sent as {type:"tag"} when a connection
@@ -5461,13 +5563,14 @@ if(window.Peer){ setNet(true,"Direct relay ready (PeerJS) · backup channel " + 
 var MR_TAG_KEY = "mrl-playertag-v1", mrOppTag = "", mrLobbyCli = null, mrLobbyRooms = {}, mrAnnCode = null, mrAnnName = "", mrAnnTimer = null, MR_LOBBY_STALE_MS = 75000;
 function mrCleanTag(t){ return String(t == null ? "" : t).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 16); }
 function mrMyTag(){ try{ return mrCleanTag(localStorage.getItem(MR_TAG_KEY) || ""); }catch(e){ return ""; } }
-function mrSendTag(c){ var t = mrMyTag(); if(t && c){ try{ c.send({ type:"tag", tag:t }); }catch(e){} } }
+function mrSendTag(c){ if(c){ try{ c.send({ type:"tag", tag:mrMyTag(), pid:mrMyPid() }); }catch(e){} } } // A5: the handshake also carries this device's random player id (friends list key)
 function mrLobbyTopic(code){ return MQTT_CONFIG.topicPrefix + "lobby/" + (code || "+"); }
 function mrLobby(){
   if(mrLobbyCli || window.__HEADLESS || !window.mqtt) return mrLobbyCli;
-  try{ mrLobbyCli = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-lobby-" + Math.random().toString(36).slice(2, 10), reconnectPeriod:5000, connectTimeout:10000, clean:true }); }catch(e){ mrLobbyCli = null; return null; }
-  mrLobbyCli.on("connect", function(){ try{ mrLobbyCli.subscribe(mrLobbyTopic(), { qos:0 }); }catch(e){} if(mrAnnCode) mrAnnounce(); mrRenderRooms(); });
+  try{ mrLobbyCli = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-lobby-" + Math.random().toString(36).slice(2, 10), reconnectPeriod:5000, connectTimeout:10000, clean:true, will:{ topic:mrPresTopic(mrMyPid()), payload:"", qos:0, retain:true } }); }catch(e){ mrLobbyCli = null; return null; }
+  mrLobbyCli.on("connect", function(){ try{ mrLobbyCli.subscribe(mrLobbyTopic(), { qos:0 }); }catch(e){} if(mrAnnCode) mrAnnounce(); mrRenderRooms(); try{ mrFrConnected(); }catch(e){} });
   mrLobbyCli.on("message", function(topic, payload){
+    if(String(topic).indexOf("/presence/") >= 0 || String(topic).indexOf("/inbox/") >= 0){ try{ mrFrMessage(String(topic), payload ? payload.toString() : ""); }catch(e){} return; } // A5 friends
     var code = String(topic).split("/").pop().toUpperCase(), txt = payload ? payload.toString() : "";
     if(!/^[A-Z]{5}$/.test(code)) return;
     if(!txt){ delete mrLobbyRooms[code]; mrRenderRooms(); return; }
@@ -6667,7 +6770,7 @@ function wireHostConn(c){
       startLockstep(seed, myDeck, d.deck);
     }
     if(d.type==="emote") receiveEmote("E", d);
-    if(d.type==="tag") mrOppTag = mrCleanTag(d.tag);
+    if(d.type==="tag"){ mrOppTag = mrCleanTag(d.tag); mrOppPid = mrPidOk(d.pid) ? d.pid : ""; try{ mrFrMet(mrOppPid, mrOppTag); }catch(e){} }
     try{ mrNetMsg(d, "host"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
@@ -6756,10 +6859,10 @@ $("createRoomBtn").addEventListener("click", function(){
   hostProbeRetried = false; hostRegRetried = false;
   var cc = ($("roomCodeInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
   if(cc && cc.length !== 5){ $("hostBox").style.display="block"; $("hostStatus").textContent="Custom room code must be exactly 5 letters (A–Z) — or leave it blank for a random one."; $("hostStatus").className="status err"; return; }
-  var code = cc || makeCode(); mrOppTag = "";
+  var code = cc || makeCode(); mrOppTag = ""; mrOppPid = "";
   $("hostBox").style.display="block"; $("hostCode").textContent=code; refreshInviteLink();
   $("hostStatus").textContent="Creating room — registering with the relay…"; $("hostStatus").className="status";
-  mrAnnounceStart(code, $("roomNameInput").value);
+  if(!window.__mrPrivateRoom) mrAnnounceStart(code, $("roomNameInput").value); // A5: a friend challenge's room stays out of the public list
   if(window.Peer){ registerHost(code); }
   else { // PeerJS script blocked but MQTT loaded: the room lives on the relayed channel alone
     hostSession++; startHostMqtt(code);
@@ -6768,6 +6871,17 @@ $("createRoomBtn").addEventListener("click", function(){
   }
 });
 $("cancelRoomBtn").addEventListener("click", function(){ mrAnnounceStop(); hostSession++; joinSession++; clearTimeout(hostRegWatch); if(hostWaitWatch){ clearInterval(hostWaitWatch); hostWaitWatch = null; } if(peer){try{peer.destroy();}catch(e){}} peer=null; if(conn){ try{conn.close();}catch(e){} conn=null; } stopHostMqtt(); setTransport(null); mode="ai"; $("hostBox").style.display="none"; });
+(function(){ // A5: friends list wiring + challenge banner
+  var fb = $("friendsBox"); if(fb) fb.addEventListener("toggle", function(){ if(fb.open){ mrLobby(); mrFrRender(); } });
+  var hd = function(ev){ var t = ev.target && ev.target.closest ? ev.target : null; if(!t) return; var b;
+    if((b = t.closest("[data-fradd]"))){ var f = mrFrLoad(), k = b.getAttribute("data-fradd"); if(f.list[k]){ f.list[k].fav = true; mrFrSave(f); } var cli = mrLobby(); if(cli && cli.connected){ try{ cli.subscribe(mrPresTopic(k), { qos:0 }); }catch(e){} mrFrConnected(); } mrFrRender(); }
+    else if((b = t.closest("[data-frrm]"))){ var f2 = mrFrLoad(), k2 = b.getAttribute("data-frrm"); if(f2.list[k2] && window.confirm("Remove " + (f2.list[k2].tag || "this friend") + " from your friends?")){ delete f2.list[k2]; mrFrSave(f2); try{ if(mrLobbyCli) mrLobbyCli.unsubscribe(mrPresTopic(k2)); }catch(e){} mrFrRender(); } }
+    else if((b = t.closest("[data-frch]"))){ mrFrChallenge(b.getAttribute("data-frch")); } };
+  ["friendsList", "recentList"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("click", hd); });
+  $("mrChallengeYes").addEventListener("click", function(){ var c = mrChallengeFrom; $("mrChallengeBar").style.display = "none"; mrChallengeFrom = null; if(!c) return; $("joinInput").value = c.code; $("joinRoomBtn").click(); });
+  $("mrChallengeNo").addEventListener("click", function(){ var c = mrChallengeFrom; $("mrChallengeBar").style.display = "none"; mrChallengeFrom = null; if(c && mrLobbyCli && mrLobbyCli.connected){ try{ mrLobbyCli.publish(mrInboxTopic(c.pid), JSON.stringify({ from:mrMyPid(), tag:mrMyTag(), decline:true, ts:Date.now() }), { qos:0 }); }catch(e){} } });
+  mrFrRender(); setTimeout(mrFrStart, 1500);
+})();
 (function(){ // next-build: player tag field + open-room list wiring
   var fb = $("footBuild"); if(fb) fb.textContent = "BV" + BUILD_VER;
   var ti = $("playerTagInput"); if(ti){ ti.value = mrMyTag(); ti.addEventListener("change", function(){ var t = mrCleanTag(ti.value); ti.value = t; try{ if(t) localStorage.setItem(MR_TAG_KEY, t); else localStorage.removeItem(MR_TAG_KEY); }catch(e){} }); }
@@ -6848,7 +6962,7 @@ function joinFailText(kind, code, detail){
 }
 var joinSession = 0; // bumped per join series; stale async callbacks from dead attempts check it and stop
 var guestMqtt = null;  // the guest's MQTT client while on the relayed transport
-function doJoinRoom(rawCode){ mrOppTag = ""; joinSession++; joinAttempt((rawCode || "").trim().toUpperCase(), 1, joinSession); }
+function doJoinRoom(rawCode){ mrOppTag = ""; mrOppPid = ""; joinSession++; joinAttempt((rawCode || "").trim().toUpperCase(), 1, joinSession); }
 /* wireGuestConn(c, st, sess, onConnected): the guest-side wiring for a
    bound host connection, SHARED by both transports — the deck
    handshake, the match start, lockstep inputs/hashes and the interp
@@ -6871,7 +6985,7 @@ function wireGuestConn(c, st, sess, onConnected){
     }
     if(d.type==="verfail"){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; }
     if(d.type==="emote") receiveEmote("P", d);
-    if(d.type==="tag") mrOppTag = mrCleanTag(d.tag);
+    if(d.type==="tag"){ mrOppTag = mrCleanTag(d.tag); mrOppPid = mrPidOk(d.pid) ? d.pid : ""; try{ mrFrMet(mrOppPid, mrOppTag); }catch(e){} }
     try{ mrNetMsg(d, "guest"); }catch(e){} // sound-build: pause/away/resync/rematch routing + peer-activity stamp (runs for every message type)
     if(d.type==="input") lsOnRemoteInput(d);
     if(d.type==="hash") lsOnRemoteHash(d);
