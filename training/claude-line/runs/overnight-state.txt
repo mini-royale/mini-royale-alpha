@@ -1,0 +1,5 @@
+LASTG=14
+RESTARTS=0
+STOP=""
+NEXTCP=5
+# gen=15 best=claude-line-ga2-13c4 noImprove=1 push=refused-earlier-this-session(not-retried) updated=08:59
