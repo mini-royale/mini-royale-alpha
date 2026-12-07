@@ -1024,7 +1024,7 @@ function frameForUnit(u){
     if(u.key==="balloon") return 1 + (Math.floor(performance.now()/650)%2); // batch-6.4 PT-7 (owner): the Balloon DRIFTS — her wing beat runs at a stately ~0.77Hz, not the 2.5Hz flutter every other flyer shares
     return 1 + (Math.floor(performance.now()/200)%2);
   }
-  if(an.kind==="xbow"){ if(u.deployT>0) return (u.deployT < ((CARDS.xbow.deploy||3)*0.38)) ? 1 : 0; if(u.targetRef && !(u.firstT>0) && !(u.frozen>0) && !(u.stun>0) && (u.targetRef.isTower ? u.targetRef.alive : u.targetRef.hp>0)){ var xph52 = ((performance.now()/1000) + (u.uid||0)*0.037) % (CARDS.xbow.atkSpd||0.25); return (xph52 < (CARDS.xbow.atkSpd||0.25)*0.45) ? 2 : 1; } return 1; } // LASERBOW2 item A: the stream pours continuously and the sim returns before the swing clock is ever set — atkT sits at 0 forever, so the old atkT-gated snap frame could never show at ANY range (at range the beam carried the firing read; at point-blank nothing did). The snap now runs on the stream's own live conditions at the card's fire cadence — the same targetRef trick the Inferno Tower's frames use. // batch-3 (owner): the open pose arrives at 62% of the deploy, while the draw-side UNFOLD rise is still finishing — a two-stage setup instead of a pop at the halfway mark. The firing frame stays the SNAP (first 45% of the swing clock).
+  if(an.kind==="xbow"){ if(u.deployT>0) return (u.deployT < ((CARDS.xbow.deploy||3)*0.38)) ? 1 : 0; if(u.targetRef && !(u.firstT>0) && !(u.frozen>0) && !(u.stun>0) && (u.targetRef.isTower ? u.targetRef.alive : u.targetRef.hp>0)){ var xph52 = ((performance.now()/1000) + (u.uid||0)*0.037) % (CARDS.xbow.atkSpd||0.25); return 1; } return 1; } /* next build (owner, Laser Bow): while firing the bow holds its open pose — the continuous beam IS the firing visual; the snap/burst frame no longer flickers in */ // LASERBOW2 item A: the stream pours continuously and the sim returns before the swing clock is ever set — atkT sits at 0 forever, so the old atkT-gated snap frame could never show at ANY range (at range the beam carried the firing read; at point-blank nothing did). The snap now runs on the stream's own live conditions at the card's fire cadence — the same targetRef trick the Inferno Tower's frames use. // batch-3 (owner): the open pose arrives at 62% of the deploy, while the draw-side UNFOLD rise is still finishing — a two-stage setup instead of a pop at the halfway mark. The firing frame stays the SNAP (first 45% of the swing clock).
   if(an.kind==="bt"){ return u.atkT>0 ? 1 : 0; }
   if(an.kind==="cannon"){ return u.atkT>0 ? 1 : 0; }
   if(an.kind==="mortar"){ if(u.deployT>0 || !(u.atkT>0 && u.atkDur>0)) return 0; var mph = 1 - u.atkT/u.atkDur; return mph<0.13 ? 1 : (mph<0.55 ? 2 : (mph<0.88 ? 3 : 0)); } // batch-4: the Mortar's shot cycle, synced to her real cadence (her atkDur now spans the full 3.0s shot clock): FIRE (muzzle smoke + shell, the kick frame) -> RELOAD (barrel dipped into the frame) -> RAISE (barrel coming back up) -> AIM (settled, ready). Before her first shot, while deploying, and whenever she holds fire, she sits at AIM.
@@ -7017,6 +7017,30 @@ function mrTone(o){
   if(!o.bus) mrVoiceReg(t + o.dur); /* hotfix item 7: SFX voice accounting for the anti-spam cap */
   osc.start(t); osc.stop(t + o.dur + 0.05);
 }
+/* LASER BOW BEAM HUM (owner, next build): one sustained voice — a detuned
+   saw/square pair through a bandpass with a fast tremolo (the electric
+   flutter) — faded in when a Laser Bow starts firing and out when the last
+   one stops. Per-shot crackle comes from mrAtkExec("beam"). Audio only. */
+var mrLaserV = null;
+function mrLaserTick(firing){
+  if(firing && (!mrSndOn || document.hidden || !mrAudio())) firing = false;
+  if(!mrCtx) return;
+  var t = mrCtx.currentTime;
+  if(firing && !mrLaserV){
+    var o1 = mrCtx.createOscillator(), o2 = mrCtx.createOscillator(), lfo = mrCtx.createOscillator(), lg = mrCtx.createGain(), f = mrCtx.createBiquadFilter(), g = mrCtx.createGain();
+    o1.type = "sawtooth"; o1.frequency.value = 180; o2.type = "square"; o2.frequency.value = 362;
+    lfo.type = "sine"; lfo.frequency.value = 23; lg.gain.value = 0.018;
+    f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.9;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.06);
+    o1.connect(f); o2.connect(f); f.connect(g); lfo.connect(lg); lg.connect(g.gain); g.connect(mrSfxBus);
+    o1.start(t); o2.start(t); lfo.start(t);
+    mrLaserV = { o:[o1, o2, lfo], g:g };
+  } else if(!firing && mrLaserV){
+    var v = mrLaserV; mrLaserV = null;
+    try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(Math.max(0.0001, v.g.gain.value), t); v.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08); }catch(e){}
+    v.o.forEach(function(o){ try{ o.stop(t + 0.12); }catch(e){} });
+  }
+}
 function mrNoise(o){
   if(document.hidden) return; /* hotfix item 2 */
   if(!mrAudio() || !mrNoiseBuf) return;
@@ -7200,7 +7224,7 @@ function mrAtkExec(kind, v){
   else if(kind === "throw"){ mrNoise({ f0:900, f1:2400, dur:0.07, vol:0.12 * v }); mrTone({ type:"triangle", f0:420, f1:640, dur:0.06, vol:0.12 * v }); }
   else if(kind === "spin"){ mrNoise({ f0:500, f1:2600, dur:0.13, vol:0.2 * v }); }
   else if(kind === "dig"){ mrNoise({ f0:800, f1:200, dur:0.07, vol:0.22 * v }); mrTone({ type:"square", f0:200, f1:110, dur:0.05, vol:0.16 * v }); }
-  else if(kind === "beam"){ mrTone({ type:"sawtooth", f0:1240, f1:880, dur:0.09, vol:0.10 * v }); mrTone({ type:"sine", f0:2480, dur:0.05, vol:0.05 * v }); }
+  else if(kind === "beam"){ mrNoise({ hp:true, f0:3400, dur:0.035, vol:0.045 * v }); } // next build (owner, Laser Bow): the per-shot "pew" is gone — each shot adds only a soft electric crackle on top of the continuous beam hum (mrLaserTick)
   else if(kind === "inferno"){ mrNoise({ f0:500, f1:1500, dur:0.18, vol:0.16 * v }); }
   else if(kind === "bite"){ mrNoise({ f0:1400, f1:500, dur:0.05, vol:0.16 * v }); mrTone({ type:"square", f0:380, f1:220, dur:0.04, vol:0.12 * v }); }
 }
@@ -7778,6 +7802,11 @@ function mrWatchdog(){
   var wantB = !!(battling && S && !S.over && !window.__mrPaused);
   if(wantB !== mrMusBattle){ mrMusBattle = wantB; mrMusPending = wantB ? "battle" : "menu"; } // LASERBOW2 item F: switches are queued here and land on a bar line in mrMusTick — no hard cuts
   if(mrSndOn && mrCtx) mrMusicEnsure();
+  /* next build (owner, Laser Bow): a continuous beam hum runs while ANY Laser Bow is firing — the same live conditions as its beam/pose */
+  var lbFiring = false;
+  if(wantB && S && S.units) for(var lbi = 0; lbi < S.units.length; lbi++){ var lbu = S.units[lbi], lbt = lbu.targetRef;
+    if(lbu.key === "xbow" && lbu.hp > 0 && !(lbu.deployT > 0) && lbt && !(lbu.firstT > 0) && !(lbu.frozen > 0) && !(lbu.stun > 0) && (lbt.isTower ? lbt.alive : lbt.hp > 0)){ lbFiring = true; break; } }
+  try{ mrLaserTick(lbFiring); }catch(eLb){}
   /* battle button column visibility; the pause button is vs-AI only (item 3a) */
   var col = $("mrBtnCol");
   if(col) col.style.display = battling ? "flex" : "none";
