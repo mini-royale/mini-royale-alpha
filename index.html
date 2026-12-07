@@ -218,6 +218,7 @@ canvas#arena{display:block;width:100%;height:auto;touch-action:none;cursor:point
 .lvlrow input[type=range]{flex:1;accent-color:var(--blue);height:28px;cursor:pointer;margin:0}
 .lvlrow .lvlVal{font-weight:800;font-size:.8rem;color:var(--muted);min-width:118px;text-align:right;white-space:nowrap}
 .chcode{font-family:"Baloo 2",sans-serif;font-size:1.7rem;letter-spacing:.3em;text-align:center;background:var(--panel2);border:2px dashed var(--gold);border-radius:12px;padding:6px 4px 6px 12px;margin:6px 0}
+input.txtin{width:100%;box-sizing:border-box;font-family:inherit;font-size:1rem;font-weight:800;padding:9px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
 input.codein{width:100%;text-transform:uppercase;letter-spacing:.25em;text-align:center;font-family:"Baloo 2",sans-serif;font-size:1.05rem;font-weight:800;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
 .poolcard.indeck{outline:3px solid var(--good);outline-offset:-3px}
 .poolcard .inbadge{position:absolute;top:4px;right:4px;background:var(--good);color:#fff;font-weight:900;font-size:.62rem;border-radius:999px;padding:2px 7px;z-index:2}
@@ -315,22 +316,17 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
           <button class="btn" id="applyCodeBtn" type="button">Apply Code</button>
           <p class="status" id="codeMsg"></p>
         </details>
-        <details class="setup" id="testModeBox">
-          <summary>🧪 Test Mode (practice — not counted)</summary>
-          <p class="sub" style="margin-top:8px">Same bots, tiers, levels, decks and rules as a normal match — but the result does NOT count toward trophies, Elo, records or streaks. Stays on for this visit only.</p>
-          <label style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;cursor:pointer"><input type="checkbox" id="testModeChk" style="width:22px;height:22px"> Test Mode on</label>
-        </details>
 
       </section>
       <section class="card" id="onlineCard">
         <h2>👥 Battle a Friend — Online</h2>
-        <p class="sub"><strong>Host:</strong> create a room and send your friend the 5-letter code. <strong>Friend:</strong> enter the code under “Join a room” and you're in. No accounts — rooms vanish when the battle ends.</p>
+        <p class="sub"><strong>Host:</strong> create a room and send your friend the 5-letter code. <strong>Friend:</strong> enter the code under “Join a room” — or pick it from “Open rooms” — and you're in. No accounts — rooms vanish when the battle ends.</p>
         <label for="playerTagInput" style="font-weight:800;font-size:.85rem">Your player tag <span class="sub" style="font-weight:600">(shown to your opponent · saved on this device)</span></label>
-        <input id="playerTagInput" maxlength="16" placeholder="e.g. Nelson" autocomplete="off" style="width:100%;box-sizing:border-box;padding:8px;border-radius:10px;font-weight:800">
+        <input class="txtin" id="playerTagInput" maxlength="16" placeholder="e.g. Nelson" autocomplete="off">
         <p class="subhead">Host a room</p>
         <div class="row" style="gap:8px">
-          <input id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off" style="flex:2;min-width:0;padding:8px;border-radius:10px;font-weight:700">
-          <input class="code" id="roomCodeInput" maxlength="5" placeholder="Code (opt.)" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0">
+          <input class="txtin" id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off" style="flex:2;min-width:0">
+          <input class="code" id="roomCodeInput" maxlength="5" placeholder="Code" title="Custom 5-letter code (optional)" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;font-size:1.1rem">
         </div>
         <div style="height:8px"></div>
         <button class="btn" id="createRoomBtn" type="button">➕ Create Room</button>
@@ -373,6 +369,13 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
           </ul>
           <button class="btn ghost" id="runDetBtn" type="button">▶ Re-run determinism check</button>
           <p class="status" id="detStatus"></p>
+        </details>
+      </section>
+      <section class="card" id="testCard" style="padding-top:10px;padding-bottom:10px">
+        <details class="setup" id="testModeBox">
+          <summary>🧪 Test Mode (practice — not counted)</summary>
+          <p class="sub" style="margin-top:8px">Same bots, tiers, levels, decks and rules as a normal match — but the result does NOT count toward trophies, Elo, records or streaks. Applies to Battle vs Bot. Stays on for this visit only.</p>
+          <label style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;cursor:pointer"><input type="checkbox" id="testModeChk" style="width:22px;height:22px"> Test Mode on</label>
         </details>
       </section>
     </div>
@@ -501,7 +504,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
   </div>
 </div>
 
-<footer>Mini Royale Live · 3-minute battles · Double elixir in the final minute · First tower wins overtime. · Build v37</footer>
+<footer>Mini Royale Live · 3-minute battles · Double elixir in the final minute · First tower wins overtime. · Build <span id="footBuild">v37</span></footer>
 
 <script>
 "use strict";
@@ -1440,7 +1443,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 16; // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 17; // next-build (BV17): bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -6764,6 +6767,7 @@ $("createRoomBtn").addEventListener("click", function(){
 });
 $("cancelRoomBtn").addEventListener("click", function(){ mrAnnounceStop(); hostSession++; joinSession++; clearTimeout(hostRegWatch); if(hostWaitWatch){ clearInterval(hostWaitWatch); hostWaitWatch = null; } if(peer){try{peer.destroy();}catch(e){}} peer=null; if(conn){ try{conn.close();}catch(e){} conn=null; } stopHostMqtt(); setTransport(null); mode="ai"; $("hostBox").style.display="none"; });
 (function(){ // next-build: player tag field + open-room list wiring
+  var fb = $("footBuild"); if(fb) fb.textContent = "BV" + BUILD_VER;
   var ti = $("playerTagInput"); if(ti){ ti.value = mrMyTag(); ti.addEventListener("change", function(){ var t = mrCleanTag(ti.value); ti.value = t; try{ if(t) localStorage.setItem(MR_TAG_KEY, t); else localStorage.removeItem(MR_TAG_KEY); }catch(e){} }); }
   var ob = $("openRoomsBox"), rt = null;
   if(ob) ob.addEventListener("toggle", function(){ if(ob.open){ mrLobby(); mrRenderRooms(); if(!rt) rt = setInterval(mrRenderRooms, 5000); } else if(rt){ clearInterval(rt); rt = null; } });
