@@ -26,3 +26,9 @@ for r in rows:
     if r["pair"] != "CAND|esb3-g1" or not d: continue
     who = r["a"] if d["side"] == "P" else r["b"]; dd[who][0] += d["hit"]; dd[who][1] += 1
 print(f"(dwa) h2h King losses with an answer in hand: CAND {dd['CAND'][0]}/{dd['CAND'][1]}, esb3-g1 {dd['esb3-g1'][0]}/{dd['esb3-g1'][1]}")
+# Owner 2026-12-07: idle tower loss = a tower fell while its side placed nothing in the 10 s before (penalised in training fitness).
+it = collections.Counter(); itn = collections.Counter()
+for r in rows:
+    if r["pair"] != "CAND|esb3-g1" or not r.get("idle"): continue
+    for sd, who in (("P", r["a"]), ("E", r["b"])): it[who] += r["idle"][sd]; itn[who] += 1
+print(f"(idle) h2h towers lost with nothing placed in the 10 s before: CAND {it['CAND']} in {itn['CAND']} games, esb3-g1 {it['esb3-g1']} in {itn['esb3-g1']} games" if itn else "(idle) not recorded in this run (pre-2026-12-07 rows)")

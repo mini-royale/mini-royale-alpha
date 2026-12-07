@@ -14,6 +14,17 @@ const INV_SRC = `(function(){ if(window.__invInstalled) return; window.__invInst
         S["towers" + sd].forEach(function(t, i){ var k = sd + i; if(!why && prev[k] != null && t.hp > prev[k] + 1e-6) why = "tower heal " + k; prev[k] = t.hp; }); });
       window.__invT = prev; if(why){ window.__inv.bad++; if(!window.__inv.first) window.__inv.first = "t" + S.tick + " " + why; } }
     return r; }; })();`;
+// Idle tower loss (owner 2026-12-07: punish losing a tower when nothing was placed): a side's tower falls
+// and that side placed NO card in the 10 s (600 ticks) before. Read-only observation; counted per side.
+const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleInstalled = true;
+  var oPlay = playCard; playCard = function(side){ var r = oPlay.apply(this, arguments);
+    if(r !== false && ROLLING <= 0 && S && S.duel){ var I = S.__idle || (S.__idle = {lastP:0, lastE:0, P:0, E:0, dead:{}}); I["last" + side] = S.tick || 0; }
+    return r; };
+  var oStep = step; step = function(dt){ var r = oStep.apply(this, arguments);
+    if(ROLLING <= 0 && S && S.duel){ var I = S.__idle || (S.__idle = {lastP:0, lastE:0, P:0, E:0, dead:{}});
+      ["P","E"].forEach(function(sd){ S["towers" + sd].forEach(function(t, i){ var k = sd + i;
+        if(t.hp <= 0 && !I.dead[k]){ I.dead[k] = 1; if((S.tick || 0) - I["last" + sd] > 600) I[sd]++; } }); }); }
+    return r; }; })();`;
 const ROOT = path.join(__dirname, "..", "..");
 const POOL = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 function setup(file){
@@ -25,6 +36,7 @@ function setup(file){
   POOL.forEach(n => { const p = JSON.parse(JSON.stringify(scaffold)); p.label = n; p.MLP = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"), "utf8")); g.__POOL[n] = p; });
   run(FAIR_SRC);
   run(INV_SRC);
+  run(IDLE_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   return { g, run, scaffold };
 }
@@ -36,7 +48,8 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     var dwa = null; // died-with-answer: the King fell while the loser held elixir >= the cheapest card in hand
     if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
       var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
-    return { audit:au, dwa:dwa, inv:window.__inv, winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+    var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
+    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot

@@ -1,6 +1,6 @@
 // THE LOOP (A3 ga2+): node loop.js <nGens>. State in runs/loop/state.json, ledger rows appended to LOOP.md.
 // Per generation: (1) train: POP candidates mutated from the elites, each vs house pool + standing bests + exploiters,
-// deck-identity draws, fitness = result - 0.5 on a loss with answer in hand (owner's penalty, nothing else);
+// deck-identity draws, fitness = result - 0.5 on a loss with answer in hand, - 0.25 per idle tower loss (owner 2026-12-07);
 // (2) validate gen-best AND standing best on the SAME fresh seeds (Champion, Master, pool); (3) promote on a higher
 // panel score; (4) every 4 gens refresh exploiters vs the standing best; (5) update per-card deck weights; (6) checkpoint.
 "use strict";
@@ -41,7 +41,7 @@ function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.jso
 // auto-checkpoint: commit this generation's ledger row, state and results to the local branch (never pushes)
 function commitGen(tag, verdict){ try{ cp.execSync(`git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ${tag}: ${verdict} (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"`, { cwd: __dirname, stdio: "ignore" }); }catch(e){ log("auto-commit skipped: " + e.message.split("\n")[0]); } }
 function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
-function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E"; return s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0); }
+function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E"; return s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0) - 0.25 * ((r.idle && r.idle[seat]) || 0); } // owner 2026-12-07: -0.25 per tower lost with nothing placed in the 10 s before (idle tower loss)
 function scoreOf(rows, A, B){ let s = 0, n = 0; rows.forEach(r => { const [x, y] = r.pair.split("|"); if(x !== A || (B && y !== B)) return; s += res(r, A); n++; }); return n ? s / n : NaN; }
 const log = m => { fs.appendFileSync(path.join(D, "loop.log"), new Date().toISOString().slice(0, 16) + " " + m + "\n"); console.log(m); };
 function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSync(f)) fs.writeFileSync(f, "# THE LOOP — ledger (numbers only)\nEngine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation = fresh seeds, both seats, deck-identity draws (non-mirror).\n\n| gen | best (parent) | train games | val games | vs esb3-g1 | vs adB-g3 | pool | panel | standing panel | verdict | dwa fired | inv trips |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n");
@@ -63,7 +63,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     st.exploiters.forEach(e => { variants["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; });
     const pairs = []; pop.forEach(c => opps.forEach(o => { if(o !== "SB:" + c.id) pairs.push([c.id, o]); }));
     const rows = await runBatch(tag, variants, jobsFor(st, pairs, 300000 + gen * 1000, SPO));
-    let dwaN = 0, dwaHit = 0, inv = 0; rows.forEach(r => { if(r.dwa){ dwaN++; if(r.dwa.hit) dwaHit++; } if(r.inv && r.inv.bad) inv++; });
+    let dwaN = 0, dwaHit = 0, inv = 0, idleT = 0; rows.forEach(r => { if(r.dwa){ dwaN++; if(r.dwa.hit) dwaHit++; } if(r.inv && r.inv.bad) inv++; if(r.idle) idleT += (r.idle.P || 0) + (r.idle.E || 0); });
     pop.forEach(c => { let s = 0, n = 0; rows.forEach(r => { if(r.pair.split("|")[0] !== c.id) return; s += fit(r, c.id); n++; }); c.sc += s; c.n += n; c.last = s / n; });
     pop.sort((a, b) => b.sc / b.n - a.sc / a.n); const top = pop[0];
     // (5) card weights from this generation's candidate games (shrunk toward 1)
@@ -84,7 +84,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     else { st.noImprove++; verdict = top.id === best.id ? "standing best re-selected" : "no improvement"; }
     st.totalGames += rows.length + vr.length;
     ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} (cum ${cumC.toFixed(3)}) | ${sp.toFixed(3)} (cum ${cumS.toFixed(3)}) | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
-    log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | inv ${inv} | noImprove ${st.noImprove}`);
+    log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | idleTowerLoss ${idleT} | inv ${inv} | noImprove ${st.noImprove}`);
     // (4) exploiters every 2 gens (playbook scale-up), 4 rounds x 24 paired seeds: a short evolution vs the standing best only, from each house net
     if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) }));
       for(let r2 = 0; r2 < 4; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));

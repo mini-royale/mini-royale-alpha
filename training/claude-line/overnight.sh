@@ -56,7 +56,8 @@ while :; do
       h=$(grep -oE "^\(1\) h2h [0-9.]+" runs/$t-verdict.txt | cut -d' ' -f3); lb=$(grep -oE "lower 95% [0-9.]+" runs/$t-verdict.txt | cut -d' ' -f3)
       pl=$(grep -oE "candidate [0-9.]+ vs esb3-g1 [0-9.]+" runs/$t-verdict.txt)
       dw=$(grep -oE "^\(dwa\) .*" runs/$t-verdict.txt | sed 's/^(dwa) h2h //')
-      say "$t $name: h2h $h (LB $lb), pool $pl, criteria passed $np/4, died-with-answer (hard fail line) — $dw"
+      it=$(grep -oE "^\(idle\) .*" runs/$t-verdict.txt | sed 's/^(idle) h2h //')
+      say "$t $name: h2h $h (LB $lb), pool $pl, criteria passed $np/4, died-with-answer (hard fail line) — $dw; idle tower losses — $it"
       MSG="$t: Champion check $name — $np/4 criteria"; gc runs/$t.jsonl runs/$t-verdict.txt
       [ "$np" = 4 ] && say "CRITERIA PASS logged: $name ($t) — run continues (owner standing order)"
     elif pgrep -f "run.sh $t\$" >/dev/null; then running=$t
