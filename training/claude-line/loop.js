@@ -80,12 +80,12 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     st.totalGames += rows.length + vr.length;
     ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} | ${sp.toFixed(3)} | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
     log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | inv ${inv} | noImprove ${st.noImprove}`);
-    // (4) exploiters every 4 gens: a short evolution vs the standing best only, from each house net
-    if((gen + 1) % 4 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) }));
-      for(let r2 = 0; r2 < 3; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));
-        const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + r2 * 100, 8)); st.totalGames += xr.length;
+    // (4) exploiters every 2 gens (playbook scale-up), 4 rounds x 24 paired seeds: a short evolution vs the standing best only, from each house net
+    if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) }));
+      for(let r2 = 0; r2 < 4; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));
+        const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + r2 * 100, 24)); st.totalGames += xr.length;
         xp.forEach(x => x.s = scoreOf(xr, x.id)); xp.sort((a, b) => b.s - a.s); log(`  exploiters round ${r2}: best ${xp[0].id} ${xp[0].s.toFixed(3)} vs standing best`);
-        if(r2 < 2) for(let i = 2; i < xp.length; i++) xp[i] = { id: xp[i].id + "m", g: mutate(xp[i % 2].g, 1.5) }; }
+        if(r2 < 3) for(let i = 2; i < xp.length; i++) xp[i] = { id: xp[i].id + "m", g: mutate(xp[i % 2].g, 1.5) }; }
       st.exploiters = xp.slice(0, 2).map(x => ({ id: x.id, g: x.g, s: x.s })); }
     st.elites = pop.slice(0, ELITE).map(p => ({ id: p.id, g: p.g, sc: p.sc, n: p.n })); st.gen++; st.rs = rs;
     fs.writeFileSync(sf, JSON.stringify(st));
