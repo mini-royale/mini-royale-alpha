@@ -3,6 +3,17 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const { load } = require("./engine.js");
 const { FAIR_SRC } = require("./fair.js");
+// Engine-ticket detector (invariants, read-only, checked every 30 ticks): non-finite unit/tower numbers,
+// units far outside the arena, a tower GAINING hp, elixir outside [0,10]. A game that trips it is an
+// engine ticket, never training strength.
+const INV_SRC = `(function(){ if(window.__invInstalled) return; window.__invInstalled = true; window.__inv = {bad:0, first:""};
+  var orig = step; step = function(dt){ var r = orig.apply(this, arguments);
+    if(ROLLING <= 0 && S && S.duel && (S.tick % 30) === 0){ var why = "", prev = window.__invT || {};
+      S.units.forEach(function(u){ if(!why && (!isFinite(u.x) || !isFinite(u.y) || !isFinite(u.hp))) why = "nonfinite " + u.key; if(!why && (u.x < -80 || u.x > AW + 80 || u.y < -80 || u.y > AH + 80)) why = "oob " + u.key; });
+      ["P","E"].forEach(function(sd){ var e = S["elixir" + sd]; if(!why && !(e >= -1e-6 && e <= 10 + 1e-6)) why = "elixir " + sd + " " + e;
+        S["towers" + sd].forEach(function(t, i){ var k = sd + i; if(!why && prev[k] != null && t.hp > prev[k] + 1e-6) why = "tower heal " + k; prev[k] = t.hp; }); });
+      window.__invT = prev; if(why){ window.__inv.bad++; if(!window.__inv.first) window.__inv.first = "t" + S.tick + " " + why; } }
+    return r; }; })();`;
 const ROOT = path.join(__dirname, "..", "..");
 const POOL = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 function setup(file){
@@ -13,12 +24,19 @@ function setup(file){
   g.__POOL = {};
   POOL.forEach(n => { const p = JSON.parse(JSON.stringify(scaffold)); p.label = n; p.MLP = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"), "utf8")); g.__POOL[n] = p; });
   run(FAIR_SRC);
+  run(INV_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   return { g, run, scaffold };
 }
-function duel(env, seed, a, b, deck){ // a plays P, b plays E; same deck both sides (house convention)
-  env.g.__job = { seed, a, b, deck };
-  return env.run(`(function(j){ var r = runDuel(j.seed, __POOL[j.a] || j.a, __POOL[j.b] || j.b, j.deck, j.deck); var au = window.__audit || null; window.__audit = {}; return { audit:au, winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defaults to deck (mirror)
+  env.g.__job = { seed, a, b, deck, deckE: deckE || deck };
+  return env.run(`(function(j){ window.__inv = {bad:0, first:""}; window.__invT = null;
+    var r = runDuel(j.seed, __POOL[j.a] || j.a, __POOL[j.b] || j.b, j.deck, j.deckE);
+    var au = window.__audit || null; window.__audit = {};
+    var dwa = null; // died-with-answer: the King fell while the loser held elixir >= the cheapest card in hand
+    if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
+      var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
+    return { audit:au, dwa:dwa, inv:window.__inv, winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot
@@ -35,6 +53,6 @@ if(require.main === module){
   const jobs = JSON.parse(fs.readFileSync(jobsF, "utf8"));
   const decks = env.run("AI_DECKS");
   jobs.forEach((j, i) => { if(i % +n !== +shard) return;
-    const r = duel(env, j.seed, j.a, j.b, decks[j.deck]);
+    const r = j.deckP ? duel(env, j.seed, j.a, j.b, j.deckP, j.deckE) : duel(env, j.seed, j.a, j.b, decks[j.deck]);
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }

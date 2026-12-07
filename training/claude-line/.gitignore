@@ -1,2 +1,4 @@
 runs/*/gen*-variants.json
 runs/*.out
+runs/loop/*-variants.json
+runs/loop/*-jobs.json

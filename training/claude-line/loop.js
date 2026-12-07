@@ -1,0 +1,95 @@
+// THE LOOP (A3 ga2+): node loop.js <nGens>. State in runs/loop/state.json, ledger rows appended to LOOP.md.
+// Per generation: (1) train: POP candidates mutated from the elites, each vs house pool + standing bests + exploiters,
+// deck-identity draws, fitness = result - 0.5 on a loss with answer in hand (owner's penalty, nothing else);
+// (2) validate gen-best AND standing best on the SAME fresh seeds (Champion, Master, pool); (3) promote on a higher
+// panel score; (4) every 4 gens refresh exploiters vs the standing best; (5) update per-card deck weights; (6) checkpoint.
+"use strict";
+const fs = require("fs"), path = require("path"), cp = require("child_process");
+const D = path.join(__dirname, "runs", "loop"), HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
+fs.mkdirSync(D, { recursive: true });
+const ROOT = path.join(__dirname, "..", ".."), NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
+const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json")));
+const POP = 16, ELITE = 4, SPO = 6, VAL_ESB = 100, VAL_ADB = 50, VAL_OTH = 25, TILT = 4;
+let rs; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
+const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+const SCAL = ["spellBar", "saveFor", "holdBias", "tieEps"], WK = ["tower", "elixir", "unit", "threat", "crown"];
+const FLAGS = ["gauntlet", "prince", "zerkSwarm", "openHold", "freezeDisc", "prince2", "zerk2", "openBook", "deckAware", "tiebreak", "leakClock", "counterPush", "cycle"];
+function mutate(p, sc){ sc = sc || 1; const c = JSON.parse(JSON.stringify(p));
+  if(rnd() < 0.05) c.base = HOUSE[Math.floor(rnd() * 4)];
+  SCAL.forEach(k => { if(rnd() < 0.5) c.s[k] = k === "holdBias" ? c.s[k] + 0.05 * sc * gauss() : k === "tieEps" ? Math.max(0, c.s[k] + 0.003 * sc * gauss()) : c.s[k] * Math.exp(0.10 * sc * gauss()); });
+  WK.forEach(k => { if(rnd() < 0.5) c.W[k] = c.W[k] * Math.exp(0.12 * sc * gauss()); });
+  FLAGS.forEach(k => { if(rnd() < 0.06) c.F[k] = !(k in c.F ? c.F[k] : true); });
+  c.d3 = c.d3 || { w3: new Array(32).fill(0), b3: 0 }; if(rnd() < 0.6){ for(let i = 0; i < 32; i++) c.d3.w3[i] += 0.03 * sc * gauss(); c.d3.b3 += 0.015 * sc * gauss(); }
+  return c; }
+function toVariant(g){ const v = { base: g.base, FAIR: true, W: Object.assign({}, g.W, { win: 100000 }), F: Object.assign({ lookahead: true }, g.F) };
+  SCAL.forEach(k => v[k] = g.s[k]);
+  if(g.d3){ const M = JSON.parse(JSON.stringify(NETS[g.base])); M.w3 = M.w3.map((w, i) => w + g.d3.w3[i]); M.b3 += g.d3.b3; v.MLP = M; } return v; }
+// deck-identity draw: P(deck) ∝ exp(T · mean log w[card]); house bots (no measured weights yet) draw uniformly
+function drawDeck(st, bot, seed){ const fam = st.family[bot] || "house", w = st.cardW[fam] || {}, T = fam === "claude" ? TILT : 0;
+  let h = 2166136261; const key = seed + "|" + bot; for(let i = 0; i < key.length; i++){ h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let u = ((h >>> 0) % 1000003) / 1000003;
+  const sc = LIB.map(d => Math.exp(T * d.reduce((a, k) => a + Math.log(w[k] || 1), 0) / 8)), tot = sc.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < LIB.length; i++){ u -= sc[i] / tot; if(u <= 0) return i; } return LIB.length - 1; }
+function jobsFor(st, pairs, seed0, n){ const jobs = []; pairs.forEach(([a, b]) => { for(let k = 0; k < n; k++){ const seed = seed0 + k, dA = drawDeck(st, a, seed), dB = drawDeck(st, b, seed);
+  jobs.push({ pair: a + "|" + b, seed, a, b, dA, dB, deckP: LIB[dA], deckE: LIB[dB] }, { pair: a + "|" + b, seed, a: b, b: a, dA, dB, deckP: LIB[dB], deckE: LIB[dA] }); } }); return jobs; }
+function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.json"), vf = path.join(D, tag + "-variants.json"), of = path.join(D, tag + ".jsonl");
+  fs.writeFileSync(jf, JSON.stringify(jobs)); fs.writeFileSync(vf, JSON.stringify(variants)); try{ fs.unlinkSync(of); }catch(e){}
+  const ps = [0, 1, 2, 3].map(s => cp.spawn("node", [path.join(__dirname, "pool.js"), jf, of, String(s), "4", vf], { stdio: ["ignore", "ignore", "pipe"] }));
+  return Promise.all(ps.map(p => new Promise(r => { let e = ""; p.stderr.on("data", d => e += d); p.on("close", c => r(c ? e.slice(0, 300) : "")); })))
+    .then(errs => { const bad = errs.filter(Boolean); if(bad.length) throw new Error("worker failed: " + bad[0]);
+      const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); return rows; }); }
+function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
+function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E"; return s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0); }
+function scoreOf(rows, A, B){ let s = 0, n = 0; rows.forEach(r => { const [x, y] = r.pair.split("|"); if(x !== A || (B && y !== B)) return; s += res(r, A); n++; }); return n ? s / n : NaN; }
+const log = m => { fs.appendFileSync(path.join(D, "loop.log"), new Date().toISOString().slice(0, 16) + " " + m + "\n"); console.log(m); };
+function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSync(f)) fs.writeFileSync(f, "# THE LOOP — ledger (numbers only)\nEngine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation = fresh seeds, both seats, deck-identity draws (non-mirror).\n\n| gen | best (parent) | train games | val games | vs esb3-g1 | vs adB-g3 | pool | panel | standing panel | verdict | dwa fired | inv trips |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n");
+  fs.appendFileSync(f, row + "\n"); }
+(async () => {
+  const sf = path.join(D, "state.json"); let st;
+  if(fs.existsSync(sf)) st = JSON.parse(fs.readFileSync(sf));
+  else { const ga1 = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "ga1", "state.json"))), g0 = ga1.pop.find(p => p.id === ga1.bestId).g;
+    st = { gen: 0, rs: 777, standing: [{ id: "g11c5", g: g0 }], exploiters: [], elites: [{ id: "g11c5", g: g0, sc: 0, n: 0 }], family: {}, cardW: { claude: {} }, noImprove: 0, totalGames: 0 }; }
+  const N = +process.argv[2] || 1;
+  for(let it = 0; it < N; it++){
+    const gen = st.gen; rs = st.rs; const t0 = Date.now(), tag = "ga2-" + gen, best = st.standing[st.standing.length - 1];
+    // (1) train
+    const pop = st.elites.slice(0, ELITE).map(e => Object.assign({}, e, { sc: e.sc || 0, n: e.n || 0 }));
+    for(let i = 0; pop.length < POP; i++) pop.push({ id: `${tag}c${i}`, g: mutate(pop[i % Math.min(ELITE, st.elites.length)].g), sc: 0, n: 0, parent: pop[i % Math.min(ELITE, st.elites.length)].id });
+    const variants = {}, opps = HOUSE.concat(st.standing.slice(-3).map(s => "SB:" + s.id), st.exploiters.map(e => "EX:" + e.id));
+    pop.forEach(c => { variants[c.id] = toVariant(c.g); st.family[c.id] = "claude"; });
+    st.standing.slice(-3).forEach(s => { variants["SB:" + s.id] = toVariant(s.g); st.family["SB:" + s.id] = "claude"; });
+    st.exploiters.forEach(e => { variants["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; });
+    const pairs = []; pop.forEach(c => opps.forEach(o => { if(o !== "SB:" + c.id) pairs.push([c.id, o]); }));
+    const rows = await runBatch(tag, variants, jobsFor(st, pairs, 300000 + gen * 1000, SPO));
+    let dwaN = 0, dwaHit = 0, inv = 0; rows.forEach(r => { if(r.dwa){ dwaN++; if(r.dwa.hit) dwaHit++; } if(r.inv && r.inv.bad) inv++; });
+    pop.forEach(c => { let s = 0, n = 0; rows.forEach(r => { if(r.pair.split("|")[0] !== c.id) return; s += fit(r, c.id); n++; }); c.sc += s; c.n += n; c.last = s / n; });
+    pop.sort((a, b) => b.sc / b.n - a.sc / a.n); const top = pop[0];
+    // (5) card weights from this generation's candidate games (shrunk toward 1)
+    const cs = {}; rows.forEach(r => { const A = r.pair.split("|")[0]; const d = r.a === A ? r.deckP : r.deckE, s = res(r, A); d.forEach(k => { cs[k] = cs[k] || [0, 0]; cs[k][0] += s; cs[k][1]++; }); });
+    const mean = rows.reduce((a, r) => a + res(r, r.pair.split("|")[0]), 0) / rows.length, cw = st.cardW.claude;
+    Object.keys(cs).forEach(k => { const [s, n] = cs[k], est = Math.exp(2 * (s / n - mean) * n / (n + 60)); cw[k] = Math.round(((cw[k] || 1) * 0.5 + est * 0.5) * 1000) / 1000; });
+    // (2) validation: gen-best and standing best on the same fresh seeds
+    const vv = { CAND: toVariant(top.g), STAND: toVariant(best.g) }; st.family.CAND = st.family.STAND = "claude";
+    const vs0 = 900000 + gen * 1000, vp = [];
+    ["CAND", "STAND"].forEach(x => { vp.push(...jobsFor(st, [[x, "esb3-g1"]], vs0, VAL_ESB), ...jobsFor(st, [[x, "adB-g3"]], vs0 + 200, VAL_ADB), ...jobsFor(st, [[x, "adA-g3"]], vs0 + 400, VAL_OTH), ...jobsFor(st, [[x, "gradFXfull"]], vs0 + 600, VAL_OTH)); });
+    const vr = await runBatch(tag + "-val", vv, vp); vr.forEach(r => { if(r.inv && r.inv.bad) inv++; });
+    const panel = x => scoreOf(vr, x), c = { e: scoreOf(vr, "CAND", "esb3-g1"), a: scoreOf(vr, "CAND", "adB-g3"), p: panel("CAND") }, sp = panel("STAND");
+    // (3) promote
+    let verdict; if(top.id !== best.id && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST"; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: "fecb6e8a", buildVer: 16, profile: toVariant(top.g) })); }
+    else { st.noImprove++; verdict = top.id === best.id ? "standing best re-selected" : "no improvement"; }
+    st.totalGames += rows.length + vr.length;
+    ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} | ${sp.toFixed(3)} | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
+    log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | inv ${inv} | noImprove ${st.noImprove}`);
+    // (4) exploiters every 4 gens: a short evolution vs the standing best only, from each house net
+    if((gen + 1) % 4 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) }));
+      for(let r2 = 0; r2 < 3; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));
+        const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + r2 * 100, 8)); st.totalGames += xr.length;
+        xp.forEach(x => x.s = scoreOf(xr, x.id)); xp.sort((a, b) => b.s - a.s); log(`  exploiters round ${r2}: best ${xp[0].id} ${xp[0].s.toFixed(3)} vs standing best`);
+        if(r2 < 2) for(let i = 2; i < xp.length; i++) xp[i] = { id: xp[i].id + "m", g: mutate(xp[i % 2].g, 1.5) }; }
+      st.exploiters = xp.slice(0, 2).map(x => ({ id: x.id, g: x.g, s: x.s })); }
+    st.elites = pop.slice(0, ELITE).map(p => ({ id: p.id, g: p.g, sc: p.sc, n: p.n })); st.gen++; st.rs = rs;
+    fs.writeFileSync(sf, JSON.stringify(st));
+    if(st.noImprove >= 6){ log("PLATEAU: no new standing best in 6 consecutive generations"); break; }
+  }
+  log("STOP after gen " + (st.gen - 1) + ", total games " + st.totalGames);
+})().catch(e => { log("FAILED: " + e.stack.split("\n").slice(0, 3).join(" | ")); process.exit(1); });
