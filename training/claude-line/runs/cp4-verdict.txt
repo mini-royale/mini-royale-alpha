@@ -1,0 +1,16 @@
+| CAND vs esb3-g1 | 1200 | 0.586 | 0.558–0.613 |
+| CAND vs adA-g3 | 200 | 0.500 | 0.431–0.569 |
+| esb3-g1 vs adA-g3 | 200 | 0.472 | 0.404–0.542 |
+| CAND vs adB-g3 | 200 | 0.550 | 0.481–0.617 |
+| esb3-g1 vs adB-g3 | 200 | 0.485 | 0.417–0.554 |
+| CAND vs gradFXfull | 200 | 0.550 | 0.481–0.617 |
+| esb3-g1 vs gradFXfull | 200 | 0.515 | 0.446–0.583 |
+(1) h2h 0.586 over 600 paired seeds -> PASS
+(2) lower 95% 0.558 -> PASS
+(3) pool vs adA/adB/grad: candidate 0.533 vs esb3-g1 0.491 -> PASS
+    audit CAND: spells 9033, sleeping-King 0, tower-only 196 (0.022)
+    audit esb3-g1: spells 10589, sleeping-King 0, tower-only 85 (0.008)
+    audit adA-g3: spells 2321, sleeping-King 0, tower-only 17 (0.007)
+    audit adB-g3: spells 2127, sleeping-King 0, tower-only 16 (0.008)
+    audit gradFXfull: spells 2213, sleeping-King 0, tower-only 26 (0.012)
+(4) audit: sleeping-King spells by candidate = 0 -> PASS; engine tickets (invariant trips) 0/2400; died-with-answer 72/901
