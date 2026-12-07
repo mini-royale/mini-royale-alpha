@@ -7548,11 +7548,9 @@ function mrRematchLeave(){
     mrSend({ type:"rematch-decline" });
 }
 
-/* ---------- item 9: direct bug report over MQTT (mailto fallback) ----------
-   Send publishes {build, note, ts, platform} to the reports topic on the
-   game's own broker stack. Publish confirmed within ~3s → "Report sent ✓".
-   Anything else → the original mailto flow, byte-for-byte (payload build,
-   6000-char URL trimming, slot clear, button state) so a report is never lost. */
+/* ---------- bug report: outbox + form-to-email relay (next build), mailto fallback ----------
+   The MQTT direct-send (item 9) is replaced by the relay below. The mailto
+   flow is kept byte-for-byte as the fallback (payload, 6000-char trimming). */
 function mrReportSend(reportBtnEl){
   var slot = window.__reportSlot; if(!slot) return;
   var noteEl = $("reportNote");
@@ -7565,9 +7563,9 @@ function mrReportSend(reportBtnEl){
     if(sdBtn){ sdBtn.disabled = false; sdBtn.textContent = "Send"; }
   }
   function mailtoFallback(){
-    var payload = { kind:"mini-royale-report", type:__reportType, note:note, build:"candidate-batch51", seed:slot.seed, inputs:slot.inputs, deckP:slot.deckP || null, deckE:slot.deckE || null, difficulty:(slot.difficulty != null ? slot.difficulty : null) };
+    var payload = { kind:"mini-royale-report", type:__reportType, note:note, build:BUILD_VER, seed:slot.seed, inputs:slot.inputs, deckP:slot.deckP || null, deckE:slot.deckE || null, difficulty:(slot.difficulty != null ? slot.difficulty : null) };
     try{
-      var subj = "Mini Royale " + __reportType + " — candidate-batch51";
+      var subj = "Mini Royale " + __reportType + " — build " + BUILD_VER;
       var url51 = "mailto:nelsonassistant@muse.ai?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(JSON.stringify(payload));
       if(url51.length > 6000 && Array.isArray(payload.inputs) && payload.inputs.length > 8){
         payload.inputsTruncated = slot.inputs ? slot.inputs.length : 0;
@@ -7578,30 +7576,56 @@ function mrReportSend(reportBtnEl){
     }catch(e){}
     finish("Reported");
   }
+  var rep = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), type: __reportType, note: note,
+    game: { kind: "mini-royale-game", build: BUILD_VER, seed: slot.seed, deckP: slot.deckP || null, deckE: slot.deckE || null, difficulty: (slot.difficulty != null ? slot.difficulty : null), level: (typeof botLevel !== "undefined" ? botLevel : null), inputs: slot.inputs } };
+  mrOutboxAdd(rep); // persisted BEFORE any send: the report survives a closed tab, a dead network or an unactivated relay
   if(sdBtn){ sdBtn.disabled = true; sdBtn.textContent = "Sending…"; }
-  var settled = false, client = null;
-  var to = setTimeout(function(){
-    if(settled) return; settled = true;
-    try{ if(client) client.end(true); }catch(e){}
-    mailtoFallback();
-  }, 3000);
-  try{
-    if(typeof mqtt === "undefined" || !mqtt.connect) throw new Error("mqtt unavailable");
-    client = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-report-" + Math.random().toString(36).slice(2, 10), clean:true, reconnectPeriod:0, connectTimeout:3000 });
-    client.on("connect", function(){
-      try{
-        client.publish("mr-reports-7f3a/nelson", JSON.stringify({ build:BUILD_VER, note:note.slice(0, 1000), ts:Date.now(), platform:(navigator.platform || "") }), { qos:1 }, function(err){
-          if(settled) return; settled = true; clearTimeout(to);
-          try{ client.end(); }catch(e){}
-          if(err) mailtoFallback(); else finish("Report sent ✓");
-        });
-      }catch(e){ if(!settled){ settled = true; clearTimeout(to); mailtoFallback(); } }
-    });
-    client.on("error", function(){ /* the 3s timer drives the fallback */ });
-  }catch(e){
-    if(!settled){ settled = true; clearTimeout(to); mailtoFallback(); }
-  }
+  mrOutboxFlush(function(okIds){
+    if(okIds.indexOf(rep.id) >= 0) finish("Report sent ✓");
+    else mailtoFallback(); // relay not confirmed: the email route opens now, and the report stays in the outbox until the relay confirms it
+  });
 }
+/* ---------- next build (owner #1): REPORT PERMANENCE ----------
+   Form-to-email relay keyed to Muse's own mailbox (FormSubmit free tier: the
+   endpoint is the address itself — no key, nothing on the owner's account,
+   nothing on players' accounts; the first delivery sends that mailbox a
+   one-time activation email). Every report carries the complete game JSON
+   (build, seed, both decks, difficulty, level, full input log) plus the note.
+   On-device outbox (localStorage, last 20): a report is written BEFORE it is
+   sent and removed only when the relay confirms delivery; it is retried on
+   load, when the browser comes back online, and every 2 minutes while queued.
+   The mailto route stays as the immediate fallback. Not sim code. */
+var MR_REPORT_RELAY = "https://formsubmit.co/ajax/nelsonassistant@muse.ai";
+var MR_OUTBOX_KEY = "mrl-report-outbox-v1", mrOutboxBusy = false;
+function mrOutboxLoad(){ try{ var a = JSON.parse(localStorage.getItem(MR_OUTBOX_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function mrOutboxSave(a){ try{ localStorage.setItem(MR_OUTBOX_KEY, JSON.stringify(a.slice(-20))); }catch(e){} }
+function mrOutboxAdd(r){ var a = mrOutboxLoad(); a.push(r); mrOutboxSave(a); }
+function mrOutboxFlush(done){
+  var a = mrOutboxLoad(), ok = [], i = 0;
+  if(!a.length || mrOutboxBusy || typeof fetch !== "function"){ if(done) done(ok); return; }
+  mrOutboxBusy = true;
+  (function next(){
+    if(i >= a.length){
+      mrOutboxBusy = false;
+      if(ok.length) mrOutboxSave(mrOutboxLoad().filter(function(r){ return ok.indexOf(r.id) < 0; }));
+      if(done) done(ok); return;
+    }
+    var r = a[i++], ctl = (typeof AbortController === "function") ? new AbortController() : null;
+    var tm = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, 8000);
+    var body = { _subject: "Mini Royale " + r.type + " — build " + (r.game && r.game.build), _template: "box", _captcha: "false",
+      type: r.type, note: r.note, build: r.game && r.game.build, reportId: r.id, sentAt: new Date(r.ts).toISOString(), game: JSON.stringify(r.game) };
+    fetch(MR_REPORT_RELAY, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ return !!(res.ok && (j.success === true || j.success === "true")); }); })
+      .then(function(good){ clearTimeout(tm); if(good) ok.push(r.id); next(); }, function(){ clearTimeout(tm); next(); });
+  })();
+}
+try{
+  if(typeof window !== "undefined" && !window.__HEADLESS && typeof setInterval === "function"){
+    setTimeout(function(){ mrOutboxFlush(); }, 4000);
+    window.addEventListener("online", function(){ mrOutboxFlush(); });
+    setInterval(function(){ if(mrOutboxLoad().length) mrOutboxFlush(); }, 120000);
+  }
+}catch(e){}
 
 /* ---------- item 5: deck-builder pool sort + search ---------- */
 var mrPoolSort = "elixir";
