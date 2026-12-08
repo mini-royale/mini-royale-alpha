@@ -1,27 +1,26 @@
-# OWNER DOCTRINE (2026-12-08, verbatim from owner /goal; every check-in follows it)
+# OWNER DOCTRINE (v3, 2026-12-08 owner /goal, verbatim; every check-in follows it)
 
-Train the strongest possible Mini Royale bots: bots that beat HUMANS, robust in all situations and against all play styles — never tuned to one player, one deck, or one bot pool. Bot-vs-bot results are the ruler; robustness against exploiter bots and the owner's recorded games is the goal check. Champion means extremely hard, pro-human level.
+Build the strongest Mini Royale bots: bots that beat HUMANS, robust in all situations and styles — never tuned to one player, deck, or pool. Bot-vs-bot is the ruler; exploiters + owner's games are the check. Champion = pro-human level.
 
-METHOD (the recipe that produced the strongest bots so far):
-- Population/league self-play, always warm-starting from the current best, never from scratch. New brain components start at zero weight. Keep the last 3 champions in the training pool (anti-forgetting).
-- Promotion = survival rule: a candidate must beat its parent head-to-head on paired seeds, both seats, decks swapped, with no regression against past champions. SPRT early stopping (50% vs 55%, 5% error both ways, max ~600 games); never promote on luck. Max 8 candidates per generation; full panels before any seat claim.
-- Train across all deck archetypes (Beatdown, Control, Cycle, Bridge Spam, Hog Cycle, bait, siege). Check deck and Berserker splits whenever a result looks lopsided.
+METHOD (proven recipe):
+- League self-play, always warm-start from the current best, never scratch. Cold start = imitation-pretrain on the strongest available replays, then self-play. New brain parts start at zero weight. Last 3 champions stay in the pool.
+- Promotion = survival rule: beat your parent, paired seeds, both seats, decks swapped, no regression vs past champions. SPRT early stopping (50% vs 55%, 5% error, max ~600 games). Max 8 candidates/generation; full panels before any seat claim.
+- Train across all archetypes (Beatdown, Control, Cycle, Bridge Spam, Hog Cycle, bait, siege) so strength is situational. Check deck/Berserker splits when a result looks lopsided.
 
-WHAT TO OPTIMIZE:
-- The hard sin is DIED-WITH-ANSWER: losing while holding a card that could have defended. Penalize it heavily. Losing a tower by itself is not penalized. Winning the majority is the criterion — NO ban on tower spells or spell-cycling; if it's weak play, bots that don't do it will learn to punish it.
-- Defense is the biggest lever (defense picks ~64% of plays, spells ~18%, the trained brain ~10%): learned control of the defense rules matters most.
-- Predictability loses games: bots that play the moment elixir allows are readable. Train value-over-availability — holding, saving and building a bigger play must be able to win. Exploiters should punish instant, cadence-driven plays.
-- Foresight is prediction, not calculation: elixir counting, cycle tracking, modeling the opponent's likely next play — only human-like tracked information (never hidden hand/state). Primary research line.
+REWARDS AND PENALTIES (researched ranking):
+- Winning is the master objective. Shaping stays SMALL, potential-based (tower-HP diff, crowns): a hint never outweighs winning, or the bot chases the hint. Proven weights: win/loss 1.0, crown 0.2, tower-HP 0.1, leak 0.01.
+- The real sins, ranked — all elixir economy: (1) OVERCOMMITMENT — no defense reserve, panic-dumping after tower damage; (2) NEGATIVE TRADES — answering a threat for more than it cost, whole exchange counted; (3) LEAKING at full elixir; (4) POOR ANSWERS — killing the tank, not the damage-dealer behind it; bad placement; (5) FREE KING ACTIVATION for the opponent; (6) PASSIVITY — not punishing when their win condition/answer is out of cycle.
+- DIED-WITH-ANSWER is demoted to a loss-review statistic and promotion gate (not worse than parent) — never a heavy penalty. It's a symptom of the sins above; conceding a tower while holding the answer for the real threat is often CORRECT; penalizing it hard teaches panic-defending (sins 1, 2, bad spells). NO ban on tower spells or spell-cycling — if it's weak, bots that don't do it will punish it.
+- Predictability loses games: playing the moment elixir allows is readable. Train value-over-availability — holding for a bigger play must be able to win; exploiters punish instant, cadence-driven plays. Foresight is prediction: elixir counting, cycle tracking, modeling the opponent's likely next play — human-like tracked info only, never hidden hand/state.
 
 SEARCH:
-- Deep runtime search is a red flag in a real-time, simultaneous-move, hidden-information game; the strongest real-time game AIs won on learned policies plus self-play scale, not tree depth. Runtime look-ahead stays shallow and inside a phone frame budget — if worst-case decisions threaten the frame (~17ms), it's dead, no workarounds.
-- Search as TEACHER is the proven direction: outcome-only learning stalled at parity (value net on 1.1M positions went 199–201 over 400 games) because a bot makes only ~7 real decisions a game. Record every option the simulation compared and which it chose, and train the brain to predict the simulation's choice (policy distillation).
+- Deep runtime search is a red flag in a real-time, simultaneous-move, hidden-information game: the strongest real-time AIs and published CR research won on learned policies + self-play scale, not tree depth. Runtime look-ahead stays shallow, inside a phone frame budget — if worst-case decisions threaten the frame (~17ms), the change is dead.
+- Search as TEACHER is proven: outcome-only learning stalled at parity (value net, 1.1M positions: 199–201/400 games) — only ~7 real decisions a game. Record every option the simulation compared and which it chose; train the brain to predict the simulation's choice (policy distillation). Defense is the biggest lever (~64% of plays; spells ~18%, brain ~10%): learned defense control matters most.
 
 HARD RULES:
-- Human-likeness: 22-tick reaction floor always, no inhuman timing, no exceptions except the parked Impossible concept (do not build it).
-- Clean play: never exploit bugs; never spell a sleeping King.
-- Berserker only in Challenger decks.
-- Determinism is sacred: every change passes the determinism gate. No change ships with a browser stutter — measure frame cost first.
-- Train only on the engine marked CURRENT. Commit every finished piece. 6 generations without a new best stops the run — switch to build work, never idle.
-- Owner's recorded games = evaluation and opponent material (the human reference, incl. his patience: back-starts, build-ups, same-lane counter-push) — never imitation, except the one designated Berserker-matchup game.
-- Report only what was measured. "Live tested" only if actually live. Notes lean: numbers and one-liners.
+- 22-tick reaction floor, always; no inhuman timing (parked Impossible concept excepted — do not build it).
+- Clean play: never exploit bugs; never spell a sleeping King. Berserker only in Challenger decks.
+- Determinism is sacred: every change passes the determinism gate. No browser stutter — measure frame cost before shipping.
+- Train only on the engine marked CURRENT. Commit every finished piece. Six generations, no new best = plateau: stop, switch to build work.
+- Owner's recorded games = evaluation/opponent material, the human reference (his patience: back-starts, build-ups, counter-push same lane) — never imitation cloning, except the one designated Berserker-matchup game.
+- Report only what was measured; "live tested" only if actually live. Notes lean: numbers, one-liners.
