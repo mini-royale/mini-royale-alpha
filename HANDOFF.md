@@ -37,16 +37,17 @@ Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, n
 - A4 profile: step 18.8%, valOf 10.5%, aiBrain 10%, pickTarget 6%, GC 2.4% → no safe gain; valOf scratch reverted.
 - Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
 
-## STRENGTH PLAN (owner 10:30: "best path to the strongest bots, rock solid") — do in order
-Evidence: brain decides ~10% of plays, heuristics 82% (defense 64%); full-net ES 10 rounds 0 promos; rollout-distilled DEFNET v1-v3 0 proven. → Biggest lever = SEARCH quality, then learned control of the defense rule.
-GATE for every change (no exceptions): SPRT p0 .50/p1 .55, paired seeds, decks swap seats, ≤600 games → H1 or a measured win under seating law; no regression vs ancestors (ga2-6c0, esb3-g1); died-with-answer rate not worse; deck/Berserker split if lopsided (G2); det 65d138af 13/13; browser frame cost OK.
-S1 NOW Search depth: SPRT ga2-20c1 laDef 420 vs 210 (runs/sprt/search1.log, engine bv18-search.html). H1 → try 630 (find the curve) + push horizon LA_HORIZON 132→264 (needs D.la hook). Then browser frame-cost probe (ms per defense decision on a phone-class CPU budget; target no frame > 50 ms), then ship as Challenger-only profile key.
-   Frame-cost probe (scratchpad fc/fc.js, node, machine loaded ~3x): ms of rollouts per AI decision, both bots: laDef 210 p50 26 / p95 71 / max 129; laDef 420 p50 34 / p95 99 / max 200 → +40% p95. Live game already hitches at max; if S1 passes, measure in browser idle before shipping.
-S2 G3 Champion: ga2-6c0 vs esb3-g1 (runs/sprt/champ6.log). Pass → seat in CHAMP_GENS, re-measure Challenger labels (chlv20 harness incl. L5), ship.
-S3 DEFNET ES (outcome objective, running): SPRT at rounds 5/10 built in; promote only on H1. Flat after 15 → stop, spend CPU on S4.
-S4 Loop back ON on BV18 with the winning search settings, warm-start ga2-20c1 (rm runs/PAUSE_LOOP after pointing overnight.sh ENGINE/ENGINE_SHA at the ship engine). Eval weights W matter more with deeper search.
-S5 Before every Challenger ship: exploiter check + human-likeness (reaction floor 22, no inhuman timing) + G2 splits.
-Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop + cp6 (runs/PAUSE_LOOP).
+## STRENGTH PLAN v2 (owner /goal 10:45, research-reordered) — main levers in PARALLEL
+Goal: bots that beat HUMANS. Ruler = bot-vs-bot gates (beat parent + pool, no regression vs past champions, died-with-answer not worse); transfer check = exploiter panel + owner's recorded games. Warm-start always. Determinism sacred. Report only measured.
+MAIN (parallel, running):
+- S3 DEFNET ES (outcome objective) — runs/esdef/es.log, SPRT every 5 rounds.
+- S4 Loop ga3 on BV18 ship engine (keepalive, LOOP_DIR=loop3 TAGP=ga3) — warm start ga2-20c1 + ga2 elites/exploiters; promotion now also needs exploiter score ≥0.45 and ≥ standing −0.05, and died-with-answer ≤ standing +0.02. Ledger LOOP.md, log runs/loop3/loop.log.
+RESEARCH (alongside S3): opponent modeling — elixir count, cycle tracking, predict foe next play; human-like tracked info only. Step 1: measure foeIntel accuracy (predicted vs actual next foe card) on BV18 games; step 2: zero-init inputs to DEFNET/answer features; gate as usual.
+SIDE (capped): S1 runtime depth — KILLED by kill-line: laDef 420 worst case 200 ms/decision (node, loaded) ≫ phone frame budget; self-play SPRT stopped 0.487/80. Search as TEACHER stays (teach.js LA_DEF, uncapped). Observation: shipped default 210 already peaks 129 ms (node, loaded) — existing hitch, measure in browser idle before any claim.
+S2 Champion = measurement only: ga2-6c0 vs esb3-g1 (runs/sprt/champ6.log); ga2-15c1 rejected 0.518/600.
+S5 pre-ship gate: SPRT, no-regression, dwa, exploiters, owner games, G2 splits, det 65d138af, frame cost.
+OPEN: owner's recorded games — not found in repo/branches; ask owner where they are (Muse mailbox?).
+Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop ga2 + cp6 (runs/PAUSE_LOOP). keepalive task bwe29li2l.
 
 ## History (done)
 - Teacher 400 games (LA_DEF 480) → DEFNET v3 held-out 0.704 vs 0.484; SPRT 0.507/400 no verdict. v1 0.485, v2 0.522.
