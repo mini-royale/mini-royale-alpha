@@ -123,3 +123,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 2026-12-08 20:50 atk2 max .518/600 → attack head parked; worker restart, keepalive relaunched; es-11 vs SB .510; BV19 awaits owner.
 - 2026-12-08 21:36 ga3-2 no improvement (2/6); exploiter keep-rule bug fixed, x1esb3-g1m restored.
 - 2026-12-08 21:48 check-in: ga3-3 running (2/6), es-13 vs SB .500; jobs healthy.
+- 2026-12-08 22:48 check-in: ga3-3 validating (2/6), x1esb3-g1m back in PFSP pool; es-15 vs SB .500.
