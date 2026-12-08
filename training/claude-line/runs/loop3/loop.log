@@ -9,3 +9,4 @@
 2026-12-08T19:21   exploiters round 3: best x1keep0mm 0.500 vs standing best
 2026-12-08T19:21   exploiters kept: x1keep0mm 0.500, x1gradFXfullmm 0.500, x1patP2mmm 0.375
 2026-12-08T19:21 auto-commit skipped: Command failed: git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ga3-1: no improvement (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"
+2026-12-08T21:01   pfsp: adA-g3 0.56x9, adB-g3 0.61x7, esb3-g1 0.56x9, gradFXfull 0.50x12, SB:ga2-15c1 0.52x11, SB:ga2-20c1 0.54x10, SB:ga3-0c2 0.52x11, EX:x1keep0mm 0.43x16, EX:x1gradFXfullmm 0.61x7, EX:x1patP2mmm 0.72x6
