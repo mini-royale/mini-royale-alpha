@@ -12,7 +12,8 @@ const ROOT = path.join(__dirname, "..", ".."), HOUSE = ["adA-g3", "adB-g3", "esb
 const NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
 const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json")));
 const ITERS = +process.argv[2] || 1, N = +process.argv[3] || 8, K = +process.argv[4] || 6, VAL = +process.env.VAL || 5, VALN = +process.env.VALN || 100;
-const LAYERS = ["w1", "b1", "w2", "b2", "w3"], SIG = 0.05, LR = 0.02;
+const KEY = process.env.ES_KEY || "MLP"; // ES_KEY=DEFNET: evolve only the defense head (416 weights), init from DEFNET_INIT
+const LAYERS = KEY === "DEFNET" ? ["w1", "b1", "w2"] : ["w1", "b1", "w2", "b2", "w3"], SIG = 0.05, LR = 0.02;
 let rs; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
 const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
 const log = m => { fs.appendFileSync(path.join(D, "es.log"), new Date().toISOString().slice(0, 16) + " " + m + "\n"); console.log(m); };
@@ -41,10 +42,11 @@ const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON
     if(process.env.WIDEN && !sb.MLP.nIn){ const M = sb.MLP, n = 104, w1 = []; // zero-extend to 110 inputs: identical play until trained
       for(let j = 0; j < M.h1n; j++){ for(let i = 0; i < n; i++) w1.push(M.w1[j * n + i]); for(let i = 0; i < 6; i++) w1.push(0); }
       M.w1 = w1; M.nIn = 110; M.mu = M.mu.concat([0, 0, 0, 0, 0, 0]); M.sd = M.sd.concat([1, 1, 1, 1, 1, 1]); }
-    const scale = []; LAYERS.forEach(k => { const a = sb.MLP[k], rms = Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) || 0.1; a.forEach(() => scale.push(rms)); });
-    st = { it: 0, rs: 4242, base: sb, theta: flat(sb.MLP), scale, m: null, v: null, best: { it: -1, val: null }, games: 0 }; }
+    if(KEY === "DEFNET" && !sb.DEFNET) sb.DEFNET = JSON.parse(fs.readFileSync(process.env.DEFNET_INIT));
+    const scale = []; LAYERS.forEach(k => { const a = sb[KEY][k], rms = Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) || 0.1; a.forEach(() => scale.push(rms)); });
+    st = { it: 0, rs: 4242, base: sb, theta: flat(sb[KEY]), scale, m: null, v: null, best: { it: -1, val: null }, games: 0 }; }
   const D0 = st.theta.length; st.m = st.m || new Array(D0).fill(0); st.v = st.v || new Array(D0).fill(0);
-  const variant = th => Object.assign(JSON.parse(JSON.stringify(st.base)), { MLP: unflat(st.base.MLP, th) });
+  const variant = th => Object.assign(JSON.parse(JSON.stringify(st.base)), { [KEY]: unflat(st.base[KEY], th) });
   for(let t = 0; t < ITERS; t++){
     rs = st.rs; const t0 = Date.now(), tag = "es-" + st.it, eps = [], vars = { SB: st.base }, sg = st.sig || SIG;
     for(let i = 0; i < N; i++){ const e = st.theta.map(() => gauss()); eps.push(e);
