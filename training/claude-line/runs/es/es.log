@@ -1,0 +1,2 @@
+2026-12-08T01:23 es-0: 960 games, 22 min | mean fit 0.555 | best m6 0.623 | vs SB mean 0.526
+(stopped after es-0 at 01:40: brain training moved to the BV18 engine with the answer-aware 110-input net -> runs/es18, engine /home/user/engines/bv18-brain.html sha ef352e3b = branch claude/bv18-brain)

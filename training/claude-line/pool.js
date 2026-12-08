@@ -28,7 +28,7 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
 const ROOT = path.join(__dirname, "..", "..");
 const POOL = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 function setup(file){
-  const g = load(file || path.join(ROOT, "index.html"));
+  const g = load(file || process.env.ENGINE || path.join(ROOT, "index.html")); // ENGINE=<path> runs another build (BV18 brain work)
   const run = c => vm.runInContext(c, g);
   const scaffold = run(`cloneProf(CHAMP_GENS[CHAMP_KEY])`); // the seated Champion's scaffold (think/react/flags/W) — shared by both seated bots
   delete scaffold.MLP;

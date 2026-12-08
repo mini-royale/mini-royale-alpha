@@ -7,7 +7,7 @@
 // usage: node es.js <iters> [N=8] [K=6]   state: runs/es/
 "use strict";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
-const D = path.join(__dirname, "runs", "es"); fs.mkdirSync(D, { recursive: true });
+const D = path.join(__dirname, "runs", process.env.ES_DIR || "es"); fs.mkdirSync(D, { recursive: true }); // ENGINE=<index.html> (inherited by workers) + ES_DIR=es18 + WIDEN=1: BV18 answer-aware net
 const ROOT = path.join(__dirname, "..", ".."), HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 const NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
 const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json")));
@@ -37,6 +37,9 @@ const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON
   const sf = path.join(D, "state.json"); let st;
   if(fs.existsSync(sf)) st = JSON.parse(fs.readFileSync(sf));
   else { const sb = JSON.parse(fs.readFileSync(path.join(__dirname, "standing-best.json"))).profile;
+    if(process.env.WIDEN && !sb.MLP.nIn){ const M = sb.MLP, n = 104, w1 = []; // zero-extend to 110 inputs: identical play until trained
+      for(let j = 0; j < M.h1n; j++){ for(let i = 0; i < n; i++) w1.push(M.w1[j * n + i]); for(let i = 0; i < 6; i++) w1.push(0); }
+      M.w1 = w1; M.nIn = 110; M.mu = M.mu.concat([0, 0, 0, 0, 0, 0]); M.sd = M.sd.concat([1, 1, 1, 1, 1, 1]); }
     const scale = []; LAYERS.forEach(k => { const a = sb.MLP[k], rms = Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) || 0.1; a.forEach(() => scale.push(rms)); });
     st = { it: 0, rs: 4242, base: sb, theta: flat(sb.MLP), scale, m: null, v: null, best: { it: -1, val: null }, games: 0 }; }
   const D0 = st.theta.length; st.m = st.m || new Array(D0).fill(0); st.v = st.v || new Array(D0).fill(0);
@@ -60,7 +63,7 @@ const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON
       const vr = await runBatch(tag + "-val", vv, jobsFor([["CEN", "SB"]], vs0, VALN).concat(jobsFor([["CEN", "esb3-g1"], ["SB", "esb3-g1"]], vs0 + 500, VALN / 2))); st.games += vr.length;
       const h = scoreOf(vr, "CEN", "SB"), ce = scoreOf(vr, "CEN", "esb3-g1"), se = scoreOf(vr, "SB", "esb3-g1");
       msg += ` | VAL center vs SB ${h.toFixed(3)} (n ${2 * VALN}), vs esb3-g1 center ${ce.toFixed(3)} / SB ${se.toFixed(3)}`;
-      if(h > 0.5 && ce >= se && (!st.best.val || h > st.best.val)){ st.best = { it: st.it, val: h, ce }; fs.writeFileSync(path.join(D, "es-best.json"), JSON.stringify({ name: "es-it" + st.it, buildVer: 16, profile: vv.CEN })); msg += " | ES BEST saved"; } }
+      if(h > 0.5 && ce >= se && (!st.best.val || h > st.best.val)){ st.best = { it: st.it, val: h, ce }; fs.writeFileSync(path.join(D, "es-best.json"), JSON.stringify({ name: "es-it" + st.it, buildVer: process.env.ENGINE ? 18 : 16, profile: vv.CEN })); msg += " | ES BEST saved"; } }
     st.rs = rs; fs.writeFileSync(sf, JSON.stringify(st)); log(msg);
   }
 })().catch(e => { log("FAILED " + e.message); process.exit(1); });
