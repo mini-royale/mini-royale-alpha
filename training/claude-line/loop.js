@@ -40,6 +40,7 @@ function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.jso
       const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); fs.renameSync(of, of.slice(0, -5)); return rows; }); }
 // auto-checkpoint: commit this generation's ledger row, state and results to the local branch (never pushes)
 function commitGen(tag, verdict){ try{ cp.execSync(`git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ${tag}: ${verdict} (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"`, { cwd: __dirname, stdio: "ignore" }); }catch(e){ log("auto-commit skipped: " + e.message.split("\n")[0]); } }
+function pfspN(st, o){ const p = (st.pfsp || {})[o]; if(p == null) return SPO; return Math.max(Math.round(SPO * 0.5), Math.min(SPO * 2, Math.round(SPO * Math.pow(1 - p, 2) / 0.25))); }
 function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
 function shape(r, seat){ // owner doctrine 12-08: small potential-based shaping, never outweighs a win: crown diff 0.2, tower-HP diff 0.1, leak 0.01/elixir; died-with-answer = gate only
   if(r.cP == null) return 0; const my = seat === "P", cd = ((my ? r.cP : r.cE) - (my ? r.cE : r.cP)) / 3, hm = my ? r.hpP : r.hpE, hf = my ? r.hpE : r.hpP;
@@ -66,7 +67,11 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     st.standing.slice(-3).forEach(s => { variants["SB:" + s.id] = toVariant(s.g); st.family["SB:" + s.id] = "claude"; });
     st.exploiters.forEach(e => { variants["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; });
     const pairs = []; pop.forEach(c => opps.forEach(o => { if(o !== "SB:" + c.id) pairs.push([c.id, o]); }));
-    const rows = await runBatch(tag, variants, jobsFor(st, pairs, 300000 + gen * 1000, SPO));
+    // PFSP (owner goal v4): games per opponent ∝ (1 - our win rate)^2, clamped 0.5x..2x SPO; win rates = EMA from training rows
+    const pj = []; opps.forEach(o => { const pr = pairs.filter(q => q[1] === o); if(pr.length) pj.push(...jobsFor(st, pr, 300000 + gen * 1000, pfspN(st, o))); });
+    const rows = await runBatch(tag, variants, pj);
+    st.pfsp = st.pfsp || {}; opps.forEach(o => { let s = 0, n = 0; rows.forEach(r => { const [a, b] = r.pair.split("|"); if(b === o){ s += res(r, a); n++; } }); if(n) st.pfsp[o] = st.pfsp[o] == null ? s / n : 0.5 * st.pfsp[o] + 0.5 * s / n; });
+    log(`  pfsp: ${opps.map(o => o + " " + (st.pfsp[o] || 0).toFixed(2) + "x" + pfspN(st, o)).join(", ")}`);
     let dwaN = 0, dwaHit = 0, inv = 0, idleT = 0; rows.forEach(r => { if(r.dwa){ dwaN++; if(r.dwa.hit) dwaHit++; } if(r.inv && r.inv.bad) inv++; if(r.idle) idleT += (r.idle.P || 0) + (r.idle.E || 0); });
     pop.forEach(c => { let s = 0, n = 0; rows.forEach(r => { if(r.pair.split("|")[0] !== c.id) return; s += fit(r, c.id); n++; }); c.sc += s; c.n += n; c.last = s / n; });
     pop.sort((a, b) => b.sc / b.n - a.sc / a.n); const top = pop[0];
@@ -109,12 +114,15 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} (cum ${cumC.toFixed(3)}) | ${sp.toFixed(3)} (cum ${cumS.toFixed(3)}) | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
     log(`${tag}: ${rows.length}+${vr.length} games, ${Math.round((Date.now() - t0) / 60000)} min | top ${top.id} train ${(top.sc / top.n).toFixed(3)} | val cand ${c.p.toFixed(3)} (esb ${c.e.toFixed(3)}) vs standing ${sp.toFixed(3)} | ${verdict} | dwa ${dwaHit}/${dwaN} | idleTowerLoss ${idleT} | inv ${inv} | noImprove ${st.noImprove}`);
     // (4) exploiters every 2 gens (playbook scale-up), 4 rounds x 24 paired seeds: a short evolution vs the standing best only, from each house net
-    if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) })); st.exploiters.forEach((e, ei) => xp.push({ id: `x${gen}keep${ei}`, g: mutate(e.g, 0.7) })); // warm-start: the current exploiters keep evolving (league exploiters accumulate, owner 12-08)
+    if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) })); st.exploiters.forEach((e, ei) => xp.push({ id: `x${gen}keep${ei}`, g: mutate(e.g, 0.7) })); st.exploiters.forEach(e => xp.push({ id: e.id, g: e.g, fixed: true })); // incumbents compete unmutated: a dominating exploiter STAYS (owner 12-08)
+      ["P1", "P2"].forEach((k, ki) => { const b = HOUSE[ki % HOUSE.length]; xp.push({ id: `x${gen}pat${k}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 9.0, holdBias: 0.15, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: { counterPush: true, leakClock: true, cycle: true }, d3: null }, 1) }); }); // anti-instant-play: patient counter-pushers that punish cadence plays // warm-start: the current exploiters keep evolving (league exploiters accumulate, owner 12-08)
       for(let r2 = 0; r2 < 4; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));
         const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + r2 * 100, 24)); st.totalGames += xr.length;
         xp.forEach(x => x.s = scoreOf(xr, x.id)); xp.sort((a, b) => b.s - a.s); log(`  exploiters round ${r2}: best ${xp[0].id} ${xp[0].s.toFixed(3)} vs standing best`);
-        if(r2 < 3) for(let i = 2; i < xp.length; i++) xp[i] = { id: xp[i].id + "m", g: mutate(xp[i % 2].g, 1.5) }; }
-      st.exploiters = xp.slice(0, 2).map(x => ({ id: x.id, g: x.g, s: x.s })); }
+        if(r2 < 3){ const mov = xp.filter(x => !x.fixed); for(let i = 2; i < xp.length; i++) if(!xp[i].fixed) xp[i] = /pat/.test(xp[i].id) ? { id: xp[i].id + "m", g: mutate(xp[i].g, 1) } : { id: xp[i].id + "m", g: mutate(mov[i % 2].g, 1.5) }; } }
+      const keep = xp.slice(0, 2); xp.forEach(x => { if(x.fixed && x.s >= 0.55 && !keep.includes(x)) keep.push(x); }); // dominators (>=0.55 vs best) stay as sparring partners until the line catches up
+      const pat = xp.filter(x => /pat/.test(x.id) && !keep.includes(x))[0]; if(pat && !keep.some(x => /pat/.test(x.id))) keep.push(pat); // keep one anti-instant-play exploiter in the league for diversity
+      st.exploiters = keep.map(x => ({ id: x.id, g: x.g, s: x.s })); log(`  exploiters kept: ${st.exploiters.map(x => x.id + " " + x.s.toFixed(3)).join(", ")}`); }
     st.elites = pop.slice(0, ELITE).map(p => ({ id: p.id, g: p.g, sc: p.sc, n: p.n })); st.gen++; st.rs = rs;
     fs.writeFileSync(sf, JSON.stringify(st)); commitGen(tag, verdict);
     if(st.noImprove >= 6){ log("PLATEAU: no new standing best in 6 consecutive generations"); fs.writeFileSync(path.join(D, "..", "PAUSE_" + TAGP.toUpperCase()), "plateau " + new Date().toISOString() + "\n"); break; }
