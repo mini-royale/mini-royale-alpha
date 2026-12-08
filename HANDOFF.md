@@ -60,7 +60,7 @@ RESEARCH (alongside S3): opponent modeling — elixir count, cycle tracking, pre
 SIDE (capped): S1 runtime depth — KILLED by kill-line: laDef 420 worst case 200 ms/decision (node, loaded) ≫ phone frame budget; self-play SPRT stopped 0.487/80. Search as TEACHER stays (teach.js LA_DEF, uncapped). Observation: shipped default 210 already peaks 129 ms (node, loaded) — existing hitch, measure in browser idle before any claim.
 S2 Champion = measurement only: ga2-6c0 vs esb3-g1 (runs/sprt/champ6.log); ga2-15c1 rejected 0.518/600.
 S5 pre-ship gate: SPRT, no-regression, dwa, exploiters, owner games, G2 splits, det 65d138af, frame cost.
-OPEN: owner's recorded games — not found in repo/branches; ask owner where they are (Muse mailbox?).
+Owner's games: not a dependency (owner 11:40); optional eval material if they ever land.
 If runs/PAUSE_GA3 appears (ga3 plateau): check-in switches CPU to the next lever (offense policy distillation, cadence exploiters, opp-model step 2), then resumes ga3 from its best with the new part (rm PAUSE_GA3).
 Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop ga2 + cp6 (runs/PAUSE_LOOP). keepalive task bwe29li2l.
 

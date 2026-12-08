@@ -33,4 +33,5 @@ HARD RULES:
 - W3 STUTTER: (1) phone-class throttled measure; (2) price lighter look-ahead via strength gates; (3) else time-slice (~5 ms/frame, fixed-tick decisions, reaction floor); (4) Web Worker last resort with determinism proof. Report throttled cost + strength cost before shipping.
 - W4 CHAMPION: ga3 best → full gate panel (pool, past champs, exploiters, owner games when available) → ship + re-measure labels.
 - W5 LIVE: FormSubmit end-to-end over HTTPS (send + outbox); lobby/friends/rooms complete + stand-in tested + 2-device checklist ("live test pending"); Goblin cackle = one swappable DRAFT asset.
-- Owner's recorded games arrive via the repo → wire in as evaluation/opponent material only (except the designated Berserker-matchup game).
+- Owner's games: NOT a dependency (owner 11:40). If any arrive via the repo = optional extra evaluation material; nothing waits on them, no design assumes them.
+- W5 FormSubmit: first use sends an activation email to nelsonassistant@muse.ai; activation-required = expected, flag it, don't retry around it; receipt confirmed on Muse's side. Cackle: real recorded CC0 (OpenGameArt/Kenney) first, generate only if none.
