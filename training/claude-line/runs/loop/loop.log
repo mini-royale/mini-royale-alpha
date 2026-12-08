@@ -60,3 +60,4 @@
 2026-12-07T19:53   exploiters round 2: best x21adA-g3m 0.521 vs standing best
 2026-12-07T19:56   exploiters round 3: best x21adA-g3m 0.500 vs standing best
 2026-12-08T01:23 ga2-22: 1680+800 games, 42 min | top ga2-22c3 train 0.653 | val cand 0.584 (esb 0.603) vs standing 0.618 | no improvement | dwa 57/582 | idleTowerLoss 26 | inv 1 | noImprove 2
+2026-12-08T03:40 ga2-23: 1704+800 games, 81 min | top ga2-22c3 train 0.628 | val cand 0.593 (esb 0.605) vs standing 0.575 | no improvement | dwa 56/679 | idleTowerLoss 27 | inv 0 | noImprove 3
