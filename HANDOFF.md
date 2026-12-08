@@ -2,7 +2,7 @@
 Updated: 2026-12-08 07:50 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
 
 ## Owner's standing orders (short)
-- Priority: make the bots much stronger (Challenger must challenge humans). Build work in parallel. Never idle.
+- Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
 - Train like real AI: learn from every decision, distill the search, SPRT before promoting, keep what's learned (ancestor panel), warm-start from best.
 - New brain parts start at ZERO weight (identical play until trained). Determinism is sacred: det gate hash 65d138af, 13/13.
 - Death-with-answer losses = hard fail line; −0.25 per idle tower loss; win-safe tiebreak OK (ES only). Berserker only in Challenger decks.
