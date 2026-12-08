@@ -10,25 +10,25 @@ def rep(a, b):
 rep('function rollout(side, prof, playFn, W, horizon){', '''/* SLICED LOOK-AHEAD JOB: the same rollouts as rollout(), run a few sim steps per tick on the decision-time snapshot */
 function laJob(side, prof, specs){
   var j = { side:side, prof:prof, foeSide: side==="E" ? "P" : "E", foeProf: foeProfFor(side), specs:specs, k:0, i:0, roll:null, base:snapState(), scores:[], done:false, total:0 };
-  specs.forEach(function(sp){ j.total += sp.h; }); j.doneSteps = function(){ var d = 0; for(var q = 0; q < j.k; q++) d += j.specs[q].h; return d + (j.roll ? j.i : 0); }; return j;
+  specs.forEach(function(sp){ j.total += sp.h; }); j.doneSteps = function(){ var d = 0; for(var q = 0; q < j.k; q++) d += j.specs[q].h; return d + (j.jS ? j.i : 0); }; return j;
 }
-function laJobAdvance(j, n){
+function laJobAdvance(j, n){ /* pointer swap: the job owns a private state object (filled once per rollout from the decision snapshot); a slice is S = job state ... S = live, no per-tick copies */
   if(j.done || n <= 0) return;
-  var live = snapState(); ROLLING++;
+  var live = S; ROLLING++;
   try{
     while(n > 0 && !j.done){
       var sp = j.specs[j.k];
-      if(!j.roll){ restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn) sp.fn(); }catch(e){ j.dead = true; } }
-      else restoreState(j.roll);
+      if(!j.jS){ j.jS = Object.assign({}, live); S = j.jS; restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn) sp.fn(); }catch(e){ j.dead = true; } }
+      else S = j.jS;
       var sc = null;
       try{
         while(n > 0 && j.i < sp.h && !j.dead){ aiBrain(SIM_H, j.foeSide, j.foeProf); aiBrain(SIM_H, j.side, j.prof); step(SIM_H); j.i++; n--; if(!S || S.over){ j.i = sp.h; break; } }
         if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W);
       }catch(e){ sc = -1e18; j.i = sp.h; }
-      if(sc !== null){ j.scores.push(sc); j.roll = null; j.k++; if(j.k >= j.specs.length) j.done = true; }
-      else j.roll = snapState();
+      S = live;
+      if(sc !== null){ j.scores.push(sc); j.jS = null; j.k++; if(j.k >= j.specs.length) j.done = true; }
     }
-  } finally { ROLLING--; restoreState(live); }
+  } finally { ROLLING--; S = live; }
 }
 function rollout(side, prof, playFn, W, horizon){''')
 rep('function aiBrain(dt, side, prof){', 'var LA_PEND = { P:null, E:null };\nfunction aiBrain(dt, side, prof){')
