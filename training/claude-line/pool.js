@@ -69,6 +69,7 @@ function setup(file){
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
   // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records
   if(process.env.LA_DEF) run("LA_HORIZON_DEF = " + (+process.env.LA_DEF)); // teacher-only: longer defense lookahead for recording (never shipped)
+  if(process.env.OFFT) run(`window.__offBuf = []; window.__offTeachH = ${+process.env.OFFT_H || 252}; window.__offTeach = function(side, rows, sc, pick){ window.__offBuf.push({ seat: side, pick: pick, sc: sc.map(function(v){ return Math.round(v); }), rows: rows.map(function(r){ return r.map(function(v){ return Math.round(v * 1e4) / 1e4; }); }) }); };`); // OFFT=<file.jsonl>: attack-choice teacher records (teacher engine only)
   if(process.env.REC) run(`window.__recBuf = []; window.__recH = 0; window.__defBuf = []; window.__mrRecDef = function(side, c, h){ var r = [side === "P" ? 0 : 1, h, c.length]; for(var q = 0; q < 2; q++){ var x = c[q]; if(x && x.fx && x.ro != null){ r.push(x.ro); r = r.concat(x.fx); } else { r.push(0); for(var z = 0; z < 24; z++) r.push(0); } } window.__defBuf.push(r); }; window.__mrRec = function(side, rows, pick){ var w = 1; if(pick === 0){ if((++window.__recH) % ${+process.env.REC_HOLD || 200}) return; w = ${+process.env.REC_HOLD || 200}; } window.__recBuf.push([side === "P" ? 0 : 1, S.tick || 0, w].concat(rows[pick])); }; /* every play choice; holds sampled 1 in REC_HOLD (default 200, weight = REC_HOLD), deterministic counter */`);
   return { g, run, scaffold };
 }
@@ -107,5 +108,6 @@ if(require.main === module){
     if(process.env.REC){ const db = env.run("var __d = window.__defBuf || []; window.__defBuf = []; __d"), o2 = [];
       db.forEach(x => { const seat = x[0] ? "E" : "P", lab = r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; o2.push(lab, i, ...x); }); // def record = [label, job, seat, holdSc, n, ro0, 24 f0, ro1, 24 f1] = 55 float32
       if(o2.length) fs.appendFileSync(process.env.REC + ".def." + shard, Buffer.from(new Float32Array(o2).buffer)); }
+    if(process.env.OFFT){ const ob = env.run("var __o = window.__offBuf || []; window.__offBuf = []; __o"); if(ob.length) fs.appendFileSync(process.env.OFFT + "." + shard, ob.map(x => JSON.stringify(Object.assign({ i, win: r.winner === x.seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5 }, x))).join("\n") + "\n"); }
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }
