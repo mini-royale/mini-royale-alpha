@@ -10,9 +10,9 @@ for f in sys.argv[1:]:
       if r.get("leak"): c["leak"]+=r["leak"][seat]
       if r.get("sins"): c["kw"]+=r["sins"]["kw"][seat]; c["pd"]+=r["sins"]["pd"][seat]; c["gs"]+=1
       if r.get("sins") and "nt" in r["sins"]:
-        for k in ("nt","ex","ps","po","pa","sa"): c[k]+=(r["sins"].get(k) or {}).get(seat,0)
+        for k in ("nt","ex","ps","po","pa","sa","tp","ta"): c[k]+=(r["sins"].get(k) or {}).get(seat,0)
       if r.get("dwa") and r["dwa"]["side"]==seat: c["kl"]+=1; c["dwa"]+=r["dwa"]["hit"]
-print("bot | games | win | negTrade% | poorSpell% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss")
+print("bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss")
 for b,c in sorted(A.items(),key=lambda x:-x[1]["g"]):
   gs=max(1,c["gs"]); pc=lambda a,b:f'{100*a/b:.0f}% ({b})' if b else '-'
-  print(f'{b} | {c["g"]} | {c["w"]/c["g"]:.3f} | {pc(c["nt"],c["ex"])} | {pc(c["pa"],c["sa"])} | {pc(c["ps"],c["po"])} | {c["leak"]/c["g"]:.2f} | {c["kw"]/gs:.2f} | {c["pd"]/gs:.2f} | {c["dwa"]}/{c["kl"]}')
+  print(f'{b} | {c["g"]} | {c["w"]/c["g"]:.3f} | {pc(c["nt"],c["ex"])} | {pc(c["pa"],c["sa"])} | {pc(c["tp"],c["ta"])} | {pc(c["ps"],c["po"])} | {c["leak"]/c["g"]:.2f} | {c["kw"]/gs:.2f} | {c["pd"]/gs:.2f} | {c["dwa"]}/{c["kl"]}')

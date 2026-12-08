@@ -21,6 +21,12 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
     if(r !== false && ROLLING <= 0 && S && S.duel){ var I = S.__idle || (S.__idle = {lastP:0, lastE:0, P:0, E:0, dead:{}}); I["last" + side] = S.tick || 0; }
     return r; };
   var oStep = step; step = function(dt){ var r = oStep.apply(this, arguments);
+    if(ROLLING <= 0 && S && S.__sv && S.__sv.tq && S.__sv.tq.length){ var V9 = S.__sv; V9.ta = V9.ta || {P:0,E:0}; V9.tp = V9.tp || {P:0,E:0};
+      V9.tq = V9.tq.filter(function(q){ if(S.elapsed - q.t > 4) return false; var first = null;
+        S.units.forEach(function(u){ if(!first && u && u.uid >= q.u0 && u.uid < q.u1 && u.targetRef && u.targetRef.key && u.targetRef.hp > 0) first = u.targetRef; });
+        if(!first) return true; V9.ta[q.side]++; var fc = CARDS[first.key];
+        if(fc && fc.hp >= 1300){ var near = S.units.some(function(v){ return v && v.hp > 0 && v.side === first.side && CARDS[v.key] && CARDS[v.key].hp < 1300 && CARDS[v.key].dmg >= 100 && Math.hypot(v.x - first.x, v.y - first.y) <= 200; }); if(near) V9.tp[q.side]++; }
+        return false; }); }
     if(ROLLING <= 0 && S && S.duel){ var I = S.__idle || (S.__idle = {lastP:0, lastE:0, P:0, E:0, dead:{}});
       var Lk = S.__leak || (S.__leak = {P:0, E:0}), er = elixirRate() * dt; if(S.elixirP >= 10) Lk.P += er; if(S.elixirE >= 10) Lk.E += er;
       ["P","E"].forEach(function(sd){ S["towers" + sd].forEach(function(t, i){ var k = sd + i;
@@ -37,6 +43,7 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
       S.units.forEach(function(u){ if(!u || u.hp <= 0 || u.side === side || !CARDS[u.key]) return; var c = CARDS[u.key], hit = Math.hypot(u.x - sx, u.y - sy) <= rad + 8; if(c.hp >= 1300){ if(hit){ hitT++; tanks.push(u); } } });
       if(hitT){ sa = 1; S.units.forEach(function(u){ if(!u || u.hp <= 0 || u.side === side || !CARDS[u.key]) return; var c = CARDS[u.key]; if(c.hp >= 1300 || !(c.dmg >= 100)) return;
         if(tanks.some(function(t){ return Math.hypot(u.x - t.x, u.y - t.y) <= 200; })){ nearS++; if(Math.hypot(u.x - sx, u.y - sy) <= rad + 8) hitS++; } }); if(nearS > 0 && hitS === 0) pa = 1; } }
+    var uid0 = (ROLLING <= 0 && S) ? S.uid : null;
     var r = oPC3.apply(this, arguments);
     if(r !== false && ROLLING <= 0 && S && S.duel){ var V = S.__sv || (S.__sv = { nt:{P:0,E:0}, ex:{P:0,E:0}, ps:{P:0,E:0}, po:{P:0,E:0}, push:{P:null,E:null}, open:{P:null,E:null} }), me = side, foe = side === "P" ? "E" : "P";
       var own = side === "P" ? y >= RIVER : y < RIVER, t = S.elapsed;
@@ -49,6 +56,10 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
       if(!own && V.open[me] != null) V.open[me] = null;
       // this play as defender: on own half, while foe units are on my half, inside the foe's push window
       if(own && thr > 0 && V.push[me] && t - V.push[me].t0 <= 10){ V.push[me].def += cost; V.push[me].hit = 1; }
+      // troop answer review: under a tank+support push, remember the troops just deployed; the step hook checks their FIRST target
+      if(own && thr > 0 && key && CARDS[key] && !CARDS[key].spell && uid0 != null && S.uid > uid0){ var hasT = false, hasS = false;
+        S.units.forEach(function(u){ if(!u || u.hp <= 0 || u.side !== foe || !CARDS[u.key] || !(me === "P" ? u.y >= RIVER : u.y < RIVER)) return; var c = CARDS[u.key]; if(c.hp >= 1300) hasT = true; else if(c.dmg >= 100) hasS = true; });
+        if(hasT && hasS){ V.tq = V.tq || []; V.tq.push({ side:me, u0:uid0, u1:S.uid, t:t }); } }
       // passivity opening for the foe: we are now low, they are rich
       var eMe = side === "P" ? S.elixirP : S.elixirE, eFoe = side === "P" ? S.elixirE : S.elixirP;
       if(sa){ V.sa = V.sa || {P:0,E:0}; V.pa = V.pa || {P:0,E:0}; V.sa[me]++; V.pa[me] += pa; } // poor answer: a spell that caught a tank but none of the damage-dealers within 200 px of it
@@ -87,7 +98,7 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
       var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
     var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
-    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd, nt:(S.__sv||{}).nt, ex:(S.__sv||{}).ex, ps:(S.__sv||{}).ps, po:(S.__sv||{}).po, pa:(S.__sv||{}).pa, sa:(S.__sv||{}).sa} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd, nt:(S.__sv||{}).nt, ex:(S.__sv||{}).ex, ps:(S.__sv||{}).ps, po:(S.__sv||{}).po, pa:(S.__sv||{}).pa, sa:(S.__sv||{}).sa, tp:(S.__sv||{}).tp, ta:(S.__sv||{}).ta} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot
