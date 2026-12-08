@@ -1,4 +1,6 @@
-# OWNER DOCTRINE (v3, 2026-12-08 owner /goal, verbatim; every check-in follows it)
+# OWNER DOCTRINE (v4, 2026-12-08 11:25 owner /goal; v3 + below; every check-in follows it)
+v4 deltas: exploiter bots ARE the goal check ("a bot that only beats its own family is inbred"); cold start = distillation from current champions' games; PFSP pool sampling (weight opponents that beat you); a candidate that folds to exploiters never promotes, whatever its pool score; policy distillation for defense AND attack.
+
 
 Build the strongest Mini Royale bots: bots that beat HUMANS, robust in all situations and styles — never tuned to one player, deck, or pool. Bot-vs-bot is the ruler; exploiters + owner's games are the check. Champion = pro-human level.
 
@@ -24,3 +26,11 @@ HARD RULES:
 - Train only on the engine marked CURRENT. Commit every finished piece. Six generations, no new best = plateau: stop, switch to build work.
 - Owner's recorded games = evaluation/opponent material, the human reference (his patience: back-starts, build-ups, counter-push same lane) — never imitation cloning, except the one designated Berserker-matchup game.
 - Report only what was measured; "live tested" only if actually live. Notes lean: numbers, one-liners.
+
+## STANDING ORDERS (owner 2026-12-08 11:20) — full permission, all workstreams in parallel; route up only seat claims (full panel first), balance changes, player-visible changes beyond a gated bot update
+- W1 TRAINING: league self-play per goal; attack-choice distillation; opponent-prediction inputs; loss-review stats (neg trades, poor answers, passivity, leak, overcommit; DWA stat only).
+- W2 EXPLOITERS: persist+evolve with fresh ones; a DOMINATING exploiter STAYS as primary sparring partner until the line catches up — never retire for strength; remove only for bug/degenerate exploit. Build anti-instant-play exploiters.
+- W3 STUTTER: (1) phone-class throttled measure; (2) price lighter look-ahead via strength gates; (3) else time-slice (~5 ms/frame, fixed-tick decisions, reaction floor); (4) Web Worker last resort with determinism proof. Report throttled cost + strength cost before shipping.
+- W4 CHAMPION: ga3 best → full gate panel (pool, past champs, exploiters, owner games when available) → ship + re-measure labels.
+- W5 LIVE: FormSubmit end-to-end over HTTPS (send + outbox); lobby/friends/rooms complete + stand-in tested + 2-device checklist ("live test pending"); Goblin cackle = one swappable DRAFT asset.
+- Owner's recorded games arrive via the repo → wire in as evaluation/opponent material only (except the designated Berserker-matchup game).

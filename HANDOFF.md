@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 10:50 UTC. Keep this file under ~80 lines.
+Updated: 2026-12-08 11:30 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -37,7 +37,9 @@ Updated: 2026-12-08 10:50 UTC. Keep this file under ~80 lines.
 - A4 profile: step 18.8%, valOf 10.5%, aiBrain 10%, pickTarget 6%, GC 2.4% → no safe gain; valOf scratch reverted.
 - Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
 
-## OWNER DOCTRINE v3 → OWNER-DOCTRINE.md (governs all training). Applied 10:45:
+## OWNER DOCTRINE v4 + STANDING ORDERS W1-W5 (11:25) → OWNER-DOCTRINE.md (governs all). 11:28 ga3 restarted with PFSP (games/opp ∝ (1-wr)^2, 0.5-2x) + incumbent exploiters compete unmutated, dominators ≥0.55 stay + 2 patient anti-instant-play seeds (holdBias .15, saveFor 9, counterPush).
+W3 STUTTER 11:24 (Chromium, training frozen, 3 games Chlg L5 vs Champ L5, whole aiBrain call when it rolls out): 1x p50 18 / p95 35 / max 51 ms; 4x throttle (phone-class) p50 69 / p95 141 / max 173; 4x laDef 105 p50 54 / p95 140 / max 233 → shorter horizon does NOT fix frame. Running SPRT runs/sprt/nola.log: look-ahead ON (A) vs OFF (B); H0 = look-ahead worth <~5% → cut it; H1 → time-slice (step 3). Decision = 4 def rollouts ×210 ticks, offense veto 2 ×252.
+## (v3 notes) Applied 10:45:
 - Reward (loop.js + es.js `shape`): win 1.0 + 0.2·crown diff/3 + 0.1·tower-HP diff share − 0.01·leaked elixir (pool.js records leak). Died-with-answer: NO penalty; promotion gate (≤ parent +0.02) + statistic. No idle-tower penalty.
 - Loop promotion (owner amendment 10:55): panel screen + exploiter (≥0.45, ≥ parent −0.05) + dwa gate, then SPRT vs LEAGUE pool incl. past champions (.50/.55, ≤600) must be H1, then parent h2h SPRT (.50/.45, ≤600) must NOT accept "worse".
 - G3: ga2-6c0 vs esb3-g1 0.525/600 not proven → Champion seat must come from ga3.
