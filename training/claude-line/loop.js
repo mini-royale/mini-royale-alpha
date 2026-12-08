@@ -33,12 +33,14 @@ function drawDeck(st, bot, seed){ const fam = st.family[bot] || "house", w = st.
 function jobsFor(st, pairs, seed0, n){ const jobs = []; pairs.forEach(([a, b]) => { for(let k = 0; k < n; k++){ const seed = seed0 + k, dA = drawDeck(st, a, seed), dB = drawDeck(st, b, seed);
   jobs.push({ pair: a + "|" + b, seed, a, b, dA, dB, deckP: LIB[dA], deckE: LIB[dB] }, { pair: a + "|" + b, seed, a: b, b: a, dA, dB, deckP: LIB[dB], deckE: LIB[dA] }); } }); return jobs; }
 function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.json"), vf = path.join(D, tag + "-variants.json"), of = path.join(D, tag + ".jsonl.part");
-  const js = JSON.stringify(jobs), vs = JSON.stringify(variants), same = fs.existsSync(jf) && fs.existsSync(vf) && fs.readFileSync(jf, "utf8") === js && fs.readFileSync(vf, "utf8") === vs; // resume: identical batch after a restart keeps its finished games
+  const fin = of.slice(0, -5), hf = path.join(D, tag + ".sha"), js0 = JSON.stringify(jobs), vs0 = JSON.stringify(variants), hsh = require("crypto").createHash("sha256").update(js0 + "|" + vs0).digest("hex");
+  if(fs.existsSync(fin) && ((fs.existsSync(hf) && fs.readFileSync(hf, "utf8") === hsh) || (!fs.existsSync(hf) && process.env.RESUME_TRUST === "1"))){ fs.writeFileSync(hf, hsh); return Promise.resolve(fs.readFileSync(fin, "utf8").trim().split("\n").map(l => JSON.parse(l))); } // finished batch from before a restart: reuse (inputs are deterministic)
+  const js = js0, vs = vs0, same = fs.existsSync(jf) && fs.existsSync(vf) && fs.readFileSync(jf, "utf8") === js && fs.readFileSync(vf, "utf8") === vs; // resume: identical batch after a restart keeps its finished games
   fs.writeFileSync(jf, js); fs.writeFileSync(vf, vs); if(!same){ try{ fs.unlinkSync(of); }catch(e){} }
   const ps = [0, 1, 2, 3].map(s => cp.spawn("node", [path.join(__dirname, "pool.js"), jf, of, String(s), "4", vf], { stdio: ["ignore", "ignore", "pipe"] }));
   return Promise.all(ps.map(p => new Promise(r => { let e = ""; p.stderr.on("data", d => e += d); p.on("close", c => r(c ? e.slice(0, 300) : "")); })))
     .then(errs => { const bad = errs.filter(Boolean); if(bad.length) throw new Error("worker failed: " + bad[0]);
-      const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); fs.renameSync(of, of.slice(0, -5)); return rows; }); }
+      const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); fs.renameSync(of, fin); fs.writeFileSync(hf, hsh); return rows; }); }
 // auto-checkpoint: commit this generation's ledger row, state and results to the local branch (never pushes)
 function commitGen(tag, verdict){ try{ cp.execSync(`git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ${tag}: ${verdict} (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"`, { cwd: __dirname, stdio: "ignore" }); }catch(e){ log("auto-commit skipped: " + e.message.split("\n")[0]); } }
 function pfspN(st, o){ const p = (st.pfsp || {})[o]; if(p == null) return SPO; return Math.max(Math.round(SPO * 0.5), Math.min(SPO * 2, Math.round(SPO * Math.pow(1 - p, 2) / 0.25))); }
