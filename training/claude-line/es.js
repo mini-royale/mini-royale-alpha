@@ -21,7 +21,8 @@ function deckOf(seed, slot){ let h = 2166136261; const k = seed + "|" + slot; fo
 function jobsFor(pairs, seed0, n){ const jobs = []; pairs.forEach(([a, b]) => { for(let k = 0; k < n; k++){ const seed = seed0 + k, dA = deckOf(seed, 0), dB = deckOf(seed, 1);
   jobs.push({ pair: a + "|" + b, seed, a, b, dA, dB, deckP: LIB[dA], deckE: LIB[dB] }, { pair: a + "|" + b, seed, a: b, b: a, dA, dB, deckP: LIB[dA], deckE: LIB[dB] }); } }); return jobs; } // decks stay with the seat: each bot plays both decks
 function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.json"), vf = path.join(D, tag + "-variants.json"), of = path.join(D, tag + ".jsonl.part");
-  fs.writeFileSync(jf, JSON.stringify(jobs)); fs.writeFileSync(vf, JSON.stringify(variants)); try{ fs.unlinkSync(of); }catch(e){}
+  fs.writeFileSync(jf, JSON.stringify(jobs)); fs.writeFileSync(vf, JSON.stringify(variants)); // keep a .part from a restarted container: same iteration => same jobs, workers skip finished games
+  if(fs.existsSync(of)) fs.writeFileSync(of, fs.readFileSync(of, "utf8").split("\n").filter(l => { try{ JSON.parse(l); return true; }catch(e){ return false; } }).map(l => l + "\n").join(""));
   const ps = [0, 1, 2, 3].map(s => cp.spawn("nice", ["-n", process.env.NICE || "0", "node", path.join(__dirname, "pool.js"), jf, of, String(s), "4", vf], { stdio: ["ignore", "ignore", "pipe"] }));
   return Promise.all(ps.map(p => new Promise(r => { let e = ""; p.stderr.on("data", d => e += d); p.on("close", c => r(c ? e.slice(0, 300) : "")); })))
     .then(errs => { const bad = errs.filter(Boolean); if(bad.length) throw new Error("worker failed: " + bad[0]);

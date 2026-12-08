@@ -65,7 +65,8 @@ if(require.main === module){
   const env = setup(); if(varF) addVariants(env, JSON.parse(fs.readFileSync(varF, "utf8")));
   const jobs = JSON.parse(fs.readFileSync(jobsF, "utf8"));
   const decks = env.run("AI_DECKS");
-  jobs.forEach((j, i) => { if(i % +n !== +shard) return;
+  const done = new Set(); if(fs.existsSync(outF)) fs.readFileSync(outF, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} }); // resume after a container restart
+  jobs.forEach((j, i) => { if(i % +n !== +shard || done.has(i)) return;
     const r = j.deckP ? duel(env, j.seed, j.a, j.b, j.deckP, j.deckE) : duel(env, j.seed, j.a, j.b, decks[j.deck]);
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }
