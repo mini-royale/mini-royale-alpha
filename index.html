@@ -2784,7 +2784,17 @@ function aiBrain(dt, side, prof){
     var towerKill = A.hp / 136; // Princess DPS 109/0.8 — PvP's tower-trust math, now true after tower parity
     if(brain>=2 && !A.wincon && towerKill < eta + (brain>=3 ? 0.55 : 0.8) && A.danger < 70) return false; // tower can handle it — don't overspend (Champion trusts less; trained Hard trusts a little less than it used to)
     var ranked = [];
-    HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost) return; var sc = defScore(k, c, A); if(sc > -90) ranked.push({i:i, k:k, c:c, sc:sc}); });
+    /* BV18 DEFENSE NET (expert iteration): defense picks are 64% of all plays (who.js). A small net adds to the heuristic
+       defScore: score = heuristic + net(24 card x threat features). Only a profile carrying D.DEFNET uses it; its output
+       layer starts at zero, so play is bit-identical until trained (distilled from the defense lookahead's rollout scores). */
+    function defF(k, c, A, sc){ var dps = c.dmg / Math.max(0.15, c.atkSpd || 1);
+      return [1, c.cost/10, c.hp/2500, c.dmg/800, Math.min(2.5, dps/350), (c.splash||0) > 0 ? 1 : 0, c.canAir ? 1 : 0, c.flying ? 1 : 0, c.building ? 1 : 0,
+        c.spell ? 1 : 0, (c.range||0)/220, (c.count||1)/4, isSwarm(c) ? 1 : 0, A.danger/100, A.wincon ? 1 : 0, A.tank ? 1 : 0, A.berserker ? 1 : 0,
+        (A.swarm||0)/4, A.air ? 1 : 0, A.bldg ? 1 : 0, Math.min(2, (A.hp||0)/2000), ELIX()/10, EST()/10, sc/10]; }
+    function defNet(x){ var N = D.DEFNET, o = N.b2; for(var j = 0; j < N.h; j++){ var z = N.b1[j]; for(var q = 0; q < N.nIn; q++) z += N.w1[j*N.nIn+q]*x[q]; o += N.w2[j]*Math.tanh(z); } return o; }
+    HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost) return; var sc = defScore(k, c, A), fx = null;
+      if(D.DEFNET || (typeof window !== "undefined" && window.__mrRecDef)){ fx = defF(k, c, A, sc); if(D.DEFNET) sc += defNet(fx); }
+      if(sc > -90) ranked.push({i:i, k:k, c:c, sc:sc, fx:fx}); });
     ranked.sort(function(a,b){ return b.sc - a.sc; });
     if(!ranked.length || (ranked[0].sc < 0.4 && A.danger < 55 && !A.berserker)) return false;
     /* Placement inputs are captured as PRIMITIVES before any rollout:
@@ -2837,10 +2847,11 @@ function aiBrain(dt, side, prof){
       var nCand = Math.min(2, ranked.length); // batch-6.1 (arbitration #2): ONE alternative is rolled against the baseline + hold, not two — a defense decision fired 4 rollouts x 210 ticks = 840 nested steps (measured: one step() blocked 357ms on Champion, 182ms on Master). The lookahead is a blunder-check whose override needs a +120 margin; the second alternative was the marginal rollout. Defense rollouts per decision: 4 -> 3 (630 nested steps)
       for(var rix=1; rix<nCand; rix++){
         (function(cand){
-          var sc2 = rollout(side, D, function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W, LA_HORIZON_DEF);
+          var sc2 = rollout(side, D, function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W, LA_HORIZON_DEF); cand._ro = sc2;
           if(sc2 > bestSc){ bestSc = sc2; bestCand = cand; }
         })(ranked[rix]);
       }
+      if(typeof window !== "undefined" && window.__mrRecDef) window.__mrRecDef(side, ranked.slice(0, nCand).map(function(r, ri){ return { fx: r.fx, ro: ri === 0 ? baseSc : (r._ro == null ? null : r._ro) }; }), holdSc); // training-only: defense lookahead scores for distillation
       if(bestCand === "HOLD") return false; // the heuristic's answer measured as a clear blunder — keep the elixir
       if(bestCand){
         var ppL = placeFor(bestCand.c);
