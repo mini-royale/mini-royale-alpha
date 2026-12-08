@@ -893,7 +893,7 @@ function chlgProf(lv){
    (manual), so she plays whenever a Challenger deck carries her. */
 var CHLG_DECKS = [["balloon", "giantskel", "witch", "barbarians", "babydrag", "tombstone", "fireball", "zap"], ["golem", "witch", "minions", "barbarians", "musketeer", "tombstone", "lightning", "zap"], ["fireball", "pump", "barbarians", "minipekka", "skeletons", "pekka", "bombtower", "witch"], ["arrows", "skeletons", "balloon", "tombstone", "xbow", "minions", "barbarians", "babydrag"], ["lightning", "barbarians", "skeletons", "bombtower", "babydrag", "musketeer", "witch", "pekka"], ["fireball", "valkyrie", "barbarians", "royalgiant", "minipekka", "bombtower", "witch", "babydrag"]];
 var CHLG_DECK_W = [0.069, 0.063, 0.042, 0.038, 0.031, 0.031];
-var CHLG_ELO = [2580, 2650, 2730, 2760, 2860]; // MEASURED on BV17 the way the game plays it (Challenger's own seeded deck draw vs Champion L5 = 2520 on AI_DECKS; 200 games/level, paired seeds 1500100-1500199, both seats): L1 0.583, L2 0.680, L3 0.765, L4 0.797 (±0.06 each), L5 0.875 (±0.046) -> 2520 + 400*log10(p/(1-p)), rounded to 10. (BV16 cadence-only levels were inseparable: 0.56-0.625.)
+var CHLG_ELO = [2580, 2620, 2740, 2790, 2860]; // MEASURED on BV18 with the ga2-20c1 brain, the way the game plays it (Challenger's own seeded deck draw vs Champion L5 = 2520 on AI_DECKS; 200 games/level, paired seeds 1500100-1500199, both seats): L1 0.588, L2 0.640, L3 0.780, L4 0.825 (±0.06 each), L5 0.875 (±0.046) -> 2520 + 400*log10(p/(1-p)), rounded to 10.
 function profForTier(t){
   var bl = BOT_LEVELS[t]; if(bl) return bl[botLevel - 1](); // bot-levels: menu tiers resolve through the level table; every other name keeps the original routing below
   if(t === "champ") return CHAMP_GENS[CHAMP_KEY];
