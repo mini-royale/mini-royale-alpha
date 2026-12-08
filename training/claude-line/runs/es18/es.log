@@ -3,3 +3,4 @@
 2026-12-08T03:27 es-2: 960 games, 11 min | mean fit 0.653 | best m7 0.738 | vs SB mean 0.521
 2026-12-08T04:06 es-3: 960 games, 39 min | mean fit 0.501 | best p7 0.565 | vs SB mean 0.469
 2026-12-08T04:53 es-4: 960 games, 32 min | mean fit 0.483 | best m7 0.560 | vs SB mean 0.578 | SPRT max center vs SB 0.495 (n 400, llr -2.41) | not promoted; sigma -> 0.063
+2026-12-08T06:01 es-5: 960 games, 15 min | mean fit 0.444 | best p7 0.542 | vs SB mean 0.521
