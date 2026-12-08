@@ -20,3 +20,7 @@
 19:03 queued Champion check cp6 for claude-line-ga2-20c1
 19:03 started Champion check cp6
 19:42 ga2-21: val cand 0.596 (esb 0.615) vs standing 0.522 | standing best re-selected | noImprove 1
+22:08 startup recovery: discarded half-finished ga2-22, relaunch on same seeds
+22:08 started Champion check cp6
+00:41 startup recovery: discarded half-finished ga2-22, relaunch on same seeds
+00:41 started Champion check cp6
