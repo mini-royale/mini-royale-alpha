@@ -10,7 +10,8 @@ R = 55
 X = np.concatenate([np.fromfile(f, dtype=np.float32) for f in sorted(glob.glob("runs/es18/rec/dec.bin.def.*"))]).reshape(-1, R).astype(np.float64)
 X = X[(X[:, 4] == 2)]
 ro0, f0, ro1, f1 = X[:, 5], X[:, 6:30], X[:, 30], X[:, 31:55]
-ok = np.isfinite(ro0) & np.isfinite(ro1) & (np.abs(ro1 - ro0) > 1e-6); ro0, f0, ro1, f1 = ro0[ok], f0[ok], ro1[ok], f1[ok]
+import os; MARGIN = float(os.environ.get('MARGIN', '0'))  # MARGIN=120: only verdicts as clear as the lookahead's own override bar
+ok = np.isfinite(ro0) & np.isfinite(ro1) & (np.abs(ro1 - ro0) > max(1e-6, MARGIN)); ro0, f0, ro1, f1 = ro0[ok], f0[ok], ro1[ok], f1[ok]
 y = (ro1 > ro0).astype(np.float64); w = np.minimum(np.abs(ro1 - ro0) / 120.0, 1.0)
 n = len(y); cut = int(n * 0.8); tr, te = slice(0, cut), slice(cut, n)
 sc0, sc1 = f0[:, 23] * 10, f1[:, 23] * 10
