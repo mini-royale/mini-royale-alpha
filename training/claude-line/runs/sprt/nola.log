@@ -3,3 +3,7 @@ nola block 1: A 0.563 over 80 games, llr 0.60
 nola block 2: A 0.558 over 120 games, llr 0.80
 nola block 3: A 0.556 over 160 games, llr 1.00
 nola block 4: A 0.540 over 200 games, llr 0.60
+nola block 5: A 0.552 over 240 games, llr 1.30
+nola block 6: A 0.566 over 280 games, llr 2.31
+nola block 7: A 0.580 over 320 games, llr 3.51
+nola SPRT verdict: H1 (A stronger); A 0.580 over 320 games
