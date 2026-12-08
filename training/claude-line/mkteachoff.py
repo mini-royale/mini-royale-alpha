@@ -1,5 +1,5 @@
 # mkteachoff.py: build the TEACHER-ONLY engine /home/user/engines/bv18-teachoff.html from the ship engine (adds the __offTeach hook; live game never defines it)
-s=open('/home/user/engines/bv18-ship.html').read()
+s=open('/home/user/engines/bv18-om.html').read()  # teacher = OM engine (ship + opponent-model features)
 a='if(typeof window !== "undefined" && window.__mrRec) window.__mrRec(side, rowsL, pickL); // BV18 training-only decision recorder (undefined in the live game; reads only, no RNG)'
 hook=a+'''
       if(typeof window !== "undefined" && window.__offTeach && ROLLING===0 && rowsL.length > 1 && S.elapsed - (mem._otT||-9) >= 1.0){ /* TEACHER-ONLY ENGINE (bv18-teachoff): roll EVERY attack candidate + hold, record scores for policy distillation */

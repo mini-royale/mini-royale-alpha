@@ -2,12 +2,16 @@
 # Data: runs/offteach/rec.jsonl.* — each attack decision: rows (hold + candidates, 110 feats; net reads first nIn), teacher rollout scores sc, net pick.
 # Target: softmax(sc / T) over the candidates; model: the shipped valOf MLP (warm start, all layers), listwise cross-entropy + L2 anchor to the start weights.
 # Held-out = last 20% of games (by job index). Reports teacher top-1 agreement and mean regret (teacher score lost vs teacher's best), before/after.
-# usage: python3 distill_off.py <variants.json key A> <out-variants.json> [T=60] [anchor=1e-3] [iters=400]
+# usage: python3 distill_off.py <variants.json key A> <out-variants.json> [T=60] [anchor=1e-3] [iters=400] [nIn=116 to use answer + opponent-model inputs; needs engine bv18-om]
 import glob, json, sys, numpy as np
 src, out = sys.argv[1], sys.argv[2]; T = float(sys.argv[3]) if len(sys.argv) > 3 else 60.0; LAM = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-3; IT = int(sys.argv[5]) if len(sys.argv) > 5 else 400
 V = json.load(open(src)); A = V["A"]; M0 = A["MLP"]; nIn = M0.get("nIn", 104); hb = A.get("holdBias", 0) or 0
 mu, sd = np.array(M0["mu"]), np.array(M0["sd"]); H1, H2 = M0["h1n"], M0["h2n"]
-P0 = [np.array(M0["w1"]).reshape(H1, nIn), np.array(M0["b1"]), np.array(M0["w2"]).reshape(H2, H1), np.array(M0["b2"]), np.array(M0["w3"]), np.array([M0["b3"]])]
+NEW = int(sys.argv[6]) if len(sys.argv) > 6 else nIn   # grow the input layer (e.g. 116 = + answer-awareness 6 + opponent-model 6): new columns ZERO-init, mu 0 sd 1
+w1_0 = np.array(M0["w1"]).reshape(H1, nIn)
+if NEW > nIn: w1_0 = np.concatenate([w1_0, np.zeros((H1, NEW - nIn))], 1); mu = np.concatenate([mu, np.zeros(NEW - nIn)]); sd = np.concatenate([sd, np.ones(NEW - nIn)])
+nIn0, nIn = nIn, NEW
+P0 = [w1_0, np.array(M0["b1"]), np.array(M0["w2"]).reshape(H2, H1), np.array(M0["b2"]), np.array(M0["w3"]), np.array([M0["b3"]])]
 D = [json.loads(l) for f in sorted(glob.glob("runs/offteach/rec.jsonl.*")) for l in open(f) if l.strip()]
 D = [d for d in D if len(d["sc"]) > 1 and max(d["sc"]) - min(d["sc"]) > 1]
 games = sorted({d["i"] for d in D}); cut = set(games[: int(len(games) * 0.8)])
@@ -40,5 +44,5 @@ for it in range(1, IT + 1):
         a, r = evals(P, TE); print(f"it {it}: held-out agree {a:.3f} regret {r:.1f}");
         if r < best[0]: best = (r, [p.copy() for p in P], it)
 print(f"best held-out regret {best[0]:.1f} at it {best[2]}")
-Pb = best[1]; M = dict(M0); M.update(w1=[round(x, 6) for x in Pb[0].ravel()], b1=[round(x, 6) for x in Pb[1]], w2=[round(x, 6) for x in Pb[2].ravel()], b2=[round(x, 6) for x in Pb[3]], w3=[round(x, 6) for x in Pb[4]], b3=round(float(Pb[5][0]), 6))
+Pb = best[1]; M = dict(M0); M.update(nIn=nIn, mu=[round(x, 6) for x in mu], sd=[round(x, 6) for x in sd], w1=[round(x, 6) for x in Pb[0].ravel()], b1=[round(x, 6) for x in Pb[1]], w2=[round(x, 6) for x in Pb[2].ravel()], b2=[round(x, 6) for x in Pb[3]], w3=[round(x, 6) for x in Pb[4]], b3=round(float(Pb[5][0]), 6))
 B = json.loads(json.dumps(A)); B["MLP"] = M; json.dump({"A": B, "B": A}, open(out, "w")); print("wrote", out, "(A = distilled, B = parent)")
