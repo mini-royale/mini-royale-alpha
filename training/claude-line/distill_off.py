@@ -32,7 +32,7 @@ TR, TE = pack(tr), pack(te)
 print(f"decisions train {TR[4]} / held-out {TE[4]} (games {len(cut)} / {len(games) - len(cut)}); T {T} anchor {LAM}")
 print("before: held-out agree %.3f regret %.1f | train agree %.3f regret %.1f" % (*evals(P0, TE), *evals(P0, TR)))
 X, seg, sc, h0, n = TR; tgt = segsoftmax(sc / T, seg, n)
-P = [p.copy() for p in P0]; Mo = [np.zeros_like(p) for p in P]; Vo = [np.zeros_like(p) for p in P]; lr = 3e-4; best = (evals(P0, TE)[1], [p.copy() for p in P0], 0)
+P = [p.copy() for p in P0]; Mo = [np.zeros_like(p) for p in P]; Vo = [np.zeros_like(p) for p in P]; lr = float(__import__("os").environ.get("LR", "3e-4")); best = (evals(P0, TE)[1], [p.copy() for p in P0], 0)
 for it in range(1, IT + 1):
     v, Z1, Z2 = fwd(P, X); q = segsoftmax(v + hb * h0, seg, n); g = (q - tgt) / n          # dCE/dv
     gw3 = Z2.T @ g; gb3 = np.array([g.sum()]); d2 = np.outer(g, P[4]) * (1 - Z2 ** 2); gw2 = d2.T @ Z1; gb2 = d2.sum(0); d1 = (d2 @ P[2]) * (1 - Z1 ** 2); gw1 = d1.T @ X; gb1 = d1.sum(0)
