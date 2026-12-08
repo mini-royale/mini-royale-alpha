@@ -113,3 +113,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12:52 check-in: time-sliced look-ahead built (4x: over-17ms 68→3), SPRT slice30 running; attack distill held-out regret 648→600, SPRT queued; esdef es-5 vs SB 0.516; ga3 gen0 1373/1704.
 - 13:52 check-in: slice30 costs strength (ship 0.559/440 H1); doff distilled attack rejected 0.476/360; SPRT slice15 started; ga3 gen0 validating.
 - 15:55 check-in: worker restart killed jobs, relaunched with batch reuse; ga3-0 league H1 0.559/520, parent test running; slice15 0.522/600 (no verdict), doff2 rejected 0.487/400.
+- 16:52 check-in: ga3-0c2 NEW STANDING BEST (league H1 .559/520, parent .531/360); seat panel SPRT vs esb3-g1 started; esdef es-8 vs SB .469.
