@@ -24,6 +24,7 @@ Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, n
 
 ## What runs (training/claude-line)
 - 09:21 ACCELERATE (owner): BV16 Loop + cp6 PAUSED via runs/PAUSE_LOOP (keepalive skips overnight.sh). After ship: point Loop at BV18 engine, then rm PAUSE_LOOP. keepalive task id b452gc9tq.
+- 10:20 BEST OPTION (owner asked): full-net ES PAUSED (runs/PAUSE_FULL; 10 rounds flat). Search lever SPRT running: ga2-20c1 with defense lookahead 420 vs 210 ticks (engine /home/user/engines/bv18-search.html = ship + per-profile D.laDef; runs/sprt/search1.log). If H1: measure frame cost in browser, then ship laDef for Challenger. keepalive task b2bvtsbj5.
 - keepalive.sh = watchdog (start as a background Bash task, timeout 7200000): keeps overnight.sh (Loop + Champion checks) and es.js (BV18 brain trainer) alive; auto-commit+push every 20 min.
 - Loop (loop.js via overnight.sh): GA on BV16 engine; standing best claude-line-ga2-20c1; noImprove 3/6 after ga2-23; plateau at 6 → switch to build/next-step work.
 - Champion check cp6 (ga2-20c1): run.sh resumes from runs/cp6.jsonl.part (959/2400 at 07:50).
