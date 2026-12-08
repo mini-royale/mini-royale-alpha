@@ -40,6 +40,7 @@ function setup(file){
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
   // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records
+  if(process.env.LA_DEF) run("LA_HORIZON_DEF = " + (+process.env.LA_DEF)); // teacher-only: longer defense lookahead for recording (never shipped)
   if(process.env.REC) run(`window.__recBuf = []; window.__recH = 0; window.__defBuf = []; window.__mrRecDef = function(side, c, h){ var r = [side === "P" ? 0 : 1, h, c.length]; for(var q = 0; q < 2; q++){ var x = c[q]; if(x && x.fx && x.ro != null){ r.push(x.ro); r = r.concat(x.fx); } else { r.push(0); for(var z = 0; z < 24; z++) r.push(0); } } window.__defBuf.push(r); }; window.__mrRec = function(side, rows, pick){ var w = 1; if(pick === 0){ if((++window.__recH) % ${+process.env.REC_HOLD || 200}) return; w = ${+process.env.REC_HOLD || 200}; } window.__recBuf.push([side === "P" ? 0 : 1, S.tick || 0, w].concat(rows[pick])); }; /* every play choice; holds sampled 1 in REC_HOLD (default 200, weight = REC_HOLD), deterministic counter */`);
   return { g, run, scaffold };
 }

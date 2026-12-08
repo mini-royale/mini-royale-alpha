@@ -13,3 +13,4 @@ runs/es*/*.jsonl.part
 runs/es*.out
 runs/es*/rec/
 runs/sprt/*-jobs.json
+runs/teacher/
