@@ -2,7 +2,7 @@
 // on the teacher-only engine bv18-teachoff.html (ship + __offTeach hook); ga2-20c1 vs house pool, paired seeds, both seats. Out: runs/offteach/rec.jsonl.<shard>
 "use strict";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
-const N = +process.argv[2] || 30, S0 = +process.argv[3] || 9500000, SH = +process.argv[4] || 2, D = path.join(__dirname, "runs", "offteach"); fs.mkdirSync(D, { recursive: true });
+const N = +process.argv[2] || 30, S0 = +process.argv[3] || 9500000, SH = +process.argv[4] || 2, D = path.join(__dirname, "runs", process.env.OTDIR || "offteach"); fs.mkdirSync(D, { recursive: true });
 const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json"))), sb = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "sprt", "nola-variants.json"))).A;
 const deckOf = (seed, slot) => { let h = 2166136261; const k = seed + "|" + slot; for(let i = 0; i < k.length; i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % LIB.length; };
 const jobs = []; ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull", "SB2"].forEach(o => { for(let k = 0; k < N; k++){ const seed = S0 + k, dA = deckOf(seed, 0), dB = deckOf(seed, 1);
