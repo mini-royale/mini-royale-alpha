@@ -33,7 +33,7 @@ function laJobAdvance(j, n){ /* pointer swap: the job owns a private state objec
 function rollout(side, prof, playFn, W, horizon){''')
 rep('function aiBrain(dt, side, prof){', 'var LA_PEND = { P:null, E:null };\nfunction aiBrain(dt, side, prof){')
 rep('''  var tKey = side==="E" ? "aiTimer" : "aiTimerP";''', '''  var tKey = side==="E" ? "aiTimer" : "aiTimerP";
-  var SL = (D.laSlice|0), pend = LA_PEND[side]; if(pend && pend.S !== S){ LA_PEND[side] = pend = null; }
+  var SL = (D.laSlice|0), pend = LA_PEND[side]; if(pend && ROLLING===0 && pend.S !== S){ LA_PEND[side] = pend = null; }
   if(SL > 0 && pend && ROLLING===0){ /* a sliced look-ahead is computing: advance it a fixed slice, apply its verdict at T+laSlice; no other play meanwhile */
     if(pend.at <= S.tick && pend.lastT !== S.tick){ pend.lastT = S.tick; laJobAdvance(pend.job, 1e9); LA_PEND[side] = null; pend.run = 1; pend.finish(pend.job.scores); }
     else if(pend.lastT !== S.tick){ pend.lastT = S.tick; var jb = pend.job, left = jb.total - jb.doneSteps(); laJobAdvance(jb, Math.ceil(left / Math.max(1, pend.at - S.tick + 1))); } /* catch-up slice: remaining work / remaining ticks (deterministic) */
