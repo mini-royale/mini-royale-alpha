@@ -37,6 +37,9 @@ Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, n
 - A4 profile: step 18.8%, valOf 10.5%, aiBrain 10%, pickTarget 6%, GC 2.4% → no safe gain; valOf scratch reverted.
 - Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
 
+## OWNER DOCTRINE: read OWNER-DOCTRINE.md (governs all training). Applied 11:20: idle-tower penalty REMOVED (dwa only), Loop promotion needs SPRT h2h win vs parent. G3: ga2-6c0 vs esb3-g1 0.525/600 not proven → no Champion seat yet; Champion comes from ga3.
+TODO doctrine: (a) cadence-punishing exploiters; (b) archetype coverage check of decklib; (c) policy distillation of OFFENSE lookahead picks (defense v1-v3 had no SPRT win); (d) frame cost of SHIPPED look-ahead: node probe max 129 ms/decision under load vs 17 ms budget — measure in browser idle.
+
 ## STRENGTH PLAN v2 (owner /goal 10:45, research-reordered) — main levers in PARALLEL
 Goal: bots that beat HUMANS. Ruler = bot-vs-bot gates (beat parent + pool, no regression vs past champions, died-with-answer not worse); transfer check = exploiter panel + owner's recorded games. Warm-start always. Determinism sacred. Report only measured.
 MAIN (parallel, running):
