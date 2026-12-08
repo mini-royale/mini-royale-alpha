@@ -66,11 +66,11 @@ const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON
       // tested sequentially (p0 0.50 vs p1 0.55, alpha = beta = 0.05) in 40-game blocks up to 400 games, then must not regress vs the live Champion brain
       const vv = { CEN: variant(st.theta), SB: st.base }, vs0 = 3000000 + st.it * 1000, L1 = Math.log(0.55 / 0.5), L0 = Math.log(0.45 / 0.5), AB = Math.log(19);
       let llr = 0, hs = 0, hn = 0, b = 0, sprt = "max";
-      for(; b < (+process.env.SPRT_MAXB || 10); b++){ const vr = await runBatch(tag + "-val" + b, vv, jobsFor([["CEN", "SB"]], vs0 + b * 20, 20)); st.games += vr.length;
+      for(; b < (+process.env.SPRT_MAXB || 15); b++){ const vr = await runBatch(tag + "-val" + b, vv, jobsFor([["CEN", "SB"]], vs0 + b * 20, 20)); st.games += vr.length;
         vr.forEach(r => { const x = res(r, "CEN"); hs += x; hn++; llr += x * L1 + (1 - x) * L0; });
         if(llr >= AB){ sprt = "H1"; break; } if(llr <= -AB){ sprt = "H0"; break; } }
       const h = hs / hn; msg += ` | SPRT ${sprt} center vs SB ${h.toFixed(3)} (n ${hn}, llr ${llr.toFixed(2)})`;
-      if(sprt === "H1" || (sprt === "max" && h > 0.5) || process.env.FORCE_PROMO){
+      if(sprt === "H1" || process.env.FORCE_PROMO){ // doctrine v4 (owner 12-08): survival needs SPRT H1 (<= ~600 games); an undecided "max" no longer promotes
         const cr = await runBatch(tag + "-champ", vv, jobsFor([["CEN", "esb3-g1"], ["SB", "esb3-g1"]], vs0 + 500, VALN / 2)); st.games += cr.length;
         const ce = scoreOf(cr, "CEN", "esb3-g1"), se = scoreOf(cr, "SB", "esb3-g1"); msg += ` | vs esb3-g1 center ${ce.toFixed(3)} / SB ${se.toFixed(3)}`;
         if(ce >= se - 0.02 || process.env.FORCE_PROMO){ // promote: the center becomes the new bar (self-play ladder); the old bar joins the ancestor panel (retention: never forget how to beat them)
