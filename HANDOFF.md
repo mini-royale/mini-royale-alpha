@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 08:50 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
+Updated: 2026-12-08 10:10 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -10,7 +10,7 @@ Updated: 2026-12-08 08:50 UTC. Keep this file under ~80 lines: numbers, paths, n
 - Token-lean check-ins. Owner email never sent to external services.
 
 ## Owner goals (standing — every check-in works toward these; owner adds via chat)
-- G1 Ship the strongest Challenger (BV18 in progress). Lv4 ≈80% vs Champion L5 — owner: excellent.
+- G1 DONE 10:10: BV18 shipped to main 8b385d8 (sha 5b23aff4), Challenger ga2-20c1. Lv4 ≈80% vs Champion L5 — owner: excellent.
 - G2 Measurement caution, NOT a balance task (owner: do not rebalance Berserker): Berserker vs non-Berserker decks and certain decks/matchups can skew results → paired seeds with decks swapping seats, decks sampled evenly, report deck/Berserker splits when a result looks lopsided.
 - G3 Upgrade CHAMPION (owner permission 2026-12-08): the strongest bot that stays clearly below Challenger Lv5; prove it by SPRT vs esb3-g1; then re-measure Challenger level labels (labels are vs Champion L5). Candidates: ga2-15c1 (4/4 cp5), ga2-20c1 (now Challenger, so not eligible).
 - G4 Keep training the brain (defense head + full brain) after the ship; promote only on SPRT wins.
@@ -37,7 +37,7 @@ Updated: 2026-12-08 08:50 UTC. Keep this file under ~80 lines: numbers, paths, n
 - Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
 
 ## NEXT (in order)
-0. SHIP — 08:45: SPRT chal ga2-20c1 vs ga2-6c0 = 0.540/400 (no verdict; seating law → ga2-20c1 sits). Swapped into BV18 (gates pass). NOW: level re-measure (scratchpad chlv20, 1000 games) → set CHLG_EMULF/CHLG_ELO → merge+push main. (owner 08:05: 'focus on shipping the strongest bot … then you're free to ship to GitHub'). BV18 = all owner update items done. Steps: (a) SPRT ga2-20c1 vs Challenger ga2-6c0 on BV18 (runs/sprt/chal.log); if H1 → swap CHLG_GENES in mr-build index.html, re-measure CHLG_EMULF/CHLG_ELO levels; (b) gates: det 65d138af 13/13, node --check, smoke 0 errors; (c) merge claude/bv18-brain → main, push, verify Pages byte-identical; (d) CURRENT marker = BV18 sha; Loop moves to BV18 engine.
+0. DONE (shipped 10:10). G3 NOW: SPRT ga2-15c1 vs esb3-g1 on /home/user/engines/bv18-ship.html (runs/sprt/champ15.log, 15 blocks); then check ga2-15c1 clearly below Challenger (SPRT vs ga2-20c1); seat in CHAMP_GENS; re-measure Challenger labels; ship. Old note: SPRT chal ga2-20c1 vs ga2-6c0 = 0.540/400 (no verdict; seating law → ga2-20c1 sits). Swapped into BV18 (gates pass). NOW: level re-measure (scratchpad chlv20, 1000 games) → set CHLG_EMULF/CHLG_ELO → merge+push main. (owner 08:05: 'focus on shipping the strongest bot … then you're free to ship to GitHub'). BV18 = all owner update items done. Steps: (a) SPRT ga2-20c1 vs Challenger ga2-6c0 on BV18 (runs/sprt/chal.log); if H1 → swap CHLG_GENES in mr-build index.html, re-measure CHLG_EMULF/CHLG_ELO levels; (b) gates: det 65d138af 13/13, node --check, smoke 0 errors; (c) merge claude/bv18-brain → main, push, verify Pages byte-identical; (d) CURRENT marker = BV18 sha; Loop moves to BV18 engine.
 1. DONE 06:16: teacher 400 games (LA_DEF 480) → 4,147 clear verdicts; DEFNET v3 runs/es18/defnet-teach.json held-out 0.704 vs heuristic 0.484.
 2. DONE: SPRT defnet3 (v3 vs standing best) 0.507/400, llr −1.41 → no verdict (not proven stronger). Rollout-distilled DEFNET: v1 0.485, v2 0.522, v3 0.507 — none proven.
 3. IN PROGRESS: outcome training of DEFNET = ES on the 416 defense weights (runs/esdef/es.log; SPRT every 5 rounds). 07:27 esdef es-0: mean 0.568, best 0.656, vs SB 0.542. Full ES es18 last es-6 0.448 (no promo yet). Alternative if flat after ~15 rounds: supervised DEFNET from game OUTCOME (def record col 0 = win) on the action actually taken (base unless alt/hold beat it by 120), outcome-weighted logistic; SPRT; then hand spells (18%) to a zero-init head the same way.
