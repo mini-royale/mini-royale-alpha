@@ -1109,6 +1109,25 @@ function spriteFor(key, frame){
 }
 var PORTRAIT_SRC66 = {}; // batch-6.6d (owner 2026-12-05): the PT2-4 Giant Skeleton bust is REMOVED — it read as a zoomed-in selfie. His portrait now falls back to the in-game strip frame 0 (the whole fat figure), framed exactly like the Giant's; PORTRAIT_SCALE giantskel sizes it. Presentation only.
 var PORTRAIT_IMG66 = {}; Object.keys(PORTRAIT_SRC66).forEach(function(k){ var im = new Image(); im.src = PORTRAIT_SRC66[k]; PORTRAIT_IMG66[k] = im; });
+/* BV19 (stutter): ART PRE-DECODE. Card art was decoded lazily on its FIRST draw — measured 58-68 ms on desktop
+   (wizard, hog) the first time a card entered the hand, mid-match (~4x that on a slow phone). After load, every
+   sprite/character/portrait image is decoded in the background (img.decode(), off the main thread where supported),
+   then warmed with one high-quality 64-px draw (builds the downscale cache), one image per idle slice; then every card portrait is drawn once off-screen. Presentation only: no sim state, no RNG. */
+(function(){
+  if(typeof document === "undefined" || typeof window === "undefined" || typeof Image === "undefined") return;
+  function list(){ var a = []; try{ spriteImgs.forEach(function(im){ if(im) a.push(im); }); }catch(e){}
+    try{ Object.keys(charImgs).forEach(function(k){ a.push(charImgs[k]); }); }catch(e){}
+    try{ Object.keys(PORTRAIT_IMG66).forEach(function(k){ a.push(PORTRAIT_IMG66[k]); }); }catch(e){} return a; }
+  var pin = null; try{ pin = document.createElement("canvas"); pin.width = pin.height = 64; pin = pin.getContext("2d"); pin.imageSmoothingEnabled = true; pin.imageSmoothingQuality = "high"; }catch(e){ pin = null; }
+  function idle(f){ if(typeof S !== "undefined" && S && !S.over){ setTimeout(function(){ idle(f); }, 1000); return; } /* never warm during a live match: a cold card then costs what it always did */ if(window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 30); }
+  function run(){ if(window.__HEADLESS) return; var q = list(), i = 0;
+    var keys = []; try{ keys = Object.keys(CARDS); }catch(e){} var kj = 0, scr = null; try{ scr = document.createElement("canvas"); scr.width = scr.height = 256; }catch(e){}
+    function portraits(){ if(kj >= keys.length || !scr){ window.__mrArtWarmMs = Math.round(performance.now()); return; } var k = keys[kj++]; try{ drawPortrait(scr, k, "P"); drawPortrait(scr, k, "E"); }catch(e){} idle(portraits); } // then every card portrait once (warms the graded canvases + their downscale caches)
+    (function next(){ if(i >= q.length){ idle(portraits); return; } var im = q[i++];
+      var done = function(){ try{ if(pin && im.complete && im.naturalWidth) pin.drawImage(im, 0, 0, 64, 64); }catch(e){} idle(next); };
+      if(im && im.decode) im.decode().then(done, done); else done(); })(); }
+  if(document.readyState === "complete") setTimeout(run, 500); else window.addEventListener("load", function(){ setTimeout(run, 500); });
+})();
 var PORTRAIT_SCALE = { giantskel:0.99, royalgiant:1.1, golem:1.05 }; // batch-drop (owner ruling A): Golem portrait 1.2 so the selection disc reads massive too // batch-6.4.4 (owner): GS a touch more (broader big-boy read, matching his field bump); Royal Giant 1.1 so the classic gunner fills the disc like the other heavies // batch-6.4.3 (owner): portrait-only per-card scale — the Giant Skeleton's tall narrow strip made him read as a small tiny skeleton on the selection tab; 1.25 fills the disc (big boy, not massive). Arena rendering never uses this.
 function drawPortrait(cv, key, side){
   var g = cv.getContext("2d"), W = cv.width, H = cv.height; if(!g) return;
