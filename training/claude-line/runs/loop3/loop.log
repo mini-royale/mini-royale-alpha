@@ -4,3 +4,4 @@
 2026-12-08T16:47   pfsp: adA-g3 0.53x11, adB-g3 0.53x11, esb3-g1 0.53x11, gradFXfull 0.54x10, SB:ga2-15c1 0.55x10, SB:ga2-20c1 0.51x11, SB:ga3-0c2 0.46x14, EX:x23adB-g3m 0.53x11, EX:x23adA-g3mm 0.56x9
 2026-12-08T17:30 ga3-1: 1608+992 games, 94 min | top ga3-1c1 train 0.709 | val cand 0.560 (esb 0.625) vs standing 0.618 | no improvement | dwa 52/618 | idleTowerLoss 26 | inv 0 | noImprove 1
 2026-12-08T17:45   exploiters round 0: best x1patP1 0.417 vs standing best
+2026-12-08T18:10   exploiters round 1: best x1esb3-g1m 0.542 vs standing best
