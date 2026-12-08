@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 06:20 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
+Updated: 2026-12-08 06:45 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger (Challenger must challenge humans). Build work in parallel. Never idle.
@@ -30,7 +30,7 @@ Updated: 2026-12-08 06:20 UTC. Keep this file under ~80 lines: numbers, paths, n
 
 ## NEXT (in order)
 1. DONE 06:16: teacher 400 games (LA_DEF 480) → 4,147 clear verdicts; DEFNET v3 runs/es18/defnet-teach.json held-out 0.704 vs heuristic 0.484.
-2. SPRT defnet3 (v3 vs standing best, seed0 7200000) running → runs/sprt/defnet3.log. H1 → put DEFNET v3 in the ES base profile (es.js st.base) and restart ES. No verdict/H0 → item 3.
-3. If H0: DEFNET from game outcome on the action taken; then hand spells (18%) to a zero-init head the same way.
+2. DONE: SPRT defnet3 (v3 vs standing best) 0.507/400, llr −1.41 → no verdict (not proven stronger). Rollout-distilled DEFNET: v1 0.485, v2 0.522, v3 0.507 — none proven.
+3. NEXT: DEFNET from game OUTCOME (def record col 0 = win) on the action actually taken (base unless alt/hold beat it by 120), outcome-weighted logistic; SPRT; then hand spells (18%) to a zero-init head the same way.
 4. Search-side lever (owner note): more/wider rollouts, net-guided candidate order, once brain-only gains flatten.
 5. Owner still to decide: mark BV17/BV18 CURRENT (then Loop moves to that engine).
