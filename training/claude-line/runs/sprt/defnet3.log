@@ -1,0 +1,11 @@
+defnet3 block 0: A 0.450 over 40 games, llr -0.60
+defnet3 block 1: A 0.487 over 80 games, llr -0.60
+defnet3 block 2: A 0.492 over 120 games, llr -0.80
+defnet3 block 3: A 0.487 over 160 games, llr -1.21
+defnet3 block 4: A 0.490 over 200 games, llr -1.41
+defnet3 block 5: A 0.492 over 240 games, llr -1.61
+defnet3 block 6: A 0.496 over 280 games, llr -1.61
+defnet3 block 7: A 0.497 over 320 games, llr -1.81
+defnet3 block 8: A 0.506 over 360 games, llr -1.41
+defnet3 block 9: A 0.507 over 400 games, llr -1.41
+defnet3 SPRT verdict: max; A 0.507 over 400 games
