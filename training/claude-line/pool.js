@@ -25,6 +25,14 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
       var Lk = S.__leak || (S.__leak = {P:0, E:0}), er = elixirRate() * dt; if(S.elixirP >= 10) Lk.P += er; if(S.elixirE >= 10) Lk.E += er;
       ["P","E"].forEach(function(sd){ S["towers" + sd].forEach(function(t, i){ var k = sd + i;
         if(t.hp <= 0 && !I.dead[k]){ I.dead[k] = 1; if((S.tick || 0) - I["last" + sd] > 600) I[sd]++; } }); }); }
+    return r; };
+  // sin statistics (owner doctrine v3, loss review only — not a reward): kw = woke the foe's sleeping King (free activation), pd = panic-dump episodes (2+ plays within 3 s while own tower is being hit, ending <= 1 elixir; max 1 per 5 s)
+  var oDT = damageTower; damageTower = function(t, dmg, bySide, silent){ if(ROLLING <= 0 && S && S.duel && t && t.alive){ var Z = S.__sins || (S.__sins = {kw:{P:0,E:0}, pd:{P:0,E:0}, hitT:{P:-9,E:-9}});
+      if(t.king && !t.active && !silent && (bySide === "P" || bySide === "E")) Z.kw[bySide]++; if(t.side === "P" || t.side === "E") Z.hitT[t.side] = S.elapsed; }
+    return oDT.apply(this, arguments); };
+  var oPC2 = playCard; playCard = function(side){ var r = oPC2.apply(this, arguments);
+    if(r !== false && ROLLING <= 0 && S && S.duel && S.__sins){ var Z2 = S.__sins, lp = (Z2.lp || (Z2.lp = {P:-9,E:-9})), lc = (Z2.lc || (Z2.lc = {P:-9,E:-9}));
+      if(S.elapsed - Z2.hitT[side] <= 3 && S.elapsed - lp[side] <= 3 && S["elixir" + side] <= 1 && S.elapsed - lc[side] > 5){ Z2.pd[side]++; lc[side] = S.elapsed; } lp[side] = S.elapsed; }
     return r; }; })();`;
 const ROOT = path.join(__dirname, "..", "..");
 const POOL = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
@@ -54,7 +62,7 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
       var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
     var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
-    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot
