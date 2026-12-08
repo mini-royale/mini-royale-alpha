@@ -7,3 +7,7 @@ runs/*-jobs.json.tmp
 runs/*-jobs.json
 runs/*-variants.json
 runs/*-err.txt
+runs/es*/*-jobs.json
+runs/es*/*-variants.json
+runs/es*/*.jsonl.part
+runs/es*.out
