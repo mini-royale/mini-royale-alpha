@@ -63,3 +63,4 @@
 2026-12-08T03:40 ga2-23: 1704+800 games, 81 min | top ga2-22c3 train 0.628 | val cand 0.593 (esb 0.605) vs standing 0.575 | no improvement | dwa 56/679 | idleTowerLoss 27 | inv 0 | noImprove 3
 2026-12-08T03:47   exploiters round 0: best x23adA-g3 0.604 vs standing best
 2026-12-08T03:58   exploiters round 1: best x23adB-g3 0.458 vs standing best
+2026-12-08T04:09   exploiters round 2: best x23gradFXfullm 0.396 vs standing best
