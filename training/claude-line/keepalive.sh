@@ -13,7 +13,7 @@ save(){ for i in 1 2 3 4 5 6; do [ -e ../../.git/index.lock ] && { sleep 5; cont
     git diff --cached --quiet || git commit -q -m "Auto-save: training state $(date -u +%H:%M)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT" >/dev/null 2>&1
     git push -q origin claude/a3-claude-line >/dev/null 2>&1 && echo "$(date -u +%H:%M) saved+pushed" || echo "$(date -u +%H:%M) push failed"; return; done; }
 while :; do
-  pgrep -f overnight.sh >/dev/null || { setsid nohup ./overnight.sh >/dev/null 2>&1 < /dev/null & echo "$(date -u +%H:%M) started supervisor"; }
+  [ -e runs/PAUSE_LOOP ] || pgrep -f overnight.sh >/dev/null || { setsid nohup ./overnight.sh >/dev/null 2>&1 < /dev/null & echo "$(date -u +%H:%M) started supervisor"; }
   if ! pgrep -f "es.js 400 8 6 def" >/dev/null; then eng
     ENGINE=$ENG ES_KEY=DEFNET DEFNET_INIT=runs/es18/defnet-m120.json ES_DIR=esdef setsid nohup node es.js 400 8 6 def >> runs/esdef.out 2>&1 < /dev/null &
     echo "$(date -u +%H:%M) started defense-head trainer"; fi
