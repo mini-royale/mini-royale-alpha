@@ -38,6 +38,9 @@ function setup(file){
   run(INV_SRC);
   run(IDLE_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
+  // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
+  // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records
+  if(process.env.REC) run(`window.__recBuf = []; window.__recH = 0; window.__mrRec = function(side, rows, pick){ var w = 1; if(pick === 0){ if((++window.__recH) % 25) return; w = 25; } window.__recBuf.push([side === "P" ? 0 : 1, S.tick || 0, w].concat(rows[pick])); }; /* every play choice; holds sampled 1 in 25 (weight 25), deterministic counter */`);
   return { g, run, scaffold };
 }
 function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defaults to deck (mirror)
@@ -68,5 +71,9 @@ if(require.main === module){
   const done = new Set(); if(fs.existsSync(outF)) fs.readFileSync(outF, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} }); // resume after a container restart
   jobs.forEach((j, i) => { if(i % +n !== +shard || done.has(i)) return;
     const r = j.deckP ? duel(env, j.seed, j.a, j.b, j.deckP, j.deckE) : duel(env, j.seed, j.a, j.b, decks[j.deck]);
+    if(process.env.REC){ const buf = env.run("var __b = window.__recBuf; window.__recBuf = []; __b"), out = [];
+      buf.forEach(x => { const seat = x[0] ? "E" : "P", lab = r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5;
+        out.push(lab, x[1] / 10800, x[0], i, x[2], ...x.slice(3, 113)); }); // record = [label, tickFrac, seat, jobIndex, weight, 110 features] = 115 float32
+      if(out.length) fs.appendFileSync(process.env.REC + "." + shard, Buffer.from(new Float32Array(out).buffer)); }
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }
