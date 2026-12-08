@@ -7,7 +7,7 @@
 # usage: python3 distill.py [out.json]
 import glob, sys, json, numpy as np
 R = 55
-X = np.concatenate([np.fromfile(f, dtype=np.float32) for f in sorted(glob.glob("runs/es18/rec/dec.bin.def.*"))]).reshape(-1, R).astype(np.float64)
+X = np.concatenate([np.fromfile(f, dtype=np.float32) for f in sorted(glob.glob("runs/teacher/rec/dec.bin.def.*" if __import__("os").environ.get("TEACH") else "runs/es18/rec/dec.bin.def.*"))]).reshape(-1, R).astype(np.float64)
 X = X[(X[:, 4] == 2)]
 ro0, f0, ro1, f1 = X[:, 5], X[:, 6:30], X[:, 30], X[:, 31:55]
 import os; MARGIN = float(os.environ.get('MARGIN', '0'))  # MARGIN=120: only verdicts as clear as the lookahead's own override bar
