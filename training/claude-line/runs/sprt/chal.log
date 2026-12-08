@@ -1,0 +1,11 @@
+chal block 0: A 0.475 over 40 games, llr -0.40
+chal block 1: A 0.487 over 80 games, llr -0.60
+chal block 2: A 0.492 over 120 games, llr -0.80
+chal block 3: A 0.500 over 160 games, llr -0.80
+chal block 4: A 0.505 over 200 games, llr -0.80
+chal block 5: A 0.517 over 240 games, llr -0.40
+chal block 6: A 0.521 over 280 games, llr -0.20
+chal block 7: A 0.522 over 320 games, llr -0.20
+chal block 8: A 0.528 over 360 games, llr 0.20
+chal block 9: A 0.540 over 400 games, llr 1.20
+chal SPRT verdict: max; A 0.540 over 400 games
