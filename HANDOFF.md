@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 17:52 UTC. Keep this file under ~80 lines.
+Updated: 2026-12-08 18:20 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -47,7 +47,7 @@ W3 12:45: lag30 pricing = ship vs decide-at-T/act-at-T+30: 0.535/600 (no verdict
 W3 11:48 RESULT: look-ahead ON vs OFF = 0.580/320, SPRT H1 → cutting it costs real strength (step 2 fails) → step 3 time-slice priced next.
 W3 11:35: lag engine /home/user/engines/bv18-lag.html (5fd8700f, mklag.py): per-profile laLag ticks = decide at T, act at T+laLag (prices deterministic time-slicing; 30 ticks ≈ 4.7 ms/frame at 4x p95). runs/queue-lag.sh starts SPRT lag30 (A ship vs B laLag 30) after nola ends.
 NEXT (15:55): worker restart ~14:xx killed all jobs; relaunched 15:50 (ga3 with RESUME_TRUST=1 reusing finished batches; keepalive bg bcppt3hfx).
-(a) W3 OWNER REPORT DUE (4x throttle frame | strength vs ship): unsliced over-17ms 68 | — ; slice30 3 | ship 0.559/440 H1 (costs ~6%); slice15 10 | 0.522/600 no verdict (<5%); slice20 9 | untested; look-ahead OFF ~0 | 0.580/320 H1. Ship needs owner choice (player-visible). Then det gate on a mr-build copy.
+(a) W3 18:20: BV19 candidate on branch claude/bv19-slice (mr-build, NOT shipped): LA_SLICE_DEFAULT 15, slicing by state-pointer swap (snap+restore per tick cost 1.0/2.7 ms at 4x → removed). Gates: in-game det suite PROVEN (65d138af, 13/13); sliced duels identical browser x2 vs node. Brain calls 4x: over-17ms 68 → 10. LIVE loop 4x, both sides bots, 2 runs: >100ms frames 16/14 → 9/8, max 457/256 → 238/212, p50 ~20-22 both (headless software raster dominates). Strength: old deep-copy slice15 0.522/600 no verdict; pointer-swap version re-test SPRT slice15b running. Then owner report + ship decision (player-visible).
 (z) W4 17:50: seat30 ga3-0c2 vs Champion esb3-g1 = 0.515/600 no verdict (ga2-20c1: .540/400) → NO seat claim; ga3-0c2 stays standing best in training. ga3-1 no improvement (noImprove 1/6); exploiter refresh running (x1patP1 .417 round 0).
 (y) 17:50 ES rule fixed to doctrine v4: promote on SPRT H1 only (≤15 blocks = 600 games); es-9 undecided promotion (.512/400) VOIDED (runs/esdef/es-it10-voided.json, base reverted).
 (x) keepalive now runs DETACHED (setsid nohup, log runs/keepalive.out) — bg-task 2 h limit no longer kills it or its children; check-in only restarts it if pgrep finds none.

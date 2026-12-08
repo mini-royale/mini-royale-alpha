@@ -115,3 +115,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 15:55 check-in: worker restart killed jobs, relaunched with batch reuse; ga3-0 league H1 0.559/520, parent test running; slice15 0.522/600 (no verdict), doff2 rejected 0.487/400.
 - 16:52 check-in: ga3-0c2 NEW STANDING BEST (league H1 .559/520, parent .531/360); seat panel SPRT vs esb3-g1 started; esdef es-8 vs SB .469.
 - 17:52 check-in: seat30 ga3-0c2 vs Champion .515/600 (no seat); ES promotion now H1-only, es-9 voided; keepalive detached.
+- 18:20: BV19 slice candidate on claude/bv19-slice (det proven, live 4x spikes >100ms ~halved); strength re-test slice15b running.
