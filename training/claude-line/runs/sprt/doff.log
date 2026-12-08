@@ -1,0 +1,10 @@
+doff block 0: A 0.463 over 40 games, llr -0.50
+doff block 1: A 0.444 over 80 games, llr -1.31
+doff block 2: A 0.446 over 120 games, llr -1.91
+doff block 3: A 0.453 over 160 games, llr -2.31
+doff block 4: A 0.468 over 200 games, llr -2.31
+doff block 5: A 0.481 over 240 games, llr -2.11
+doff block 6: A 0.487 over 280 games, llr -2.11
+doff block 7: A 0.486 over 320 games, llr -2.51
+doff block 8: A 0.476 over 360 games, llr -3.51
+doff SPRT verdict: H0 (A not stronger); A 0.476 over 360 games
