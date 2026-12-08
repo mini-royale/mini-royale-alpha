@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 11:30 UTC. Keep this file under ~80 lines.
+Updated: 2026-12-08 11:31 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -39,6 +39,9 @@ Updated: 2026-12-08 11:30 UTC. Keep this file under ~80 lines.
 
 ## OWNER DOCTRINE v4 + STANDING ORDERS W1-W5 (11:25) → OWNER-DOCTRINE.md (governs all). 11:28 ga3 restarted with PFSP (games/opp ∝ (1-wr)^2, 0.5-2x) + incumbent exploiters compete unmutated, dominators ≥0.55 stay + 2 patient anti-instant-play seeds (holdBias .15, saveFor 9, counterPush).
 W3 STUTTER 11:24 (Chromium, training frozen, 3 games Chlg L5 vs Champ L5, whole aiBrain call when it rolls out): 1x p50 18 / p95 35 / max 51 ms; 4x throttle (phone-class) p50 69 / p95 141 / max 173; 4x laDef 105 p50 54 / p95 140 / max 233 → shorter horizon does NOT fix frame. Running SPRT runs/sprt/nola.log: look-ahead ON (A) vs OFF (B); H0 = look-ahead worth <~5% → cut it; H1 → time-slice (step 3). Decision = 4 def rollouts ×210 ticks, offense veto 2 ×252.
+W1 11:30: sins v2 in pool.js — nt/ex negative trades (defense spend under threat ≥ push cost+2), ps/po passivity (we broke ≤3, foe ≥6, unpunished 5 s); sins.py shows %; outcomes identical on 8 games. Poor answers still TODO.
+W1 attack distillation 11:30: teacher engine /home/user/engines/bv18-teachoff.html (eff9be0f, mkteachoff.py) rolls every attack candidate + hold 420 ticks; offteach.js running (300 games, nice 10) → runs/offteach/rec.jsonl.*; smoke: net agrees with teacher 8/37. Then distill_off.py runs/sprt/nola-variants.json runs/sprt/doff-variants.json → SPRT doff (A distilled vs B parent) → if H1, candidate for ga3 elites / pool panel.
+W5 11:25: FormSubmit live POST = 521 again (not retried). Outbox stand-in test (Chromium): kept after 521 + reload, cleared on 200. LIVE-TEST-CHECKLIST.md written (live test pending). Cackle stays DRAFT.
 ## (v3 notes) Applied 10:45:
 - Reward (loop.js + es.js `shape`): win 1.0 + 0.2·crown diff/3 + 0.1·tower-HP diff share − 0.01·leaked elixir (pool.js records leak). Died-with-answer: NO penalty; promotion gate (≤ parent +0.02) + statistic. No idle-tower penalty.
 - Loop promotion (owner amendment 10:55): panel screen + exploiter (≥0.45, ≥ parent −0.05) + dwa gate, then SPRT vs LEAGUE pool incl. past champions (.50/.55, ≤600) must be H1, then parent h2h SPRT (.50/.45, ≤600) must NOT accept "worse".
