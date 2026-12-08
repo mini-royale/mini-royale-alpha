@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
+Updated: 2026-12-08 11:15 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -41,7 +41,7 @@ Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, n
 - Reward (loop.js + es.js `shape`): win 1.0 + 0.2·crown diff/3 + 0.1·tower-HP diff share − 0.01·leaked elixir (pool.js records leak). Died-with-answer: NO penalty; promotion gate (≤ parent +0.02) + statistic. No idle-tower penalty.
 - Loop promotion: panel > parent + exploiter score ≥0.45 and ≥ parent −0.05 + dwa gate + SPRT h2h win vs parent (≤600).
 - G3: ga2-6c0 vs esb3-g1 0.525/600 not proven → Champion seat must come from ga3.
-TODO (doctrine, in order): (1) sin statistics per bot (overcommit, negative trades, leak, poor answers, free King activation, passivity) as loss-review numbers; (2) cadence-punishing exploiters (value-over-availability); (3) DONE 11:00 decklib v2: was siege 20/60, bridge 1, bait 0 → siege 10, +8 Bridge Spam, +8 spell-bait (card pool has no Barrel/Princess/Dart) = 66 decks; (4) policy distillation of OFFENSE look-ahead choices (defense v1-v3: 0 SPRT wins); (5) opp-model step 2 (predicted next foe card → zero-init inputs); (6) frame cost of SHIPPED look-ahead in browser idle (node loaded: max 129 ms/decision vs 17 ms budget).
+TODO (doctrine, in order): (1) PARTLY DONE 11:15: pool.js records leak, kingWake, panic-dump episodes; sins.py summarizes per bot. Still missing: negative trades, poor answers, passivity; (2) cadence-punishing exploiters (value-over-availability); (3) DONE 11:00 decklib v2: was siege 20/60, bridge 1, bait 0 → siege 10, +8 Bridge Spam, +8 spell-bait (card pool has no Barrel/Princess/Dart) = 66 decks; (4) policy distillation of OFFENSE look-ahead choices (defense v1-v3: 0 SPRT wins); (5) opp-model step 2 (predicted next foe card → zero-init inputs); (6) frame cost of SHIPPED look-ahead in browser idle (node loaded: max 129 ms/decision vs 17 ms budget).
 
 ## STRENGTH PLAN v2 (owner /goal 10:45, research-reordered) — main levers in PARALLEL
 Goal: bots that beat HUMANS. Ruler = bot-vs-bot gates (beat parent + pool, no regression vs past champions, died-with-answer not worse); transfer check = exploiter panel + owner's recorded games. Warm-start always. Determinism sacred. Report only measured.
