@@ -106,4 +106,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 07:50 check-in: all 4 jobs up; esdef es-0 mean 0.568 / vs SB 0.542; cp6 959/2400.
 - 08:50: Challenger → ga2-20c1 in BV18 (h2h 0.540/400 vs ga2-6c0), gates pass; level re-measure running; then ship main.
 - 09:50 check-in: BV18 shipped; G3 SPRT ga2-15c1 vs esb3-g1 running; trainers up.
-- 11:05 opp-model step 1: next foe card from tracked hand+elixir: learned 0.853 top-1 / 0.964 top-2 vs uniform 0.25 (bot foes; humans unmeasured).
+- 10:40 opp-model step 1: next foe card from tracked hand+elixir: learned 0.853 top-1 / 0.964 top-2 vs uniform 0.25 (bot foes; humans unmeasured).
