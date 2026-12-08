@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"
 ENG=/home/user/engines/bv18-rec.html
 eng(){ [ "$(sha256sum $ENG 2>/dev/null | cut -c1-8)" = d9a5be04 ] && return 0; mkdir -p /home/user/engines
-  git -C /home/user/mr-build show claude/bv18-brain:index.html > $ENG.tmp 2>/dev/null || git show origin/claude/bv18-brain:index.html > $ENG.tmp
+  git -C /home/user/mr-build show c2d8661:index.html > $ENG.tmp 2>/dev/null || git -C /home/user/mr-build show origin/claude/bv18-brain~1:index.html > $ENG.tmp
   mv $ENG.tmp $ENG; echo "$(date -u +%H:%M) engine restored $(sha256sum $ENG | cut -c1-8)"; }
 N=0
 save(){ for i in 1 2 3 4 5 6; do [ -e ../../.git/index.lock ] && { sleep 5; continue; }
