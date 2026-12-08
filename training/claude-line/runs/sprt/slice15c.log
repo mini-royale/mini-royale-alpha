@@ -3,3 +3,7 @@ slice15c block 1: A 0.550 over 80 games, llr 0.40
 slice15c block 2: A 0.533 over 120 games, llr 0.20
 slice15c block 3: A 0.519 over 160 games, llr -0.20
 slice15c block 4: A 0.505 over 200 games, llr -0.80
+slice15c block 5: A 0.492 over 240 games, llr -1.61
+slice15c block 6: A 0.484 over 280 games, llr -2.31
+slice15c block 7: A 0.498 over 320 games, llr -1.71
+slice15c block 8: A 0.501 over 360 games, llr -1.71
