@@ -110,3 +110,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 10:50 check-in: doctrine v3 applied (reward win+small shaping, dwa gate only, SPRT vs parent), decklib v2 archetype-balanced, sin stats live; ga3+esdef restarted.
 - 11:50 check-in: look-ahead on vs off 0.580/320 H1 (lighter/no look-ahead costs strength) → pricing 30-tick time-slice (lag30 SPRT); attack teacher 2,655 decisions; ga3 gen0 339/1704.
 - 12:26 keepalive task hit its 2 h limit and its stop killed ga3/esdef/offteach; relaunched detached (ga3 resumed 1004/1704 via new same-batch resume); hourly check-in restarts keepalive.
+- 12:52 check-in: time-sliced look-ahead built (4x: over-17ms 68→3), SPRT slice30 running; attack distill held-out regret 648→600, SPRT queued; esdef es-5 vs SB 0.516; ga3 gen0 1373/1704.
