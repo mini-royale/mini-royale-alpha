@@ -127,3 +127,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 06:55: full-net ES 7 rounds 0 promotions → paused; ES now evolves the DEFNET head only (416 weights, init v2, win-rate objective), runs/esdef.
 - 06:58: owner — keep the full-brain trainer running too; both trainers now run (es18 full, esdef defense head).
 - 07:50 check-in: all 4 jobs up; esdef es-0 mean 0.568 / vs SB 0.542; cp6 959/2400.
+- 08:50: Challenger → ga2-20c1 in BV18 (h2h 0.540/400 vs ga2-6c0), gates pass; level re-measure running; then ship main.
