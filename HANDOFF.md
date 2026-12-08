@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 16:52 UTC. Keep this file under ~80 lines.
+Updated: 2026-12-08 17:52 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -48,7 +48,9 @@ W3 11:48 RESULT: look-ahead ON vs OFF = 0.580/320, SPRT H1 → cutting it costs 
 W3 11:35: lag engine /home/user/engines/bv18-lag.html (5fd8700f, mklag.py): per-profile laLag ticks = decide at T, act at T+laLag (prices deterministic time-slicing; 30 ticks ≈ 4.7 ms/frame at 4x p95). runs/queue-lag.sh starts SPRT lag30 (A ship vs B laLag 30) after nola ends.
 NEXT (15:55): worker restart ~14:xx killed all jobs; relaunched 15:50 (ga3 with RESUME_TRUST=1 reusing finished batches; keepalive bg bcppt3hfx).
 (a) W3 OWNER REPORT DUE (4x throttle frame | strength vs ship): unsliced over-17ms 68 | — ; slice30 3 | ship 0.559/440 H1 (costs ~6%); slice15 10 | 0.522/600 no verdict (<5%); slice20 9 | untested; look-ahead OFF ~0 | 0.580/320 H1. Ship needs owner choice (player-visible). Then det gate on a mr-build copy.
-(z) W4 16:50: ga3-0c2 = NEW STANDING BEST (val .563 vs .542; league H1 .559/520; parent ga2-20c1 .531/360 not worse, not proven stronger). Seat panel: SPRT seat30 vs Champion esb3-g1 (runs/sprt/seat30.log; ga2-20c1 had .540/400) + exploiters (in val) → seat claim routes to owner. ga3 gen1 running (pfsp now weights SB:ga3-0c2 x14).
+(z) W4 17:50: seat30 ga3-0c2 vs Champion esb3-g1 = 0.515/600 no verdict (ga2-20c1: .540/400) → NO seat claim; ga3-0c2 stays standing best in training. ga3-1 no improvement (noImprove 1/6); exploiter refresh running (x1patP1 .417 round 0).
+(y) 17:50 ES rule fixed to doctrine v4: promote on SPRT H1 only (≤15 blocks = 600 games); es-9 undecided promotion (.512/400) VOIDED (runs/esdef/es-it10-voided.json, base reverted).
+(x) keepalive now runs DETACHED (setsid nohup, log runs/keepalive.out) — bg-task 2 h limit no longer kills it or its children; check-in only restarts it if pgrep finds none.
 ## (v3 notes) Applied 10:45:
 - Reward (loop.js + es.js `shape`): win 1.0 + 0.2·crown diff/3 + 0.1·tower-HP diff share − 0.01·leaked elixir (pool.js records leak). Died-with-answer: NO penalty; promotion gate (≤ parent +0.02) + statistic. No idle-tower penalty.
 - Loop promotion (owner amendment 10:55): panel screen + exploiter (≥0.45, ≥ parent −0.05) + dwa gate, then SPRT vs LEAGUE pool incl. past champions (.50/.55, ≤600) must be H1, then parent h2h SPRT (.50/.45, ≤600) must NOT accept "worse".
