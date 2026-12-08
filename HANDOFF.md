@@ -9,6 +9,11 @@ Updated: 2026-12-08 08:50 UTC. Keep this file under ~80 lines: numbers, paths, n
 - Push allowed after finished pieces. Notes lean (numbers, one-liners). Honest reporting: "live tested" only if actually live.
 - Token-lean check-ins. Owner email never sent to external services.
 
+## Owner goals (standing — every check-in works toward these; owner adds via chat)
+- G1 Ship the strongest Challenger (BV18 in progress). Lv4 ≈80% vs Champion L5 — owner: excellent.
+- G2 Berserker balance: decks WITH vs WITHOUT Berserker may be lopsided → measure Challenger decks ± Berserker (paired seeds, swap only that card); report; fix only if lopsided.
+- G3 Upgrade CHAMPION (owner permission 2026-12-08): train/seat a stronger Champion than esb3-g1 (candidates: ga2-15c1 passed 4/4 cp5; ga2-20c1 0.567 vs esb3-g1). Keep Challenger above Champion; re-measure Challenger level labels after a Champion change (labels are vs Champion L5).
+
 ## Repos / branches (all pushed)
 - /home/user/mini-royale-alpha — branch claude/a3-claude-line: training (training/claude-line).
 - /home/user/mr-build — worktree, branch claude/bv18-brain (BV18 build, HEAD 1471aa6). Also claude/next-build (BV17), claude/a5-friends (merged into BV18).
