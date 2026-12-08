@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 06:55 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
+Updated: 2026-12-08 07:50 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger (Challenger must challenge humans). Build work in parallel. Never idle.
@@ -18,7 +18,7 @@ Updated: 2026-12-08 06:55 UTC. Keep this file under ~80 lines: numbers, paths, n
 ## What runs (training/claude-line)
 - keepalive.sh = watchdog (start as a background Bash task, timeout 7200000): keeps overnight.sh (Loop + Champion checks) and es.js (BV18 brain trainer) alive; auto-commit+push every 20 min.
 - Loop (loop.js via overnight.sh): GA on BV16 engine; standing best claude-line-ga2-20c1; noImprove 3/6 after ga2-23; plateau at 6 → switch to build/next-step work.
-- Champion check cp6 (ga2-20c1): run.sh resumes from runs/cp6.jsonl.part (640/2400 at 05:46).
+- Champion check cp6 (ga2-20c1): run.sh resumes from runs/cp6.jsonl.part (959/2400 at 07:50).
 - ES now = DEFENSE HEAD ONLY (06:55): es.js ES_KEY=DEFNET DEFNET_INIT=runs/es18/defnet-m120.json ES_DIR=esdef on /home/user/engines/bv18-def.html (sha 06a67e2f = git c08870f). 416 weights, win-rate objective, SPRT survival + ancestors. Full-net ES ALSO running (owner 06:58: never pause improvement work): es.js 400 8 6 full, ES_DIR=es18 WIDEN=1 REC=runs/es18/rec; defense head = es.js 400 8 6 def. Both kept alive by keepalive.sh.
 - Hourly scheduled task "Bot training hourly check-in" (trig_01VxSN2P6hGNBiNbqQ4mmPbw, :48 UTC) bound to session_01HkqEc3D3PMtvc9uBTXvJBT. No end time until owner says.
 
@@ -31,6 +31,6 @@ Updated: 2026-12-08 06:55 UTC. Keep this file under ~80 lines: numbers, paths, n
 ## NEXT (in order)
 1. DONE 06:16: teacher 400 games (LA_DEF 480) → 4,147 clear verdicts; DEFNET v3 runs/es18/defnet-teach.json held-out 0.704 vs heuristic 0.484.
 2. DONE: SPRT defnet3 (v3 vs standing best) 0.507/400, llr −1.41 → no verdict (not proven stronger). Rollout-distilled DEFNET: v1 0.485, v2 0.522, v3 0.507 — none proven.
-3. IN PROGRESS: outcome training of DEFNET = ES on the 416 defense weights (runs/esdef/es.log; SPRT every 5 rounds). Alternative if flat after ~15 rounds: supervised DEFNET from game OUTCOME (def record col 0 = win) on the action actually taken (base unless alt/hold beat it by 120), outcome-weighted logistic; SPRT; then hand spells (18%) to a zero-init head the same way.
+3. IN PROGRESS: outcome training of DEFNET = ES on the 416 defense weights (runs/esdef/es.log; SPRT every 5 rounds). 07:27 esdef es-0: mean 0.568, best 0.656, vs SB 0.542. Full ES es18 last es-6 0.448 (no promo yet). Alternative if flat after ~15 rounds: supervised DEFNET from game OUTCOME (def record col 0 = win) on the action actually taken (base unless alt/hold beat it by 120), outcome-weighted logistic; SPRT; then hand spells (18%) to a zero-init head the same way.
 4. Search-side lever (owner note): more/wider rollouts, net-guided candidate order, once brain-only gains flatten.
 5. Owner still to decide: mark BV17/BV18 CURRENT (then Loop moves to that engine).
