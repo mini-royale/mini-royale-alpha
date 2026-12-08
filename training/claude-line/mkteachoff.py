@@ -6,4 +6,4 @@ hook=a+'''
         mem._otT = S.elapsed; var otW = D.W || LA_W, otSc = [];
         for(var oti = 0; oti < rowsL.length; oti++){ otSc.push(rollout(side, D, oti === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[oti-1]), otW, +(window.__offTeachH || 252))); }
         window.__offTeach(side, rowsL, otSc, pickL); }'''
-assert s.count(a)==1; open('/home/user/engines/bv18-teachoff.html','w').write(s.replace(a,hook)); print('built (expect sha eff9be0f)')
+assert s.count(a)==1; open('/home/user/engines/bv18-teachoff.html','w').write(s.replace(a,hook)); print('built (expect sha f0deb464 (on bv18-om 706e7b54))')
