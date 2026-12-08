@@ -17,7 +17,7 @@ while :; do
   if ! pgrep -f "es.js 400 8 6 def" >/dev/null; then eng
     ENGINE=$ENG ES_KEY=DEFNET DEFNET_INIT=runs/es18/defnet-m120.json ES_DIR=esdef setsid nohup node es.js 400 8 6 def >> runs/esdef.out 2>&1 < /dev/null &
     echo "$(date -u +%H:%M) started defense-head trainer"; fi
-  if ! pgrep -f "es.js 400 8 6 full" >/dev/null; then eng; mkdir -p runs/es18/rec
+  if [ ! -e runs/PAUSE_FULL ] && ! pgrep -f "es.js 400 8 6 full" >/dev/null; then eng; mkdir -p runs/es18/rec
     ENGINE=$ENG REC=runs/es18/rec/dec.bin ES_DIR=es18 WIDEN=1 setsid nohup node es.js 400 8 6 full >> runs/es18.out 2>&1 < /dev/null &
     echo "$(date -u +%H:%M) started full-brain trainer"; fi
   N=$((N+1)); [ $((N % 20)) -eq 0 ] && save
