@@ -7,3 +7,10 @@ atk2 block 5: A 0.517 over 240 games, llr -0.40
 atk2 block 6: A 0.521 over 280 games, llr -0.20
 atk2 block 7: A 0.528 over 320 games, llr 0.20
 atk2 block 8: A 0.531 over 360 games, llr 0.40
+atk2 block 9: A 0.527 over 400 games, llr 0.20
+atk2 block 10: A 0.525 over 440 games, llr -0.00
+atk2 block 11: A 0.525 over 480 games, llr -0.00
+atk2 block 12: A 0.517 over 520 games, llr -0.81
+atk2 block 13: A 0.520 over 560 games, llr -0.61
+atk2 block 14: A 0.518 over 600 games, llr -0.81
+atk2 SPRT verdict: max; A 0.518 over 600 games
