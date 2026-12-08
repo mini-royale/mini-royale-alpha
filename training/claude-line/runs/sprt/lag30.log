@@ -1,1 +1,6 @@
 lag30 block 0: A 0.500 over 40 games, llr -0.20
+lag30 block 1: A 0.525 over 80 games, llr -0.00
+lag30 block 2: A 0.558 over 120 games, llr 0.80
+lag30 block 3: A 0.569 over 160 games, llr 1.40
+lag30 block 4: A 0.555 over 200 games, llr 1.20
+lag30 block 5: A 0.558 over 240 games, llr 1.60

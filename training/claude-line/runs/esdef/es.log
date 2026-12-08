@@ -2,3 +2,4 @@
 2026-12-08T08:10 es-1: 960 games, 34 min | mean fit 0.550 | best m2 0.592 | vs SB mean 0.427
 2026-12-08T09:11 es-2: 960 games, 61 min | mean fit 0.707 | best p1 0.804 | vs SB mean 0.458
 2026-12-08T10:05 es-3: 960 games, 44 min | mean fit 0.450 | best p1 0.516 | vs SB mean 0.495
+2026-12-08T11:52 es-4: 960 games, 32 min | mean fit 0.506 | best m1 0.558 | vs SB mean 0.516 | SPRT H0 center vs SB 0.483 (n 360, llr -3.01) | not promoted; sigma -> 0.063
