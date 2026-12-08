@@ -2510,6 +2510,12 @@ function aiThink(dt){ if(mode!=="ai" || !S || S.over || ROLLING>0) return; aiBra
    spell aims, which are computed from raw foe positions). */
 var LEARN_SINK = null; // learned-layer data collection (training harness only): when set, ε-greedy profiles log every proactive decision's feature row here
 var CF_SINK = null; // Phase 2 counterfactual collection (harness only): when set, CF_LOG profiles branch the sim at decision points and log play-vs-hold rollout advantages here
+/* W3 STUTTER FIX (BV19 candidate): every look-ahead decision is TIME-SLICED over LA_SLICE_DEFAULT ticks — its rollouts run a fixed
+   share per tick on the decision-time snapshot and the verdict lands exactly LA_SLICE_DEFAULT ticks later (fixed ticks, never wall time:
+   identical in the browser and headless). Measured (Chromium, 4x CPU throttle, Challenger L5 vs Champion L5, 3 games): calls over 17 ms
+   68 -> 10; strength cost vs unsliced 0.522/600 (no verdict, < 5%). */
+var LA_SLICE_DEFAULT = 15;
+var LA_PEND = { P:null, E:null };
 function aiBrain(dt, side, prof){
   if(!S || S.over) return;
   var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};
@@ -2520,12 +2526,17 @@ function aiBrain(dt, side, prof){
   var FOET = side==="E" ? S.towersP : S.towersE;
   var mem = side==="E" ? S.aiMem : (S.aiMemP || (S.aiMemP = {plays:[], seen:{}, lastSpendT:-9, lastSpendAmt:0, lastDefKey:"", lastSupportT:-9}));
   var tKey = side==="E" ? "aiTimer" : "aiTimerP";
+  var SL = (D.laSlice != null ? (D.laSlice|0) : LA_SLICE_DEFAULT), pend = LA_PEND[side]; if(pend && pend.S !== S){ LA_PEND[side] = pend = null; }
+  if(SL > 0 && pend && ROLLING===0){ /* a sliced look-ahead is computing: advance it a fixed slice, apply its verdict at T+laSlice; no other play meanwhile */
+    if(pend.at <= S.tick && pend.lastT !== S.tick){ pend.lastT = S.tick; laJobAdvance(pend.job, 1e9); LA_PEND[side] = null; pend.run = 1; pend.finish(pend.job.scores); }
+    else if(pend.lastT !== S.tick){ pend.lastT = S.tick; var jb = pend.job, left = jb.total - jb.doneSteps(); laJobAdvance(jb, Math.ceil(left / Math.max(1, pend.at - S.tick + 1))); } /* catch-up slice: remaining work / remaining ticks (deterministic) */
+    return; }
   function ELIX(){ return side==="E" ? S.elixirE : S.elixirP; }
   function EST(){ return side==="E" ? S.estP : (S.estE || 0); }
   function MYC(){ return side==="E" ? S.crownsE : S.crownsP; }
   function FOEC(){ return side==="E" ? S.crownsP : S.crownsE; }
   function Y(y){ return side==="E" ? y : AH - y; }
-  function PC(idx, x, yBrain){ return playCard(side, idx, x, Y(yBrain)); }
+  function PC(idx, x, yBrain){ var lp = LA_PEND[side]; if(SL > 0 && ROLLING===0 && lp && lp.S === S && !lp.run) return false; return playCard(side, idx, x, Y(yBrain)); }
   function PCS(idx, x, yWorld){ return playCard(side, idx, x, yWorld); }
   /* EMERGENCY WAKE (PvP): a wincon / Berserker / P.E.K.K.A about to
      connect never waits out the think tick — the brain wakes NOW.
@@ -2841,6 +2852,16 @@ function aiBrain(dt, side, prof){
          answer, or holding — must beat that baseline by a real
          margin (+120) to override it. The simulation's job on
          defense is to catch clear blunders, nothing more. */
+      if(SL > 0){
+        var nCandS = Math.min(2, ranked.length), specsD = [{ fn:function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W:W, h:LA_HORIZON_DEF }, { fn:null, W:W, h:LA_HORIZON_DEF }];
+        for(var rs=1; rs<nCandS; rs++) (function(cand){ specsD.push({ fn:function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W:W, h:LA_HORIZON_DEF }); })(ranked[rs]);
+        var jobD = laJob(side, D, specsD), rk = ranked.slice(0, nCandS);
+        LA_PEND[side] = { S:S, at:S.tick + SL, job:jobD, per:Math.ceil(jobD.total / SL), finish:function(sc){
+          var bSc = sc[0] + 120, bC = null; if(sc[1] > bSc){ bSc = sc[1]; bC = "HOLD"; }
+          for(var q=1; q<rk.length; q++) if(sc[q+1] > bSc){ bSc = sc[q+1]; bC = rk[q]; }
+          if(bC === "HOLD") return; var c0 = bC || rk[0], pl = placeFor(c0.c); mem.lastDefKey = c0.k; PC(c0.i, pl[0], pl[1]); } };
+        return true;
+      }
       var baseSc = rollout(side, D, function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W, LA_HORIZON_DEF);
       var bestSc = baseSc + 120, bestCand = null;
       var holdSc = rollout(side, D, null, W, LA_HORIZON_DEF);
@@ -3218,6 +3239,8 @@ function aiBrain(dt, side, prof){
            elixir loss — holding won by default and pressure died.
            The veto also demands a REAL margin (+120): only a push
            that measures clearly worse than waiting is stopped. */
+        if(SL > 0){ var chS = choice, jobP = laJob(side, D, [{ fn:function(){ PC(chS.i, chS.x, chS.y); }, W:W2, h:252 }, { fn:null, W:W2, h:252 }]);
+          LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ if(sc[1] <= sc[0] + 120) PC(chS.i, chS.x, chS.y); } }; return; }
         var pSc = rollout(side, D, function(){ PC(choice.i, choice.x, choice.y); }, W2, 252);
         var hSc = rollout(side, D, null, W2, 252);
         if(hSc <= pSc + 120){ PC(choice.i, choice.x, choice.y); return; }
@@ -6210,6 +6233,29 @@ function evalFor(side, W){
 function foeProfFor(side){
   if(S.duel && S.duel.profP && S.duel.profE) return side==="E" ? S.duel.profP : S.duel.profE;
   return profForTier("hard"); // vs the human: the foe model is the trained Hard brain
+}
+/* SLICED LOOK-AHEAD JOB: the same rollouts as rollout(), run a few sim steps per tick on the decision-time snapshot */
+function laJob(side, prof, specs){
+  var j = { side:side, prof:prof, foeSide: side==="E" ? "P" : "E", foeProf: foeProfFor(side), specs:specs, k:0, i:0, roll:null, base:snapState(), scores:[], done:false, total:0 };
+  specs.forEach(function(sp){ j.total += sp.h; }); j.doneSteps = function(){ var d = 0; for(var q = 0; q < j.k; q++) d += j.specs[q].h; return d + (j.roll ? j.i : 0); }; return j;
+}
+function laJobAdvance(j, n){
+  if(j.done || n <= 0) return;
+  var live = snapState(); ROLLING++;
+  try{
+    while(n > 0 && !j.done){
+      var sp = j.specs[j.k];
+      if(!j.roll){ restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn) sp.fn(); }catch(e){ j.dead = true; } }
+      else restoreState(j.roll);
+      var sc = null;
+      try{
+        while(n > 0 && j.i < sp.h && !j.dead){ aiBrain(SIM_H, j.foeSide, j.foeProf); aiBrain(SIM_H, j.side, j.prof); step(SIM_H); j.i++; n--; if(!S || S.over){ j.i = sp.h; break; } }
+        if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W);
+      }catch(e){ sc = -1e18; j.i = sp.h; }
+      if(sc !== null){ j.scores.push(sc); j.roll = null; j.k++; if(j.k >= j.specs.length) j.done = true; }
+      else j.roll = snapState();
+    }
+  } finally { ROLLING--; restoreState(live); }
 }
 function rollout(side, prof, playFn, W, horizon){
   var snap = snapState();
