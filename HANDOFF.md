@@ -37,10 +37,16 @@ Updated: 2026-12-08 09:45 UTC. Keep this file under ~80 lines: numbers, paths, n
 - A4 profile: step 18.8%, valOf 10.5%, aiBrain 10%, pickTarget 6%, GC 2.4% → no safe gain; valOf scratch reverted.
 - Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
 
-## NEXT (in order)
-0. G3: ga2-15c1 vs esb3-g1 on BV18 = 0.518/600 (max, not proven) → rejected. NOW: ga2-6c0 (old Challenger, 0.460 vs ga2-20c1 so below it) vs esb3-g1 (runs/sprt/champ6.log). Was: SPRT ga2-15c1 vs esb3-g1 on /home/user/engines/bv18-ship.html (runs/sprt/champ15.log, 15 blocks); then check ga2-15c1 clearly below Challenger (SPRT vs ga2-20c1); seat in CHAMP_GENS; re-measure Challenger labels; ship. Old note: SPRT chal ga2-20c1 vs ga2-6c0 = 0.540/400 (no verdict; seating law → ga2-20c1 sits). Swapped into BV18 (gates pass). NOW: level re-measure (scratchpad chlv20, 1000 games) → set CHLG_EMULF/CHLG_ELO → merge+push main. (owner 08:05: 'focus on shipping the strongest bot … then you're free to ship to GitHub'). BV18 = all owner update items done. Steps: (a) SPRT ga2-20c1 vs Challenger ga2-6c0 on BV18 (runs/sprt/chal.log); if H1 → swap CHLG_GENES in mr-build index.html, re-measure CHLG_EMULF/CHLG_ELO levels; (b) gates: det 65d138af 13/13, node --check, smoke 0 errors; (c) merge claude/bv18-brain → main, push, verify Pages byte-identical; (d) CURRENT marker = BV18 sha; Loop moves to BV18 engine.
-1. DONE 06:16: teacher 400 games (LA_DEF 480) → 4,147 clear verdicts; DEFNET v3 runs/es18/defnet-teach.json held-out 0.704 vs heuristic 0.484.
-2. DONE: SPRT defnet3 (v3 vs standing best) 0.507/400, llr −1.41 → no verdict (not proven stronger). Rollout-distilled DEFNET: v1 0.485, v2 0.522, v3 0.507 — none proven.
-3. IN PROGRESS: outcome training of DEFNET = ES on the 416 defense weights (runs/esdef/es.log; SPRT every 5 rounds). 07:27 esdef es-0: mean 0.568, best 0.656, vs SB 0.542. Full ES es18 last es-6 0.448 (no promo yet). Alternative if flat after ~15 rounds: supervised DEFNET from game OUTCOME (def record col 0 = win) on the action actually taken (base unless alt/hold beat it by 120), outcome-weighted logistic; SPRT; then hand spells (18%) to a zero-init head the same way.
-4. Search-side lever (owner note): more/wider rollouts, net-guided candidate order, once brain-only gains flatten.
-5. Owner still to decide: mark BV17/BV18 CURRENT (then Loop moves to that engine).
+## STRENGTH PLAN (owner 10:30: "best path to the strongest bots, rock solid") — do in order
+Evidence: brain decides ~10% of plays, heuristics 82% (defense 64%); full-net ES 10 rounds 0 promos; rollout-distilled DEFNET v1-v3 0 proven. → Biggest lever = SEARCH quality, then learned control of the defense rule.
+GATE for every change (no exceptions): SPRT p0 .50/p1 .55, paired seeds, decks swap seats, ≤600 games → H1 or a measured win under seating law; no regression vs ancestors (ga2-6c0, esb3-g1); died-with-answer rate not worse; deck/Berserker split if lopsided (G2); det 65d138af 13/13; browser frame cost OK.
+S1 NOW Search depth: SPRT ga2-20c1 laDef 420 vs 210 (runs/sprt/search1.log, engine bv18-search.html). H1 → try 630 (find the curve) + push horizon LA_HORIZON 132→264 (needs D.la hook). Then browser frame-cost probe (ms per defense decision on a phone-class CPU budget; target no frame > 50 ms), then ship as Challenger-only profile key.
+S2 G3 Champion: ga2-6c0 vs esb3-g1 (runs/sprt/champ6.log). Pass → seat in CHAMP_GENS, re-measure Challenger labels (chlv20 harness incl. L5), ship.
+S3 DEFNET ES (outcome objective, running): SPRT at rounds 5/10 built in; promote only on H1. Flat after 15 → stop, spend CPU on S4.
+S4 Loop back ON on BV18 with the winning search settings, warm-start ga2-20c1 (rm runs/PAUSE_LOOP after pointing overnight.sh ENGINE/ENGINE_SHA at the ship engine). Eval weights W matter more with deeper search.
+S5 Before every Challenger ship: exploiter check + human-likeness (reaction floor 22, no inhuman timing) + G2 splits.
+Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop + cp6 (runs/PAUSE_LOOP).
+
+## History (done)
+- Teacher 400 games (LA_DEF 480) → DEFNET v3 held-out 0.704 vs 0.484; SPRT 0.507/400 no verdict. v1 0.485, v2 0.522.
+- G3 ga2-15c1 vs esb3-g1 on BV18 = 0.518/600 → rejected.
