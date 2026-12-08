@@ -1,0 +1,36 @@
+# HANDOFF — Claude Code working state (read first, update last)
+Updated: 2026-12-08 05:55 UTC. Keep this file under ~80 lines: numbers, paths, next steps. Long history lives in NOTES-FOR-CLAUDE-CODE.md.
+
+## Owner's standing orders (short)
+- Priority: make the bots much stronger (Challenger must challenge humans). Build work in parallel. Never idle.
+- Train like real AI: learn from every decision, distill the search, SPRT before promoting, keep what's learned (ancestor panel), warm-start from best.
+- New brain parts start at ZERO weight (identical play until trained). Determinism is sacred: det gate hash 65d138af, 13/13.
+- Death-with-answer losses = hard fail line; −0.25 per idle tower loss; win-safe tiebreak OK (ES only). Berserker only in Challenger decks.
+- Push allowed after finished pieces. Notes lean (numbers, one-liners). Honest reporting: "live tested" only if actually live.
+- Token-lean check-ins. Owner email never sent to external services.
+
+## Repos / branches (all pushed)
+- /home/user/mini-royale-alpha — branch claude/a3-claude-line: training (training/claude-line).
+- /home/user/mr-build — worktree, branch claude/bv18-brain (BV18 build, HEAD 1471aa6). Also claude/next-build (BV17), claude/a5-friends (merged into BV18).
+- /home/user/mr-notes — worktree on main: NOTES-FOR-CLAUDE-CODE.md, NOTES-ARCHIVE.md, this file.
+- If a fresh container lacks them: clone mini-royale/mini-royale-alpha; `git worktree add` the branches; engines restore from git (below).
+
+## What runs (training/claude-line)
+- keepalive.sh = watchdog (start as a background Bash task, timeout 7200000): keeps overnight.sh (Loop + Champion checks) and es.js (BV18 brain trainer) alive; auto-commit+push every 20 min.
+- Loop (loop.js via overnight.sh): GA on BV16 engine; standing best claude-line-ga2-20c1; noImprove 3/6 after ga2-23; plateau at 6 → switch to build/next-step work.
+- Champion check cp6 (ga2-20c1): run.sh resumes from runs/cp6.jsonl.part (640/2400 at 05:46).
+- ES brain trainer: es.js on /home/user/engines/bv18-def.html (sha 06a67e2f = git c08870f:index.html), ES_DIR=es18, WIDEN=1, REC=runs/es18/rec/dec.bin. SPRT survival rule + ancestor panel. es-4: center vs SB 0.495/400, not promoted, sigma 0.063.
+- Hourly scheduled task "Bot training hourly check-in" (trig_01VxSN2P6hGNBiNbqQ4mmPbw, :48 UTC) bound to session_01HkqEc3D3PMtvc9uBTXvJBT. No end time until owner says.
+
+## Key findings (numbers)
+- Who decides plays (who.js, 429 real plays): defense rule 64% · spell rules 18% · NET 10% · cycle/split 4% · search override 4%.
+- DEFNET v1 (distill 3.5 s defense rollouts): SPRT H0 0.485/400. v2 (margin ≥120): 0.522/400 no verdict. Muse's ablation confirmed: short defense rollouts favour delay.
+- A4 profile: step 18.8%, valOf 10.5%, aiBrain 10%, pickTarget 6%, GC 2.4% → no safe gain; valOf scratch reverted.
+- Net path live-checked: report relay FormSubmit 521 (3 tries, stopped); lobby/friends not live-testable (proxy: no WebSocket/non-443). Goblin cackle = DRAFT CC0 asset GOBLIN_CACKLE_SRC.
+
+## NEXT (in order)
+1. Teacher: teach.js (LA_DEF=480 defense lookahead, recording only) 400 games → runs/teacher/rec/dec.bin.def.* (started 05:49; resumes if rerun: `ENGINE=/home/user/engines/bv18-def.html node teach.js 40`).
+2. distill.py with TEACH=1 (read runs/teacher/rec) MARGIN=120 → runs/es18/defnet-teach.json → sprt.js vs standing best (fresh seed0). H1 → put DEFNET in the ES base profile.
+3. If H0: DEFNET from game outcome on the action taken; then hand spells (18%) to a zero-init head the same way.
+4. Search-side lever (owner note): more/wider rollouts, net-guided candidate order, once brain-only gains flatten.
+5. Owner still to decide: mark BV17/BV18 CURRENT (then Loop moves to that engine).
