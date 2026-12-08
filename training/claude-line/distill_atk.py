@@ -1,5 +1,5 @@
 # distill_atk.py — W1 attack distillation v2: a small ZERO-INIT residual head on the attack choice (MLP untouched), v = MLP(row) + head(row).
-# Data: runs/offteach/rec.jsonl.* (116-wide rows on bv18-om). Only clear teacher verdicts (best - 2nd best >= MARGIN) train the head.
+# Data: runs/offteach*/rec.jsonl.* (116-wide rows on bv18-om). Only clear teacher verdicts (best - 2nd best >= MARGIN) train the head.
 # Loss: listwise CE vs one-hot teacher best, on logits (MLP + head)/TEMP; L2 on head. Held-out = last 20% of games. Reports agree/regret on ALL held-out decisions.
 # usage: python3 distill_atk.py <variants.json (key A = parent)> <out-variants.json> [MARGIN=120] [H=16] [l2=1e-3] [iters=600] [lr=3e-3]
 import glob, json, sys, numpy as np
@@ -8,7 +8,7 @@ L2 = float(sys.argv[5]) if len(sys.argv) > 5 else 1e-3; IT = int(sys.argv[6]) if
 V = json.load(open(src)); A = V["A"]; M = A["MLP"]; nM = M.get("nIn", 104); hb = A.get("holdBias", 0) or 0; NIN = 116
 mu0, sd0 = np.array(M["mu"]), np.array(M["sd"]); W1 = np.array(M["w1"]).reshape(M["h1n"], nM); W2 = np.array(M["w2"]).reshape(M["h2n"], M["h1n"]); w3 = np.array(M["w3"])
 def mlp(R): Z1 = np.tanh(((R[:, :nM] - mu0) / sd0) @ W1.T + M["b1"]); Z2 = np.tanh(Z1 @ W2.T + M["b2"]); return Z2 @ w3 + M["b3"]
-D = [json.loads(l) for f in sorted(glob.glob("runs/offteach/rec.jsonl.*")) for l in open(f) if l.strip()]
+D = [dict(json.loads(l), i=f.split("/")[1] + ":%04d" % json.loads(l)["i"]) for f in sorted(glob.glob("runs/offteach*/rec.jsonl.*")) for l in open(f) if l.strip()]  # all teacher batches; game ids tagged by batch
 D = [d for d in D if len(d["sc"]) > 1 and all(len(r) == NIN for r in d["rows"])]
 games = sorted({d["i"] for d in D}); cut = set(games[: int(len(games) * 0.8)])
 def pack(S):
