@@ -46,25 +46,36 @@ const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON
   const D0 = st.theta.length; st.m = st.m || new Array(D0).fill(0); st.v = st.v || new Array(D0).fill(0);
   const variant = th => Object.assign(JSON.parse(JSON.stringify(st.base)), { MLP: unflat(st.base.MLP, th) });
   for(let t = 0; t < ITERS; t++){
-    rs = st.rs; const t0 = Date.now(), tag = "es-" + st.it, eps = [], vars = { SB: st.base };
+    rs = st.rs; const t0 = Date.now(), tag = "es-" + st.it, eps = [], vars = { SB: st.base }, sg = st.sig || SIG;
     for(let i = 0; i < N; i++){ const e = st.theta.map(() => gauss()); eps.push(e);
-      vars["p" + i] = variant(st.theta.map((x, j) => x + SIG * st.scale[j] * e[j])); vars["m" + i] = variant(st.theta.map((x, j) => x - SIG * st.scale[j] * e[j])); }
-    const opps = HOUSE.concat(["SB"]), pairs = []; Object.keys(vars).filter(k => k !== "SB").forEach(c => opps.forEach(o => pairs.push([c, o])));
+      vars["p" + i] = variant(st.theta.map((x, j) => x + sg * st.scale[j] * e[j])); vars["m" + i] = variant(st.theta.map((x, j) => x - sg * st.scale[j] * e[j])); }
+    (st.anc || []).forEach((a, k) => vars["A" + k] = a);
+    const opps = HOUSE.concat(["SB"], (st.anc || []).map((a, k) => "A" + k)), pairs = []; Object.keys(vars).filter(k => /^[pm]\d/.test(k)).forEach(c => opps.forEach(o => pairs.push([c, o])));
     const rows = await runBatch(tag, vars, jobsFor(pairs, 2000000 + st.it * 1000, K)); st.games += rows.length;
     const F = {}; Object.keys(vars).forEach(c => { let s = 0, n = 0; rows.forEach(r => { if(r.pair.split("|")[0] === c){ s += fit(r, c); n++; } }); F[c] = n ? s / n : 0; });
     // centered ranks over all 2N variants, gradient = sum_i (rank(+i) - rank(-i)) e_i
-    const ids = Object.keys(F).filter(k => k !== "SB").sort((a, b) => F[a] - F[b]), R = {}; ids.forEach((k, i) => R[k] = i / (ids.length - 1) - 0.5);
+    const ids = Object.keys(F).filter(k => /^[pm]\d/.test(k)).sort((a, b) => F[a] - F[b]), R = {}; ids.forEach((k, i) => R[k] = i / (ids.length - 1) - 0.5);
     const g = new Array(D0).fill(0); for(let i = 0; i < N; i++){ const w = R["p" + i] - R["m" + i]; for(let j = 0; j < D0; j++) g[j] += w * eps[i][j] / N; }
     st.it++; for(let j = 0; j < D0; j++){ st.m[j] = 0.9 * st.m[j] + 0.1 * g[j]; st.v[j] = 0.999 * st.v[j] + 0.001 * g[j] * g[j];
       const mh = st.m[j] / (1 - Math.pow(0.9, st.it)), vh = st.v[j] / (1 - Math.pow(0.999, st.it)); st.theta[j] += LR * st.scale[j] * mh / (Math.sqrt(vh) + 1e-8); }
     const mean = ids.reduce((a, k) => a + F[k], 0) / ids.length, top = ids[ids.length - 1];
     let msg = `${tag}: ${rows.length} games, ${Math.round((Date.now() - t0) / 60000)} min | mean fit ${mean.toFixed(3)} | best ${top} ${F[top].toFixed(3)} | vs SB mean ${(ids.reduce((a, k) => a + scoreOf(rows, k, "SB"), 0) / ids.length).toFixed(3)}`;
-    if(st.it % VAL === 0){ // fresh seeds: center vs standing best, and both vs the live Champion brain
-      const vv = { CEN: variant(st.theta), SB: st.base }, vs0 = 3000000 + st.it * 1000;
-      const vr = await runBatch(tag + "-val", vv, jobsFor([["CEN", "SB"]], vs0, VALN).concat(jobsFor([["CEN", "esb3-g1"], ["SB", "esb3-g1"]], vs0 + 500, VALN / 2))); st.games += vr.length;
-      const h = scoreOf(vr, "CEN", "SB"), ce = scoreOf(vr, "CEN", "esb3-g1"), se = scoreOf(vr, "SB", "esb3-g1");
-      msg += ` | VAL center vs SB ${h.toFixed(3)} (n ${2 * VALN}), vs esb3-g1 center ${ce.toFixed(3)} / SB ${se.toFixed(3)}`;
-      if(h > 0.5 && ce >= se && (!st.best.val || h > st.best.val)){ st.best = { it: st.it, val: h, ce }; fs.writeFileSync(path.join(D, "es-best.json"), JSON.stringify({ name: "es-it" + st.it, buildVer: process.env.ENGINE ? 18 : 16, profile: vv.CEN })); msg += " | ES BEST saved"; } }
+    if(st.it % VAL === 0){ // Muse's survival rule + SPRT: the center must BEAT the standing best head-to-head (paired seeds, both seats),
+      // tested sequentially (p0 0.50 vs p1 0.55, alpha = beta = 0.05) in 40-game blocks up to 400 games, then must not regress vs the live Champion brain
+      const vv = { CEN: variant(st.theta), SB: st.base }, vs0 = 3000000 + st.it * 1000, L1 = Math.log(0.55 / 0.5), L0 = Math.log(0.45 / 0.5), AB = Math.log(19);
+      let llr = 0, hs = 0, hn = 0, b = 0, sprt = "max";
+      for(; b < (+process.env.SPRT_MAXB || 10); b++){ const vr = await runBatch(tag + "-val" + b, vv, jobsFor([["CEN", "SB"]], vs0 + b * 20, 20)); st.games += vr.length;
+        vr.forEach(r => { const x = res(r, "CEN"); hs += x; hn++; llr += x * L1 + (1 - x) * L0; });
+        if(llr >= AB){ sprt = "H1"; break; } if(llr <= -AB){ sprt = "H0"; break; } }
+      const h = hs / hn; msg += ` | SPRT ${sprt} center vs SB ${h.toFixed(3)} (n ${hn}, llr ${llr.toFixed(2)})`;
+      if(sprt === "H1" || (sprt === "max" && h > 0.5) || process.env.FORCE_PROMO){
+        const cr = await runBatch(tag + "-champ", vv, jobsFor([["CEN", "esb3-g1"], ["SB", "esb3-g1"]], vs0 + 500, VALN / 2)); st.games += cr.length;
+        const ce = scoreOf(cr, "CEN", "esb3-g1"), se = scoreOf(cr, "SB", "esb3-g1"); msg += ` | vs esb3-g1 center ${ce.toFixed(3)} / SB ${se.toFixed(3)}`;
+        if(ce >= se - 0.02 || process.env.FORCE_PROMO){ // promote: the center becomes the new bar (self-play ladder); the old bar joins the ancestor panel (retention: never forget how to beat them)
+          st.anc = (st.anc || []).concat([st.base]).slice(-3); st.base = vv.CEN; st.best = { it: st.it, val: h, ce }; st.sig = SIG;
+          fs.writeFileSync(path.join(D, "es-best.json"), JSON.stringify({ name: "es-it" + st.it, buildVer: process.env.ENGINE ? 18 : 16, profile: vv.CEN })); msg += " | PROMOTED (new bar, ES BEST saved)"; }
+        else msg += " | regressed vs Champion: not promoted";
+      } else { st.sig = Math.min(0.12, (st.sig || SIG) * 1.25); msg += ` | not promoted; sigma -> ${st.sig.toFixed(3)}`; } }
     st.rs = rs; fs.writeFileSync(sf, JSON.stringify(st)); log(msg);
   }
 })().catch(e => { log("FAILED " + e.message); process.exit(1); });
