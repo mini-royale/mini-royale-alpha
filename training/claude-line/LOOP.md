@@ -25,3 +25,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga2-19 | ga2-17c2 (elite) | 1680 | 800 | 0.590 | 0.470 | 0.561 | 0.561 (cum 0.556) | 0.578 (cum 0.594) | no improvement | 66/609 | 0 |
 | ga2-20 | ga2-20c1 (ga2-15c1) | 1680 | 800 | 0.645 | 0.655 | 0.641 | 0.641 (cum 0.641) | 0.555 (cum 0.587) | NEW STANDING BEST | 45/647 | 0 |
 | ga2-21 | ga2-20c1 (elite) | 1680 | 800 | 0.615 | 0.625 | 0.596 | 0.596 (cum 0.619) | 0.522 (cum 0.619) | standing best re-selected | 67/671 | 0 |
+| ga2-22 | ga2-22c3 (ga2-20c1) | 1680 | 800 | 0.603 | 0.590 | 0.584 | 0.584 (cum 0.584) | 0.618 (cum 0.618) | no improvement | 57/582 | 1 |
