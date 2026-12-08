@@ -125,3 +125,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - **05:46 (window end):** DEFNET v2 (margin ≥120) SPRT 0.522 / 400 games, llr −0.20 → no verdict (not proven stronger). ES es-4: center vs SB 0.495 / 400 (SPRT max) → not promoted, sigma 0.063. Container replaced ~05:40; watchdog relaunched 05:46 (cp6 resumes at 640 games). Next: DEFNET from game outcome (col 0) instead of short rollouts; long-horizon teacher rollouts.
 - 06:45: DEFNET v3 (8 s teacher, 4,147 clear verdicts, held-out 0.704 vs 0.484) SPRT 0.507/400 no verdict. Next: outcome-trained DEFNET.
 - 06:55: full-net ES 7 rounds 0 promotions → paused; ES now evolves the DEFNET head only (416 weights, init v2, win-rate objective), runs/esdef.
+- 06:58: owner — keep the full-brain trainer running too; both trainers now run (es18 full, esdef defense head).
