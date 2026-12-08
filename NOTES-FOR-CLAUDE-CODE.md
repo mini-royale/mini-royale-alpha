@@ -121,3 +121,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 2026-12-08 19:30 slice15c max .519/600 undecided; BV19 ship decision sent to owner.
 - 2026-12-08 19:45 atk2 trained (agree .558) + SPRT launched.
 - 2026-12-08 20:50 atk2 max .518/600 → attack head parked; worker restart, keepalive relaunched; es-11 vs SB .510; BV19 awaits owner.
+- 2026-12-08 21:36 ga3-2 no improvement (2/6); exploiter keep-rule bug fixed, x1esb3-g1m restored.
