@@ -11,3 +11,4 @@ runs/es*/*-jobs.json
 runs/es*/*-variants.json
 runs/es*/*.jsonl.part
 runs/es*.out
+runs/es*/rec/

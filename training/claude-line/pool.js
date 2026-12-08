@@ -40,7 +40,7 @@ function setup(file){
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
   // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records
-  if(process.env.REC) run(`window.__recBuf = []; window.__recH = 0; window.__mrRec = function(side, rows, pick){ var w = 1; if(pick === 0){ if((++window.__recH) % 25) return; w = 25; } window.__recBuf.push([side === "P" ? 0 : 1, S.tick || 0, w].concat(rows[pick])); }; /* every play choice; holds sampled 1 in 25 (weight 25), deterministic counter */`);
+  if(process.env.REC) run(`window.__recBuf = []; window.__recH = 0; window.__mrRec = function(side, rows, pick){ var w = 1; if(pick === 0){ if((++window.__recH) % ${+process.env.REC_HOLD || 200}) return; w = ${+process.env.REC_HOLD || 200}; } window.__recBuf.push([side === "P" ? 0 : 1, S.tick || 0, w].concat(rows[pick])); }; /* every play choice; holds sampled 1 in REC_HOLD (default 200, weight = REC_HOLD), deterministic counter */`);
   return { g, run, scaffold };
 }
 function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defaults to deck (mirror)
