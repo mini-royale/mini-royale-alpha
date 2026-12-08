@@ -28,3 +28,5 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga2-22 | ga2-22c3 (ga2-20c1) | 1680 | 800 | 0.603 | 0.590 | 0.584 | 0.584 (cum 0.584) | 0.618 (cum 0.618) | no improvement | 57/582 | 1 |
 | ga2-23 | ga2-22c3 (elite) | 1704 | 800 | 0.605 | 0.550 | 0.593 | 0.593 (cum 0.588) | 0.575 (cum 0.608) | no improvement | 56/679 | 0 |
 | ga2-24 | ga2-24c2 (ga2-21c2) | 1704 | 800 | 0.520 | 0.620 | 0.536 | 0.536 (cum 0.536) | 0.578 (cum 0.602) | no improvement | 55/666 | 0 |
+
+## ga3 — Loop on BV18 (sha 5b23aff4), warm start from ga2-20c1 + ga2 elites/exploiters; gates added: exploiter fold (≥0.45 and ≥ standing −0.05), died-with-answer not worse (+0.02)

@@ -9,7 +9,7 @@ eng(){ [ "$(sha256sum $ENG 2>/dev/null | cut -c1-8)" = 06a67e2f ] && return 0; m
   mv $ENG.tmp $ENG; echo "$(date -u +%H:%M) engine restored $(sha256sum $ENG | cut -c1-8)"; }
 N=0
 save(){ for i in 1 2 3 4 5 6; do [ -e ../../.git/index.lock ] && { sleep 5; continue; }
-    git add -u runs >/dev/null 2>&1; git add runs/es18/state.json runs/es18/es.log runs/es18/es-best.json runs/esdef/state.json runs/esdef/es.log runs/esdef/es-best.json >/dev/null 2>&1
+    git add -u runs >/dev/null 2>&1; git add runs/es18/state.json runs/es18/es.log runs/es18/es-best.json runs/esdef/state.json runs/esdef/es.log runs/esdef/es-best.json runs/loop3/state.json runs/loop3/loop.log >/dev/null 2>&1
     git diff --cached --quiet || git commit -q -m "Auto-save: training state $(date -u +%H:%M)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT" >/dev/null 2>&1
     git push -q origin claude/a3-claude-line >/dev/null 2>&1 && echo "$(date -u +%H:%M) saved+pushed" || echo "$(date -u +%H:%M) push failed"; return; done; }
 while :; do
@@ -20,6 +20,10 @@ while :; do
   if [ ! -e runs/PAUSE_FULL ] && ! pgrep -f "es.js 400 8 6 full" >/dev/null; then eng; mkdir -p runs/es18/rec
     ENGINE=$ENG REC=runs/es18/rec/dec.bin ES_DIR=es18 WIDEN=1 setsid nohup node es.js 400 8 6 full >> runs/es18.out 2>&1 < /dev/null &
     echo "$(date -u +%H:%M) started full-brain trainer"; fi
+  if [ ! -e runs/PAUSE_GA3 ] && ! pgrep -f "node loop.js 40 ga3" >/dev/null; then
+    [ "$(sha256sum /home/user/engines/bv18-ship.html 2>/dev/null | cut -c1-8)" = 5b23aff4 ] || git -C /home/user/mr-build show 25af515:index.html > /home/user/engines/bv18-ship.html
+    LOOP_DIR=loop3 TAGP=ga3 ENGINE=/home/user/engines/bv18-ship.html ENGINE_SHA=5b23aff4 BUILD_VER=18 setsid nohup node loop.js 40 ga3 >> runs/loop3.out 2>&1 < /dev/null &
+    echo "$(date -u +%H:%M) started Loop ga3 (BV18)"; fi
   N=$((N+1)); [ $((N % 20)) -eq 0 ] && save
   sleep 60
 done

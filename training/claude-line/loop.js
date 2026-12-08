@@ -5,7 +5,7 @@
 // panel score; (4) every 4 gens refresh exploiters vs the standing best; (5) update per-card deck weights; (6) checkpoint.
 "use strict";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
-const D = path.join(__dirname, "runs", "loop"), HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
+const D = path.join(__dirname, "runs", process.env.LOOP_DIR || "loop"), TAGP = process.env.TAGP || "ga2", ESHA = process.env.ENGINE_SHA || "fecb6e8a", EBV = +(process.env.BUILD_VER || 16), VAL_EX = 24, HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 fs.mkdirSync(D, { recursive: true });
 const ROOT = path.join(__dirname, "..", ".."), NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
 const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "decklib.json")));
@@ -53,7 +53,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     st = { gen: 0, rs: 777, standing: [{ id: "g11c5", g: g0 }], exploiters: [], elites: [{ id: "g11c5", g: g0, sc: 0, n: 0 }], family: {}, cardW: { claude: {} }, noImprove: 0, totalGames: 0 }; }
   const N = +process.argv[2] || 1;
   for(let it = 0; it < N; it++){
-    const gen = st.gen; rs = st.rs; const t0 = Date.now(), tag = "ga2-" + gen, best = st.standing[st.standing.length - 1];
+    const gen = st.gen; rs = st.rs; const t0 = Date.now(), tag = TAGP + "-" + gen, best = st.standing[st.standing.length - 1];
     // (1) train
     const pop = st.elites.slice(0, ELITE).map(e => Object.assign({}, e, { sc: e.sc || 0, n: e.n || 0 }));
     for(let i = 0; pop.length < POP; i++) pop.push({ id: `${tag}c${i}`, g: mutate(pop[i % Math.min(ELITE, st.elites.length)].g), sc: 0, n: 0, parent: pop[i % Math.min(ELITE, st.elites.length)].id });
@@ -73,14 +73,18 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     // (2) validation: gen-best and standing best on the same fresh seeds
     const vv = { CAND: toVariant(top.g), STAND: toVariant(best.g) }; st.family.CAND = st.family.STAND = "claude";
     const vs0 = 900000 + gen * 1000, vp = [];
-    ["CAND", "STAND"].forEach(x => { vp.push(...jobsFor(st, [[x, "esb3-g1"]], vs0, VAL_ESB), ...jobsFor(st, [[x, "adB-g3"]], vs0 + 200, VAL_ADB), ...jobsFor(st, [[x, "adA-g3"]], vs0 + 400, VAL_OTH), ...jobsFor(st, [[x, "gradFXfull"]], vs0 + 600, VAL_OTH)); });
+    ["CAND", "STAND"].forEach(x => { st.exploiters.forEach((e, ei) => { vv["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; vp.push(...jobsFor(st, [[x, "EX:" + e.id]], vs0 + 800 + ei * 50, VAL_EX)); }); vp.push(...jobsFor(st, [[x, "esb3-g1"]], vs0, VAL_ESB), ...jobsFor(st, [[x, "adB-g3"]], vs0 + 200, VAL_ADB), ...jobsFor(st, [[x, "adA-g3"]], vs0 + 400, VAL_OTH), ...jobsFor(st, [[x, "gradFXfull"]], vs0 + 600, VAL_OTH)); });
     const vr = await runBatch(tag + "-val", vv, vp); vr.forEach(r => { if(r.inv && r.inv.bad) inv++; });
-    const panel = x => scoreOf(vr, x), c = { e: scoreOf(vr, "CAND", "esb3-g1"), a: scoreOf(vr, "CAND", "adB-g3"), p: panel("CAND") }, sp = panel("STAND");
+    const exS = x => { const rr = vr.filter(r => r.pair.split("|")[0] === x && r.pair.split("|")[1].startsWith("EX:")); return rr.length ? rr.reduce((a, r) => a + res(r, x), 0) / rr.length : NaN; };
+    const dwaR = x => { let n = 0, h = 0; vr.forEach(r => { if(r.pair.split("|")[0] !== x || r.pair.split("|")[1].startsWith("EX:")) return; const seat = r.a === x ? "P" : "E"; if(res(r, x) === 0){ n++; if(r.dwa && r.dwa.hit && r.dwa.side === seat) h++; } }); return n ? h / n : 0; };
+    const panel = x => scoreOf(vr.filter(r => !r.pair.split("|")[1].startsWith("EX:")), x), c = { e: scoreOf(vr, "CAND", "esb3-g1"), a: scoreOf(vr, "CAND", "adB-g3"), p: panel("CAND") }, sp = panel("STAND");
     // (3) promote
     // cumulative validation tallies per bot id: every re-validation adds evidence instead of replacing it
-    st.valT = st.valT || {}; const tally = (id, x) => { const t = st.valT[id] || (st.valT[id] = [0, 0]); vr.forEach(r => { if(r.pair.split("|")[0] === x){ t[0] += res(r, x); t[1]++; } }); return t[0] / t[1]; };
+    st.valT = st.valT || {}; const tally = (id, x) => { const t = st.valT[id] || (st.valT[id] = [0, 0]); vr.forEach(r => { if(r.pair.split("|")[0] === x && !r.pair.split("|")[1].startsWith("EX:")){ t[0] += res(r, x); t[1]++; } }); return t[0] / t[1]; };
     const cumC = tally(top.id, "CAND"), cumS = top.id === best.id ? cumC : tally(best.id, "STAND");
-    let verdict; if(top.id !== best.id && cumC > cumS && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST"; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: "fecb6e8a", buildVer: 16, profile: toVariant(top.g) })); }
+    const exC = exS("CAND"), exSt = exS("STAND"), exOK = isNaN(exC) || (exC >= 0.45 && exC >= exSt - 0.05), dwC = dwaR("CAND"), dwS = dwaR("STAND"), dwOK = dwC <= dwS + 0.02;
+    let verdict; if(top.id !== best.id && cumC > cumS && c.p > sp && !exOK) verdict = `blocked: folds to exploiters (${exC.toFixed(3)} vs standing ${exSt.toFixed(3)})`; else if(top.id !== best.id && cumC > cumS && c.p > sp && !dwOK) verdict = `blocked: died-with-answer worse (${dwC.toFixed(3)} vs ${dwS.toFixed(3)})`;
+    if(verdict) st.noImprove++; else if(top.id !== best.id && cumC > cumS && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST"; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: ESHA, buildVer: EBV, profile: toVariant(top.g) })); }
     else { st.noImprove++; verdict = top.id === best.id ? "standing best re-selected" : "no improvement"; }
     st.totalGames += rows.length + vr.length;
     ledger(`| ${tag} | ${top.id} (${top.parent || "elite"}) | ${rows.length} | ${vr.length} | ${c.e.toFixed(3)} | ${c.a.toFixed(3)} | ${c.p.toFixed(3)} | ${c.p.toFixed(3)} (cum ${cumC.toFixed(3)}) | ${sp.toFixed(3)} (cum ${cumS.toFixed(3)}) | ${verdict} | ${dwaHit}/${dwaN} | ${inv} |`);
