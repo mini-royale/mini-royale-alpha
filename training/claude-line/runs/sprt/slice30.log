@@ -3,3 +3,10 @@ slice30 block 1: A 0.588 over 80 games, llr 1.00
 slice30 block 2: A 0.600 over 120 games, llr 1.81
 slice30 block 3: A 0.581 over 160 games, llr 1.80
 slice30 block 4: A 0.570 over 200 games, llr 1.80
+slice30 block 5: A 0.575 over 240 games, llr 2.41
+slice30 block 6: A 0.568 over 280 games, llr 2.41
+slice30 block 7: A 0.556 over 320 games, llr 2.00
+slice30 block 8: A 0.556 over 360 games, llr 2.20
+slice30 block 9: A 0.555 over 400 games, llr 2.40
+slice30 block 10: A 0.559 over 440 games, llr 3.01
+slice30 SPRT verdict: H1 (A stronger); A 0.559 over 440 games
