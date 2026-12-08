@@ -54,6 +54,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
   if(fs.existsSync(sf)) st = JSON.parse(fs.readFileSync(sf));
   else { const ga1 = JSON.parse(fs.readFileSync(path.join(__dirname, "runs", "ga1", "state.json"))), g0 = ga1.pop.find(p => p.id === ga1.bestId).g;
     st = { gen: 0, rs: 777, standing: [{ id: "g11c5", g: g0 }], exploiters: [], elites: [{ id: "g11c5", g: g0, sc: 0, n: 0 }], family: {}, cardW: { claude: {} }, noImprove: 0, totalGames: 0 }; }
+  if((st.noImprove || 0) >= 6){ fs.writeFileSync(path.join(D, "..", "PAUSE_" + TAGP.toUpperCase()), "plateau " + new Date().toISOString() + "\n"); log("PLATEAU already reached (noImprove " + st.noImprove + ") - wrote runs/PAUSE_" + TAGP.toUpperCase() + "; keepalive stops relaunching"); return; }
   const N = +process.argv[2] || 1;
   for(let it = 0; it < N; it++){
     const gen = st.gen; rs = st.rs; const t0 = Date.now(), tag = TAGP + "-" + gen, best = st.standing[st.standing.length - 1];
@@ -116,7 +117,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
       st.exploiters = xp.slice(0, 2).map(x => ({ id: x.id, g: x.g, s: x.s })); }
     st.elites = pop.slice(0, ELITE).map(p => ({ id: p.id, g: p.g, sc: p.sc, n: p.n })); st.gen++; st.rs = rs;
     fs.writeFileSync(sf, JSON.stringify(st)); commitGen(tag, verdict);
-    if(st.noImprove >= 6){ log("PLATEAU: no new standing best in 6 consecutive generations"); break; }
+    if(st.noImprove >= 6){ log("PLATEAU: no new standing best in 6 consecutive generations"); fs.writeFileSync(path.join(D, "..", "PAUSE_" + TAGP.toUpperCase()), "plateau " + new Date().toISOString() + "\n"); break; }
   }
   log("STOP after gen " + (st.gen - 1) + ", total games " + st.totalGames);
 })().catch(e => { log("FAILED: " + e.stack.split("\n").slice(0, 3).join(" | ")); process.exit(1); });
