@@ -39,7 +39,7 @@ Updated: 2026-12-08 10:50 UTC. Keep this file under ~80 lines.
 
 ## OWNER DOCTRINE v3 → OWNER-DOCTRINE.md (governs all training). Applied 10:45:
 - Reward (loop.js + es.js `shape`): win 1.0 + 0.2·crown diff/3 + 0.1·tower-HP diff share − 0.01·leaked elixir (pool.js records leak). Died-with-answer: NO penalty; promotion gate (≤ parent +0.02) + statistic. No idle-tower penalty.
-- Loop promotion: panel > parent + exploiter score ≥0.45 and ≥ parent −0.05 + dwa gate + SPRT h2h win vs parent (≤600).
+- Loop promotion (owner amendment 10:55): panel screen + exploiter (≥0.45, ≥ parent −0.05) + dwa gate, then SPRT vs LEAGUE pool incl. past champions (.50/.55, ≤600) must be H1, then parent h2h SPRT (.50/.45, ≤600) must NOT accept "worse".
 - G3: ga2-6c0 vs esb3-g1 0.525/600 not proven → Champion seat must come from ga3.
 TODO (doctrine, in order): (1) PARTLY DONE 10:50: pool.js records leak, kingWake, panic-dump episodes; sins.py summarizes per bot. Still missing: negative trades, poor answers, passivity; (2) cadence-punishing exploiters (value-over-availability); (3) DONE 10:48 decklib v2: was siege 20/60, bridge 1, bait 0 → siege 10, +8 Bridge Spam, +8 spell-bait (card pool has no Barrel/Princess/Dart) = 66 decks; (4) policy distillation of OFFENSE look-ahead choices (defense v1-v3: 0 SPRT wins); (5) opp-model step 2 (predicted next foe card → zero-init inputs); (6) frame cost of SHIPPED look-ahead in browser idle (node loaded: max 129 ms/decision vs 17 ms budget).
 
