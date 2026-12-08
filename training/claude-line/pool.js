@@ -22,6 +22,7 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
     return r; };
   var oStep = step; step = function(dt){ var r = oStep.apply(this, arguments);
     if(ROLLING <= 0 && S && S.duel){ var I = S.__idle || (S.__idle = {lastP:0, lastE:0, P:0, E:0, dead:{}});
+      var Lk = S.__leak || (S.__leak = {P:0, E:0}), er = elixirRate() * dt; if(S.elixirP >= 10) Lk.P += er; if(S.elixirE >= 10) Lk.E += er;
       ["P","E"].forEach(function(sd){ S["towers" + sd].forEach(function(t, i){ var k = sd + i;
         if(t.hp <= 0 && !I.dead[k]){ I.dead[k] = 1; if((S.tick || 0) - I["last" + sd] > 600) I[sd]++; } }); }); }
     return r; }; })();`;
@@ -53,7 +54,7 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
       var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
     var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
-    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot

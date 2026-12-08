@@ -29,10 +29,10 @@ function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.jso
     .then(errs => { const bad = errs.filter(Boolean); if(bad.length) throw new Error("worker failed: " + bad[0]);
       const rows = fs.readFileSync(of, "utf8").trim().split("\n").map(l => JSON.parse(l)); fs.unlinkSync(jf); fs.unlinkSync(vf); fs.unlinkSync(of); return rows; }); }
 function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
-function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E";
-  let f = s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0);
-  if(s < 1 && r.hpP != null){ const foeHp = seat === "P" ? r.hpE : r.hpP; f += 0.1 * Math.max(0, Math.min(1, 1 - foeHp / 9076)); } // tiebreak (never on a win); 9076 = full side tower hp
-  return f; }
+function shape(r, seat){ // owner doctrine 12-08: small potential-based shaping, never outweighs a win: crown diff 0.2, tower-HP diff 0.1, leak 0.01/elixir; died-with-answer = gate only
+  if(r.cP == null) return 0; const my = seat === "P", cd = ((my ? r.cP : r.cE) - (my ? r.cE : r.cP)) / 3, hm = my ? r.hpP : r.hpE, hf = my ? r.hpE : r.hpP;
+  const hd = (hm - hf) / Math.max(1, hm + hf), lk = r.leak ? (r.leak[seat] || 0) : 0; return 0.2 * cd + 0.1 * hd - 0.01 * lk; }
+function fit(r, A){ const seat = r.a === A ? "P" : "E"; return res(r, A) + shape(r, seat); }
 function scoreOf(rows, A, B){ let s = 0, n = 0; rows.forEach(r => { const [x, y] = r.pair.split("|"); if(x !== A || (B && y !== B)) return; s += res(r, A); n++; }); return n ? s / n : NaN; }
 const flat = M => LAYERS.flatMap(k => M[k]), unflat = (M, v) => { const o = JSON.parse(JSON.stringify(M)); let i = 0; LAYERS.forEach(k => { o[k] = o[k].map(() => v[i++]); }); return o; };
 (async () => {

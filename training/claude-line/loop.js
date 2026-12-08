@@ -41,7 +41,10 @@ function runBatch(tag, variants, jobs){ const jf = path.join(D, tag + "-jobs.jso
 // auto-checkpoint: commit this generation's ledger row, state and results to the local branch (never pushes)
 function commitGen(tag, verdict){ try{ cp.execSync(`git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ${tag}: ${verdict} (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"`, { cwd: __dirname, stdio: "ignore" }); }catch(e){ log("auto-commit skipped: " + e.message.split("\n")[0]); } }
 function res(r, A){ const seat = r.a === A ? "P" : "E"; return r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; }
-function fit(r, A){ const s = res(r, A), seat = r.a === A ? "P" : "E"; return s - (s === 0 && r.dwa && r.dwa.hit && r.dwa.side === seat ? 0.5 : 0); } // owner 2026-12-07: -0.25 per tower lost with nothing placed in the 10 s before (idle tower loss)
+function shape(r, seat){ // owner doctrine 12-08: small potential-based shaping, never outweighs a win: crown diff 0.2, tower-HP diff 0.1, leak 0.01/elixir; died-with-answer = gate only
+  if(r.cP == null) return 0; const my = seat === "P", cd = ((my ? r.cP : r.cE) - (my ? r.cE : r.cP)) / 3, hm = my ? r.hpP : r.hpE, hf = my ? r.hpE : r.hpP;
+  const hd = (hm - hf) / Math.max(1, hm + hf), lk = r.leak ? (r.leak[seat] || 0) : 0; return 0.2 * cd + 0.1 * hd - 0.01 * lk; }
+function fit(r, A){ const seat = r.a === A ? "P" : "E"; return res(r, A) + shape(r, seat); }
 function scoreOf(rows, A, B){ let s = 0, n = 0; rows.forEach(r => { const [x, y] = r.pair.split("|"); if(x !== A || (B && y !== B)) return; s += res(r, A); n++; }); return n ? s / n : NaN; }
 const log = m => { fs.appendFileSync(path.join(D, "loop.log"), new Date().toISOString().slice(0, 16) + " " + m + "\n"); console.log(m); };
 function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSync(f)) fs.writeFileSync(f, "# THE LOOP — ledger (numbers only)\nEngine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation = fresh seeds, both seats, deck-identity draws (non-mirror).\n\n| gen | best (parent) | train games | val games | vs esb3-g1 | vs adB-g3 | pool | panel | standing panel | verdict | dwa fired | inv trips |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n");
