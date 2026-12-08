@@ -11,7 +11,7 @@ Updated: 2026-12-08 08:50 UTC. Keep this file under ~80 lines: numbers, paths, n
 
 ## Owner goals (standing — every check-in works toward these; owner adds via chat)
 - G1 Ship the strongest Challenger (BV18 in progress). Lv4 ≈80% vs Champion L5 — owner: excellent.
-- G2 Berserker balance: decks WITH vs WITHOUT Berserker may be lopsided → measure Challenger decks ± Berserker (paired seeds, swap only that card); report; fix only if lopsided.
+- G2 Measurement caution, NOT a balance task (owner: do not rebalance Berserker): Berserker vs non-Berserker decks and certain decks/matchups can skew results → paired seeds with decks swapping seats, decks sampled evenly, report deck/Berserker splits when a result looks lopsided.
 - G3 Upgrade CHAMPION (owner permission 2026-12-08): the strongest bot that stays clearly below Challenger Lv5; prove it by SPRT vs esb3-g1; then re-measure Challenger level labels (labels are vs Champion L5). Candidates: ga2-15c1 (4/4 cp5), ga2-20c1 (now Challenger, so not eligible).
 - G4 Keep training the brain (defense head + full brain) after the ship; promote only on SPRT wins.
 - PRIORITY ORDER: G1, G3, G2, G4.
