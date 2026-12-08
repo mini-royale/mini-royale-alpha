@@ -88,11 +88,20 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     const exC = exS("CAND"), exSt = exS("STAND"), exOK = isNaN(exC) || (exC >= 0.45 && exC >= exSt - 0.05), dwC = dwaR("CAND"), dwS = dwaR("STAND"), dwOK = dwC <= dwS + 0.02;
     let verdict; if(top.id !== best.id && cumC > cumS && c.p > sp && !exOK) verdict = `blocked: folds to exploiters (${exC.toFixed(3)} vs standing ${exSt.toFixed(3)})`; else if(top.id !== best.id && cumC > cumS && c.p > sp && !dwOK) verdict = `blocked: died-with-answer worse (${dwC.toFixed(3)} vs ${dwS.toFixed(3)})`;
     let sprtNote = "";
-    if(!verdict && top.id !== best.id && cumC > cumS && c.p > sp){ // survival rule (owner doctrine 12-08): candidate must beat its parent (standing best) head-to-head, SPRT .50/.55, alpha=beta=.05, <=600 games
-      const L1 = Math.log(0.55 / 0.5), L0 = Math.log(0.45 / 0.5), AB = Math.log(19); let llr = 0, s2 = 0, n2 = 0, sv = "max";
-      for(let b = 0; b < 15; b++){ const hr = await runBatch(tag + "-sprt" + b, { CAND: toVariant(top.g), STAND: toVariant(best.g) }, jobsFor(st, [["CAND", "STAND"]], 700000 + gen * 1000 + b * 20, 20)); st.totalGames += hr.length;
-        hr.forEach(r => { const x = res(r, "CAND"); s2 += x; n2++; llr += x * L1 + (1 - x) * L0; }); if(llr >= AB){ sv = "H1"; break; } if(llr <= -AB){ sv = "H0"; break; } }
-      sprtNote = ` | h2h vs parent ${(s2 / n2).toFixed(3)}/${n2} ${sv}`; if(sv !== "H1") verdict = "blocked: not proven vs parent" + sprtNote; }
+    if(!verdict && top.id !== best.id && cumC > cumS && c.p > sp){ // survival rule (owner 12-08): (a) BEAT THE LEAGUE POOL incl. past champions: SPRT .50 vs .55 on pooled games; (b) NO CLEAR LOSS to the parent: SPRT .50 vs .45, blocked only if "worse" is accepted. alpha=beta=.05, 40-game blocks, <=600 games each
+      const AB = Math.log(19), lg = (x, p1) => x * Math.log(p1 / 0.5) + (1 - x) * Math.log((1 - p1) / 0.5);
+      const league = HOUSE.concat(st.standing.slice(-3).filter(z => z.id !== top.id).map(z => "SB:" + z.id)), lv = { CAND: toVariant(top.g) };
+      st.standing.slice(-3).forEach(z => { lv["SB:" + z.id] = toVariant(z.g); st.family["SB:" + z.id] = "claude"; });
+      let la = 0, ls = 0, ln = 0, lsv = "max";
+      for(let b = 0; b < 15; b++){ const pr = league.map(o => ["CAND", o]), jj = []; for(let k = 0; k < 20; k++){ const o = pr[(b * 20 + k) % pr.length]; jj.push(...jobsFor(st, [o], 710000 + gen * 1000 + b * 20 + k, 1)); }
+        const hr = await runBatch(tag + "-lg" + b, lv, jj); st.totalGames += hr.length; hr.forEach(r => { const x = res(r, "CAND"); ls += x; ln++; la += lg(x, 0.55); });
+        if(la >= AB){ lsv = "H1"; break; } if(la <= -AB){ lsv = "H0"; break; } }
+      sprtNote = ` | league ${(ls / ln).toFixed(3)}/${ln} ${lsv}`;
+      if(lsv !== "H1") verdict = "blocked: did not beat the league" + sprtNote;
+      else { let pa = 0, ps = 0, pn = 0, psv = "max";
+        for(let b = 0; b < 15; b++){ const hr = await runBatch(tag + "-par" + b, { CAND: toVariant(top.g), STAND: toVariant(best.g) }, jobsFor(st, [["CAND", "STAND"]], 760000 + gen * 1000 + b * 20, 20)); st.totalGames += hr.length;
+          hr.forEach(r => { const x = res(r, "CAND"); ps += x; pn++; pa += lg(x, 0.45); }); if(pa >= AB){ psv = "worse"; break; } if(pa <= -AB){ psv = "not worse"; break; } }
+        sprtNote += ` | parent ${(ps / pn).toFixed(3)}/${pn} ${psv}`; if(psv === "worse") verdict = "blocked: clear loss to parent" + sprtNote; } }
     if(verdict) st.noImprove++; else if(top.id !== best.id && cumC > cumS && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST" + sprtNote; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: ESHA, buildVer: EBV, profile: toVariant(top.g) })); }
     else { st.noImprove++; verdict = top.id === best.id ? "standing best re-selected" : "no improvement"; }
     st.totalGames += rows.length + vr.length;
