@@ -109,3 +109,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 10:40 opp-model step 1: next foe card from tracked hand+elixir: learned 0.853 top-1 / 0.964 top-2 vs uniform 0.25 (bot foes; humans unmeasured).
 - 10:50 check-in: doctrine v3 applied (reward win+small shaping, dwa gate only, SPRT vs parent), decklib v2 archetype-balanced, sin stats live; ga3+esdef restarted.
 - 11:50 check-in: look-ahead on vs off 0.580/320 H1 (lighter/no look-ahead costs strength) → pricing 30-tick time-slice (lag30 SPRT); attack teacher 2,655 decisions; ga3 gen0 339/1704.
+- 12:26 keepalive task hit its 2 h limit and its stop killed ga3/esdef/offteach; relaunched detached (ga3 resumed 1004/1704 via new same-batch resume); hourly check-in restarts keepalive.
