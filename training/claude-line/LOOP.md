@@ -30,3 +30,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga2-24 | ga2-24c2 (ga2-21c2) | 1704 | 800 | 0.520 | 0.620 | 0.536 | 0.536 (cum 0.536) | 0.578 (cum 0.602) | no improvement | 55/666 | 0 |
 
 ## ga3 — Loop on BV18 (sha 5b23aff4), warm start from ga2-20c1 + ga2 elites/exploiters; gates added: exploiter fold (≥0.45 and ≥ standing −0.05), died-with-answer not worse (+0.02)
+| ga3-0 | ga3-0c2 (ga2-20c1) | 1704 | 992 | 0.568 | 0.585 | 0.563 | 0.563 (cum 0.563) | 0.542 (cum 0.542) | NEW STANDING BEST | league 0.559/520 H1 | parent 0.531/360 not worse | 55/585 | 0 |
