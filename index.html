@@ -2965,7 +2965,7 @@ function aiBrain(dt, side, prof){
        known foe answers to this card in hand / cycled out, unseen wildcards, can the foe afford its cheapest known
        answer, plays until the nearest cycled-out answer returns, cycle exactly known. Only a net with nIn > 104
        reads them (new weights start at zero); every existing net uses the first 104 inputs, bit-identical. */
-    var ansNeed = !!(D.MLP && D.MLP.nIn > 104), ansIntel = null;
+    var ansNeed = !!(D.MLP && D.MLP.nIn > 104) || !!(typeof window !== "undefined" && window.__mrRec), ansIntel = null; // the training recorder logs them for every net
     function answers(c, k2){ var a = CARDS[k2]; if(!a) return false; var aDps = a.dmg / Math.max(0.15, a.atkSpd || 1);
       if(c.flying) return !!(a.canAir || a.flying || (a.spell && a.dmg >= 100));
       if(isSwarm(c)) return (a.splash||0) > 0 || (a.spell && a.dmg >= 100);
@@ -3039,6 +3039,7 @@ function aiBrain(dt, side, prof){
       var tieEpsL = (D.tieEps == null ? 0.02 : D.tieEps), tiedL = [];
       for(var vj=0; vj<valsL.length; vj++) if(bVL - valsL[vj] <= tieEpsL) tiedL.push(vj);
       pickL = tiedL.length > 1 ? tiedL[Math.floor(sRand()*tiedL.length)] : tiedL[0];
+      if(typeof window !== "undefined" && window.__mrRec) window.__mrRec(side, rowsL, pickL); // BV18 training-only decision recorder (undefined in the live game; reads only, no RNG)
     } else {
       var PR = {wincon:3.0, conv:2.6, support:2.4, tank:2.0, siege:1.6, bldg:1.4, pump:1.2, dps:1.2, split:1.0, cycle:0.4};
       var bPL = 0;
