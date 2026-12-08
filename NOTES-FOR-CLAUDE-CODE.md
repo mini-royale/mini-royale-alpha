@@ -117,3 +117,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 17:52 check-in: seat30 ga3-0c2 vs Champion .515/600 (no seat); ES promotion now H1-only, es-9 voided; keepalive detached.
 - ~18:00: BV19 slice candidate on claude/bv19-slice (det proven, live 4x spikes >100ms ~halved); strength re-test slice15b running.
 - 2026-12-08 18:48 check-in: slice15c .519/160, atk1 .528/360 (both undecided); exploiter x1esb3-g1m .688 vs ga3-0c2 (kept as sparring); es-10 vs SB .502.
+- 2026-12-08 19:12 atk1 max .527/600 (no promo); offteach2 batch launched; slice15c .516/400.
