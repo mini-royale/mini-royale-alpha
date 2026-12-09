@@ -63,3 +63,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - Check-in log: one line per hour below.
 - 2026-12-09 03:40 BV19 SHIPPED (main 0dd5599, sha 13502177; labels unchanged); training moved to BV19 engines.
 - 2026-12-09 03:48 check-in: jobs on BV19; ga3-5 exploiter refresh r1 (x5keep0 .479); es-23 (last BV18 round) vs SB .568, SPRT due; 5/6.
+- 2026-12-09 04:25 container restart → keepalive relaunched on BV19; ga3-5 exploiters kept x5adB-g3m .625, x5patP1mmm .583, x5keep2mm .552 (dominators stay as sparring); ga3-6 next (5/6).
