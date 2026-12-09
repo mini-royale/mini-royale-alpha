@@ -837,12 +837,12 @@ var BOT_LEVELS = {
     function(){ return lvlBrain0("Medium Lv4", 0.80, 0.90, 0.7); },
     function(){ var dm = DIFF.easy; return { label:"medium", eMul:Math.round((dm.eMul + 0.02) * 1000) / 1000, think:dm.think, react:dm.react, brain:dm.brain, spellBar:dm.spellBar, saveFor:dm.saveFor, F:{gauntlet:false, prince:false, zerkSwarm:false, openHold:false, freezeDisc:false} }; }
   ],
-  master: [
-    function(){ return CHAMP_GENS.gen0; },
-    function(){ return CHAMP_GENS.ftout2; },
-    function(){ return CHAMP_GENS.gradfxfull; },
+  master: [ // BV20 tier move (owner 2026-12-09: "Master bot needs buffed ... to old champion"): Master Lv1-5 = the BV19 Champion Lv1-5 exactly (Lv5 = seated Champion esb3g1)
     function(){ return CHAMP_GENS.c3; },
-    function(){ return CHAMP_GENS[MASTER_KEY]; }
+    function(){ return CHAMP_GENS.c1; },
+    function(){ return CHAMP_GENS.ftout; },
+    function(){ return lvlClone(CHAMP_GENS[CHAMP_KEY], "Master Lv4 · old Champion, cadence-nerfed (think/react/spellBar/saveFor)", { think:0.13, react:0.22, spellBar:3.5, saveFor:7.2 }); },
+    function(){ return CHAMP_GENS[CHAMP_KEY]; }
   ],
   champ: [
     function(){ return CHAMP_GENS.c3; },
