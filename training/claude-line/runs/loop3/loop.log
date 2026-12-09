@@ -64,3 +64,5 @@
 2026-12-09T17:52   pfsp: adA-g3 0.64x6, adB-g3 0.58x8, esb3-g1 0.66x6, gradFXfull 0.68x6, SB:ga2-20c1 0.49x12, SB:ga3-0c2 0.54x10, SB:ga3-5c3 0.53x11, EX:x11adA-g3mmm 0.58x9, EX:x11adB-g3mmm 0.66x6, EX:x11patP2mmm 0.61x7
 2026-12-09T19:40   pfsp: adA-g3 0.64x6, adB-g3 0.58x8, esb3-g1 0.66x6, gradFXfull 0.68x6, SB:ga2-20c1 0.49x12, SB:ga3-0c2 0.54x10, SB:ga3-5c3 0.53x11, EX:x11adA-g3mmm 0.58x9, EX:x11adB-g3mmm 0.66x6, EX:x11patP2mmm 0.61x7
 2026-12-09T19:53 ga3-12: 1504+1088 games, 13 min | top ga3-12c4 train 0.828 | val cand 0.561 (esb 0.613) vs standing 0.650 | no improvement | dwa 80/564 | idleTowerLoss 26 | inv 0 | noImprove 6
+2026-12-09T19:53 PLATEAU: no new standing best in 6 consecutive generations
+2026-12-09T19:53 STOP after gen 12, total games 50742
