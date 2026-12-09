@@ -44,3 +44,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga5-8 | ga5-8c2 (ga5-7c1) | 1686 | 1088 | 0.640 | 0.590 | 0.620 | 0.620 (cum 0.620) | 0.603 (cum 0.625) | no improvement | 95/710 | 0 |
 | ga5-9 | ga5-9c3 (ga5-8c2) | 1402 | 1088 | 0.650 | 0.710 | 0.635 | 0.635 (cum 0.635) | 0.623 (cum 0.624) | blocked: died-with-answer worse (0.048 vs 0.026) | 65/589 | 0 |
 | ga5-10 | ga5-10c4 (ga3-5c3) | 1528 | 1088 | 0.645 | 0.510 | 0.593 | 0.593 (cum 0.593) | 0.618 (cum 0.623) | no improvement | 66/598 | 0 |
+| ga5-11 | ga5-7c0 (elite) | 1424 | 1088 | 0.618 | 0.650 | 0.618 | 0.618 (cum 0.618) | 0.623 (cum 0.623) | no improvement | 102/660 | 0 |
