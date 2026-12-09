@@ -3,3 +3,4 @@ x9keep0mmm A=0.520 games=200 verdict=max
 x7patP2mmm-l3 A=0.490 games=200 verdict=max
 x7keep2m A=0.525 games=200 verdict=max
 x7keep0mm A=0.575 games=200 verdict=max
+x7patP2mmm-l7 A=0.605 games=200 verdict=H1 (A stronger)
