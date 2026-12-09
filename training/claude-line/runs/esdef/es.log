@@ -39,3 +39,4 @@
 2026-12-09T15:26 es-37: 960 games, 13 min | mean fit 0.508 | best p3 0.554 | vs SB mean 0.479
 2026-12-09T15:42 es-38: 960 games, 16 min | mean fit 0.519 | best m5 0.586 | vs SB mean 0.469
 2026-12-09T16:07 es-39: 960 games, 16 min | mean fit 0.694 | best m0 0.795 | vs SB mean 0.513 | SPRT H0 center vs SB 0.481 (n 400, llr -3.52) | not promoted; sigma -> 0.120
+2026-12-09T16:27 es-40: 960 games, 20 min | mean fit 0.383 | best p6 0.502 | vs SB mean 0.552
