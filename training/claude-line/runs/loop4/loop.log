@@ -19,3 +19,4 @@
 2026-12-09T15:53 ga4-10: 1508+1088 games, 26 min | top ga4-9c4 train 0.871 | val cand 0.576 (esb 0.525) vs standing 0.585 | no improvement | dwa 76/586 | idleTowerLoss 12 | inv 0 | noImprove 4
 2026-12-09T16:06   pfsp: adA-g3 0.66x6, adB-g3 0.54x10, esb3-g1 0.66x6, gradFXfull 0.60x8, SB:ga2-20c1 0.49x13, SB:ga3-0c2 0.54x10, SB:ga3-5c3 0.53x11, EX:x9gradFXfullm 0.69x6, EX:x9keep0mmm 0.63x6, EX:x9patP1mmm 0.57x9
 2026-12-09T16:19 ga4-11: 1184+1088 games, 26 min | top ga4-9c4 train 0.813 | val cand 0.596 (esb 0.578) vs standing 0.627 | no improvement | dwa 59/436 | idleTowerLoss 18 | inv 0 | noImprove 5
+2026-12-09T16:25   exploiters round 0: best x11keep0 0.646 vs standing best
