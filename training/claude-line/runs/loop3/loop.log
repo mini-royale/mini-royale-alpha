@@ -20,3 +20,4 @@
 2026-12-09T00:23   exploiters kept: x3keep2mmm 0.542, x3gradFXfullmmm 0.521, x1patP2mmm 0.432
 2026-12-09T00:23 auto-commit skipped: Command failed: git add -A LOOP.md standing-best.json runs/loop && git commit -q -m "Loop ga3-3: standing best re-selected (auto-checkpoint)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01HkqEc3D3PMtvc9uBTXvJBT"
 2026-12-09T01:55   pfsp: adA-g3 0.56x9, adB-g3 0.46x14, esb3-g1 0.59x8, gradFXfull 0.54x10, SB:ga2-15c1 0.56x9, SB:ga2-20c1 0.51x12, SB:ga3-0c2 0.47x13, EX:x3keep2mmm 0.65x6, EX:x3gradFXfullmmm 0.59x8, EX:x1patP2mmm 0.61x7
+2026-12-09T02:17 ga3-4: 1640+1088 games, 28 min | top ga3-4c0 train 0.704 | val cand 0.560 (esb 0.605) vs standing 0.603 | no improvement | dwa 63/621 | idleTowerLoss 20 | inv 0 | noImprove 4
