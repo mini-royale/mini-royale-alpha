@@ -75,3 +75,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-09 09:55 hourly: BV20 tiers shipped (Champion vs Master5 .545-.60; Chlg1 v Champ5 .570); physics preview → BV21; workers ga4-ga7 + esdef (ga5-7 lost to idle reclaim, stay-alive fix); ga3 noImprove 1/6.
 - 12-09 14:55: fleet outage ~10:40-14:30 (4 check-ins missed). ga7-8 NEW STANDING BEST ga7-8c2 (league .555/520 H1); chl32 vs Challenger running. ga3-8 re-selected ga3-5c3 (noImprove 2/6).
 - 12-09 15:50: chl32 ga7-8c2 vs Challenger .506/600 no verdict → no seat claim; ga3-9 no improvement (3/6).
+- 12-09 16:50: ga3-10 no impr (4/6); ga7-10 new best ga7-10c0 (league .586 H1, parent .461/600); ga4/5/6 no impr; es-41 .510.
