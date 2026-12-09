@@ -126,3 +126,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 2026-12-08 22:48 check-in: ga3-3 validating (2/6), x1esb3-g1m back in PFSP pool; es-15 vs SB .500.
 - 2026-12-08 23:06 ga3-3 no new best (standing re-selected), noImprove 3/6.
 - 2026-12-08 23:48 check-in: ga3 exploiter refresh (x3patP1 .563 r0), es-16 vs SB .521; 3/6.
+- 2026-12-09 01:48 restart → jobs relaunched; x1esb3-g1m now .37/192 (caught up, dropped by rule); es-18 .495; 3/6.
