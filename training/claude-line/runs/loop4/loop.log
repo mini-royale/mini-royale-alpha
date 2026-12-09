@@ -8,3 +8,5 @@
 2026-12-09T10:52   pfsp: adA-g3 0.60x8, adB-g3 0.70x6, esb3-g1 0.55x10, gradFXfull 0.65x6, SB:ga2-20c1 0.49x13, SB:ga3-0c2 0.53x11, SB:ga3-5c3 0.46x14, EX:x7esb3-g1mm 0.59x8, EX:x5adB-g3m 0.53x10, EX:x5patP1mmm 0.67x6
 2026-12-09T14:27   pfsp: adA-g3 0.60x8, adB-g3 0.70x6, esb3-g1 0.55x10, gradFXfull 0.65x6, SB:ga2-20c1 0.49x13, SB:ga3-0c2 0.53x11, SB:ga3-5c3 0.46x14, EX:x7esb3-g1mm 0.59x8, EX:x5adB-g3m 0.53x10, EX:x5patP1mmm 0.67x6
 2026-12-09T14:31 ga4-8: 1610+1088 games, 4 min | top ga3-5c3 train 0.705 | val cand 0.660 (esb 0.710) vs standing 0.576 | standing best re-selected | dwa 91/633 | idleTowerLoss 15 | inv 0 | noImprove 2
+2026-12-09T14:48   pfsp: adA-g3 0.61x7, adB-g3 0.64x6, esb3-g1 0.61x7, gradFXfull 0.66x6, SB:ga2-20c1 0.51x11, SB:ga3-0c2 0.57x9, SB:ga3-5c3 0.46x14, EX:x7esb3-g1mm 0.61x7, EX:x5adB-g3m 0.55x10, EX:x5patP1mmm 0.66x6
+2026-12-09T15:01 ga4-9: 1444+1088 games, 30 min | top ga4-9c4 train 0.860 | val cand 0.675 (esb 0.700) vs standing 0.580 | blocked: died-with-answer worse (0.054 vs 0.030) | dwa 86/633 | idleTowerLoss 17 | inv 0 | noImprove 3
