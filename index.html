@@ -844,12 +844,12 @@ var BOT_LEVELS = {
     function(){ return lvlClone(CHAMP_GENS[CHAMP_KEY], "Master Lv4 · old Champion, cadence-nerfed (think/react/spellBar/saveFor)", { think:0.13, react:0.22, spellBar:3.5, saveFor:7.2 }); },
     function(){ return CHAMP_GENS[CHAMP_KEY]; }
   ],
-  champ: [
-    function(){ return CHAMP_GENS.c3; },
-    function(){ return CHAMP_GENS.c1; },
-    function(){ return CHAMP_GENS.ftout; },
-    function(){ return lvlClone(CHAMP_GENS[CHAMP_KEY], "Champion Lv4 · seated Champion, cadence-nerfed (think/react/spellBar/saveFor)", { think:0.13, react:0.22, spellBar:3.5, saveFor:7.2 }); },
-    function(){ return CHAMP_GENS[CHAMP_KEY]; }
+  champ: [ // BV20 tier move: Champion = the Challenger brain (ga2-20c1) on the normal AI deck pool, levels spread by elixir-rate factor CHAMP_EMULF (measured, see CHAMP_EMULF)
+    function(){ return champProf(1); },
+    function(){ return champProf(2); },
+    function(){ return champProf(3); },
+    function(){ return champProf(4); },
+    function(){ return champProf(5); }
   ],
   chlg: [
     function(){ return chlgProf(1); },
@@ -884,6 +884,18 @@ function chlgProf(lv){
   var em = CHLG_EMULF[lv]; if(em) p.eMul = Math.round((p.eMul || 1) * em * 1000) / 1000; // level spread: elixir-rate handicap (invisible, human-plausible; the same knob Easy/Medium levels use)
   p.label = "CHLG · Challenger Lv" + lv + " — claude-line-ga2-20c1 (THE LOOP)";
   return (CHLG_CACHE[lv] = p);
+}
+/* BV20 Champion (owner 2026-12-09 tier move): the Challenger brain on the normal AI deck pool (no Challenger deck draw, no Berserker), full cadence,
+   level spread by elixir-rate factor only. Calibration on BV19 vs the old Champion (esb3g1 = new Master Lv5), 100 paired seeds x both seats:
+   f 0.80 -> 0.203, f 0.93 -> 0.42, f 1.0 -> 0.610 (200 games). Factors chosen so Lv1 sits just above Master Lv5. */
+var CHAMP_EMULF = [null, 0.965, 0.975, 0.985, 0.993, 1.0];
+var CHAMP_CACHE = {};
+function champProf(lv){
+  if(CHAMP_CACHE[lv]) return CHAMP_CACHE[lv];
+  var p = JSON.parse(JSON.stringify(chlgProf(5))), em = CHAMP_EMULF[lv];
+  if(em && em !== 1) p.eMul = Math.round((p.eMul || 1) * em * 1000) / 1000;
+  p.label = "Champion Lv" + lv + " — claude-line-ga2-20c1 on AI decks";
+  return (CHAMP_CACHE[lv] = p);
 }
 /* Challenger deck (owner deck-identity spec): a fresh draw every match from its
    own strongest decks, heavily tilted toward its favourites — measured card
