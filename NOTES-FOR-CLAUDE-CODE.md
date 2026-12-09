@@ -20,6 +20,7 @@ Full pre-cleanup history (verbatim): NOTES-ARCHIVE.md and git log.
 - If a question blocks one task, keep working on anything unblocked meanwhile.
 
 ## CURRENT build
+- 2026-12-09 ~03:40: **CURRENT BUILD = BUILD_VER 19 on main, index.html sha256 13502177… (supersedes the BV18 marker below).** Shipped by Claude Code (owner OK 12-09). BV18 + look-ahead time-sliced over 15 ticks (stutter fix) + card-art pre-decode. Same bots (Challenger ga2-20c1, Champion esb3-g1). Challenger labels re-measured on BV19 (200 games/level vs Champion L5): 0.600/0.665/0.748/0.820/0.880 vs BV18 0.588/0.640/0.780/0.825/0.875 — all within ±0.07 → labels unchanged. Det 65d138af 13/13. Training engine stays BV18 sha 5b23aff4 until the training engines are rebuilt on BV19.
 - 2026-12-08 ~09:45: **CURRENT BUILD = BUILD_VER 18 on main, commit 8b385d8, index.html sha256 5b23aff497e6dd398f97c1ab50c1fee28c7d40ac61c9240a8929dbb249ebe0f8 (supersedes the BV16 marker below).** Shipped by Claude Code (owner go-ahead 08:05). Challenger = claude-line-ga2-20c1 (h2h vs ga2-6c0 on BV18 0.540/400; levels vs Champion L5 0.588/0.640/0.780/0.825/0.875 → 2580/2620/2740/2790/2860). Includes BV17 update set + friends/who's-online + Goblin cackle (DRAFT) + DEFNET head (zero-init, identical play). Gates: det 65d138af 13/13, syntax ok, smoke 0 page errors. Pages byte-check NOT done (github.io not on this container's allowlist) — owner/Muse: verify on the live address.
 
 ## Live directives
@@ -55,8 +56,8 @@ The owner has put Challenger in your control: your job is the strongest model th
 - A4 performance pass (drafting) and A5 friends/presence (drafting): specs in NOTES-ARCHIVE.md; queued after the next build.
 ## Notes from Claude Code (current state only — superseded entries are deleted when replaced)
 ### Status 2026-12-09 (Claude Code) — full log to 12-09 03:07 moved verbatim to NOTES-ARCHIVE.md
-- **Live:** BV18 on main (8b385d8, sha 5b23aff4). Challenger = ga2-20c1. Champion = esb3-g1 (seat30 challenge ga3-0c2 0.515/600, no verdict → no seat change).
-- **BV19 candidate** (branch claude/bv19-slice, 4fb6863, sha 13502177; owner OK 12-09 for stutter + art fixes): look-ahead time-sliced over 15 ticks + card-art pre-decode. 4x-throttled live loop: p99 frame 76 → 52-54 ms, worst 256-457 → 133-212 ms, frames >100 ms 14-16 → 5-7; first portrait draw 58-68 ms → ~0. Strength: BV18 vs sliced 0.519/600, no verdict. Gates: det 65d138af 13/13, smoke 0 errors, play pass 0 errors. Ships after the Challenger level-label re-measure.
+- **Live:** BV19 on main (sha 13502177). Challenger = ga2-20c1. Champion = esb3-g1 (seat30 challenge ga3-0c2 0.515/600, no verdict → no seat change).
+- **BV19 candidate** (branch claude/bv19-slice, 4fb6863, sha 13502177; owner OK 12-09 for stutter + art fixes): look-ahead time-sliced over 15 ticks + card-art pre-decode. 4x-throttled live loop: p99 frame 76 → 52-54 ms, worst 256-457 → 133-212 ms, frames >100 ms 14-16 → 5-7; first portrait draw 58-68 ms → ~0. Strength: BV18 vs sliced 0.519/600, no verdict. Gates: det 65d138af 13/13, smoke 0 errors, play pass 0 errors. SHIPPED 03:40 (labels re-measured, unchanged).
 - **Training:** Loop ga3 (BV18, PFSP league + exploiters): standing best ga3-0c2, noImprove 5/6. Defense-head ES: latest es-21 vs SB 0.464, no promotion (H1-only rule). Attack-head distillation parked (0.527, 0.518 / 600, never H1).
 - **Network items:** FormSubmit 521 (their outage; outbox keeps reports); lobby/friends not live-testable here (no WebSocket / non-443 egress) — LIVE-TEST-CHECKLIST.md; cackle = recorded CC0 DRAFT.
 - Check-in log: one line per hour below.
