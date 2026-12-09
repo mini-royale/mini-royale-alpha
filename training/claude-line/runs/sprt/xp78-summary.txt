@@ -1,3 +1,4 @@
 x9esb3-g1m A=0.502 games=200 verdict=max
 x9keep0mmm A=0.520 games=200 verdict=max
 x7patP2mmm-l3 A=0.490 games=200 verdict=max
+x7keep2m A=0.525 games=200 verdict=max
