@@ -1473,7 +1473,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 19; // BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 20; // BV20-physics PREVIEW (owner 12-09 attempt): enemy body push x2.5 (cap 2.0 px/t), heavy head-on shove 1.5 s budget; sim changed, so BV19 peers must not lockstep with it. Previous: (BV19) bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -3400,6 +3400,7 @@ function elixirRate(){
   if(S.t <= 60) return 1/1.125;
   return 1/2.25;
 }
+var PUSH20 = true, PUSH20_GAIN = 2.5, PUSH20_CAP = 2.0, PUSH20_HVY = 0.5, PUSH20_HVYT = 90; // BV20 PUSH-PHYSICS ATTEMPT (owner 12-09, 'not sure it will work or feel good'): enemy sustained press x2.5, cap 1.2 -> 2.0 px/tick; heavy head-on pairs (both mass >= 10) shove instead of sliding past. PUSH20=false restores BV19 physics exactly.
 var MASS = { skeletons:1, goblins:2, speargobs:1, archers:3, bomber:4, musketeer:5, wizard:5, berserker:2, babydrag:5, knight:6, valkyrie:5, miner:6, hog:4, prince:6, minipekka:4, giant:18, pekka:18, balloon:5, royalgiant:12, barbarians:4, giantskel:10, witch:5, golem:18, golemite:6, minions:2 };
 // batch-6.3 (B6): Math.pow(1/m, 0.85) as decimal literals for every mass in the table. A decimal literal parses to the correctly rounded double on EVERY engine, and on this engine each literal below is bit-identical to the pow it replaces (the build script asserts the round-trip), so no sim result changes here — the cross-engine pow half of B6 is closed; the trig half stays a documented residual (no second engine exists in the harness to prove it against).
 var MF85 = { 1: 1, 2: 0.5547847360339225, 3: 0.39304921522712216, 4: 0.3077861033362291, 5: 0.2546100231092847, 6: 0.21805770511811937, 10: 0.14125375446227545, 12: 0.12097508637411876, 18: 0.08570740987090403 };
@@ -3913,9 +3914,11 @@ function step(dt){
           var prA5 = (sa._pvx||0)*pax5 + (sa._pvy||0)*pay5;
           var prB5 = -((sb._pvx||0)*pax5 + (sb._pvy||0)*pay5);
           var pNet5 = (prA5*maS - prB5*mbS) / mTotS;
+          var hvy20 = PUSH20 && maS >= 10 && mbS >= 10 && prA5 > 0.15 && prB5 > 0.15 && (sa.hvyT20 || 0) < PUSH20_HVYT && (sb.hvyT20 || 0) < PUSH20_HVYT; if(hvy20){ sa.hvyT20 = (sa.hvyT20 || 0) + 1; sb.hvyT20 = (sb.hvyT20 || 0) + 1; } // contact budget: after PUSH20_HVYT ticks of head-on shoving a heavy unit slips past as before (no endless lock) // BV20: two HEAVY walkers meeting head-on (Giant into Royal Giant) shove instead of slipping past — no path-around, no head-on slide for the pair
+          if(PUSH20) pNet5 *= hvy20 ? PUSH20_HVY : PUSH20_GAIN; // BV20 PUSH-PHYSICS ATTEMPT (owner 12-09): enemy bodies shove harder by weight — same mass law, larger gain, higher cap below; heavy head-on pairs use their own (slower) gain; the Skeleton exception (next line) is unchanged
           if(skel641) pNet5 = 0; // batch-6.4.1 (014-c correction): the sustained press translates BOTH bodies together — with a Skeleton in the pair that walks the Skeleton down the lane (and head-on, it carried a Giant at double pace), so a mixed pair does not translate at all; the walker simply walks his line past it
           if(pNet5 > 0.02 || pNet5 < -0.02){
-            var pSh5 = Math.max(-1.2, Math.min(1.2, pNet5));
+            var pCap20 = PUSH20 ? PUSH20_CAP : 1.2, pSh5 = Math.max(-pCap20, Math.min(pCap20, pNet5));
             sa.x += pax5*pSh5; sa.y += pay5*pSh5; sb.x += pax5*pSh5; sb.y += pay5*pSh5;
             sa.dispX += pax5*pSh5; sa.dispY += pay5*pSh5; sb.dispX += pax5*pSh5; sb.dispY += pay5*pSh5;
           }
@@ -3928,19 +3931,19 @@ function step(dt){
              so symmetric jams don't jitter. The presser's own
              pathing: writes x/y only, never disp. */
           var spx5 = -sdy/sdd, spy5 = sdx/sdd;
-          if(prA5 > 0.15 && sa.targetRef && sa.targetRef !== sb && (!skel641 || saSkel641)){ // batch-6.4.1 (014-c correction): in a mixed pair only the Skeleton path-arounds; the walker holds his line
+          if(!hvy20 && prA5 > 0.15 && sa.targetRef && sa.targetRef !== sb && (!skel641 || saSkel641)){ // batch-6.4.1 (014-c correction): in a mixed pair only the Skeleton path-arounds; the walker holds his line
             var clA1 = 1e9, clA2 = 1e9, ax1 = sa.x + spx5*26, ay1 = sa.y + spy5*26, ax2 = sa.x - spx5*26, ay2 = sa.y - spy5*26;
             for(var ci5 = 0; ci5 < S.units.length; ci5++){ var co5 = S.units[ci5]; if(co5 === sa || co5 === sb || co5.hp <= 0) continue; var cd1 = Math.hypot(co5.x-ax1, co5.y-ay1), cd2 = Math.hypot(co5.x-ax2, co5.y-ay2); if(cd1 < clA1) clA1 = cd1; if(cd2 < clA2) clA2 = cd2; }
             if(Math.abs(clA1 - clA2) > 6){ var sgA = clA1 > clA2 ? 1 : -1, slA = Math.min(0.7, prA5) * sgA; sa.x += spx5*slA; sa.y += spy5*slA; }
           }
-          if(prB5 > 0.15 && sb.targetRef && sb.targetRef !== sa && (!skel641 || sbSkel641)){ // batch-6.4.1: same path-around gate, mirrored
+          if(!hvy20 && prB5 > 0.15 && sb.targetRef && sb.targetRef !== sa && (!skel641 || sbSkel641)){ // batch-6.4.1: same path-around gate, mirrored
             var clB1 = 1e9, clB2 = 1e9, bx1 = sb.x + spx5*26, by1 = sb.y + spy5*26, bx2 = sb.x - spx5*26, by2 = sb.y - spy5*26;
             for(var cj5 = 0; cj5 < S.units.length; cj5++){ var cp5 = S.units[cj5]; if(cp5 === sa || cp5 === sb || cp5.hp <= 0) continue; var ce1 = Math.hypot(cp5.x-bx1, cp5.y-by1), ce2 = Math.hypot(cp5.x-bx2, cp5.y-by2); if(ce1 < clB1) clB1 = ce1; if(ce2 < clB2) clB2 = ce2; }
             if(Math.abs(clB1 - clB2) > 6){ var sgB = clB1 > clB2 ? 1 : -1, slB = Math.min(0.7, prB5) * sgB; sb.x += spx5*slB; sb.y += spy5*slB; }
           }
           var sSlide = sPush * 0.6, spx = -sdy/sdd, spy = sdx/sdd;
           var slA64 = sSlide * Math.min(1, 2 * mbS / mTotS), slB64 = sSlide * Math.min(1, 2 * maS / mTotS); // batch-6.4 (game-014-a): the head-on slide was the ONE positional channel in this pass that ignored mass — every contacting enemy pair slid BOTH bodies the full rate, so a swarm ringing a planted heavy yanked it sideways from a new direction every tick (the Golem shake; a lone attacker or a ranged crowd never produced it). The slide is now mass-split like the separation shares, capped at the old per-body rate: equal-mass pairs are byte-identical to before, and the heavier body's slide shrinks toward its true share while the lighter body takes up the rest
-          if(skel641){ slA64 = 0; slB64 = 0; } // batch-6.4.1 (014-c correction): a mixed Skeleton pair never head-on slides — the Skeleton is not slipped out of the way, and the walker is not ratcheted backward/sideways by a Skeleton parked inside his disc (both failure modes measured; see REPORT-641)
+          if(skel641 || hvy20){ slA64 = 0; slB64 = 0; } // batch-6.4.1 (014-c correction): a mixed Skeleton pair never head-on slides — the Skeleton is not slipped out of the way, and the walker is not ratcheted backward/sideways by a Skeleton parked inside his disc (both failure modes measured; see REPORT-641)
           sa.x += spx*slA64; sa.y += spy*slA64; sb.x -= spx*slB64; sb.y -= spy*slB64;
         }
       }
