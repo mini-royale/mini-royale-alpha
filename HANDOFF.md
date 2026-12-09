@@ -1,5 +1,5 @@
 # HANDOFF — Claude Code working state (read first, update last)
-Updated: 2026-12-08 18:08 UTC. Keep this file under ~80 lines.
+Updated: 2026-12-09 03:40 UTC. Keep this file under ~80 lines.
 
 ## Owner's standing orders (short)
 - Priority: make the bots much stronger. The final top bot = the Challenger tier (owner 07:55): it must challenge humans. Build work in parallel. Never idle.
@@ -18,16 +18,12 @@ Updated: 2026-12-08 18:08 UTC. Keep this file under ~80 lines.
 
 ## Repos / branches (all pushed)
 - /home/user/mini-royale-alpha — branch claude/a3-claude-line: training (training/claude-line).
-- /home/user/mr-build — worktree, branch claude/bv18-brain (BV18 build, HEAD 1471aa6). Also claude/next-build (BV17), claude/a5-friends (merged into BV18).
+- /home/user/mr-build — worktree, branch claude/bv19-slice (BV19 candidate, HEAD 4fb6863, sha 13502177; owner OK 03:30 for stutter + art fix; ship after label re-measure). BV18 on main = 8b385d8 (5b23aff4).
 - /home/user/mr-notes — worktree on main: NOTES-FOR-CLAUDE-CODE.md, NOTES-ARCHIVE.md, this file.
 - If a fresh container lacks them: clone mini-royale/mini-royale-alpha; `git worktree add` the branches; engines restore from git (below).
 
 ## What runs (training/claude-line)
-- 09:21 ACCELERATE (owner): BV16 Loop + cp6 PAUSED via runs/PAUSE_LOOP (keepalive skips overnight.sh). After ship: point Loop at BV18 engine, then rm PAUSE_LOOP. keepalive task id b452gc9tq.
-- 10:20 BEST OPTION (owner asked): full-net ES PAUSED (runs/PAUSE_FULL; 10 rounds flat). Search lever SPRT running: ga2-20c1 with defense lookahead 420 vs 210 ticks (engine /home/user/engines/bv18-search.html = ship + per-profile D.laDef; runs/sprt/search1.log). If H1: measure frame cost in browser, then ship laDef for Challenger. keepalive task b2bvtsbj5.
-- keepalive.sh = watchdog (start as a background Bash task, timeout 7200000): keeps overnight.sh (Loop + Champion checks) and es.js (BV18 brain trainer) alive; auto-commit+push every 20 min.
-- Loop (loop.js via overnight.sh): GA on BV16 engine; standing best claude-line-ga2-20c1; noImprove 3/6 after ga2-23; plateau at 6 → switch to build/next-step work.
-- Champion check cp6 (ga2-20c1): run.sh resumes from runs/cp6.jsonl.part (959/2400 at 07:50).
+- NOW (12-09): keepalive.sh (detached: setsid nohup, log runs/keepalive.out) keeps es def (runs/esdef) + Loop ga3 (runs/loop3, BV18 engine) alive; auto-commit+push every 20 min. Paused: BV16 Loop (PAUSE_LOOP), full-net ES (PAUSE_FULL).
 - ES now = DEFENSE HEAD ONLY (06:55): es.js ES_KEY=DEFNET DEFNET_INIT=runs/es18/defnet-m120.json ES_DIR=esdef on /home/user/engines/bv18-def.html (sha 06a67e2f = git c08870f). 416 weights, win-rate objective, SPRT survival + ancestors. Full-net ES ALSO running (owner 06:58: never pause improvement work): es.js 400 8 6 full, ES_DIR=es18 WIDEN=1 REC=runs/es18/rec; defense head = es.js 400 8 6 def. Both kept alive by keepalive.sh.
 - Hourly scheduled task "Bot training hourly check-in" (trig_01VxSN2P6hGNBiNbqQ4mmPbw, :48 UTC) bound to session_01HkqEc3D3PMtvc9uBTXvJBT. No end time until owner says.
 
