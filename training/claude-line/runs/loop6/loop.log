@@ -6,3 +6,4 @@
 2026-12-09T10:56   exploiters round 3: best x7keep0mm 0.698 vs standing best
 2026-12-09T10:56   exploiters kept: x7keep0mm 0.698, x7patP2mmm 0.604, x7gradFXfullmm 0.583, x7keep1mmm 0.583, x7esb3-g1mmm 0.563
 2026-12-09T14:47   pfsp: adA-g3 0.63x6, adB-g3 0.67x6, esb3-g1 0.69x6, gradFXfull 0.61x7, SB:ga2-20c1 0.44x15, SB:ga3-0c2 0.46x14, SB:ga3-5c3 0.49x13, EX:x7keep0mm 0.59x8, EX:x7patP2mmm 0.47x13, EX:x7gradFXfullmm 0.55x10, EX:x7keep1mmm 0.48x13, EX:x7esb3-g1mmm 0.70x6
+2026-12-09T15:01 ga6-8: 2046+1280 games, 14 min | top ga3-5c3 train 0.681 | val cand 0.599 (esb 0.598) vs standing 0.565 | standing best re-selected | dwa 115/870 | idleTowerLoss 23 | inv 0 | noImprove 2
