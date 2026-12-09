@@ -15,3 +15,4 @@
 2026-12-08T23:06 ga3-3: 1738+1184 games, 90 min | top ga3-0c2 train 0.654 | val cand 0.591 (esb 0.613) vs standing 0.569 | standing best re-selected | dwa 49/625 | idleTowerLoss 23 | inv 0 | noImprove 3
 2026-12-08T23:27   exploiters round 0: best x3patP1 0.563 vs standing best
 2026-12-08T23:47   exploiters round 1: best x1patP2mmm 0.490 vs standing best
+2026-12-09T00:05   exploiters round 2: best x1patP2mmm 0.451 vs standing best
