@@ -11,3 +11,6 @@
 2026-12-09T15:33 ga5-9: 1402+1088 games, 34 min | top ga5-9c3 train 0.708 | val cand 0.635 (esb 0.650) vs standing 0.623 | blocked: died-with-answer worse (0.048 vs 0.026) | dwa 65/589 | idleTowerLoss 10 | inv 0 | noImprove 3
 2026-12-09T15:41   exploiters round 0: best x9patP2 0.479 vs standing best
 2026-12-09T15:50   exploiters round 1: best x9patP2 0.479 vs standing best
+2026-12-09T15:58   exploiters round 2: best x9gradFXfullm 0.458 vs standing best
+2026-12-09T16:07   exploiters round 3: best x9keep2mmm 0.479 vs standing best
+2026-12-09T16:07   exploiters kept: x9keep2mmm 0.479, x7esb3-g1mmm 0.469, x9patP1mmm 0.417
