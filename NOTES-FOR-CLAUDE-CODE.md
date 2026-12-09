@@ -61,3 +61,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - **Training:** Loop ga3 (BV18, PFSP league + exploiters): standing best ga3-0c2, noImprove 5/6. Defense-head ES: latest es-21 vs SB 0.464, no promotion (H1-only rule). Attack-head distillation parked (0.527, 0.518 / 600, never H1).
 - **Network items:** FormSubmit 521 (their outage; outbox keeps reports); lobby/friends not live-testable here (no WebSocket / non-443 egress) — LIVE-TEST-CHECKLIST.md; cackle = recorded CC0 DRAFT.
 - Check-in log: one line per hour below.
+- 2026-12-09 03:40 BV19 SHIPPED (main 0dd5599, sha 13502177; labels unchanged); training moved to BV19 engines.
