@@ -1,3 +1,5 @@
 2026-12-09T10:02   pfsp: adA-g3 0.62x7, adB-g3 0.58x8, esb3-g1 0.65x6, gradFXfull 0.59x8, SB:ga2-20c1 0.42x16, SB:ga3-0c2 0.48x13, SB:ga3-5c3 0.49x13, EX:x5adB-g3m 0.57x9, EX:x5patP1mmm 0.62x7, EX:x5keep2mm 0.57x9
 2026-12-09T10:17 ga5-7: 1662+1088 games, 29 min | top ga3-5c3 train 0.700 | val cand 0.629 (esb 0.670) vs standing 0.610 | standing best re-selected | dwa 100/667 | idleTowerLoss 18 | inv 0 | noImprove 1
 2026-12-09T10:25   exploiters round 0: best x7keep0 0.563 vs standing best
+2026-12-09T10:33   exploiters round 1: best x7keep1 0.500 vs standing best
+2026-12-09T10:42   exploiters round 2: best x7gradFXfullmm 0.500 vs standing best
