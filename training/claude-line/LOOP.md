@@ -45,3 +45,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga4-9 | ga4-9c4 (ga4-7c0) | 1444 | 1088 | 0.700 | 0.580 | 0.675 | 0.675 (cum 0.675) | 0.580 (cum 0.620) | blocked: died-with-answer worse (0.054 vs 0.030) | 86/633 | 0 |
 | ga4-10 | ga4-9c4 (elite) | 1508 | 1088 | 0.525 | 0.670 | 0.576 | 0.576 (cum 0.626) | 0.585 (cum 0.613) | no improvement | 76/586 | 0 |
 | ga4-11 | ga4-9c4 (elite) | 1184 | 1088 | 0.578 | 0.670 | 0.596 | 0.596 (cum 0.616) | 0.627 (cum 0.615) | no improvement | 59/436 | 0 |
+| ga4-12 | ga4-9c4 (elite) | 1600 | 1088 | 0.545 | 0.690 | 0.631 | 0.631 (cum 0.620) | 0.619 (cum 0.616) | blocked: folds to exploiters (0.556 vs standing 0.642) | 100/745 | 0 |
