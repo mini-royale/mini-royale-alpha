@@ -78,3 +78,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-09 16:50: ga3-10 no impr (4/6); ga7-10 new best ga7-10c0 (league .586 H1, parent .461/600); ga4/5/6 no impr; es-41 .510.
 - 12-09 19:45: xpanel ga7-8c2 min .490 (6 exploiters, no fold); ga5 plateau; ga6-11c1 new loop6 best; ga3 5/6; outage 17:10-19:40.
 - 12-09 19:50: chl33 (ga6-11c1 vs Challenger) started on ga5 worker; ga3 gen 12 running (5/6).
+- 12-09 19:50: chl33 ga6-11c1 vs Challenger H0 .486/400; no loop best beats Challenger yet.
