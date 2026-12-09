@@ -2,3 +2,6 @@
 2026-12-09T10:30 ga7-7: 1662+1088 games, 40 min | top ga7-7c1 train 0.688 | val cand 0.611 (esb 0.632) vs standing 0.629 | no improvement | dwa 103/752 | idleTowerLoss 16 | inv 0 | noImprove 1
 2026-12-09T10:38   exploiters round 0: best x7keep2 0.500 vs standing best
 2026-12-09T10:46   exploiters round 1: best x7keep2 0.453 vs standing best
+2026-12-09T10:55   exploiters round 2: best x7keep0mm 0.563 vs standing best
+2026-12-09T11:04   exploiters round 3: best x7keep2m 0.583 vs standing best
+2026-12-09T11:04   exploiters kept: x7keep2m 0.583, x7keep0mm 0.531, x7patP2mmm 0.427
