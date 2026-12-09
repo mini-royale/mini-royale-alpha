@@ -80,3 +80,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-09 19:50: chl33 (ga6-11c1 vs Challenger) started on ga5 worker; ga3 gen 12 running (5/6).
 - 12-09 19:50: chl33 ga6-11c1 vs Challenger H0 .486/400; no loop best beats Challenger yet.
 - 12-09 20:00: ga3 plateau 6/6 (3 of 6 lines plateaued); fleet round-robin of 4 bests running.
+- 12-09 20:15: round-robin ga3-5c3/ga6-11c1/ga7-8c2/ga7-10c0 all .490-.525 → converged; fleet best ga7-8c2.
