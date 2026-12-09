@@ -29,3 +29,4 @@
 2026-12-09T03:40 ga3-5: 1510+1088 games, 0 min | top ga3-5c2 train 0.719 | val cand 0.608 (esb 0.630) vs standing 0.610 | no improvement | dwa 74/589 | idleTowerLoss 25 | inv 0 | noImprove 5
 2026-12-09T03:40   exploiters round 0: best x5adB-g3 0.646 vs standing best
 2026-12-09T03:40   exploiters round 1: best x5keep0 0.479 vs standing best
+2026-12-09T03:52   exploiters round 2: best x5keep2mm 0.625 vs standing best
