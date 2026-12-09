@@ -33,3 +33,4 @@
 2026-12-09T20:45   exploiters round 3: best x13esb3-g1mm 0.500 vs standing best
 2026-12-09T20:45   exploiters kept: x13esb3-g1mm 0.500, x13keep0mm 0.479, x11patP2mmm 0.430
 2026-12-09T21:00   pfsp: adA-g3 0.55x10, adB-g3 0.57x9, esb3-g1 0.53x11, gradFXfull 0.59x8, SB:ga3-5c3 0.45x15, SB:ga6-11c1 0.54x10, SB:ga6-13c0 0.52x11, EX:x13esb3-g1mm 0.57x9, EX:x13keep0mm 0.63x7, EX:x11patP2mmm 0.63x7
+2026-12-09T21:13 ga6-14: 1576+1088 games, 28 min | top ga6-14c3 train 0.758 | val cand 0.581 (esb 0.630) vs standing 0.613 | no improvement | dwa 90/632 | idleTowerLoss 12 | inv 0 | noImprove 1
