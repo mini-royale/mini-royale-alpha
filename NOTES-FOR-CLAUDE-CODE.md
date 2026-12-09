@@ -72,3 +72,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 2026-12-09 05:48 check-in: W4 panel ga3-5c3: seat31 vs Champion .515/200, chl31 vs Challenger .494/160 (both running); es-27 vs SB .417.
 - 2026-12-09 06:17 W4 panel ga3-5c3: vs Champion .522/600, vs Challenger .508/600 (no verdicts) → no seat claim.
 - 2026-12-09 08:53 check-in: jobs down 07:04-08:53 (restart), relaunched; ga3-7 no improvement (1/6); es-29 H0 .489/440.
+- 12-09 09:55 hourly: BV20 tiers shipped (Champion vs Master5 .545-.60; Chlg1 v Champ5 .570); physics preview → BV21; workers ga4-ga7 + esdef (ga5-7 lost to idle reclaim, stay-alive fix); ga3 noImprove 1/6.
