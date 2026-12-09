@@ -37,3 +37,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga3-4 | ga3-4c0 (ga3-0c2) | 1640 | 1088 | 0.605 | 0.470 | 0.560 | 0.560 (cum 0.560) | 0.603 (cum 0.598) | no improvement | 63/621 | 0 |
 | ga3-5 | ga3-5c2 (ga3-4c4) | 1510 | 1088 | 0.630 | 0.640 | 0.608 | 0.608 (cum 0.608) | 0.610 (cum 0.600) | no improvement | 74/589 | 0 |
 | ga3-5 | ga3-5c2 (ga3-4c4) | 1510 | 1088 | 0.630 | 0.640 | 0.608 | 0.608 (cum 0.608) | 0.610 (cum 0.600) | no improvement | 74/589 | 0 |
+| ga3-6 | ga3-5c3 (elite) | 1698 | 1088 | 0.620 | 0.615 | 0.644 | 0.644 (cum 0.644) | 0.608 (cum 0.601) | NEW STANDING BEST | league 0.571/360 H1 | parent 0.473/600 max | 104/672 | 0 |
