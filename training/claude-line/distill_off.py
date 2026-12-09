@@ -3,6 +3,7 @@
 # Target: softmax(sc / T) over the candidates; model: the shipped valOf MLP (warm start, all layers), listwise cross-entropy + L2 anchor to the start weights.
 # Held-out = last 20% of games (by job index). Reports teacher top-1 agreement and mean regret (teacher score lost vs teacher's best), before/after.
 # usage: python3 distill_off.py <variants.json key A> <out-variants.json> [T=60] [anchor=1e-3] [iters=400] [nIn=116 to use answer + opponent-model inputs; needs engine bv18-om]
+import os
 import glob, json, sys, numpy as np
 src, out = sys.argv[1], sys.argv[2]; T = float(sys.argv[3]) if len(sys.argv) > 3 else 60.0; LAM = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-3; IT = int(sys.argv[5]) if len(sys.argv) > 5 else 400
 V = json.load(open(src)); A = V["A"]; M0 = A["MLP"]; nIn = M0.get("nIn", 104); hb = A.get("holdBias", 0) or 0
@@ -12,7 +13,7 @@ w1_0 = np.array(M0["w1"]).reshape(H1, nIn)
 if NEW > nIn: w1_0 = np.concatenate([w1_0, np.zeros((H1, NEW - nIn))], 1); mu = np.concatenate([mu, np.zeros(NEW - nIn)]); sd = np.concatenate([sd, np.ones(NEW - nIn)])
 nIn0, nIn = nIn, NEW
 P0 = [w1_0, np.array(M0["b1"]), np.array(M0["w2"]).reshape(H2, H1), np.array(M0["b2"]), np.array(M0["w3"]), np.array([M0["b3"]])]
-D = [json.loads(l) for f in sorted(glob.glob("runs/offteach/rec.jsonl.*")) for l in open(f) if l.strip()]
+D = [json.loads(l) for f in sorted(glob.glob(os.environ.get("OT_GLOB", "runs/offteach/rec.jsonl.*"))) for l in open(f) if l.strip()]
 D = [d for d in D if len(d["sc"]) > 1 and max(d["sc"]) - min(d["sc"]) > 1]
 games = sorted({d["i"] for d in D}); cut = set(games[: int(len(games) * 0.8)])
 tr = [d for d in D if d["i"] in cut]; te = [d for d in D if d["i"] not in cut]
