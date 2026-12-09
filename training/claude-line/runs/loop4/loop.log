@@ -28,3 +28,4 @@
 2026-12-09T17:12 ga4-12: 1600+1088 games, 26 min | top ga4-9c4 train 0.786 | val cand 0.631 (esb 0.545) vs standing 0.619 | blocked: folds to exploiters (0.556 vs standing 0.642) | dwa 100/745 | idleTowerLoss 25 | inv 0 | noImprove 6
 2026-12-09T17:12 PLATEAU: no new standing best in 6 consecutive generations
 2026-12-09T17:12 STOP after gen 12, total games 50414
+2026-12-09T17:13 PLATEAU already reached (noImprove 6) - wrote runs/PAUSE_GA4; keepalive stops relaunching
