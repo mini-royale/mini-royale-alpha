@@ -16,3 +16,4 @@
 2026-12-09T15:27   exploiters round 3: best x9gradFXfullm 0.542 vs standing best
 2026-12-09T15:27   exploiters kept: x9gradFXfullm 0.542, x9keep0mmm 0.479, x9patP1mmm 0.479
 2026-12-09T15:42   pfsp: adA-g3 0.68x6, adB-g3 0.64x6, esb3-g1 0.67x6, gradFXfull 0.62x7, SB:ga2-20c1 0.53x10, SB:ga3-0c2 0.57x9, SB:ga3-5c3 0.54x10, EX:x9gradFXfullm 0.70x6, EX:x9keep0mmm 0.59x8, EX:x9patP1mmm 0.66x6
+2026-12-09T15:53 ga4-10: 1508+1088 games, 26 min | top ga4-9c4 train 0.871 | val cand 0.576 (esb 0.525) vs standing 0.585 | no improvement | dwa 76/586 | idleTowerLoss 12 | inv 0 | noImprove 4
