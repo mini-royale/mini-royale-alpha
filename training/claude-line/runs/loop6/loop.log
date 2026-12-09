@@ -28,3 +28,7 @@
 2026-12-09T19:59   pfsp: adA-g3 0.60x8, adB-g3 0.59x8, esb3-g1 0.60x8, gradFXfull 0.62x7, SB:ga3-0c2 0.43x16, SB:ga3-5c3 0.46x14, SB:ga6-11c1 0.53x11, EX:x11esb3-g1mmm 0.57x9, EX:x11adA-g3mm 0.62x7, EX:x11patP2mmm 0.58x8
 2026-12-09T20:19 ga6-13: 1440+1088 games, 29 min | top ga6-13c0 train 0.735 | val cand 0.650 (esb 0.665) vs standing 0.606 | NEW STANDING BEST | league 0.564/400 H1 | parent 0.560/200 not worse | dwa 83/600 | idleTowerLoss 14 | inv 0 | noImprove 0
 2026-12-09T20:25   exploiters round 0: best x13patP1 0.438 vs standing best
+2026-12-09T20:32   exploiters round 1: best x13esb3-g1m 0.479 vs standing best
+2026-12-09T20:38   exploiters round 2: best x13keep0mm 0.438 vs standing best
+2026-12-09T20:45   exploiters round 3: best x13esb3-g1mm 0.500 vs standing best
+2026-12-09T20:45   exploiters kept: x13esb3-g1mm 0.500, x13keep0mm 0.479, x11patP2mmm 0.430
