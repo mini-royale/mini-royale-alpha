@@ -5,6 +5,7 @@
 // panel score; (4) every 4 gens refresh exploiters vs the standing best; (5) update per-card deck weights; (6) checkpoint.
 "use strict";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
+const SOFF = +(process.env.SEED_OFF || 0); // seed offset for parallel Loop lines (0 = ga3 seeds unchanged)
 const D = path.join(__dirname, "runs", process.env.LOOP_DIR || "loop"), TAGP = process.env.TAGP || "ga2", ESHA = process.env.ENGINE_SHA || "fecb6e8a", EBV = +(process.env.BUILD_VER || 16), VAL_EX = 24, HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 fs.mkdirSync(D, { recursive: true });
 const ROOT = path.join(__dirname, "..", ".."), NETS = {}; HOUSE.forEach(n => NETS[n] = JSON.parse(fs.readFileSync(path.join(ROOT, "training/house-pool", n + ".json"))));
@@ -71,7 +72,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     st.exploiters.forEach(e => { variants["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; });
     const pairs = []; pop.forEach(c => opps.forEach(o => { if(o !== "SB:" + c.id) pairs.push([c.id, o]); }));
     // PFSP (owner goal v4): games per opponent ∝ (1 - our win rate)^2, clamped 0.5x..2x SPO; win rates = EMA from training rows
-    const pj = []; opps.forEach(o => { const pr = pairs.filter(q => q[1] === o); if(pr.length) pj.push(...jobsFor(st, pr, 300000 + gen * 1000, pfspN(st, o))); });
+    const pj = []; opps.forEach(o => { const pr = pairs.filter(q => q[1] === o); if(pr.length) pj.push(...jobsFor(st, pr, 300000 + gen * 1000 + SOFF, pfspN(st, o))); });
     const rows = await runBatch(tag, variants, pj);
     st.pfsp = st.pfsp || {}; opps.forEach(o => { let s = 0, n = 0; rows.forEach(r => { const [a, b] = r.pair.split("|"); if(b === o){ s += res(r, a); n++; } }); if(n) st.pfsp[o] = st.pfsp[o] == null ? s / n : 0.5 * st.pfsp[o] + 0.5 * s / n; });
     log(`  pfsp: ${opps.map(o => o + " " + (st.pfsp[o] || 0).toFixed(2) + "x" + pfspN(st, o)).join(", ")}`);
@@ -84,7 +85,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     Object.keys(cs).forEach(k => { const [s, n] = cs[k], est = Math.exp(2 * (s / n - mean) * n / (n + 60)); cw[k] = Math.round(((cw[k] || 1) * 0.5 + est * 0.5) * 1000) / 1000; });
     // (2) validation: gen-best and standing best on the same fresh seeds
     const vv = { CAND: toVariant(top.g), STAND: toVariant(best.g) }; st.family.CAND = st.family.STAND = "claude";
-    const vs0 = 900000 + gen * 1000, vp = [];
+    const vs0 = 900000 + gen * 1000 + SOFF, vp = [];
     ["CAND", "STAND"].forEach(x => { st.exploiters.forEach((e, ei) => { vv["EX:" + e.id] = toVariant(e.g); st.family["EX:" + e.id] = "house"; vp.push(...jobsFor(st, [[x, "EX:" + e.id]], vs0 + 800 + ei * 50, VAL_EX)); }); vp.push(...jobsFor(st, [[x, "esb3-g1"]], vs0, VAL_ESB), ...jobsFor(st, [[x, "adB-g3"]], vs0 + 200, VAL_ADB), ...jobsFor(st, [[x, "adA-g3"]], vs0 + 400, VAL_OTH), ...jobsFor(st, [[x, "gradFXfull"]], vs0 + 600, VAL_OTH)); });
     const vr = await runBatch(tag + "-val", vv, vp); vr.forEach(r => { if(r.inv && r.inv.bad) inv++; });
     const exS = x => { const rr = vr.filter(r => r.pair.split("|")[0] === x && r.pair.split("|")[1].startsWith("EX:")); return rr.length ? rr.reduce((a, r) => a + res(r, x), 0) / rr.length : NaN; };
@@ -102,13 +103,13 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
       const league = HOUSE.concat(st.standing.slice(-3).filter(z => z.id !== top.id).map(z => "SB:" + z.id)), lv = { CAND: toVariant(top.g) };
       st.standing.slice(-3).forEach(z => { lv["SB:" + z.id] = toVariant(z.g); st.family["SB:" + z.id] = "claude"; });
       let la = 0, ls = 0, ln = 0, lsv = "max";
-      for(let b = 0; b < 15; b++){ const pr = league.map(o => ["CAND", o]), jj = []; for(let k = 0; k < 20; k++){ const o = pr[(b * 20 + k) % pr.length]; jj.push(...jobsFor(st, [o], 710000 + gen * 1000 + b * 20 + k, 1)); }
+      for(let b = 0; b < 15; b++){ const pr = league.map(o => ["CAND", o]), jj = []; for(let k = 0; k < 20; k++){ const o = pr[(b * 20 + k) % pr.length]; jj.push(...jobsFor(st, [o], 710000 + gen * 1000 + SOFF + b * 20 + k, 1)); }
         const hr = await runBatch(tag + "-lg" + b, lv, jj); st.totalGames += hr.length; hr.forEach(r => { const x = res(r, "CAND"); ls += x; ln++; la += lg(x, 0.55); });
         if(la >= AB){ lsv = "H1"; break; } if(la <= -AB){ lsv = "H0"; break; } }
       sprtNote = ` | league ${(ls / ln).toFixed(3)}/${ln} ${lsv}`;
       if(lsv !== "H1") verdict = "blocked: did not beat the league" + sprtNote;
       else { let pa = 0, ps = 0, pn = 0, psv = "max";
-        for(let b = 0; b < 15; b++){ const hr = await runBatch(tag + "-par" + b, { CAND: toVariant(top.g), STAND: toVariant(best.g) }, jobsFor(st, [["CAND", "STAND"]], 760000 + gen * 1000 + b * 20, 20)); st.totalGames += hr.length;
+        for(let b = 0; b < 15; b++){ const hr = await runBatch(tag + "-par" + b, { CAND: toVariant(top.g), STAND: toVariant(best.g) }, jobsFor(st, [["CAND", "STAND"]], 760000 + gen * 1000 + SOFF + b * 20, 20)); st.totalGames += hr.length;
           hr.forEach(r => { const x = res(r, "CAND"); ps += x; pn++; pa += lg(x, 0.45); }); if(pa >= AB){ psv = "worse"; break; } if(pa <= -AB){ psv = "not worse"; break; } }
         sprtNote += ` | parent ${(ps / pn).toFixed(3)}/${pn} ${psv}`; if(psv === "worse") verdict = "blocked: clear loss to parent" + sprtNote; } }
     if(verdict) st.noImprove++; else if(top.id !== best.id && cumC > cumS && c.p > sp){ st.standing.push({ id: top.id, g: top.g, panel: c.p }); st.noImprove = 0; verdict = "NEW STANDING BEST" + sprtNote; fs.writeFileSync(path.join(__dirname, "standing-best.json"), JSON.stringify({ name: "claude-line-" + top.id, engine_sha256_prefix: ESHA, buildVer: EBV, profile: toVariant(top.g) })); }
@@ -120,7 +121,7 @@ function ledger(row){ const f = path.join(__dirname, "LOOP.md"); if(!fs.existsSy
     if((gen + 1) % 2 === 0){ const sb = st.standing[st.standing.length - 1], xp = HOUSE.map(b => ({ id: `x${gen}${b}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 6.4296, holdBias: 0, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: {}, d3: null }, 2) })); st.exploiters.forEach((e, ei) => xp.push({ id: `x${gen}keep${ei}`, g: mutate(e.g, 0.7) })); st.exploiters.forEach(e => xp.push({ id: e.id, g: e.g, fixed: true })); // incumbents compete unmutated: a dominating exploiter STAYS (owner 12-08)
       ["P1", "P2"].forEach((k, ki) => { const b = HOUSE[ki % HOUSE.length]; xp.push({ id: `x${gen}pat${k}`, g: mutate({ base: b, s: { spellBar: 2.9188, saveFor: 9.0, holdBias: 0.15, tieEps: 0.005 }, W: { tower: 1.5637, elixir: 60.1592, unit: 68.8237, threat: 0.3802, crown: 2512.3771 }, F: { counterPush: true, leakClock: true, cycle: true }, d3: null }, 1) }); }); // anti-instant-play: patient counter-pushers that punish cadence plays // warm-start: the current exploiters keep evolving (league exploiters accumulate, owner 12-08)
       for(let r2 = 0; r2 < 4; r2++){ const xv = { SBX: toVariant(sb.g) }; st.family.SBX = "claude"; xp.forEach(x => xv[x.id] = toVariant(x.g));
-        const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + r2 * 100, 24)); st.totalGames += xr.length;
+        const xr = await runBatch(tag + "-ex" + r2, xv, jobsFor(st, xp.map(x => [x.id, "SBX"]), 500000 + gen * 1000 + SOFF + r2 * 100, 24)); st.totalGames += xr.length;
         xp.forEach(x => { const r1 = scoreOf(xr, x.id), n1 = xr.filter(r => r.pair.split("|")[0] === x.id).length; x.sw = (x.sw || 0) + r1 * n1; x.sn = (x.sn || 0) + n1; x.s = x.sw / x.sn; }); xp.sort((a, b) => b.s - a.s); log(`  exploiters round ${r2}: best ${xp[0].id} ${xp[0].s.toFixed(3)} vs standing best`);
         if(r2 < 3){ const mov = xp.filter(x => !x.fixed); for(let i = 2; i < xp.length; i++) if(!xp[i].fixed) xp[i] = /pat/.test(xp[i].id) ? { id: xp[i].id + "m", g: mutate(xp[i].g, 1) } : { id: xp[i].id + "m", g: mutate(mov[i % 2].g, 1.5) }; } }
       const keep = xp.slice(0, 2); xp.forEach(x => { if(x.s >= 0.55 && !keep.includes(x)) keep.push(x); }); // dominators (pooled >=0.55 vs best, fixed or not) stay as sparring partners until the line catches up
