@@ -25,3 +25,4 @@
 2026-12-09T17:39   exploiters kept: x11patP2mmm 0.500, x11keep2m 0.448
 2026-12-09T17:56   pfsp: adA-g3 0.60x8, adB-g3 0.58x9, esb3-g1 0.70x6, gradFXfull 0.70x6, SB:ga2-20c1 0.53x11, SB:ga3-0c2 0.48x13, SB:ga3-5c3 0.57x9, EX:x11patP2mmm 0.62x7, EX:x11keep2m 0.47x13
 2026-12-09T19:37   pfsp: adA-g3 0.60x8, adB-g3 0.58x9, esb3-g1 0.70x6, gradFXfull 0.70x6, SB:ga2-20c1 0.53x11, SB:ga3-0c2 0.48x13, SB:ga3-5c3 0.57x9, EX:x11patP2mmm 0.62x7, EX:x11keep2m 0.47x13
+2026-12-09T19:39 ga5-12: 1440+992 games, 2 min | top ga5-12c1 train 0.733 | val cand 0.581 (esb 0.570) vs standing 0.661 | no improvement | dwa 102/576 | idleTowerLoss 19 | inv 0 | noImprove 6
