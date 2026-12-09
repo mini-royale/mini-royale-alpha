@@ -36,3 +36,5 @@
 2026-12-09T05:32 ga3-6: 1698+1088 games, 68 min | top ga3-5c3 train 0.684 | val cand 0.644 (esb 0.620) vs standing 0.608 | NEW STANDING BEST | league 0.571/360 H1 | parent 0.473/600 max | dwa 104/672 | idleTowerLoss 18 | inv 0 | noImprove 0
 2026-12-09T06:33   pfsp: adA-g3 0.64x6, adB-g3 0.63x6, esb3-g1 0.65x6, gradFXfull 0.62x7, SB:ga2-20c1 0.46x14, SB:ga3-0c2 0.53x11, SB:ga3-5c3 0.46x14, EX:x5adB-g3m 0.61x7, EX:x5patP1mmm 0.65x6, EX:x5keep2mm 0.52x11
 2026-12-09T07:03 ga3-7: 1662+1088 games, 91 min | top ga3-7c2 train 0.740 | val cand 0.566 (esb 0.620) vs standing 0.599 | no improvement | dwa 109/624 | idleTowerLoss 21 | inv 0 | noImprove 1
+2026-12-09T08:53   pfsp: adA-g3 0.64x6, adB-g3 0.63x6, esb3-g1 0.65x6, gradFXfull 0.62x7, SB:ga2-20c1 0.46x14, SB:ga3-0c2 0.53x11, SB:ga3-5c3 0.46x14, EX:x5adB-g3m 0.61x7, EX:x5patP1mmm 0.65x6, EX:x5keep2mm 0.52x11
+2026-12-09T08:53 ga3-7: 1662+1088 games, 0 min | top ga3-7c2 train 0.740 | val cand 0.566 (esb 0.620) vs standing 0.599 | no improvement | dwa 109/624 | idleTowerLoss 21 | inv 0 | noImprove 1
