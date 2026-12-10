@@ -67,3 +67,4 @@
 2026-12-10T16:25   exploiters kept: x19esb3-g1mmm 0.625, x19keep0mm 0.542, x19patP2mm 0.396
 2026-12-10T16:46   pfsp: adA-g3 0.63x6, adB-g3 0.63x7, esb3-g1 0.59x8, gradFXfull 0.60x8, SB:ga7-8c2 0.68x6, SB:ga7-10c0 0.53x10, SB:ga7-14c4 0.43x16, EX:x19esb3-g1mmm 0.61x7, EX:x19keep0mm 0.55x10, EX:x19patP2mm 0.55x10
 2026-12-10T20:57   pfsp: adA-g3 0.63x6, adB-g3 0.63x7, esb3-g1 0.59x8, gradFXfull 0.60x8, SB:ga7-8c2 0.68x6, SB:ga7-10c0 0.53x10, SB:ga7-14c4 0.43x16, EX:x19esb3-g1mmm 0.61x7, EX:x19keep0mm 0.55x10, EX:x19patP2mm 0.55x10
+2026-12-10T21:04 ga7-20: 1536+1088 games, 7 min | top ga7-20c2 train 0.746 | val cand 0.630 (esb 0.630) vs standing 0.598 | blocked: died-with-answer worse (0.081 vs 0.056) | dwa 92/651 | idleTowerLoss 16 | inv 0 | noImprove 6
