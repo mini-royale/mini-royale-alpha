@@ -62,3 +62,6 @@
 2026-12-10T15:57 ga7-19: 1440+1088 games, 0 min | top ga7-18c3 train 0.756 | val cand 0.605 (esb 0.540) vs standing 0.570 | no improvement | dwa 77/548 | idleTowerLoss 29 | inv 0 | noImprove 5
 2026-12-10T16:00   exploiters round 0: best x19adB-g3 0.531 vs standing best
 2026-12-10T16:09   exploiters round 1: best x19keep0m 0.542 vs standing best
+2026-12-10T16:17   exploiters round 2: best x19keep2mm 0.542 vs standing best
+2026-12-10T16:25   exploiters round 3: best x19esb3-g1mmm 0.625 vs standing best
+2026-12-10T16:25   exploiters kept: x19esb3-g1mmm 0.625, x19keep0mm 0.542, x19patP2mm 0.396
