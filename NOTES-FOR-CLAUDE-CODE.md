@@ -82,3 +82,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-09 20:00: ga3 plateau 6/6 (3 of 6 lines plateaued); fleet round-robin of 4 bests running.
 - 12-09 20:15: round-robin ga3-5c3/ga6-11c1/ga7-8c2/ga7-10c0 all .490-.525 → converged; fleet best ga7-8c2.
 - 12-09 20:30: build work: W1 attack distillation on BV19 with opp-model inputs (teacher data running, SB ga7-8c2).
+- 12-10 00:15: doff19 (attack distill on BV19 + opp-model inputs) H0 .468/280; fleet converged; outage 20:30-00:10.
