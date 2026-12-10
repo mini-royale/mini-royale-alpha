@@ -41,3 +41,6 @@
 2026-12-10T04:57 ga7-15: 1540+1088 games, 0 min | top ga7-15c3 train 0.750 | val cand 0.623 (esb 0.620) vs standing 0.655 | no improvement | dwa 99/633 | idleTowerLoss 23 | inv 0 | noImprove 1
 2026-12-10T05:05   exploiters round 0: best x15adA-g3 0.563 vs standing best
 2026-12-10T05:12   exploiters round 1: best x15keep0m 0.479 vs standing best
+2026-12-10T05:20   exploiters round 2: best x15patP2mm 0.542 vs standing best
+2026-12-10T05:27   exploiters round 3: best x15keep1mmm 0.500 vs standing best
+2026-12-10T05:27   exploiters kept: x15keep1mmm 0.500, x15patP2mm 0.479
