@@ -46,3 +46,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga4-10 | ga4-9c4 (elite) | 1508 | 1088 | 0.525 | 0.670 | 0.576 | 0.576 (cum 0.626) | 0.585 (cum 0.613) | no improvement | 76/586 | 0 |
 | ga4-11 | ga4-9c4 (elite) | 1184 | 1088 | 0.578 | 0.670 | 0.596 | 0.596 (cum 0.616) | 0.627 (cum 0.615) | no improvement | 59/436 | 0 |
 | ga4-12 | ga4-9c4 (elite) | 1600 | 1088 | 0.545 | 0.690 | 0.631 | 0.631 (cum 0.620) | 0.619 (cum 0.616) | blocked: folds to exploiters (0.556 vs standing 0.642) | 100/745 | 0 |
+| ga8-14 | ga7-10c0 (elite) | 1752 | 1088 | 0.640 | 0.620 | 0.625 | 0.625 (cum 0.622) | 0.618 (cum 0.622) | standing best re-selected | 106/670 | 0 |
