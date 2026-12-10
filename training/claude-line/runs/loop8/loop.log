@@ -3,3 +3,4 @@
 2026-12-10T05:04   pfsp: adA-g3 0.59x8, adB-g3 0.59x8, esb3-g1 0.67x6, gradFXfull 0.55x10, SB:ga3-5c3 0.46x14, SB:ga7-8c2 0.49x12, SB:ga7-10c0 0.53x10, EX:x13esb3-g1mm 0.56x9, EX:x13keep2mm 0.49x13, EX:x13patP1mmm 0.58x8
 2026-12-10T05:15   pfsp: adA-g3 0.59x8, adB-g3 0.59x8, esb3-g1 0.67x6, gradFXfull 0.55x10, SB:ga3-5c3 0.46x14, SB:ga7-8c2 0.49x12, SB:ga7-10c0 0.53x10, EX:x13esb3-g1mm 0.56x9, EX:x13keep2mm 0.49x13, EX:x13patP1mmm 0.58x8
 2026-12-10T05:16 ga8-15: 1576+1088 games, 0 min | top ga8-14c2 train 0.627 | val cand 0.601 (esb 0.642) vs standing 0.635 | no improvement | dwa 84/625 | idleTowerLoss 26 | inv 0 | noImprove 2
+2026-12-10T05:22   exploiters round 0: best x13keep2mm 0.583 vs standing best
