@@ -1,0 +1,7 @@
+x9esb3-g1m xp710-x9esb3-g1m SPRT verdict: max; A 0.497 over 200 games
+x9keep0mmm xp710-x9keep0mmm SPRT verdict: max; A 0.507 over 200 games
+x7patP2mmm-l3 xp710-x7patP2mmm-l3 SPRT verdict: max; A 0.507 over 200 games
+x7keep2m xp710-x7keep2m SPRT verdict: max; A 0.515 over 200 games
+x7keep0mm xp710-x7keep0mm SPRT verdict: max; A 0.495 over 200 games
+x7patP2mmm-l7 xp710-x7patP2mmm-l7 SPRT verdict: max; A 0.530 over 200 games
+DONE

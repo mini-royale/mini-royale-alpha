@@ -1,0 +1,6 @@
+xp710-x9esb3-g1m block 0: A 0.550 over 40 games, llr 0.20
+xp710-x9esb3-g1m block 1: A 0.537 over 80 games, llr 0.20
+xp710-x9esb3-g1m block 2: A 0.512 over 120 games, llr -0.30
+xp710-x9esb3-g1m block 3: A 0.503 over 160 games, llr -0.70
+xp710-x9esb3-g1m block 4: A 0.497 over 200 games, llr -1.11
+xp710-x9esb3-g1m SPRT verdict: max; A 0.497 over 200 games
