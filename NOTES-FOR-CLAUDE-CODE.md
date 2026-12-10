@@ -87,3 +87,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-10 06:00: chl34 ga6-13c0 vs Challenger H0 .490/440; every fleet best ties or trails Challenger.
 - 12-10 10:50: xp613 ga6-13c0 exploiters min .477 (no H0); coordinator box reclaimed 06-10h; awaiting owner (physics feel-test / human games).
 - 12-10 15:50: ga7-14c4 new loop7 best (league .679/120); chl35 vs Challenger running; coordinator missed 11-15h (reclaimed).
+- 12-10 16:40: chl35 ga7-14c4 vs Challenger .505/600 — tie; still no bot beats the Challenger.
