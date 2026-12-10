@@ -54,3 +54,4 @@
 2026-12-10T10:29 es-52: 960 games, 12 min | mean fit 0.665 | best m2 0.850 | vs SB mean 0.516
 2026-12-10T11:27 es-53: 960 games, 9 min | mean fit 0.630 | best p6 0.719 | vs SB mean 0.500
 2026-12-10T11:52 es-54: 960 games, 14 min | mean fit 0.484 | best m1 0.585 | vs SB mean 0.495 | SPRT H0 center vs SB 0.497 (n 600, llr -3.32) | not promoted; sigma -> 0.120
+2026-12-10T16:29 es-55: 960 games, 12 min | mean fit 0.664 | best p1 0.729 | vs SB mean 0.521
