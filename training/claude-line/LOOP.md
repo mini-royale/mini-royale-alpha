@@ -50,3 +50,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga6-14 | ga6-14c3 (ga6-13c0) | 1576 | 1088 | 0.630 | 0.530 | 0.581 | 0.581 (cum 0.581) | 0.613 (cum 0.631) | no improvement | 90/632 | 0 |
 | ga6-15 | ga6-15c1 (ga6-14c4) | 1552 | 1088 | 0.630 | 0.600 | 0.598 | 0.598 (cum 0.598) | 0.591 (cum 0.618) | no improvement | 85/599 | 0 |
 | ga6-15 | ga6-15c1 (ga6-14c4) | 1552 | 1088 | 0.630 | 0.600 | 0.598 | 0.598 (cum 0.598) | 0.591 (cum 0.618) | no improvement | 85/599 | 0 |
+| ga6-16 | ga6-16c3 (ga6-15c1) | 1728 | 1088 | 0.620 | 0.640 | 0.620 | 0.620 (cum 0.620) | 0.619 (cum 0.618) | NEW STANDING BEST | league 0.567/360 H1 | parent 0.544/320 not worse | 95/642 | 0 |
