@@ -84,3 +84,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-09 20:30: build work: W1 attack distillation on BV19 with opp-model inputs (teacher data running, SB ga7-8c2).
 - 12-10 00:15: doff19 (attack distill on BV19 + opp-model inputs) H0 .468/280; fleet converged; outage 20:30-00:10.
 - 12-10 05:20: xp710 ga7-10c0 exploiters min .495; ga6-13c0 new loop6 best; worker restarter tasks added; coordinator missed 5 check-ins (container reclaimed).
+- 12-10 06:00: chl34 ga6-13c0 vs Challenger H0 .490/440; every fleet best ties or trails Challenger.
