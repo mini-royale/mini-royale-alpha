@@ -91,3 +91,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-10 20:50: ga6-16c3 new loop6 best; chl36 vs Challenger running; coordinator missed 16-20h.
 - 12-10: chl36 ga6-16c3 vs Challenger: chl36 SPRT verdict: H0 (A not stronger); A 0.496 over 560 games
 - 12-11 01:50: usage limit stops all workers; ga5 check task disabled; keepalive relaunched; no new numbers.
+- 12-11 06:50: container restart (02-06:48 missed); keepalive relaunched; still waiting owner.
