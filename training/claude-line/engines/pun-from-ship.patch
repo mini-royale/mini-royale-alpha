@@ -1,0 +1,2 @@
+3110a3111
+>       if(D.punB && EST() <= 3 && ELIX() >= 6){ for(var pv=1; pv<valsL.length; pv++){ var pk = LC[pv-1] && LC[pv-1].kind; if(pk && pk!=="cycle" && pk!=="bldg" && pk!=="pump") valsL[pv] += D.punB; } } // PUNISH (12-12, zero default): foe tracked elixir <= 3 while we hold >= 6 -> favour pressure plays (doctrine sin 6, passivity 73-78% in all bots)
