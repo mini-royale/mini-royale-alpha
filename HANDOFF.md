@@ -88,3 +88,5 @@ Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop ga2 + cp6 (runs/PAU
 ## History (done)
 - Teacher 400 games (LA_DEF 480) → DEFNET v3 held-out 0.704 vs 0.484; SPRT 0.507/400 no verdict. v1 0.485, v2 0.522.
 - G3 ga2-15c1 vs esb3-g1 on BV18 = 0.518/600 → rejected.
+
+- 12-12 14:25 ga9 PLATEAU, stopped. Finding: same standing bot validates .563-.672 across gens (noise +/-.05) > any GA gain; next method must beat measurement noise, not add genes. Keep-awake watcher fix (container sleeps w/o harness task) held 3h.
