@@ -49,3 +49,4 @@ Engine: index.html BUILD_VER 16, sha256 fecb6e8a… (from gen ga2-0). Validation
 | ga9-21 | ga7-18c3 (elite) | 1504 | 1088 | 0.657 | 0.690 | 0.651 | 0.651 (cum 0.620) | 0.672 (cum 0.620) | no improvement | 92/591 | 0 |
 | ga9-22 | ga9-22c0 (ga7-18c3) | 1584 | 992 | 0.608 | 0.580 | 0.626 | 0.626 (cum 0.626) | 0.563 (cum 0.613) | blocked: died-with-answer worse (0.074 vs 0.040) | 80/548 | 0 |
 | ga9-23 | ga9-22c0 (elite) | 1472 | 992 | 0.660 | 0.450 | 0.593 | 0.593 (cum 0.609) | 0.608 (cum 0.613) | no improvement | 86/544 | 0 |
+| ga9-24 | ga9-24c4 (ga7-18c3) | 1616 | 1088 | 0.745 | 0.590 | 0.664 | 0.664 (cum 0.664) | 0.629 (cum 0.614) | blocked: folds to exploiters (0.451 vs standing 0.563) | 103/670 | 0 |
