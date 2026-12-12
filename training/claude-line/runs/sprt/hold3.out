@@ -1,0 +1,15 @@
+hold3 block 0: A 0.475 over 40 games, llr -0.40
+hold3 block 1: A 0.475 over 80 games, llr -0.80
+hold3 block 2: A 0.483 over 120 games, llr -1.00
+hold3 block 3: A 0.500 over 160 games, llr -0.80
+hold3 block 4: A 0.510 over 200 games, llr -0.60
+hold3 block 5: A 0.504 over 240 games, llr -1.01
+hold3 block 6: A 0.507 over 280 games, llr -1.01
+hold3 block 7: A 0.503 over 320 games, llr -1.41
+hold3 block 8: A 0.497 over 360 games, llr -2.01
+hold3 block 9: A 0.497 over 400 games, llr -2.21
+hold3 block 10: A 0.498 over 440 games, llr -2.41
+hold3 block 11: A 0.498 over 480 games, llr -2.61
+hold3 block 12: A 0.498 over 520 games, llr -2.81
+hold3 block 13: A 0.495 over 560 games, llr -3.42
+hold3 SPRT verdict: H0 (A not stronger); A 0.495 over 560 games
