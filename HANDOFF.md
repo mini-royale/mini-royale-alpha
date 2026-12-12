@@ -90,3 +90,4 @@ Paused (resumable): full-net ES (runs/PAUSE_FULL), BV16 Loop ga2 + cp6 (runs/PAU
 - G3 ga2-15c1 vs esb3-g1 on BV18 = 0.518/600 → rejected.
 
 - 12-12 14:25 ga9 PLATEAU, stopped. Finding: same standing bot validates .563-.672 across gens (noise +/-.05) > any GA gain; next method must beat measurement noise, not add genes. Keep-awake watcher fix (container sleeps w/o harness task) held 3h.
+- 12-12 14:40 NOISE MEASURED: val 400 paired = +/-.06 (2se), pairing corr ~.2; train screen +/-.07/cand → GA top pick is noise. Any next method needs >=1600 paired val games for +.03, or bigger-step changes. E3 parked behind this.
