@@ -48,7 +48,7 @@ RUN: ONE line at a time, in THIS container (keepalive, push every 20 min, batch 
 METHOD LEDGER (do not repeat DEAD without a new reason):
 - DEAD: GA over scalars+flags+last layer (~55 params) — 4 plateaus ga3/4/5/7, ~250k games, all bests ≈ each other ≈ Challenger (.49-.53).
 - DEAD: more parallel copies of one recipe (converged). Defense ES es-1..48 (no H1). Attack distill x3 (best .527, doff19 H0 .468). Defense distill v1-3 (0 wins). Outcome-only value net (parity).
-- RUNNING E2 (12-12 09:57): ga9 = loop + D2 zero-init hidden-bias genes (b1 64 + b2 32; inner 8.7k weights were frozen in all prior lines), warm from ga7 state (best ga7-14c4). KILL: 6 gens no new best → DEAD. PASS: new best → Challenger SPRT → exploiter panel.
+- DEAD E2 (12-12 09:57 → stopped 14:25, 6 gens/15.5k games, no best): ga9 = loop + D2 zero-init hidden-bias genes (b1 64 + b2 32; inner 8.7k weights were frozen in all prior lines), warm from ga7 state (best ga7-14c4). KILL: 6 gens no new best → DEAD. PASS: new best → Challenger SPRT → exploiter panel.
 - NEXT if E2 dies: E3 per-unit gains on w1/w2 (layout check first); E4 opp-model step 2 inputs (zero-init). Each: one line, same kill rule.
 - PHYSICS: BV21 preview built (physics-preview.html, sha 253976fd); NOT shipped, bots NOT trained on it. Train on physics only after owner ships it.
 - HUMANS: only owner games measure the real goal.
