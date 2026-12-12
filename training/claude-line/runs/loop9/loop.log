@@ -1,1 +1,2 @@
 2026-12-12T10:12   pfsp: adA-g3 0.63x7, adB-g3 0.56x9, esb3-g1 0.62x7, gradFXfull 0.55x10, SB:ga7-8c2 0.53x11, SB:ga7-10c0 0.54x10, SB:ga7-14c4 0.48x13, EX:x19esb3-g1mmm 0.54x10, EX:x19keep0mm 0.53x11, EX:x19patP2mm 0.71x6
+2026-12-12T10:22 ga9-20: 1536+1088 games, 25 min | top ga7-18c3 train 0.752 | val cand 0.604 (esb 0.618) vs standing 0.636 | no improvement | dwa 86/646 | idleTowerLoss 14 | inv 0 | noImprove 1
