@@ -11,3 +11,8 @@
 2026-12-12T12:27 ga9-22: 1584+992 games, 26 min | top ga9-22c0 train 0.819 | val cand 0.626 (esb 0.608) vs standing 0.563 | blocked: died-with-answer worse (0.074 vs 0.040) | dwa 80/548 | idleTowerLoss 12 | inv 0 | noImprove 3
 2026-12-12T12:42   pfsp: adA-g3 0.58x9, adB-g3 0.52x11, esb3-g1 0.60x8, gradFXfull 0.62x7, SB:ga7-8c2 0.55x10, SB:ga7-10c0 0.50x12, SB:ga7-14c4 0.52x11, EX:x21keep2mmm 0.56x9, EX:x21patP2mm 0.50x12
 2026-12-12T12:52 ga9-23: 1472+992 games, 26 min | top ga9-22c0 train 0.740 | val cand 0.593 (esb 0.660) vs standing 0.608 | no improvement | dwa 86/544 | idleTowerLoss 12 | inv 0 | noImprove 4
+2026-12-12T12:57   exploiters round 0: best x21keep2mmm 0.479 vs standing best
+2026-12-12T13:02   exploiters round 1: best x23adB-g3m 0.646 vs standing best
+2026-12-12T13:07   exploiters round 2: best x23patP1m 0.536 vs standing best
+2026-12-12T13:12   exploiters round 3: best x23gradFXfullmmm 0.583 vs standing best
+2026-12-12T13:12   exploiters kept: x23gradFXfullmmm 0.583, x21keep2mmm 0.536, x23patP1m 0.531
