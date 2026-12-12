@@ -5,6 +5,7 @@
 // panel score; (4) every 4 gens refresh exploiters vs the standing best; (5) update per-card deck weights; (6) checkpoint.
 "use strict";
 const fs = require("fs"), path = require("path"), cp = require("child_process");
+const D2 = process.env.D2 === "1"; // E2 (12-12): also evolve zero-init hidden-layer bias deltas (96 params; inner nets were frozen in ga3-ga8)
 const SOFF = +(process.env.SEED_OFF || 0); // seed offset for parallel Loop lines (0 = ga3 seeds unchanged)
 const D = path.join(__dirname, "runs", process.env.LOOP_DIR || "loop"), TAGP = process.env.TAGP || "ga2", ESHA = process.env.ENGINE_SHA || "fecb6e8a", EBV = +(process.env.BUILD_VER || 16), VAL_EX = 24, HOUSE = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
 fs.mkdirSync(D, { recursive: true });
@@ -21,10 +22,11 @@ function mutate(p, sc){ sc = sc || 1; const c = JSON.parse(JSON.stringify(p));
   WK.forEach(k => { if(rnd() < 0.5) c.W[k] = c.W[k] * Math.exp(0.12 * sc * gauss()); });
   FLAGS.forEach(k => { if(rnd() < 0.06) c.F[k] = !(k in c.F ? c.F[k] : true); });
   c.d3 = c.d3 || { w3: new Array(32).fill(0), b3: 0 }; if(rnd() < 0.6){ for(let i = 0; i < 32; i++) c.d3.w3[i] += 0.03 * sc * gauss(); c.d3.b3 += 0.015 * sc * gauss(); }
+  if(D2){ c.d2 = c.d2 || { b1: new Array(64).fill(0), b2: new Array(32).fill(0) }; if(rnd() < 0.6){ for(let i = 0; i < 64; i++) c.d2.b1[i] += 0.03 * sc * gauss(); for(let i = 0; i < 32; i++) c.d2.b2[i] += 0.03 * sc * gauss(); } }
   return c; }
 function toVariant(g){ const v = { base: g.base, FAIR: true, W: Object.assign({}, g.W, { win: 100000 }), F: Object.assign({ lookahead: true }, g.F) };
   SCAL.forEach(k => v[k] = g.s[k]);
-  if(g.d3){ const M = JSON.parse(JSON.stringify(NETS[g.base])); M.w3 = M.w3.map((w, i) => w + g.d3.w3[i]); M.b3 += g.d3.b3; v.MLP = M; } return v; }
+  if(g.d3){ const M = JSON.parse(JSON.stringify(NETS[g.base])); M.w3 = M.w3.map((w, i) => w + g.d3.w3[i]); M.b3 += g.d3.b3; if(g.d2){ M.b1 = M.b1.map((x, i) => x + g.d2.b1[i]); M.b2 = M.b2.map((x, i) => x + g.d2.b2[i]); } v.MLP = M; } return v; }
 // deck-identity draw: P(deck) ∝ exp(T · mean log w[card]); house bots (no measured weights yet) draw uniformly
 function drawDeck(st, bot, seed){ const fam = st.family[bot] || "house", w = st.cardW[fam] || {}, T = fam === "claude" ? TILT : 0;
   let h = 2166136261; const key = seed + "|" + bot; for(let i = 0; i < key.length; i++){ h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
