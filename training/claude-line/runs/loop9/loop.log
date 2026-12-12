@@ -7,3 +7,5 @@
 2026-12-12T11:54   exploiters round 2: best x21esb3-g1mm 0.646 vs standing best
 2026-12-12T12:00   exploiters round 3: best x21keep2mmm 0.583 vs standing best
 2026-12-12T12:00   exploiters kept: x21keep2mmm 0.583, x21patP2mm 0.510
+2026-12-12T12:16   pfsp: adA-g3 0.57x9, adB-g3 0.58x8, esb3-g1 0.58x8, gradFXfull 0.60x8, SB:ga7-8c2 0.53x10, SB:ga7-10c0 0.47x13, SB:ga7-14c4 0.46x14, EX:x21keep2mmm 0.50x12, EX:x21patP2mm 0.55x10
+2026-12-12T12:27 ga9-22: 1584+992 games, 26 min | top ga9-22c0 train 0.819 | val cand 0.626 (esb 0.608) vs standing 0.563 | blocked: died-with-answer worse (0.074 vs 0.040) | dwa 80/548 | idleTowerLoss 12 | inv 0 | noImprove 3
