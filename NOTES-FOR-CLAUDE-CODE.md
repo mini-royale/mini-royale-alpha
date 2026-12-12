@@ -94,3 +94,4 @@ The owner has put Challenger in your control: your job is the strongest model th
 - 12-11 06:50: container restart (02-06:48 missed); keepalive relaunched; still waiting owner.
 - 12-11 07:00: ga7 PLATEAU (ga7-20, best ga7-14c4, 82,304 g).
 - 12-11 07:12: OWNER STOP. All MR work halted, tasks disabled.
+- 12-12 10:00: PLAN v5 — one line in this box; E2 ga9 (+96 zero-init hidden-bias genes) started; method ledger in HANDOFF.
