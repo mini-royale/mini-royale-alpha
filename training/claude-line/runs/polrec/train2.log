@@ -1,0 +1,9 @@
+runs/polrec/data2.npz 4152546 samples, 1559212 plays
+BEST: 2422285 samples (907114 plays); train 2238508 / held-out 183777
+ep 0: train loss 2.043 | held-out act loss 0.226 place loss 1.366 | same card on plays 0.364, wait when bot waited 0.965, spot within 1 tile 0.870
+ep 1: train loss 1.489 | held-out act loss 0.217 place loss 1.215 | same card on plays 0.481, wait when bot waited 0.951, spot within 1 tile 0.898
+ep 2: train loss 1.350 | held-out act loss 0.211 place loss 1.136 | same card on plays 0.502, wait when bot waited 0.952, spot within 1 tile 0.910
+ep 3: train loss 1.271 | held-out act loss 0.206 place loss 1.097 | same card on plays 0.521, wait when bot waited 0.951, spot within 1 tile 0.918
+ep 4: train loss 1.219 | held-out act loss 0.202 place loss 1.055 | same card on plays 0.549, wait when bot waited 0.949, spot within 1 tile 0.923
+saved runs/polrec/net2.pt
+train2 done 05:04

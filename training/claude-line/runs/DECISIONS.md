@@ -20,3 +20,4 @@
 12-13 03:00 | R3 RESULT | record 15k more games, retrain | pol1 (clone net1) vs BEST: .438/200 (H0 stop). Clone plays all paths incl defense ~6 pts below rules; casts fewer spells (198 vs 337 tank-spell events/200g), passive 84 vs 79%. Standard first fix = more data (4x).
 12-13 03:40 | FIX | resume detached + watcher | 15k recording hit the 2 h harness-task limit at 9411 games (killed, nothing lost: resumable). Lesson: jobs > 2 h run detached (setsid) with a separate keep-awake watcher, never as the harness task itself.
 12-13 04:57 | R1b DONE -> R2b | retrain on 20k games | 15k more recorded (1.6 GB). net2: same model, 5 epochs, detached + watcher.
+12-13 05:05 | R2b DONE | SPRT pol2 vs BEST | net2 on 20k games (2.42M samples): card on plays .549 (net1 ~.45-.52), spot within 1 tile .923 (.891), act loss .202 (.219).
