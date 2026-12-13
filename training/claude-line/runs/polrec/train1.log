@@ -1,0 +1,8 @@
+BEST: 605786 samples (225964 plays); train 545750 / held-out 60036
+ep 0: train loss 2.786 | held-out act loss 0.239 place loss 1.880 | same card on plays 0.339, wait when bot waited 0.963, spot within 1 tile 0.742
+ep 1: train loss 1.948 | held-out act loss 0.233 place loss 1.607 | same card on plays 0.299, wait when bot waited 0.970, spot within 1 tile 0.815
+ep 2: train loss 1.739 | held-out act loss 0.228 place loss 1.476 | same card on plays 0.411, wait when bot waited 0.957, spot within 1 tile 0.839
+ep 3: train loss 1.609 | held-out act loss 0.225 place loss 1.414 | same card on plays 0.366, wait when bot waited 0.964, spot within 1 tile 0.862
+ep 4: train loss 1.514 | held-out act loss 0.225 place loss 1.404 | same card on plays 0.503, wait when bot waited 0.946, spot within 1 tile 0.865
+ep 5: train loss 1.441 | held-out act loss 0.224 place loss 1.332 | same card on plays 0.522, wait when bot waited 0.944, spot within 1 tile 0.879
+ep 6: train loss 1.379 | held-out act loss 0.223 place loss 1.295 | same card on plays 0.363, wait when bot waited 0.964, spot within 1 tile 0.885
