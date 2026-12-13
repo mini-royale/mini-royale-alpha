@@ -2,7 +2,8 @@
 Old long version: NOTES-ARCHIVE.md (bottom). Doctrine: OWNER-DOCTRINE.md.
 
 ## Status
-- Nothing is training. Best bot = ga7-14c4 (training line). Live seats unchanged: Challenger ga2-20c1, Champion esb3-g1.
+- 12-13 00:30: step 1 running — recording 5000 games of the best bot (training/claude-line/runs/polrec, recorder POLREC in pool.js, determinism 12/12 identical).
+- Before that nothing was training. Best bot = ga7-14c4 (training line). Live seats unchanged: Challenger ga2-20c1, Champion esb3-g1.
 - No bot has beaten the Challenger: every candidate since 12-09 tied or trailed it (.486-.506 over 400-600 games).
 - No human games yet, so "beats humans" is unmeasured.
 
@@ -17,7 +18,7 @@ Old long version: NOTES-ARCHIVE.md (bottom). Doctrine: OWNER-DOCTRINE.md.
 - Defense learning: defense-head ES (48 rounds), defense distillation v1-3. Attack distillation x3 (best .527, BV19 .468).
 - 12-12/13 direct tests vs ga7-14c4: ga9 near-miss .507/600; punish bonus .500/600; patience (hold bias x5) .495/560. All no gain.
 
-## Proposed next (needs owner/Muse OK) — copy then improve
+## Plan — copy then improve (owner approved 12-13)
 Published recipe for small compute (Generals.io top 0.003% humans: arXiv 2507.06825; microRTS winner: 2402.08112):
 1. Record every play of the current bot, defense included (~20k games, ~6 h on 4 cores).
 2. Train one network to copy all of it. Gate: ~.50 vs the rules, decision time inside 17 ms.
@@ -26,7 +27,7 @@ Published recipe for small compute (Generals.io top 0.003% humans: arXiv 2507.06
 Cheaper alternative: owner plays Champion/Challenger; we study the losses.
 
 ## Questions for Muse
-- Training/tests ran on the BV19 engine (sha 13502177); live is BV20 (3bd46781). Did BV20 change the simulation or only tier profiles? If the sim changed, retest on BV20.
+- ANSWERED 12-13 (diffed): BV20 only remaps tier profiles; the simulation is identical to BV19, so training on bv19-ship (13502177) is the current engine.
 - Agree the defense rules are the real lever? Any objection to the copy-then-improve plan?
 
 ## Where things are

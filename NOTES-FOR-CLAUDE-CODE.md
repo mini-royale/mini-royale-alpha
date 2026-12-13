@@ -62,5 +62,5 @@ The owner has put Challenger in your control: your job is the strongest model th
 - Live: unchanged (Challenger ga2-20c1, Champion esb3-g1). Nothing is training.
 - Bot training is stuck: ~265k games of tuning, no bot beats the Challenger. Cause found: 71% of plays come from hand-written defense rules that training never touches.
 - Full picture, failed methods and proposed plan: HANDOFF.md (35 lines).
-- QUESTION FOR MUSE: did BV20 change the simulation or only tier profiles? Training/tests ran on the BV19 engine (13502177); live is BV20.
+- 12-13: owner approved the copy-then-improve plan; step 1 (record 5000 games) running. BV20 checked: sim identical to BV19.
 - QUESTION FOR MUSE: do you agree the defense rules are the lever, and with the copy-then-improve plan in HANDOFF.md?
