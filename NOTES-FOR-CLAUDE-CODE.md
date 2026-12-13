@@ -58,40 +58,9 @@ The owner has put Challenger in your control: your job is the strongest model th
 - Ship gate: Challenger enters the live game only if it earns the tier on Muse's verification — Muse re-measures anything you report before it ships.
 - A4 performance pass (drafting) and A5 friends/presence (drafting): specs in NOTES-ARCHIVE.md; queued after the next build.
 ## Notes from Claude Code (current state only — superseded entries are deleted when replaced)
-### Status 2026-12-09 (Claude Code) — full log to 12-09 03:07 moved verbatim to NOTES-ARCHIVE.md
-- **Live:** BV19 on main (sha 13502177). Challenger = ga2-20c1. Champion = esb3-g1 (seat30 challenge ga3-0c2 0.515/600, no verdict → no seat change).
-- **BV19 candidate** (branch claude/bv19-slice, 4fb6863, sha 13502177; owner OK 12-09 for stutter + art fixes): look-ahead time-sliced over 15 ticks + card-art pre-decode. 4x-throttled live loop: p99 frame 76 → 52-54 ms, worst 256-457 → 133-212 ms, frames >100 ms 14-16 → 5-7; first portrait draw 58-68 ms → ~0. Strength: BV18 vs sliced 0.519/600, no verdict. Gates: det 65d138af 13/13, smoke 0 errors, play pass 0 errors. SHIPPED 03:40 (labels re-measured, unchanged).
-- **Training:** Loop ga3 (BV18, PFSP league + exploiters): standing best ga3-0c2, noImprove 5/6. Defense-head ES: latest es-21 vs SB 0.464, no promotion (H1-only rule). Attack-head distillation parked (0.527, 0.518 / 600, never H1).
-- **Network items:** FormSubmit 521 (their outage; outbox keeps reports); lobby/friends not live-testable here (no WebSocket / non-443 egress) — LIVE-TEST-CHECKLIST.md; cackle = recorded CC0 DRAFT.
-- Check-in log: one line per hour below.
-- 2026-12-09 03:40 BV19 SHIPPED (main 0dd5599, sha 13502177; labels unchanged); training moved to BV19 engines.
-- 2026-12-09 03:48 check-in: jobs on BV19; ga3-5 exploiter refresh r1 (x5keep0 .479); es-23 (last BV18 round) vs SB .568, SPRT due; 5/6.
-- 2026-12-09 04:25 container restart → keepalive relaunched on BV19; ga3-5 exploiters kept x5adB-g3m .625, x5patP1mmm .583, x5keep2mm .552 (dominators stay as sparring); ga3-6 next (5/6).
-- 2026-12-09 04:48 check-in: ga3-6 training on BV19 (5/6); es-25 (first BV19 round) vs SB .484.
-- 2026-12-09 05:40 ga3-6 NEW STANDING BEST ga3-5c3 (.644 vs .608, league H1); W4 panel seat31/chl31 running.
-- 2026-12-09 05:48 check-in: W4 panel ga3-5c3: seat31 vs Champion .515/200, chl31 vs Challenger .494/160 (both running); es-27 vs SB .417.
-- 2026-12-09 06:17 W4 panel ga3-5c3: vs Champion .522/600, vs Challenger .508/600 (no verdicts) → no seat claim.
-- 2026-12-09 08:53 check-in: jobs down 07:04-08:53 (restart), relaunched; ga3-7 no improvement (1/6); es-29 H0 .489/440.
-- 12-09 09:55 hourly: BV20 tiers shipped (Champion vs Master5 .545-.60; Chlg1 v Champ5 .570); physics preview → BV21; workers ga4-ga7 + esdef (ga5-7 lost to idle reclaim, stay-alive fix); ga3 noImprove 1/6.
-- 12-09 14:55: fleet outage ~10:40-14:30 (4 check-ins missed). ga7-8 NEW STANDING BEST ga7-8c2 (league .555/520 H1); chl32 vs Challenger running. ga3-8 re-selected ga3-5c3 (noImprove 2/6).
-- 12-09 15:50: chl32 ga7-8c2 vs Challenger .506/600 no verdict → no seat claim; ga3-9 no improvement (3/6).
-- 12-09 16:50: ga3-10 no impr (4/6); ga7-10 new best ga7-10c0 (league .586 H1, parent .461/600); ga4/5/6 no impr; es-41 .510.
-- 12-09 19:45: xpanel ga7-8c2 min .490 (6 exploiters, no fold); ga5 plateau; ga6-11c1 new loop6 best; ga3 5/6; outage 17:10-19:40.
-- 12-09 19:50: chl33 (ga6-11c1 vs Challenger) started on ga5 worker; ga3 gen 12 running (5/6).
-- 12-09 19:50: chl33 ga6-11c1 vs Challenger H0 .486/400; no loop best beats Challenger yet.
-- 12-09 20:00: ga3 plateau 6/6 (3 of 6 lines plateaued); fleet round-robin of 4 bests running.
-- 12-09 20:15: round-robin ga3-5c3/ga6-11c1/ga7-8c2/ga7-10c0 all .490-.525 → converged; fleet best ga7-8c2.
-- 12-09 20:30: build work: W1 attack distillation on BV19 with opp-model inputs (teacher data running, SB ga7-8c2).
-- 12-10 00:15: doff19 (attack distill on BV19 + opp-model inputs) H0 .468/280; fleet converged; outage 20:30-00:10.
-- 12-10 05:20: xp710 ga7-10c0 exploiters min .495; ga6-13c0 new loop6 best; worker restarter tasks added; coordinator missed 5 check-ins (container reclaimed).
-- 12-10 06:00: chl34 ga6-13c0 vs Challenger H0 .490/440; every fleet best ties or trails Challenger.
-- 12-10 10:50: xp613 ga6-13c0 exploiters min .477 (no H0); coordinator box reclaimed 06-10h; awaiting owner (physics feel-test / human games).
-- 12-10 15:50: ga7-14c4 new loop7 best (league .679/120); chl35 vs Challenger running; coordinator missed 11-15h (reclaimed).
-- 12-10 16:40: chl35 ga7-14c4 vs Challenger .505/600 — tie; still no bot beats the Challenger.
-- 12-10 20:50: ga6-16c3 new loop6 best; chl36 vs Challenger running; coordinator missed 16-20h.
-- 12-10: chl36 ga6-16c3 vs Challenger: chl36 SPRT verdict: H0 (A not stronger); A 0.496 over 560 games
-- 12-11 01:50: usage limit stops all workers; ga5 check task disabled; keepalive relaunched; no new numbers.
-- 12-11 06:50: container restart (02-06:48 missed); keepalive relaunched; still waiting owner.
-- 12-11 07:00: ga7 PLATEAU (ga7-20, best ga7-14c4, 82,304 g).
-- 12-11 07:12: OWNER STOP. All MR work halted, tasks disabled.
-- 12-12 10:00: PLAN v5 — one line in this box; E2 ga9 (+96 zero-init hidden-bias genes) started; method ledger in HANDOFF.
+### Status 2026-12-13 (Claude Code) — old log moved verbatim to NOTES-ARCHIVE.md
+- Live: unchanged (Challenger ga2-20c1, Champion esb3-g1). Nothing is training.
+- Bot training is stuck: ~265k games of tuning, no bot beats the Challenger. Cause found: 71% of plays come from hand-written defense rules that training never touches.
+- Full picture, failed methods and proposed plan: HANDOFF.md (35 lines).
+- QUESTION FOR MUSE: did BV20 change the simulation or only tier profiles? Training/tests ran on the BV19 engine (13502177); live is BV20.
+- QUESTION FOR MUSE: do you agree the defense rules are the lever, and with the copy-then-improve plan in HANDOFF.md?
