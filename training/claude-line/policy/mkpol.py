@@ -12,7 +12,7 @@ function polMat(W, k, x){ var w = W[k + ".weight"], b = W[k + ".bias"], sh = W.s
 function polRelu(v){ for(var i = 0; i < v.length; i++) if(v[i] < 0) v[i] = 0; return v; }
 function polEmb(W, id){ var d = W.shape["emb.weight"][1]; return W["emb.weight"].slice(id * d, id * d + d); }
 function polBrain(side, D){
-  var W = D.POLICY; if(((S.tick || 0) + (side === "E" ? 15 : 0)) % 30 !== 0) return;
+  var W = D.POLICY, QT = D.POL_QT || 30; if(((S.tick || 0) + (side === "E" ? Math.floor(QT / 2) : 0)) % QT !== 0) return;
   if(!W._kid){ W._kid = {}; W.cards.forEach(function(k, i){ W._kid[k] = i + 1; }); }
   var KID = function(k){ return (k && W._kid[k]) || 0; }, foe = side === "P" ? "E" : "P", by = function(y){ return side === "E" ? y : AH - y; };
   var RT = (typeof REACT_TICKS !== "undefined" ? REACT_TICKS : 22), tick = S.tick || 0, el = side === "E" ? S.elixirE : S.elixirP, fe = side === "E" ? S.estP : (S.estE || 0);
@@ -35,7 +35,7 @@ function polBrain(side, D){
   var lg = polMat(W, "act", hdn), mx = lg[0], best = 0, z = 0, ez = [];
   for(var q = 1; q < 5; q++) if(afford[q - 1] && lg[q] > mx) mx = lg[q];
   for(var q2 = 0; q2 < 5; q2++){ ez.push((q2 === 0 || afford[q2 - 1]) ? Math.exp(lg[q2] - mx) : 0); z += ez[q2]; }
-  var pPlay = 1 - ez[0] / z; if(!(pPlay > 0) || sRand() >= pPlay) return; // the net is asked every 30 ticks: play with its probability (seeded sim RNG -> deterministic)
+  var pPlay = 1 - Math.pow(ez[0] / z, QT / 30); // net trained for 30-tick asks: same play rate per second at any cadence if(!(pPlay > 0) || sRand() >= pPlay) return; // the net is asked every 30 ticks: play with its probability (seeded sim RNG -> deterministic)
   for(var q3 = 1; q3 < 5; q3++) if(ez[q3] > (best ? ez[best] : 0)) best = q3;
   if(best === 0) return;
   var slot = best - 1, key = hand[slot], pl = polMat(W, "place.2", polRelu(polMat(W, "place.0", hdn.concat(polEmb(W, KID(key)))))), nCell = pl.length - 2;

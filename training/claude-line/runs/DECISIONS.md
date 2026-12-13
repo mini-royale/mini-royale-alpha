@@ -21,3 +21,4 @@
 12-13 03:40 | FIX | resume detached + watcher | 15k recording hit the 2 h harness-task limit at 9411 games (killed, nothing lost: resumable). Lesson: jobs > 2 h run detached (setsid) with a separate keep-awake watcher, never as the harness task itself.
 12-13 04:57 | R1b DONE -> R2b | retrain on 20k games | 15k more recorded (1.6 GB). net2: same model, 5 epochs, detached + watcher.
 12-13 05:05 | R2b DONE | SPRT pol2 vs BEST | net2 on 20k games (2.42M samples): card on plays .549 (net1 ~.45-.52), spot within 1 tile .923 (.891), act loss .202 (.219).
+12-13 05:30 | R3b | test cadence, no retrain | pol2 (net2, 4x data) .428/160 = same as net1 .438: more data improved offline scores, not play. Clone loses more Kings (42 vs 24/160), panicDump 1.73 vs 1.27, negTrade 28 vs 24%. Hypothesis: reaction lag (sees units >=22 ticks old, then asked every 30 ticks + random draw => ~0.25 s slower than rules). Test: POL_QT=10 (rate-matched), det gate 12/12.
