@@ -6,3 +6,7 @@ ep 3: train loss 1.609 | held-out act loss 0.225 place loss 1.414 | same card on
 ep 4: train loss 1.514 | held-out act loss 0.225 place loss 1.404 | same card on plays 0.503, wait when bot waited 0.946, spot within 1 tile 0.865
 ep 5: train loss 1.441 | held-out act loss 0.224 place loss 1.332 | same card on plays 0.522, wait when bot waited 0.944, spot within 1 tile 0.879
 ep 6: train loss 1.379 | held-out act loss 0.223 place loss 1.295 | same card on plays 0.363, wait when bot waited 0.964, spot within 1 tile 0.885
+ep 7: train loss 1.326 | held-out act loss 0.220 place loss 1.328 | same card on plays 0.489, wait when bot waited 0.949, spot within 1 tile 0.887
+ep 8: train loss 1.280 | held-out act loss 0.220 place loss 1.293 | same card on plays 0.501, wait when bot waited 0.948, spot within 1 tile 0.891
+ep 9: train loss 1.233 | held-out act loss 0.219 place loss 1.291 | same card on plays 0.452, wait when bot waited 0.953, spot within 1 tile 0.891
+saved runs/polrec/net1.pt
