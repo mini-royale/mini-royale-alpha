@@ -1,0 +1,56 @@
+# mkpol.py — dev engine with the cloned policy brain: bv19-ship -> bv19-pol (NOT shipped).
+# A profile carrying D.POLICY (weights from export.py) plays through polBrain every 30 ticks instead of the rule brain;
+# profiles without it are untouched (determinism gate: identical games). Rollouts (ROLLING>0) keep the rule brain.
+# Hard rules in code: foe units younger than 22 ticks and foe plays younger than 22 ticks are invisible; no spell may hit a sleeping King.
+# usage: python3 policy/mkpol.py /home/user/engines/bv19-ship.html /home/user/engines/bv19-pol.html
+import sys
+s = open(sys.argv[1]).read()
+POL = r'''
+/* POLICY BRAIN (12-13, copy-then-improve): behaviour clone of the best bot. Visible info only; deterministic (seeded sim RNG only). */
+function polMat(W, k, x){ var w = W[k + ".weight"], b = W[k + ".bias"], sh = W.shape[k + ".weight"], o = sh[0], n = sh[1], y = new Array(o);
+  for(var i = 0; i < o; i++){ var s2 = b[i], r = i * n; for(var j = 0; j < n; j++) s2 += w[r + j] * x[j]; y[i] = s2; } return y; }
+function polRelu(v){ for(var i = 0; i < v.length; i++) if(v[i] < 0) v[i] = 0; return v; }
+function polEmb(W, id){ var d = W.shape["emb.weight"][1]; return W["emb.weight"].slice(id * d, id * d + d); }
+function polBrain(side, D){
+  var W = D.POLICY; if(((S.tick || 0) + (side === "E" ? 15 : 0)) % 30 !== 0) return;
+  if(!W._kid){ W._kid = {}; W.cards.forEach(function(k, i){ W._kid[k] = i + 1; }); }
+  var KID = function(k){ return (k && W._kid[k]) || 0; }, foe = side === "P" ? "E" : "P", by = function(y){ return side === "E" ? y : AH - y; };
+  var RT = (typeof REACT_TICKS !== "undefined" ? REACT_TICKS : 22), tick = S.tick || 0, el = side === "E" ? S.elixirE : S.elixirP, fe = side === "E" ? S.estP : (S.estE || 0);
+  var MYT = S["towers" + side], FOET = S["towers" + foe], hand = S["hand" + side] || [], queue = S["queue" + side] || [];
+  var mem = side === "E" ? S.aiMem : S.aiMemP;
+  var g = [el / 10, fe / 10, Math.min(S.elapsed, 300) / 180, S.ot ? 1 : 0, (side === "E" ? S.crownsE : S.crownsP) / 3, (side === "E" ? S.crownsP : S.crownsE) / 3];
+  MYT.concat(FOET).forEach(function(t){ g.push(t.max ? t.hp / t.max : 0, t.king ? (t.active ? 1 : 0) : 0, t.king ? 0 : 1); });
+  var he = [], afford = [];
+  for(var h = 0; h < 4; h++){ var k = hand[h], c = k && CARDS[k], a = (c && c.cost <= el + 1e-6) ? 1 : 0; afford.push(a); he = he.concat(polEmb(W, KID(k))); he.push(a); }
+  var us = S.units.filter(function(u){ return u && u.hp > 0 && (u.side === side || (u.born || 0) <= tick - RT); }).slice(0, 60)
+    .map(function(u){ return { own: u.side === side ? 1 : 0, k: u.key, x: u.x, y: by(u.y), hp: u.max ? u.hp / u.max : 1 }; })
+    .sort(function(a, b){ return a.y - b.y; }).slice(0, 24);
+  var poolO = new Array(64).fill(0), poolF = new Array(64).fill(0);
+  us.forEach(function(u){ var id = KID(u.k); if(!id) return; var e = polRelu(polMat(W, "unit.2", polRelu(polMat(W, "unit.0", polEmb(W, id).concat([u.own, u.x / AW, u.y / AH, u.hp])))));
+    var P = u.own ? poolO : poolF; for(var i = 0; i < 64; i++) P[i] += e[i]; });
+  var fpS = new Array(32).fill(0), fps = ((mem && mem.plays) || []).filter(function(p){ return p.t <= S.elapsed - RT / 60; }).slice(-8);
+  fps.forEach(function(p){ var id = KID(p.key); if(!id) return; var e = polRelu(polMat(W, "fp", polEmb(W, id).concat([Math.min(Math.max(S.elapsed - p.t, 0), 30) / 30]))); for(var i = 0; i < 32; i++) fpS[i] += e[i]; });
+  var x0 = g.concat(he, polEmb(W, KID(queue[0])), poolO, poolF, fpS);
+  var hdn = polRelu(polMat(W, "trunk.2", polRelu(polMat(W, "trunk.0", x0))));
+  var lg = polMat(W, "act", hdn), mx = lg[0], best = 0, z = 0, ez = [];
+  for(var q = 1; q < 5; q++) if(afford[q - 1] && lg[q] > mx) mx = lg[q];
+  for(var q2 = 0; q2 < 5; q2++){ ez.push((q2 === 0 || afford[q2 - 1]) ? Math.exp(lg[q2] - mx) : 0); z += ez[q2]; }
+  var pPlay = 1 - ez[0] / z; if(!(pPlay > 0) || sRand() >= pPlay) return; // the net is asked every 30 ticks: play with its probability (seeded sim RNG -> deterministic)
+  for(var q3 = 1; q3 < 5; q3++) if(ez[q3] > (best ? ez[best] : 0)) best = q3;
+  if(best === 0) return;
+  var slot = best - 1, key = hand[slot], pl = polMat(W, "place.2", polRelu(polMat(W, "place.0", hdn.concat(polEmb(W, KID(key)))))), nCell = pl.length - 2;
+  var order = []; for(var ci = 0; ci < nCell; ci++) order.push(ci); order.sort(function(a, b){ return pl[b] - pl[a] || a - b; });
+  var sg = function(v){ return 1 / (1 + Math.exp(-v)); }, cd = CARDS[key], K = FOET[2];
+  for(var tr = 0; tr < 5; tr++){ var cell = order[tr], px = (cell % 18) * 30 + sg(pl[nCell]) * 30, py = Math.floor(cell / 18) * 30 + sg(pl[nCell + 1]) * 30, wy = side === "E" ? py : AH - py;
+    if(cd.spell && K && K.alive && !K.active && Math.hypot(K.x - px, K.y - wy) <= (cd.radius || 0) + K.r) continue; // never spell a sleeping King
+    if(playCard(side, slot, px, wy) !== false) return; }
+}
+'''
+a = "function aiBrain(dt, side, prof){"
+assert s.count(a) == 1
+s = s.replace(a, POL + a)
+b = "  var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};\n"
+assert s.count(b) == 1
+s = s.replace(b, b + "  if(D.POLICY && ROLLING===0){ polBrain(side, D); return; }\n")
+open(sys.argv[2], "w").write(s)
+print("wrote", sys.argv[2])
