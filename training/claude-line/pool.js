@@ -71,6 +71,27 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
     return r; }; })();`;
 const ROOT = path.join(__dirname, "..", "..");
 const POOL = ["adA-g3", "adB-g3", "esb3-g1", "gradFXfull"];
+// POLREC=<file> (12-13, copy-then-improve step 1): read-only recorder of what each bot SAW and DID, in its own brain frame
+// (y mirrored so both seats look the same). Visible info only: own hand/elixir, tracked foe elixir estimate, board, towers, foe's recent plays.
+// One sample per bot play (action = hand slot + spot) and one "wait" sample every 120 ticks per side with no play in the last 60 ticks. No RNG, no state writes.
+const POLREC_SRC = `(function(){ if(window.__polInstalled) return; window.__polInstalled = true; window.__polBuf = [];
+  function by(side, y){ return side === "E" ? y : AH - y; }
+  function snap(side){ var foe = side === "P" ? "E" : "P", R = function(v){ return Math.round(v); }, T = function(t){ return [R(t.hp), t.max ? R(t.max) : 0, t.king ? (t.active ? 1 : 0) : -1]; };
+    var Q = S.__polQ || {P:[], E:[]};
+    return { t: Math.round(S.elapsed * 100) / 100, ot: S.ot ? 1 : 0, el: Math.round((S["elixir" + side]) * 100) / 100, fe: Math.round((side === "E" ? S.estP : (S.estE || 0)) * 100) / 100,
+      hand: (S["hand" + side] || []).slice(), nx: (S["queue" + side] || [])[0] || null, cr: [S["crowns" + side], S["crowns" + foe]],
+      tw: S["towers" + side].map(T), ft: S["towers" + foe].map(T),
+      u: S.units.filter(function(u){ return u && u.hp > 0; }).slice(0, 60).map(function(u){ return [u.side === side ? 1 : 0, u.key, R(u.x), R(by(side, u.y)), u.max ? Math.round(100 * u.hp / u.max) / 100 : 1]; }),
+      fp: Q[foe].slice(-8) }; }
+  var oPC = playCard; playCard = function(side, hi, x, y){ var pre = (ROLLING <= 0 && S && S.duel) ? snap(side) : null, key = pre && pre.hand[hi];
+    var r = oPC.apply(this, arguments);
+    if(pre && r !== false){ window.__polBuf.push({ s: side, k: S.tick || 0, o: pre, a: [hi, key, Math.round(x), Math.round(by(side, y))] });
+      var Q = S.__polQ || (S.__polQ = {P:[], E:[]}); Q[side].push([key, Math.round(S.elapsed * 10) / 10]); var L = S.__polL || (S.__polL = {P:-999, E:-999}); L[side] = S.tick || 0; }
+    return r; };
+  var oSt = step; step = function(dt){ var r = oSt.apply(this, arguments);
+    if(ROLLING <= 0 && S && S.duel && !S.winner && (S.tick % 120) === 60){ var L = S.__polL || (S.__polL = {P:-999, E:-999});
+      ["P","E"].forEach(function(sd){ if((S.tick || 0) - L[sd] >= 60) window.__polBuf.push({ s: sd, k: S.tick || 0, o: snap(sd), a: null }); }); }
+    return r; }; })();`;
 function setup(file){
   const g = load(file || process.env.ENGINE || path.join(ROOT, "index.html")); // ENGINE=<path> runs another build (BV18 brain work)
   const run = c => vm.runInContext(c, g);
@@ -81,6 +102,7 @@ function setup(file){
   run(FAIR_SRC);
   run(INV_SRC);
   run(IDLE_SRC);
+  if(process.env.POLREC) run(POLREC_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
   // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records
@@ -125,5 +147,6 @@ if(require.main === module){
       db.forEach(x => { const seat = x[0] ? "E" : "P", lab = r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; o2.push(lab, i, ...x); }); // def record = [label, job, seat, holdSc, n, ro0, 24 f0, ro1, 24 f1] = 55 float32
       if(o2.length) fs.appendFileSync(process.env.REC + ".def." + shard, Buffer.from(new Float32Array(o2).buffer)); }
     if(process.env.OFFT){ const ob = env.run("var __o = window.__offBuf || []; window.__offBuf = []; __o"); if(ob.length) fs.appendFileSync(process.env.OFFT + "." + shard, ob.map(x => JSON.stringify(Object.assign({ i, win: r.winner === x.seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5 }, x))).join("\n") + "\n"); }
+    if(process.env.POLREC){ const pb = env.run("var __p = window.__polBuf || []; window.__polBuf = []; __p"); if(pb.length) fs.appendFileSync(process.env.POLREC + "." + shard, pb.map(x => JSON.stringify(Object.assign({ i, w: r.winner === x.s ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5, bot: x.s === "P" ? j.a : j.b }, x))).join("\n") + "\n"); }
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }
