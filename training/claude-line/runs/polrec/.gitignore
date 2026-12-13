@@ -2,3 +2,5 @@ pol.*
 *.gz
 games.jsonl.*
 ab.json
+data.npz
+*.pt
