@@ -3,6 +3,7 @@ Old long version: NOTES-ARCHIVE.md (bottom). Doctrine: OWNER-DOCTRINE.md.
 
 ## Status
 - 12-13 00:30: step 1 running — recording 5000 games of the best bot (training/claude-line/runs/polrec, recorder POLREC in pool.js, determinism 12/12 identical).
+- 12-13 03:00: first clone (net1, 342k params) vs the original rules: .438/200 — plays everything incl. defense, ~6 pts weaker, casts fewer spells. Recording 15k more games to retrain on 4x data.
 - Before that nothing was training. Best bot = ga7-14c4 (training line). Live seats unchanged: Challenger ga2-20c1, Champion esb3-g1.
 - No bot has beaten the Challenger: every candidate since 12-09 tied or trailed it (.486-.506 over 400-600 games).
 - No human games yet, so "beats humans" is unmeasured.
