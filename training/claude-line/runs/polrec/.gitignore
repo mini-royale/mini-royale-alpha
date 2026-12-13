@@ -6,3 +6,4 @@ data.npz
 *.pt
 pol2.*
 games2.jsonl.*
+run2.out
