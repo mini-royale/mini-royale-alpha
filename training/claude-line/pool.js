@@ -89,8 +89,9 @@ const POLREC_SRC = `(function(){ if(window.__polInstalled) return; window.__polI
       var Q = S.__polQ || (S.__polQ = {P:[], E:[]}); Q[side].push([key, Math.round(S.elapsed * 10) / 10]); var L = S.__polL || (S.__polL = {P:-999, E:-999}); L[side] = S.tick || 0; }
     return r; };
   var oSt = step; step = function(dt){ var r = oSt.apply(this, arguments);
-    if(ROLLING <= 0 && S && S.duel && !S.winner && (S.tick % 120) === 60){ var L = S.__polL || (S.__polL = {P:-999, E:-999});
-      ["P","E"].forEach(function(sd){ if((S.tick || 0) - L[sd] >= 60) window.__polBuf.push({ s: sd, k: S.tick || 0, o: snap(sd), a: null }); }); }
+    if(ROLLING <= 0 && S && S.duel && !S.winner){ var QT = +(window.__polQT || 120);
+      ["P","E"].forEach(function(sd){ if(((S.tick || 0) + (sd === "E" ? Math.floor(QT / 2) : 0)) % QT === 0){ var L = S.__polL || (S.__polL = {P:-999, E:-999});
+        if(QT < 120 || (S.tick || 0) - L[sd] >= 60) window.__polBuf.push({ s: sd, k: S.tick || 0, o: snap(sd), a: null, g: 1 }); } }); }
     return r; }; })();`;
 function setup(file){
   const g = load(file || process.env.ENGINE || path.join(ROOT, "index.html")); // ENGINE=<path> runs another build (BV18 brain work)
@@ -102,7 +103,7 @@ function setup(file){
   run(FAIR_SRC);
   run(INV_SRC);
   run(IDLE_SRC);
-  if(process.env.POLREC) run(POLREC_SRC);
+  if(process.env.POLREC) run((process.env.POLQT ? "window.__polQT = " + (+process.env.POLQT) + ";" : "") + POLREC_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
   // candidate row (110 features) + side + tick; the worker labels it with the game result and appends float32 records

@@ -32,14 +32,17 @@ def T(k, dt=None): return torch.tensor(D[k]) if dt is None else torch.tensor(D[k
 keep = D["bot"] == WHO
 g, hand, afford, nx, uk, uf, fk, fa = (T(k)[keep] for k in ["g", "hand", "afford", "nx", "uk", "uf", "fk", "fa"])
 act, cell, off, game = T("act")[keep], T("cell")[keep], T("off")[keep], D["game"][keep]
+GRIDMODE = "grid" in D.files and D["grid"][keep].any(); grid = T("grid", torch.int64)[keep] if GRIDMODE else None; print("grid mode", bool(GRIDMODE))
 cut = np.quantile(np.unique(game), 0.9); te = torch.tensor(game > cut); tr = ~te
 print(f"{WHO}: {int(keep.sum())} samples ({int((act > 0).sum())} plays); train {int(tr.sum())} / held-out {int(te.sum())}")
 m = Policy(); opt = torch.optim.Adam(m.parameters(), 1e-3)
 def batch_loss(ix, train=True):
     h, lg = m(g[ix], hand[ix], afford[ix], nx[ix], uk[ix], uf[ix], fk[ix], fa[ix])
-    w = torch.where(act[ix] == 0, torch.tensor(WAIT_W), torch.tensor(1.0))
-    la = (F.cross_entropy(lg, act[ix], reduction="none") * w).sum() / w.sum()
-    p = act[ix] > 0
+    if GRIDMODE:  # act head learns only on runtime-cadence grid snapshots (calibrated); placement only on exact play snapshots
+        w = grid[ix].float(); p = (act[ix] > 0) & (grid[ix] == 0)
+    else:
+        w = torch.where(act[ix] == 0, torch.tensor(WAIT_W), torch.tensor(1.0)); p = act[ix] > 0
+    la = (F.cross_entropy(lg, act[ix], reduction="none") * w).sum() / w.sum().clamp(min=1)
     if p.any():
         card = hand[ix][p].gather(1, (act[ix][p] - 1).unsqueeze(1)).squeeze(1)
         pl = m.placement(h[p], card); lp = F.cross_entropy(pl[:, :GW * GH], cell[ix][p]) + F.mse_loss(torch.sigmoid(pl[:, GW * GH:]), off[ix][p])
@@ -54,6 +57,10 @@ for ep in range(EP):
     with torch.no_grad():
         ix = torch.nonzero(te).squeeze(1); la, lp, lg, h = batch_loss(ix, False)
         pred = lg.argmax(1); a = act[ix]; pm = a > 0
+        if GRIDMODE:
+            gm = grid[ix] == 1; pr = torch.softmax(lg[gm], 1); pp = 1 - pr[:, 0]; ag = a[gm]
+            print(f"   grid: expert play rate {(ag > 0).float().mean().item():.3f} vs net mean P(play) {pp.mean().item():.3f}; card right when expert played {(lg[gm][ag > 0][:, 1:].argmax(1) + 1 == ag[ag > 0]).float().mean().item():.3f}")
+            pm = pm & (grid[ix] == 0)
         acc_play = (pred[pm] == a[pm]).float().mean().item(); acc_wait = (pred[~pm] == 0).float().mean().item()
         card = hand[ix][pm].gather(1, (a[pm] - 1).unsqueeze(1)).squeeze(1); pc = m.placement(h[pm], card)[:, :GW * GH].argmax(1)
         cx, cy = pc % GW, pc // GW; tx, ty = cell[ix][pm] % GW, cell[ix][pm] // GW
