@@ -1,0 +1,6 @@
+pol1 block 0: A 0.450 over 40 games, llr -0.60
+pol1 block 1: A 0.444 over 80 games, llr -1.31
+pol1 block 2: A 0.438 over 120 games, llr -2.11
+pol1 block 3: A 0.434 over 160 games, llr -2.91
+pol1 block 4: A 0.438 over 200 games, llr -3.51
+pol1 SPRT verdict: H0 (A not stronger); A 0.438 over 200 games
