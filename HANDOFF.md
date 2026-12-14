@@ -35,3 +35,4 @@ Cheaper alternative: owner plays Champion/Challenger; we study the losses.
 - Training code and results: mini-royale-alpha branch claude/a3-claude-line, training/claude-line. Decision log: runs/DECISIONS.md.
 - Engines: /home/user/engines (rebuild with engines/mk19.sh). Physics preview (BV21, not shipped): physics-preview.html, awaiting owner feel-test.
 - Container note: cloud containers sleep when no task runs; long jobs need a running watcher.
+- Backup: brains (net*.pt, pol*-variants.json) are committed; recordings are regenerated exactly from git (deterministic). Rebuild steps: training/claude-line/RESTORE.md; dated restore commits: CHECKPOINTS.md.
