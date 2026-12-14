@@ -11,3 +11,5 @@ data2.npz
 pol3.*
 games3.jsonl.*
 run3.out
+data3.npz
+train3.log
