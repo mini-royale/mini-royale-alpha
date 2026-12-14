@@ -5,7 +5,7 @@ Restore points: commits listed in CHECKPOINTS.md (daily + every milestone) on br
 
 ## 1. Code and engines (~2 min)
     git clone <repo mini-royale-alpha> /home/user/mini-royale-alpha
-    cd /home/user/mini-royale-alpha && git checkout claude/a3-claude-line      # or a ckpt-* tag
+    cd /home/user/mini-royale-alpha && git checkout claude/a3-claude-line      # or a commit from CHECKPOINTS.md
     cd training/claude-line
     ./engines/mk19.sh                                   # /home/user/engines/bv19-ship.html, sha 13502177 = the CURRENT sim (live BV20 only remaps tiers)
     python3 policy/mkpol.py /home/user/engines/bv19-ship.html /home/user/engines/bv19-pol.html   # policy dev engine (not shipped)
