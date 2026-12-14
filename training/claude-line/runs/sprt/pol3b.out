@@ -2,3 +2,6 @@ pol3b block 0: A 0.600 over 40 games, llr 0.60
 pol3b block 1: A 0.512 over 80 games, llr -0.20
 pol3b block 2: A 0.492 over 120 games, llr -0.80
 pol3b block 3: A 0.469 over 160 games, llr -1.81
+pol3b block 4: A 0.465 over 200 games, llr -2.41
+pol3b block 5: A 0.454 over 240 games, llr -3.41
+pol3b SPRT verdict: H0 (A not stronger); A 0.454 over 240 games
