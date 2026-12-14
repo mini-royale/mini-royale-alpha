@@ -1,7 +1,7 @@
 # RESTORE — rebuild the bot-training state on a fresh machine
 
 Everything needed is in git. The game is deterministic, so recordings are NOT backed up: the same engine + jobs file + seeds replay the same games bit for bit.
-Restore points: git tags `ckpt-YYYY-MM-DD` (daily) and `ckpt-<milestone>` on branch `claude/a3-claude-line`.
+Restore points: commits listed in CHECKPOINTS.md (daily + every milestone) on branch `claude/a3-claude-line`.
 
 ## 1. Code and engines (~2 min)
     git clone <repo mini-royale-alpha> /home/user/mini-royale-alpha
