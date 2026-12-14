@@ -12,7 +12,7 @@ function polMat(W, k, x){ var w = W[k + ".weight"], b = W[k + ".bias"], sh = W.s
 function polRelu(v){ for(var i = 0; i < v.length; i++) if(v[i] < 0) v[i] = 0; return v; }
 function polEmb(W, id){ var d = W.shape["emb.weight"][1]; return W["emb.weight"].slice(id * d, id * d + d); }
 function polBrain(side, D){
-  var W = D.POLICY, QT = D.POL_QT || 30, PP = S.__polPend || (S.__polPend = {P:null, E:null}), pe = PP[side];
+  var W = D.POLICY, QT = D.POL_QT || 30, PP = S.__polPend || (S.__polPend = {P:null, E:null}), pe = D.POL_COMMIT ? PP[side] : null;
   if(pe){ var hk = (S["hand" + side] || [])[pe.slot]; if(hk !== pe.key || (S.tick || 0) > pe.until) PP[side] = null; // committed play: fire the moment elixir allows, within this ask's window
     else if(CARDS[hk].cost <= (side === "E" ? S.elixirE : S.elixirP)){ PP[side] = null; if(playCard(side, pe.slot, pe.x, pe.y) !== false) return; } }
   if(((S.tick || 0) + (side === "E" ? Math.floor(QT / 2) : 0)) % QT !== 0) return;
@@ -24,7 +24,7 @@ function polBrain(side, D){
   var g = [el / 10, fe / 10, Math.min(S.elapsed, 300) / 180, S.ot ? 1 : 0, (side === "E" ? S.crownsE : S.crownsP) / 3, (side === "E" ? S.crownsP : S.crownsE) / 3];
   MYT.concat(FOET).forEach(function(t){ g.push(t.max ? t.hp / t.max : 0, t.king ? (t.active ? 1 : 0) : 0, t.king ? 0 : 1); });
   var he = [], afford = [];
-  for(var h = 0; h < 4; h++){ var k = hand[h], c = k && CARDS[k], a = (c && c.cost <= el + (D.POL_SOON == null ? 0.4 : D.POL_SOON)) ? 1 : 0; afford.push(a); he = he.concat(polEmb(W, KID(k))); he.push(a); }
+  for(var h = 0; h < 4; h++){ var k = hand[h], c = k && CARDS[k], a = (c && c.cost <= el + (D.POL_SOON == null ? 1e-6 : D.POL_SOON)) ? 1 : 0; afford.push(a); he = he.concat(polEmb(W, KID(k))); he.push(a); }
   var us = S.units.filter(function(u){ return u && u.hp > 0 && (u.side === side || (u.born || 0) <= tick - RT); }).slice(0, 60)
     .map(function(u){ return { own: u.side === side ? 1 : 0, k: u.key, x: u.x, y: by(u.y), hp: u.max ? u.hp / u.max : 1 }; })
     .sort(function(a, b){ return a.y - b.y; }).slice(0, 24);
@@ -38,7 +38,8 @@ function polBrain(side, D){
   var lg = polMat(W, "act", hdn), mx = lg[0], best = 0, z = 0, ez = [];
   for(var q = 1; q < 5; q++) if(afford[q - 1] && lg[q] > mx) mx = lg[q];
   for(var q2 = 0; q2 < 5; q2++){ ez.push((q2 === 0 || afford[q2 - 1]) ? Math.exp(lg[q2] - mx) : 0); z += ez[q2]; }
-  var pPlay = 1 - Math.pow(ez[0] / z, QT / 30); // net trained for 30-tick asks: same play rate per second at any cadence if(!(pPlay > 0) || sRand() >= pPlay) return; // the net is asked every 30 ticks: play with its probability (seeded sim RNG -> deterministic)
+  var pPlay = 1 - Math.pow(ez[0] / z, QT / 30); /* net trained for 30-tick asks: same play rate per second at any cadence */
+  if(!(pPlay > 0) || sRand() >= pPlay) return; /* play with its probability (seeded sim RNG -> deterministic) */
   for(var q3 = 1; q3 < 5; q3++) if(ez[q3] > (best ? ez[best] : 0)) best = q3;
   if(best === 0) return;
   var slot = best - 1, key = hand[slot], pl = polMat(W, "place.2", polRelu(polMat(W, "place.0", hdn.concat(polEmb(W, KID(key)))))), nCell = pl.length - 2;
@@ -46,7 +47,7 @@ function polBrain(side, D){
   var sg = function(v){ return 1 / (1 + Math.exp(-v)); }, cd = CARDS[key], K = FOET[2];
   for(var tr = 0; tr < 5; tr++){ var cell = order[tr], px = (cell % 18) * 30 + sg(pl[nCell]) * 30, py = Math.floor(cell / 18) * 30 + sg(pl[nCell + 1]) * 30, wy = side === "E" ? py : AH - py;
     if(cd.spell && K && K.alive && !K.active && Math.hypot(K.x - px, K.y - wy) <= (cd.radius || 0) + K.r) continue; // never spell a sleeping King
-    if(cd.cost > el){ PP[side] = { slot: slot, key: key, x: px, y: wy, until: (S.tick || 0) + QT }; return; } // not affordable yet: commit, fire when elixir allows
+    if(cd.cost > el){ if(!D.POL_COMMIT) return; PP[side] = { slot: slot, key: key, x: px, y: wy, until: (S.tick || 0) + QT }; return; } // not affordable yet: commit, fire when elixir allows
     if(playCard(side, slot, px, wy) !== false) return; }
 }
 '''
