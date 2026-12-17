@@ -538,7 +538,7 @@ var CARDS = {
   musketeer:{name:"Musketeer", cost:4, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, sight:160, rarity:"rare", canAir:true, ranged:true, desc:"Long-range shot"},
   giant:    {name:"Giant", cost:5, hp:3275, dmg:211, range:17, atkSpd:1.5, speed:20, sight:999, rarity:"rare", buildingsOnly:true, bodyR:19, desc:"Targets towers"},
   minipekka:{name:"Mini P.E.K.K.A", cost:4, hp:1193, dmg:598, range:15, atkSpd:1.6, speed:44, sight:130, rarity:"rare", desc:"Huge single hits"},
-  babydrag: {name:"Baby Dragon", cost:4, hp:958, dmg:121, range:80, atkSpd:1.6, speed:52, sight:150, rarity:"epic", flying:true, canAir:true, splash:26, ranged:true, desc:"Flying splash"},
+  babydrag: {name:"Baby Dragon", cost:4, hp:958, dmg:121, range:80, atkSpd:1.6, speed:50, /* BV25 owner: -3.8% speed, 78->75 px/s */ sight:150, rarity:"epic", flying:true, canAir:true, splash:26, ranged:true, desc:"Flying splash"},
   skeletons:{name:"Skeletons", cost:1, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:3, sight:130, rarity:"common", desc:"Cheap swarm"},
   hog:      {name:"Hog Rider", cost:4, hp:1408, dmg:264, range:15, atkSpd:1.6, speed:56, sight:999, rarity:"rare", buildingsOnly:true, jump:true, desc:"Jumps the river"},
   prince:   {name:"Prince", cost:5, hp:1317, dmg:325, range:26, atkSpd:1.4, speed:44, sight:150, rarity:"epic", charge:true, desc:"Rides in with his lance couched · runs to earn his charge, then DASHES at 2.1× for 2.2× damage"},
@@ -1449,8 +1449,8 @@ function fieldCache(){
     g.strokeStyle="rgba(255,255,255,0.10)"; g.lineWidth=3;
     g.beginPath(); g.arc(cp[0],cp[1],66,0,7); g.stroke(); g.lineWidth=1;
   });
-  g.strokeStyle="rgba(70,80,90,0.55)"; g.lineWidth=9; g.strokeRect(4.5,4.5,AW-9,AH-9);
-  g.strokeStyle="rgba(255,255,255,0.20)"; g.lineWidth=3; g.strokeRect(10.5,10.5,AW-21,AH-21);
+  /* BV25: no hard field border — extension lawn must read seamless */
+  
   g.lineWidth=1;
   /* BV23 art/audio arena touch-up (cache-only, zero per-frame cost): lane
      edge lines, bridge drop shadows + plank highlights, riverbank foam */
@@ -1491,7 +1491,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 24; // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 25; // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -1500,8 +1500,8 @@ var remoteDeck = null; // the friend's deck (host side), for rematches
 function makeTowers(side){
   var yK = side==="P" ? 712 : 108, yP = side==="P" ? 600 : 220;
   return [
-    {id:side+"L", side:side, isTower:true, x:118, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:175 /* BV21 hotfix: restored settled audit value — both Princesses cover both center spots and a King-edge attacker; edge-based first shot stays at the bridge/river edge, not on enemy ground. BV17-BV20 used 160, which broke deep-center and King coverage */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
-    {id:side+"R", side:side, isTower:true, x:422, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:175 /* BV21 hotfix: restored settled audit value — both Princesses cover both center spots and a King-edge attacker; edge-based first shot stays at the bridge/river edge, not on enemy ground. BV17-BV20 used 160, which broke deep-center and King coverage */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
+    {id:side+"L", side:side, isTower:true, x:118, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:183 /* BV25 owner: unit at river line unshot at 175 (Knight first shot y412, small y417); 183 = Knight y404/small y409, still river water, no enemy ground. Was BV21 hotfix: restored settled audit value — both Princesses cover both center spots and a King-edge attacker; edge-based first shot stays at the bridge/river edge, not on enemy ground. BV17-BV20 used 160, which broke deep-center and King coverage */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
+    {id:side+"R", side:side, isTower:true, x:422, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:183 /* BV25 owner: unit at river line unshot at 175 (Knight first shot y412, small y417); 183 = Knight y404/small y409, still river water, no enemy ground. Was BV21 hotfix: restored settled audit value — both Princesses cover both center spots and a King-edge attacker; edge-based first shot stays at the bridge/river edge, not on enemy ground. BV17-BV20 used 160, which broke deep-center and King coverage */, atkSpd:0.8, cd:0, frozen:0, stun:0, alive:true, active:true, targetRef:null},
     {id:side+"K", side:side, isTower:true, x:270, y:yK, hp:4008, max:4008, r:44, king:true, dmg:109, range:140, atkSpd:1.0, cd:0, frozen:0, stun:0, alive:true, active:false, targetRef:null}
   ];
 }
@@ -1591,8 +1591,8 @@ function newMatch(enemyDeck){
   setTimeout(function(){ var b=$("battleCol"); if(b) b.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
   __resetPageZoom(); // batch-5: drop any menu pinch-zoom — the battle starts at scale 1.0
   tryFullscreen(); // battle-start tap is a user gesture — go full-screen where the platform allows
-  if(window.requestAnimationFrame) requestAnimationFrame(fitArena);
-  setTimeout(fitArena, 90); setTimeout(fitArena, 300);
+  if(window.requestAnimationFrame) requestAnimationFrame(function(){ fitArena(); requestAnimationFrame(fitArena); });
+  setTimeout(fitArena, 90); setTimeout(fitArena, 300); setTimeout(fitArena, 700);
   $("modePill").textContent = mode==="ai" ? (mrTestMode ? "🧪 Test · " : "") + (challengeCode ? "🎯 Code " + challengeCode : "🤖 vs AI · " + difficultyLabel()) : (isHost ? "🌐 Live PvP — you host (bottom)" : "🌐 Live PvP — you are top, shown at bottom");
   renderHand(); updateHUD();
   logLine(""); // no coaching text in battle — the deploy highlight shows where cards go, nothing pops up telling the player what to do
@@ -2294,7 +2294,7 @@ function applySpellHit(side, key, x, y){
       if(c.dmg) damage(o, c.dmg, side);
       if(c.stun){ o.stun = Math.max(o.stun||0, c.stun); }
       if(c.reset) applyReset(o);
-      if(c.knock && o.hp>0 && !CARDS[o.key].building){ var a=Math.atan2(o.y-y,o.x-x); var kbf = 240 * Math.min(1.8, Math.max(0.35, 2.2 / (MASS[o.key] || 3))); o.kbx=(o.kbx||0)+Math.cos(a)*kbf; o.kby=(o.kby||0)+Math.sin(a)*kbf; }
+      if(c.knock && o.hp>0 && !CARDS[o.key].building){ var a=Math.atan2(o.y-y,o.x-x); var kbf = (key==="fireball" ? 340 : 240) * Math.min(2, Math.max(0.45, 2.6 / (MASS[o.key] || 3))); o.kbx=(o.kbx||0)+Math.cos(a)*kbf; o.kby=(o.kby||0)+Math.sin(a)*kbf; o.pushedT=S.tick; } // BV25 owner: Fireball knockback, mass-scaled, buildings/towers immovable; sim change — retrain/measure on BV25
       S.parts.push({x:o.x,y:o.y,t:0.35,col:key==="freeze"?"#aee6ff":key==="zap"?"#37b6ff":"#ffb020"});
     }
   });
@@ -4260,11 +4260,18 @@ function draw(){
     ag.setTransform(SS,0,0,SS,0,0);
     ag.clearRect(0, 0, ag.canvas.width / SS, ag.canvas.height / SS);
     ag.translate(__VIEW.ox, __VIEW.oy); ag.scale(__VIEW.scale, __VIEW.scale);
-    var fcV = fieldCache(), fsc = fcV.width / AW, exL = __VIEW.ox / __VIEW.scale, exT = __VIEW.oy / __VIEW.scale, ebV = 6;
-    ag.drawImage(fcV, 0, 0, AW * fsc, ebV * fsc, -exL, -exT, AW + exL * 2, ebV);
-    ag.drawImage(fcV, 0, (AH - ebV) * fsc, AW * fsc, ebV * fsc, -exL, AH, AW + exL * 2, exT);
-    ag.drawImage(fcV, 0, 0, ebV * fsc, AH * fsc, -exL, 0, ebV, AH);
-    ag.drawImage(fcV, (AW - ebV) * fsc, 0, ebV * fsc, AH * fsc, AW, 0, exL, AH);
+    var exL = __VIEW.ox / __VIEW.scale, exT = __VIEW.oy / __VIEW.scale;
+    /* BV25 seamless extension: mowing stripes + lanes + side tint continue
+       past the field edge over the WHOLE surround (old code drew 6px bands,
+       leaving solid green letterbox top/bottom on tall phones). */
+    var sh25 = AH / 28, y25 = -Math.ceil(exT / sh25) * sh25;
+    for(; y25 < AH + exT; y25 += sh25){ var r25 = Math.round(y25 / sh25); ag.fillStyle = ((r25 % 2) + 2) % 2 ? "#5cb968" : "#55b361"; ag.fillRect(-exL, y25, AW + exL * 2, sh25 + 1); }
+    ag.fillStyle = "rgba(196,158,102,0.35)";
+    [118,422].forEach(function(lx){ ag.fillRect(lx - 31.5, -exT, 63, exT); ag.fillRect(lx - 31.5, AH, 63, exT); });
+    var tg25 = ag.createLinearGradient(0, -exT, 0, AH + exT);
+    tg25.addColorStop(0, "rgba(255,70,70,0.10)"); tg25.addColorStop(0.42, "rgba(255,70,70,0.02)");
+    tg25.addColorStop(0.58, "rgba(70,130,255,0.02)"); tg25.addColorStop(1, "rgba(70,130,255,0.10)");
+    ag.fillStyle = tg25; ag.fillRect(-exL, -exT, AW + exL * 2, AH + exT * 2);
   } else ag.setTransform(SS,0,0,SS,0,0); // supersampled backing store (see SS note)
   if(S.shake>0 && (S.over || window.__mrPaused)){ S.shake *= 0.82; if(S.shake < 0.3) S.shake = 0; } /* sound-build item 7: the sim stops stepping at match end (and during a pause), so the in-sim decay never runs and the King-fall shake (9) jittered the end screen forever — decay render-side once the sim is no longer stepping; the celebration plays once, then settles */
   if(S.shake>0){ ag.translate((Math.random()-0.5)*S.shake,(Math.random()-0.5)*S.shake); } // shake magnitude decays in the sim/guest step (time-based), never per rendered frame
@@ -4556,7 +4563,31 @@ function draw(){
       }
       var scU = 1; // LASERBOW2 item I: no deploy settle-scale — units drop at full size, ghosted, with the timer ring // BATCH-5.2: the X-Bow also skips the deploy settle-scale — fully formed from the first frame
       ag.scale(scU*sqU, scU/sqU);
-      ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
+      if(u.key==="xbow"){ /* BV25: open bow every frame, limbs perpendicular to aim, bolt/string/beam aligned */
+        var aim25 = u.targetRef ? Math.atan2(((mode==="guest") ? AH - u.targetRef.y : u.targetRef.y) - u.y, u.targetRef.x - u.x) : (u.side==="P" ? -Math.PI/2 : Math.PI/2);
+        var fire25 = !!(u.targetRef && u.deployT<=0 && !(u.firstT>0));
+        var ph25 = fire25 ? (((performance.now()/1000) + (u.uid||0)*0.037) % 0.25) / 0.25 : 1;
+        var snap25 = fire25 ? Math.exp(-4*ph25) : 0;
+        ag.rotate(aim25 + Math.PI/2); ag.scale(0.85,0.85); /* BV25b: footprint scale, was 1.55 lane-spanning */
+        ag.fillStyle="rgba(0,0,0,0.25)"; ag.beginPath(); ag.ellipse(0,ds*1.05,ds*1.25,ds*0.34,0,0,7); ag.fill();
+        ag.fillStyle="#8b939c"; ag.beginPath(); ag.ellipse(0,ds*0.92,ds*1.15,ds*0.42,0,0,7); ag.fill();
+        ag.fillStyle="#a7b0b9"; ag.beginPath(); ag.ellipse(0,ds*0.82,ds*0.92,ds*0.34,0,0,7); ag.fill();
+        ag.fillStyle="#5b6672"; ag.fillRect(-ds*0.16,-ds*0.15,ds*0.32,ds*1.0);
+        ag.strokeStyle="#46525e"; ag.lineWidth=ds*0.42; ag.lineCap="round";
+        ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(-ds*1.15,-ds*0.75,-ds*1.55,-ds*0.15); ag.stroke();
+        ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(ds*1.15,-ds*0.75,ds*1.55,-ds*0.15); ag.stroke();
+        ag.strokeStyle="#8fa3b5"; ag.lineWidth=ds*0.22;
+        ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(-ds*1.12,-ds*0.78,-ds*1.52,-ds*0.18); ag.stroke();
+        ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(ds*1.12,-ds*0.78,ds*1.52,-ds*0.18); ag.stroke();
+        var strY25 = -ds*0.15 + ds*0.55*(1-snap25) + (u.deployT>0 ? ds*0.35 : 0); /* BV25b deploy draw */
+        ag.strokeStyle="rgba(240,240,220,0.9)"; ag.lineWidth=2;
+        ag.beginPath(); ag.moveTo(-ds*1.55,-ds*0.15); ag.lineTo(0,strY25); ag.lineTo(ds*1.55,-ds*0.15); ag.stroke();
+        ag.fillStyle="#39434d"; ag.fillRect(-ds*0.13,-ds*1.05,ds*0.26,ds*1.75); ag.fillStyle="#37d5ff"; ag.fillRect(-ds*0.045,-ds*1.05,ds*0.09,ds*1.75);
+        ag.strokeStyle="#37d5ff"; ag.lineWidth=3; ag.beginPath(); ag.moveTo(0,strY25); ag.lineTo(0,-ds*1.35); ag.stroke();
+        ag.fillStyle="#aef4ff"; ag.beginPath(); ag.moveTo(0,-ds*1.62); ag.lineTo(ds*0.20,-ds*1.18); ag.lineTo(-ds*0.20,-ds*1.18); ag.closePath(); ag.fill();
+        ag.fillStyle="#37d5ff"; [-1.55,1.55].forEach(function(tx){ ag.beginPath(); ag.arc(tx*ds,-ds*0.15,ds*0.17,0,7); ag.fill(); });
+        if(fire25){ ag.fillStyle="rgba(55,213,255,"+(0.35+0.4*snap25).toFixed(3)+")"; ag.beginPath(); ag.arc(0,-ds*1.35,ds*(0.28+0.18*snap25),0,7); ag.fill(); }
+      } else ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
       ag.restore();
       if(u.deployT>0 && depTotU>0){ // LASERBOW2 item I: the deploy timer — a small team-colored ring over the unit's base, sweeping with deploy progress and completing on the exact tick the unit activates (deployT hits 0, the ring is gone, the unit is fully opaque). Render only: deploy durations and activation ticks are the sim's, untouched.
         ag.save(); ag.globalAlpha = 1;
@@ -4572,7 +4603,7 @@ function draw(){
         if(xt52 && u.deployT<=0 && !(u.firstT>0) && !(u.frozen>0) && !(u.stun>0) && (xt52.isTower ? xt52.alive : xt52.hp>0)){
           var xx52 = xt52.x, xy52 = ((mode==="guest") ? AH - xt52.y : xt52.y) - (xt52.isTower ? 16 : 12);
           if(Math.hypot(xx52 - u.x, xy52 - u.y) <= (CARDS.xbow.range||216) + (xt52.r||13) + 14){
-            __beamQ.push([u.x, cyU - hU*0.26, xx52, xy52, u.uid||0]);
+            var ba25 = Math.atan2(xy52 - u.y, xx52 - u.x); __beamQ.push([u.x + Math.cos(ba25)*ds*1.15, cyU + Math.sin(ba25)*ds*1.15, xx52, xy52, u.uid||0]); /* BV25b tip */
           }
         }
       }
@@ -5305,7 +5336,7 @@ function fitArena(){
      what was pinched before entry. At scale 1.0 the two measures are
      identical, so unzoomed behavior is unchanged. */
   var w = Math.floor(wrapEl.clientWidth || 0), h = Math.floor(wrapEl.clientHeight || 0);
-  var vwCap = document.documentElement.clientWidth || w; if(w > vwCap) w = vwCap;
+  var vv25 = window.visualViewport; var vwCap = Math.min(document.documentElement.clientWidth || w, vv25 ? vv25.width : 1e9); if(w > vwCap) w = Math.floor(vwCap); if(vv25 && h > vv25.height) h = Math.floor(vv25.height);
   if(w<50 || h<50) return;
   var availW = Math.max(50, w - 1), availH = h;
   if(!mobile){ /* hotfix item 5: desktop takes the exact-aspect fit — height-driven, undistorted, centered by the wrap flex; the __VIEW edge-band path stays phone-only (a 6px band stretched over wide desktop sides would smear) */
@@ -5319,7 +5350,7 @@ function fitArena(){
     __VIEW = { cw: availW, ch: availH, scale: Math.min(availW / AW, availH / AH) };
     __VIEW.ox = (availW - AW * __VIEW.scale) / 2; __VIEW.oy = (availH - AH * __VIEW.scale) / 2;
     cv.style.width = availW + "px"; cv.style.height = availH + "px";
-    cv.width = Math.round(availW * SS); cv.height = Math.round(availH * SS);
+    var bw25 = Math.round(availW * SS), bh25 = Math.round(availH * SS); if(cv.width !== bw25 || cv.height !== bh25){ cv.width = bw25; cv.height = bh25; }
     return;
   }
   __VIEW = null;
@@ -5592,7 +5623,7 @@ document.addEventListener("visibilitychange", function(){
   else { frameEma = 16; frameN = 0; try{ fitArena(); }catch(e){} if(S && !window.__HEADLESS && !rafId) startLoop(); try{ if(S) draw(); }catch(e){} }
 });
 window.addEventListener("pageshow", function(){ if(S){ try{ fitArena(); draw(); }catch(e){} setTimeout(fitArena, 90); setTimeout(fitArena, 300); } }); // BV22: delayed refits after app-switch resume
-if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){ try{ fitArena(); }catch(e){} }); // BV22: browser chrome show/hide refit
+if(window.visualViewport){ window.visualViewport.addEventListener("resize", function(){ try{ fitArena(); }catch(e){} }); window.visualViewport.addEventListener("scroll", function(){ try{ fitArena(); }catch(e){} }); } // BV22/BV25: browser chrome show/hide refit
 
 /* ================= PvP via outside relay (PeerJS Cloud) ================= */
 function setNet(ok, txt){ $("netDot").className="dot "+(ok?"on":"off"); $("netTxt").textContent=txt; }
@@ -7389,12 +7420,12 @@ function mrLaserTick(firing){
   var t = mrCtx.currentTime;
   if(firing && !mrLaserV){
     var o1 = mrCtx.createOscillator(), o2 = mrCtx.createOscillator(), lfo = mrCtx.createOscillator(), lg = mrCtx.createGain(), f = mrCtx.createBiquadFilter(), g = mrCtx.createGain();
-    o1.type = "sawtooth"; o1.frequency.value = 1175; o2.type = "sine"; o2.frequency.value = 2350; // BV23 art/audio: a laser, not a mains hum — high shimmering beam (saw + octave sine) instead of the BV21 220Hz triangle drone
+    o1.type = "triangle"; o1.frequency.value = 587; o2.type = "sine"; o2.frequency.value = 1175; // BV25 owner: softer, lower laser // BV23 art/audio: a laser, not a mains hum — high shimmering beam (saw + octave sine) instead of the BV21 220Hz triangle drone
     lfo.type = "sine"; lfo.frequency.value = 13; lg.gain.value = 30; // pitch vibrato (Hz), the electric wobble — was a 6Hz gain tremolo
-    f.type = "bandpass"; f.frequency.value = 2300; f.Q.value = 0.9;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.017, t + 0.04);
+    f.type = "bandpass"; f.frequency.value = 1150; f.Q.value = 0.7;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.008, t + 0.04);
     o1.connect(f); o2.connect(f); f.connect(g); lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency); g.connect(mrSfxBus);
-    mrTone({ type:"sawtooth", f0:2400, f1:720, dur:0.16, vol:0.07 }); mrNoise({ hp:true, f0:5200, dur:0.05, vol:0.03 }); // BV23: zap transient as the beam ignites
+    mrTone({ type:"triangle", f0:1200, f1:420, dur:0.14, vol:0.03 }); mrNoise({ hp:true, f0:3400, dur:0.04, vol:0.012 }); // BV23: zap transient as the beam ignites
     o1.start(t); o2.start(t); lfo.start(t);
     mrLaserV = { o:[o1, o2, lfo], g:g };
   } else if(!firing && mrLaserV){
@@ -7639,7 +7670,7 @@ function mrAtkExec(kind, v){
   else if(kind === "throw"){ mrNoise({ f0:900, f1:2400, dur:0.07, vol:0.12 * v }); mrTone({ type:"triangle", f0:420, f1:640, dur:0.06, vol:0.12 * v }); }
   else if(kind === "spin"){ mrNoise({ f0:500, f1:2600, dur:0.13, vol:0.2 * v }); }
   else if(kind === "dig"){ mrNoise({ f0:800, f1:200, dur:0.07, vol:0.22 * v }); mrTone({ type:"square", f0:200, f1:110, dur:0.05, vol:0.16 * v }); }
-  else if(kind === "beam"){ mrTone({ type:"sawtooth", f0:1900, f1:850, dur:0.055, vol:0.10 * v }); mrNoise({ hp:true, f0:5200, dur:0.02, vol:0.02 * v }); } // BV23 art/audio: soft laser zap per shot on top of the shimmer hum (mrLaserTick) — the BV21 tick (vol 0.0036) was inaudible
+  else if(kind === "beam"){ mrTone({ type:"triangle", f0:1050, f1:520, dur:0.05, vol:0.04 * v }); mrNoise({ hp:true, f0:3400, dur:0.015, vol:0.008 * v }); } // BV23 art/audio: soft laser zap per shot on top of the shimmer hum (mrLaserTick) — the BV21 tick (vol 0.0036) was inaudible
   else if(kind === "inferno"){ mrNoise({ f0:500, f1:1500, dur:0.18, vol:0.16 * v }); }
   else if(kind === "bite"){ mrNoise({ f0:1400, f1:500, dur:0.05, vol:0.16 * v }); mrTone({ type:"square", f0:380, f1:220, dur:0.04, vol:0.12 * v }); }
 }
@@ -8376,7 +8407,7 @@ function mrSurrender(){
   mrPaintAudio();
   mrPaintSortBtns();
   var pb = $("menuBtn");
-  if(pb) pb.addEventListener("click", function(){ mrOpenMenu(); });
+  if(pb) pb.addEventListener("click", function(){ if(window.__mrMenuOpen) mrCloseMenu(); else mrOpenMenu(); }); // BV25 owner: Menu again returns to game, Resume button also kept
   var pr = $("pauseResumeBtn"); if(pr) pr.addEventListener("click", function(){ if(window.__mrMenuOpen && !mrPause.on){ mrCloseMenu(); return; } if(mrPause.flavor === "ai"){ window.__mrMenuOpen = false; mrSetPaused(false); } else mrRequestResume(); });
   var ps = $("pauseSurrenderBtn"); if(ps) ps.addEventListener("click", function(){ mrSurrender(); });
   var prs = $("pauseRestartBtn"); if(prs) prs.addEventListener("click", function(){ mrRestartAsk(); });
