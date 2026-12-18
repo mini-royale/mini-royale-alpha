@@ -1550,7 +1550,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 28; /* BV28: hand-clip layout fix (visible-viewport fit + vv refit), xbow arena scale down; sim unchanged from BV27 */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 29; /* BV29: determinism integer inputs, inferno beam post-pass, report ack delivery */ /* BV28: hand-clip layout fix (visible-viewport fit + vv refit); xbow DRAW_R 18 upright, BV27 aim rotation removed; center-swarm spawn shift IS a sim change vs BV27. BV29 slice: inferno beam post-pass (draw-only) */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -2562,6 +2562,7 @@ function resolveBuildingSpot(side, key, x, y){
 }
 
 function playCard(side, handIdx, x, y){
+  x = Math.round(x); y = Math.round(y); /* BV29 determinism: canonical integer inputs — inputLog/lsSchedule record rounded coords, so the sim must apply rounded coords too or buffered/rollback replay diverges from the reference */
   var hand = side==="P" ? S.handP : S.handE, queue = side==="P" ? S.queueP : S.queueE;
   var key = hand[handIdx]; if(!key) return false;
   var c = CARDS[key];
@@ -4341,7 +4342,7 @@ var DRAW_R = { knight:14, archers:11, musketeer:14, giant:19, hog:14, minipekka:
 var __flareSeen = {}; // v37fix4 (owner): erupt-flare start times keyed by unit uid — RENDER state only (wall clock), lives outside the sim entirely
 function draw(){
   if(!S){ return; }
-  var __beamQ = []; // LASERBOW2 item A: Laser Bow streams queued during the unit pass, painted after everything
+  var __beamQ = []; var __infBeamQ = []; // LASERBOW2 item A: Laser Bow + Inferno streams queued during the unit pass, painted after everything (inferno point-blank beam was painted over by the target body)
   var view = (mode==="guest") ? flipState(S) : S;
   // batch-6.5 (crown cam + tower-fall haptic): tower falls are watched
   // from the RENDER side only. A King fall opens the crown-cam window
@@ -4707,13 +4708,7 @@ function draw(){
           var ix62 = it62.x, iy62 = ((mode==="guest") ? AH - it62.y : it62.y) - (it62.isTower ? 16 : 12);
           if(Math.hypot(ix62 - u.x, iy62 - u.y) <= (CARDS.infernotower.range||105) + (it62.r||13) + 14){
             var istg62 = (u.rampT||0) < 2 ? 0 : ((u.rampT||0) < 4 ? 1 : 2);
-            var iw62 = [3, 6, 10.5][istg62] * (1 + 0.08*Math.sin(performance.now()/43 + (u.uid||0)*2.1)); /* BV27 inferno beam flicker */
-            ag.save(); ag.lineCap = "round";
-            ag.strokeStyle = "rgba(255,90,20," + [0.22,0.3,0.4][istg62] + ")"; ag.lineWidth = iw62*2.1; ag.beginPath(); ag.moveTo(u.x, cyU - hU*0.22); ag.lineTo(ix62, iy62); ag.stroke();
-            ag.strokeStyle = ["rgba(255,150,50,0.85)","rgba(255,120,30,0.92)","rgba(255,100,20,0.98)"][istg62]; ag.lineWidth = iw62; ag.beginPath(); ag.moveTo(u.x, cyU - hU*0.22); ag.lineTo(ix62, iy62); ag.stroke();
-            ag.strokeStyle = "rgba(255,240,200,0.95)"; ag.lineWidth = Math.max(1.2, iw62*0.34); ag.beginPath(); ag.moveTo(u.x, cyU - hU*0.22); ag.lineTo(ix62, iy62); ag.stroke();
-            ag.fillStyle = "rgba(255,190,90,0.9)"; ag.beginPath(); ag.arc(ix62, iy62, 3.5 + istg62*1.8 + Math.sin(performance.now()/47 + (u.uid||0))*1.0, 0, 7); ag.fill();
-            ag.restore();
+            __infBeamQ.push([u.x, cyU - hU*0.22, ix62, iy62, istg62, u.uid||0]); /* candidate: queue like xbow so no later-drawn body paints over the beam */
           }
         }
       }
@@ -4996,6 +4991,14 @@ function draw(){
     ag.fillStyle = "rgba(235,250,255,0.95)"; ag.beginPath(); ag.arc(B52[0], B52[1], 3.2, 0, 7); ag.fill();
     ag.restore();
   }
+  for(var ibq = 0; ibq < __infBeamQ.length; ibq++){ var IB = __infBeamQ[ibq], istgB = IB[4];
+    var iwB = [3, 6, 10.5][istgB] * (1 + 0.08*Math.sin(performance.now()/43 + IB[5]*2.1));
+    ag.save(); ag.lineCap = "round";
+    ag.strokeStyle = "rgba(255,90,20," + [0.22,0.3,0.4][istgB] + ")"; ag.lineWidth = iwB*2.1; ag.beginPath(); ag.moveTo(IB[0], IB[1]); ag.lineTo(IB[2], IB[3]); ag.stroke();
+    ag.strokeStyle = ["rgba(255,150,50,0.85)","rgba(255,120,30,0.92)","rgba(255,100,20,0.98)"][istgB]; ag.lineWidth = iwB; ag.beginPath(); ag.moveTo(IB[0], IB[1]); ag.lineTo(IB[2], IB[3]); ag.stroke();
+    ag.strokeStyle = "rgba(255,240,200,0.95)"; ag.lineWidth = Math.max(1.2, iwB*0.34); ag.beginPath(); ag.moveTo(IB[0], IB[1]); ag.lineTo(IB[2], IB[3]); ag.stroke();
+    ag.fillStyle = "rgba(255,190,90,0.9)"; ag.beginPath(); ag.arc(IB[2], IB[3], 3.5 + istgB*1.8 + Math.sin(performance.now()/47 + IB[5])*1.0, 0, 7); ag.fill();
+    ag.restore(); }
   view.floats.forEach(function(f){ ag.fillStyle="#fff"; ag.font="bold 14px 'Baloo 2',sans-serif"; ag.textAlign="center"; ag.strokeStyle="rgba(0,0,0,.5)"; ag.strokeText(f.txt,f.x,f.y); ag.fillText(f.txt,f.x,f.y); });
   if(pendingPlay && !S.over){ // batch-2 (owner): CR PENDING DEPLOY — no badge, no diamond outline: the card's own MODEL waits ghosted on the field at the placed spot and spawns there the tick elixir covers the cost
     var ppC = CARDS[pendingPlay.key];
@@ -8491,22 +8494,79 @@ function mrReportSend(reportBtnEl){
    load, when the browser comes back online, and every 2 minutes while queued.
    The mailto route stays as the immediate fallback. Not sim code. */
 var MR_REPORT_TOPIC = "mr-reports-7f3a/";
-function mrReportMqtt(rep, done){
-  if(typeof mqtt === "undefined" || !window.mqtt){ done(false); return; }
-  var settled = false;
-  function fin(ok){ if(settled) return; settled = true; try{ client.end(true); }catch(e){} done(ok); }
-  var client;
-  try{ client = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-report-" + Math.random().toString(36).slice(2,10), connectTimeout:4000, reconnectPeriod:0, clean:true }); }
-  catch(e){ done(false); return; }
-  var tm = setTimeout(function(){ fin(false); }, 5000);
+var MR_REPORT_ACK_TOPIC = "mr-reports-ack-7f3a/";
+var MR_REPORT_PRESENCE_TOPIC = "mr-reports-presence-7f3a";
+/* BV29: broker.emqx.io PUBACKs retained publishes but never stores them
+   (probes: QoS0/1/2, v4/v5, 0 retained deliveries; live delivery and
+   persistent-session queueing work). Confirm ONLY on the collector's ack:
+   it heartbeats MR_REPORT_PRESENCE_TOPIC while listening, acks each report
+   on MR_REPORT_ACK_TOPIC+id echoing our per-attempt nonce, and its
+   persistent session queues QoS1 reports published while it is offline.
+   No ack => not confirmed, report stays in the outbox for retry. */
+function mrMqttDeliver(reports, done){
+  var acked = [];
+  if(!reports || !reports.length || typeof mqtt === "undefined" || !window.mqtt){ done(acked); return; }
+  var settled = false, published = false, pending = {}, client = null;
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function fin(){
+    if(settled) return; settled = true;
+    for(var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    try{ if(client) client.end(true); }catch(e){}
+    done(acked);
+  }
+  function publishAll(){
+    if(published || settled) return; published = true;
+    var left = reports.length;
+    reports.forEach(function(rep){
+      var nonce = Math.random().toString(36).slice(2, 12);
+      pending[rep.id] = nonce;
+      var wire = {}; for(var k in rep) wire[k] = rep[k]; wire._ackNonce = nonce;
+      try{
+        client.publish(MR_REPORT_TOPIC + rep.id, JSON.stringify(wire), { qos:1, retain:false }, function(err){
+          if(err) delete pending[rep.id]; // publish itself failed: cannot be acked
+          if(--left <= 0 && !Object.keys(pending).length) fin();
+        });
+      }catch(e){ delete pending[rep.id]; if(--left <= 0 && !Object.keys(pending).length) fin(); }
+    });
+    later(fin, 3500); // ack window; unacked reports stay queued for retry
+  }
+  try{ client = mqtt.connect(MQTT_CONFIG.url, { clientId:"mr-report-" + Math.random().toString(36).slice(2, 10), connectTimeout:4000, reconnectPeriod:0, clean:true }); }
+  catch(e){ done(acked); return; }
+  later(fin, 8000); // hard cap
   client.on("connect", function(){
-    // QoS 1 + retain: broker acks receipt (PUBACK) and holds the report
-    // on mr-reports-7f3a/<id> until Muse subscribes and collects it.
-    client.publish(MR_REPORT_TOPIC + rep.id, JSON.stringify(rep), { qos:1, retain:true }, function(err){
-      clearTimeout(tm); fin(!err);
+    client.subscribe([MR_REPORT_PRESENCE_TOPIC, MR_REPORT_ACK_TOPIC + "#"], { qos:1 }, function(err){
+      if(err){ fin(); return; }
+      // Publish fast if the collector is listening (presence heartbeat
+      // every 1s); publish anyway after the wait so its persistent
+      // session queues the report even while it is offline.
+      later(publishAll, 2500);
     });
   });
-  client.on("error", function(){ clearTimeout(tm); fin(false); });
+  client.on("message", function(topic, payload){
+    topic = String(topic);
+    if(topic === MR_REPORT_PRESENCE_TOPIC){ publishAll(); return; }
+    if(topic.indexOf(MR_REPORT_ACK_TOPIC) === 0){
+      var id = topic.slice(MR_REPORT_ACK_TOPIC.length), ack = null;
+      try{ ack = JSON.parse(String(payload)); }catch(e){}
+      if(pending[id] && ack && ack.nonce === pending[id]){
+        delete pending[id]; acked.push(id);
+        if(published && !Object.keys(pending).length) fin();
+      }
+    }
+  });
+  client.on("error", function(){ fin(); });
+}
+function mrReportMqtt(rep, done){
+  mrMqttDeliver([rep], function(acked){ done(acked.indexOf(rep.id) >= 0); });
+}
+function mrReportFlushAll(done){
+  var a = mrOutboxLoad();
+  if(!a.length){ if(done) done([]); return; }
+  mrMqttDeliver(a, function(acked){
+    if(acked.length) mrOutboxSave(mrOutboxLoad().filter(function(r){ return acked.indexOf(r.id) < 0; }));
+    if(done) done(acked);
+  });
 }
 var MR_REPORT_RELAY = "https://formsubmit.co/ajax/nelsonassistant@muse.ai";
 var MR_OUTBOX_KEY = "mrl-report-outbox-v1", mrOutboxBusy = false;
@@ -8532,9 +8592,9 @@ function mrOutboxFlush(done){
 }
 try{
   if(typeof window !== "undefined" && !window.__HEADLESS && typeof setInterval === "function"){
-    setTimeout(function(){ mrOutboxFlush(); }, 4000);
-    window.addEventListener("online", function(){ mrOutboxFlush(); });
-    setInterval(function(){ if(mrOutboxLoad().length) mrOutboxFlush(); }, 120000);
+    setTimeout(function(){ mrReportFlushAll(); }, 4000);
+    window.addEventListener("online", function(){ mrReportFlushAll(); });
+    setInterval(function(){ if(mrOutboxLoad().length) mrReportFlushAll(); }, 120000);
   }
 }catch(e){}
 

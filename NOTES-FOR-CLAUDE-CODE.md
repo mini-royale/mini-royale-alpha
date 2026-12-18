@@ -1,31 +1,69 @@
-# BV28 deploy package (gated, parent uploads)
+# BV29 deploy package (gated candidate, parent uploads — NOT uploaded)
 
-Base: BV27 live commit 2068228, sha256 10244fa9133a2ce66cbb540aece4134d9bd29110f6fa991ffdc4fbe1a59eda5d
-Candidate: index.html in this dir, BUILD_VER 28.
-Patch: ~/workspace/hosting/tower-footprint-fix/bv28-audit/patch-bv28.mjs (asserted anchors, rerun from BV27 deploy file)
-Sim: UNCHANGED from BV27 (layout + draw scale only) — no bot re-measure needed for this slice.
+Base: BV28 deploy file sha256 8ea8bbfd7d3f67aebe818609baa82f621ae2f45eba01648b3d90b490e585c61f
+Candidate: index.html in this dir, BUILD_VER 29,
+sha256 90633cc3130a39cc987924ed6b71f29c5797667adfeb3b3115ecbc89c73a7d63.
+Build order (asserted patches): bv29-inferno-docs/patch-bv29-inferno-docs.mjs
+(base-sha guarded) -> bv29-fix/patch-determinism.mjs ->
+bv29-report/patch-bv29-report.mjs -> BUILD_VER 28->29.
 
-## Owner screenshot regressions undone
-Screenshot 2026-12-18 05:19 (945x2048, Chrome bars showing, Test Challenger Lv5):
-1. Hand clipped to card names. Root: BV27 fitArena pinned stage to
-   visualViewport.height at fit time, never refit when Chrome bars shrank the
-   visual viewport (no vv listener; wrap ResizeObserver cannot fire because
-   fitArena fixes wrap height), and reserved only 124px for a hand it had
-   stretched tall. Arena stayed sized for 960 while ~766 was visible.
-   Fix: stage = visible height below column top (min of vv bottom and
-   innerHeight), recomputed each fit; visualViewport resize/scroll refit;
-   100svh CSS cap; reserve true natural hand height.
-2. Card selection size enlarged (BV27 surplus height stretched hand cards
-   tall). Undone: hand back to natural size, surplus split navy above/below arena, merging into HUD/elixir navy (no band seam), arena exact 540:820, no green letterbox band.
-3. Xbow huge. Root: BV27 aim rotation turned the wide sprite's long axis
-   vertical at DRAW_R 18 (draw box 97x74 arena px, rotated bbox ~104 vs
-   Princess tower 68). Fix: DRAW_R xbow 18 -> 12.5 (draw box ~68x42),
-   aim rotation + beam kept, portrait/preview card art untouched.
+## 1. Determinism rollback regression (BV27) — FIXED
+Root cause: playCard accepted float x/y (scripted/AI spell targets are unit
+positions) but inputLog + lsSchedule record Math.round(x/y). Buffered replay
+and rollback re-sim applied rounded coords vs the reference's exact floats,
+so hashes diverged (bufOk false, rollback 0/13, winner still matched).
+Real PvP already rounds at lsSchedule. Fix: canonicalize x/y to integers at
+the playCard boundary (<=0.5px placement change; AI/scripted/report replay
+now integer-exact too). Gate on final file: refHash abe7eaf4, ticks 10121,
+bufOk true, rollback hashOk 13/13 all net conditions (bv29-fix/gate-det-*.out).
+Footprint 5 difficulties violations 0 (bv29-fix/gate-fp-*.out).
+Every card (37 x 6 positions deploy/walk + attack + death, BV28 vs det
+candidate): no diffs; CARDS/DRAW_R/MASS identical; 5 scripted matches
+identical hashes (bv29-fix/probe-everycard.out).
 
-## Gates
-- Inline scripts parse: 3/3 (node --check).
-- Determinism/footprint: gate-node.mjs (Node VM, same suite as gate.mjs) — see
-  bv28-audit/gate.out. Visual 443x960 Test + 443x766 chrome-visible +
-  shrink-mid-battle: probe-layout.mjs — see bv28-audit/probe-after.out + shots/.
-  Headless Chrome repeatedly starved under parallel heavy load (load avg
-  60-107); do not deploy on a gate that has not actually run.
+## 2. Inferno beam post-pass (draw-only)
+Beam was drawn inline in the unit pass; a later-drawn target (below tower)
+painted over it point-blank. Now queued in __infBeamQ, painted post-pass
+after xbow beams, before floats. Same strokes/flicker/stage widths 3/6/10.5.
+Render-verified headless Chrome point-blank + range, stages 0/1/2, base vs
+patched (bv29-inferno-docs/shots/contact-sheet.png, REPORT.md there).
+Owner-eye: stage-2 beam paints over target face/HP area point-blank, same
+as xbow post-pass.
+
+## 3. Report retained delivery — FIXED, confirm = true delivery
+Root cause proven: broker.emqx.io anonymous wss PUBACKs QoS1 retained
+publishes but never stores/delivers them (QoS0/1/2, MQTT v4/v5, any topic:
+0 hits; live delivery works). BV27/BV28 "sent" on PUBACK was false evidence.
+Fix: collector (bv29-report/collect2.mjs) holds a persistent MQTT5 session
+subscribed mr-reports-7f3a/# (broker session-expiry cap 21600s = 6h);
+offline QoS1 reports queue and deliver on reconnect. While listening it
+heartbeats presence and acks each report echoing a per-attempt nonce; the
+game confirms ONLY on that ack. No ack => outbox keeps the report, retries
+via MQTT ack route (load/online/2-min), FormSubmit/mailto fallback after.
+E2E with actual patched game code ALL PASS (bv29-report/test-e2e.out):
+listening confirm 2.4s + exact report printed; offline no-confirm, queued,
+delivered on reconnect; flush acked + outbox cleared.
+OPS: prime/listen the collector at least every ~3h (session lapses at 6h);
+production session primed 2026-12-18 08:10 EST. Schedule refresh/listen —
+do not let it lapse silently. Collector clientId stays out of the game file.
+Residual: public broker, nonce is not authentication; offline immediate
+send now ~7.3s before fallback (price of honest confirmation). Same retain
+breakage likely affects room presence wills — flagged, out of scope.
+
+## Corrected BV28 record (supersedes deploy-bv28 notes; do not quote them)
+1. Sim was NOT unchanged BV27->BV28: center-swarm spawn shift (formation
+   straddling x=270 shifted whole, edge pinned 268/272) is a sim change.
+   Bot/Elo re-measure technically owed. In-file comment corrected.
+2. Xbow shipped DRAW_R 18 upright, aim rotation REMOVED — not 12.5+rotation.
+3. bv28-audit/patch-bv28.mjs does NOT reproduce deploy-bv28 (rerun sha
+   0b16fa68... != 8ea8bbfd...); deploy file is BV28 source of truth.
+
+## Gates (final merged file)
+- Inline scripts parse 3/3. BUILD_VER 29 (layout probe build:29).
+- Determinism: bufOk true, rollback 13/13, refHash abe7eaf4.
+- Footprint: 0 violations x5 difficulties.
+- Every card: no pos/atk/death diffs vs BV28 (det slice); inferno draw-only
+  hash-identical; report UI-only.
+- Layout Test Challenger 443x960 + shrink 443x766: hand natural 109.7,
+  bottom 958/764, MENU right 437/443, arena exact aspect, no green bands
+  (bv29-fix/probe-layout.out + shots/layout-443x960.png inspected).
