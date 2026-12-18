@@ -77,3 +77,9 @@ The owner has put Challenger in your control: your job is the strongest model th
 - LASER BOW RANGE AUDIT (owner: range feels off, maybe never right): current 216. At (118,440) it hits Princess (edge 186) while Princess 175 cannot shoot back (edge 202). Do NOT change the stat yet — owner ruling needed. Next check-in: probe placements y=435/440/465/495, time-to-kill, Princess return-fire, and what range makes bridge placement fair without breaking the 1-tile-back rule; report numbers here.
 
 BV26 deployed: letterbox/MENU, center lure, mass push Mini+3 Prince+4.4, front peel, Berserker knockback, xbow sprite/blue beam, Lightning radius/thunder, Test persists. Bot fair 49.8/100, seat 55.
+
+BV27: letterbox root fix exact-aspect no extension, xbow preview restored, targeting ranged-peel contact-only/no switch-before-death, speed takeoff caps genuine push, Inferno CR fiery tower v4, report MQTT-first confirm, Fireball knock 340->375, Bomber hp350 dmg285, Freeze first frost animation restored. Sim changed: re-measure bots BV27 before seat claims.
+Freeze duration buff 4.0->5.5s owner ruling.
+Freeze 5.0s final. Champion default boot. Challenger strongest deck Berserker.
+Freeze v2 frost-in-radius no ice cubes. Xbow aim rotation beam origin.
+Rooms chosen code/name/password.
