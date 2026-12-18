@@ -109,16 +109,16 @@ canvas#arena{display:block;width:100%;height:auto;touch-action:none;cursor:point
   body.battling .wrap{padding:0;height:100dvh}
   body.battling .topbar, body.battling footer{display:none}
   body.battling .grid{height:100dvh}
-  body.battling #battleCol.on{display:flex;flex-direction:column;height:100dvh;padding:0;border:0;border-radius:0;box-shadow:none}
+  body.battling #battleCol.on{display:flex;flex-direction:column;height:100dvh;height:100svh;padding:0;border:0;border-radius:0;box-shadow:none}
   body.battling .hud{flex:0 0 auto;margin-bottom:2px;background:transparent;border:0;box-shadow:none;padding:2px 6px}
   body.battling #battleCol{min-width:0}
   body.battling #handRow{max-width:100%}
   body.battling #handCards{min-width:0}
   body.battling .handcard{min-width:0}
   body.battling .handcard canvas{max-width:100%}
-  body.battling #arenaWrap{flex:0 0 auto;min-height:0;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;border-radius:0;border-color:transparent;background:transparent;box-shadow:none} body.battling #handRow{flex:1 1 auto;align-items:stretch} body.battling .handcard{display:flex;flex-direction:column;justify-content:flex-end} body.battling .handcard canvas{flex:1 1 auto;min-height:0;object-fit:contain} body.battling #nextCard{align-self:flex-end}
+  body.battling #arenaWrap{flex:1 1 auto;min-height:0;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;border-radius:0;border-color:transparent;background:transparent;box-shadow:none} body.battling #nextCard{align-self:flex-end} /* BV28 owner undo: hand cards natural size, surplus split navy above/below arena merging into HUD/elixir navy (no band seam, field at BV26 position), arena exact aspect, no green band */
   body.battling #elixirRow{flex:0 0 auto;width:100%;max-width:none;margin:6px 0 0}
-  body.battling #handRow{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:6px 0 0}
+  body.battling #handRow{flex:0 0 auto;width:100%;max-width:none;margin:6px 0 0}
   body.battling #logLine{min-height:0;margin:2px auto 0}
 }
 #emoteBtn{position:absolute;right:10px;bottom:10px;z-index:6;width:52px;height:52px;min-height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(10,16,32,.85);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
@@ -332,17 +332,19 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       </section>
       <section class="card" id="onlineCard">
         <h2>👥 Battle a Friend — Online</h2>
-        <p class="sub"><strong>Host:</strong> pick your own room code/number and name, add a password if you want it private, and send your friend the code. <strong>Friend:</strong> enter the code (and password) under “Join a room” — or pick a public room from “Open rooms”. No accounts — rooms vanish when the battle ends.</p>
+        <p class="sub"><strong>Host:</strong> tap Create Room, send your friend the code. <strong>Friend:</strong> enter it under “Join a room”. No accounts.</p>
         <label for="playerTagInput" style="font-weight:800;font-size:.85rem">Your player tag <span class="sub" style="font-weight:600">(shown to your opponent · saved on this device)</span></label>
         <input class="txtin" id="playerTagInput" maxlength="16" placeholder="e.g. Nelson" autocomplete="off">
         <p class="subhead">Host a room</p>
-        <div class="row" style="gap:8px">
-          <input class="txtin" id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off" style="flex:2;min-width:0">
-          <input class="code" id="roomCodeInput" maxlength="12" placeholder="Code / number" title="Your own room code or number, 3–12 letters/numbers (optional — blank = random)" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;font-size:1.1rem">
-        </div>
-        <div style="height:8px"></div>
-        <input class="txtin" id="roomPwInput" type="password" maxlength="32" placeholder="Room password (optional — makes it private)" autocomplete="new-password">
-        <p class="sub" style="margin:6px 0 0">🔒 With a password the room stays out of “Open rooms” and only someone with the code <em>and</em> password can reach it. The invite link carries the password in its # part — anyone with the link can join, so share it like a key. Don't reuse an important password.</p>
+        <input class="code" id="roomCodeInput" maxlength="12" placeholder="Your code / number (blank = random)" title="Your own room code or number, 3–12 letters/numbers (optional — blank = random)" autocomplete="off" autocapitalize="characters" style="font-size:1.1rem">
+        <details class="setup" id="roomOptsBox">
+          <summary>Room name / password (optional)</summary>
+          <div style="height:8px"></div>
+          <input class="txtin" id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off">
+          <div style="height:8px"></div>
+          <input class="txtin" id="roomPwInput" type="password" maxlength="32" placeholder="Room password (optional — makes it private)" autocomplete="new-password">
+          <p class="sub" style="margin:6px 0 0">🔒 Password = private: out of “Open rooms”, join needs code + password. The invite link carries it — share like a key. Don't reuse an important password.</p>
+        </details>
         <div style="height:8px"></div>
         <button class="btn" id="createRoomBtn" type="button">➕ Create Room</button>
         <div id="hostBox" style="display:none">
@@ -1071,7 +1073,7 @@ function frameForUnit(u){
   if(an.kind==="fly"){
     if(u.deployT>0) return 0;
     if(ph>=0) return ph<0.5 ? 3 : 4;
-    if(u.key==="balloon") return 1 + (Math.floor(performance.now()/650)%2); // batch-6.4 PT-7 (owner): the Balloon DRIFTS — her wing beat runs at a stately ~0.77Hz, not the 2.5Hz flutter every other flyer shares
+    if(u.key==="balloon") return 1 + (Math.floor(performance.now()/900)%2); /* BV28 glide: 30px/s drift, slower frame flip */ // batch-6.4 PT-7 (owner): the Balloon DRIFTS — her wing beat runs at a stately ~0.77Hz, not the 2.5Hz flutter every other flyer shares
     return 1 + (Math.floor(performance.now()/200)%2);
   }
   if(an.kind==="xbow"){ if(u.deployT>0) return 0; if(u.targetRef && !(u.firstT>0) && !(u.frozen>0) && !(u.stun>0) && (u.targetRef.isTower ? u.targetRef.alive : u.targetRef.hp>0)){ var xph52 = ((performance.now()/1000) + (u.uid||0)*0.037) % (CARDS.xbow.atkSpd||0.25); return xph52 < 0.09 ? 1 : 0; } return 0; } /* BV26 expo: frame0 idle/open bow, firing 0<->1 charged bolt + beam; white membrane removed from sprite (plane read), spike frame2 dropped (misaligned) */ /* BV21 hotfix (owner 2026-12-13): firing animation cycles open -> snap -> open on the shot cadence; continuous beam remains the main firing visual */ // LASERBOW2 item A: the stream pours continuously and the sim returns before the swing clock is ever set — atkT sits at 0 forever, so the old atkT-gated snap frame could never show at ANY range (at range the beam carried the firing read; at point-blank nothing did). The snap now runs on the stream's own live conditions at the card's fire cadence — the same targetRef trick the Inferno Tower's frames use. // batch-3 (owner): the open pose arrives at 62% of the deploy, while the draw-side UNFOLD rise is still finishing — a two-stage setup instead of a pop at the halfway mark. The firing frame stays the SNAP (first 45% of the swing clock).
@@ -1085,10 +1087,11 @@ function frameForUnit(u){
   if(u.deployT>0) return 0;
   if(u.key==="berserker" && ph>=0) return ph<0.45 ? (u.swingFlip ? 2 : 1) : 3; // BATCH-5.2 (owner-approved claw redo): contact = forward-leaning rake poses 1/2 alternating per strike; recovery = arms-up frame 3; the old frame-4 two-hammer slam (flame burst baked into the sprite) never displays // SMACK SYNC (owner, v36): the chop lands ON the damage tick (phase 0 = strike frame), hammers rise after — smack-smack-smack at her real strike rate
   if(u.key==="giantskel" && ph>=0) return ph<0.5 ? 3 : 4; // batch-6.6 (owner PT2-5): frame 3 is now the DOWN-SMACK (bomb driven down onto the target) and sits ON the damage tick (phase 0); frame 4 (overhead heave) is the raise/recovery // batch-6.4.3 (owner): SMACK SYNC — the Giant Skeleton's damage lands on the FIRST tick of his swing (phase 0), so the bomb-heave frame (4) sits ON the hit tick and the shoulder-drive frame (3) becomes the follow-through; the generic 3-then-4 order showed the heave ~10 ticks after the hit, which read as flailing
+  if((u.key==="golem"||u.key==="golemite") && ph>=0) return ph<0.5 ? 4 : 3; /* BV28: smash frame4 on damage tick, heave frame3 recovery */
   if(ph>=0) return ph<0.5 ? 3 : 4;
   var moved = false;
   try{ var prevW = _walkCache[u.uid]; if(prevW!==undefined && prevW!==u.walk) moved = true; _walkCache[u.uid] = u.walk; }catch(e){}
-  if(moved) return 1 + (((Math.floor(u.walk/((u.key==="golem"||u.key==="golemite") ? 3.2 : 1.6))%2)+2)%2); // BV23 art/audio: Golem/Golemite crawl at half cadence — the generic 1.6 flip made the heavy crawler scuttle
+  if(moved) return 1 + (((Math.floor(u.walk/((u.key==="golem"||u.key==="golemite") ? 3.2 : (u.key==="royalgiant" ? 2.6 : (u.key==="giantskel" ? 2.2 : (u.key==="minipekka" ? 1.15 : 1.6)))))%2)+2)%2); /* BV28 glide: RG 30px/s + big body, GiantSkel big stride, Mini 66px/s — flip cadence ∝ travel */ // BV23 art/audio: Golem/Golemite crawl at half cadence — the generic 1.6 flip made the heavy crawler scuttle
   return 0;
 }
 function gradedCanvasFor(key, frame){
@@ -1547,7 +1550,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 27; // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 28; /* BV28: hand-clip layout fix (visible-viewport fit + vv refit), xbow arena scale down; sim unchanged from BV27 */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -2468,7 +2471,8 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp){ // LASERBOW2 item K:
   var gy = 0, gx26 = 0;
   if(!c.spell && !c.miner && !noPlaceClamp && n > 1){ var mnX26 = Infinity, mxX26 = -Infinity;
     for(var ox26 = 0; ox26 < n; ox26++){ var px26 = x + offsAll[ox26][0]; if(px26 < mnX26) mnX26 = px26; if(px26 > mxX26) mxX26 = px26; }
-    if(mnX26 < 26) gx26 = 26 - mnX26; else if(mxX26 > AW - 26) gx26 = (AW - 26) - mxX26; } // BV26 pocket swarm edge clamp
+    if(mnX26 < 26) gx26 = 26 - mnX26; else if(mxX26 > AW - 26) gx26 = (AW - 26) - mxX26;
+    if(mnX26 + gx26 < 270 && mxX26 + gx26 > 270){ if(x < 270) gx26 += 268 - (mxX26 + gx26); else gx26 += 272 - (mnX26 + gx26); } /* BV28 center swarm no-split: whole formation to aim lane */ } // BV26 pocket swarm edge clamp
   if(!c.spell && !c.miner && !noPlaceClamp){ // every spawned body must land in the legal zone (PvP parity) — shift the whole formation back to its own river edge unless the AIM's deep-drop is open
     var foeT = (side==="P" ? S.towersE : S.towersP), aLane = x < 270 ? 0 : 1, bothDn = foeT && foeT[0] && foeT[1] && !foeT[0].alive && !foeT[1].alive, pkP5 = bothDn ? 260 : 225, pkE5 = bothDn ? 560 : 595, aimDeep = foeT && foeT[aLane] && !foeT[aLane].alive && ((side==="P" && y >= pkP5) || (side==="E" && y <= pkE5)); // batch-5: the formation clamp honors the same pulled-back pocket edges as the zone
     var mnY = Infinity, mxY = -Infinity;
@@ -4333,7 +4337,7 @@ function hpBar(x,y,w,frac,col){ x=Math.max(w/2+2,Math.min(AW-w/2-2,x)); ag.fillS
 /* Per-card DRAW radii — PvP/clone's UNIT_R verbatim (presentation only) */
 var DRAW_R = { knight:14, archers:11, musketeer:14, giant:19, hog:14, minipekka:14, babydrag:14,
   skeletons:11, goblins:11, speargobs:11, valkyrie:14, bomber:14, wizard:14, prince:19, // batch-2 (owner): the Prince renders BIGGER — a mounted knight must read big; draw scale only, his sim body (r 13) and every stat are untouched
-  pekka:21, berserker:9, cannon:16, mortar:18, xbow:18, pump:16, miner:14, bombtower:17, balloon:26, royalgiant:28, barbarians:14, tombstone:17, giantskel:30, witch:14, infernotower:30, golem:26, golemite:17, minions:13 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
+  pekka:21, berserker:9, cannon:16, mortar:18, xbow:18 /* BV28 reconciled: BV26 upright sprite/size restored, BV27 aim rotation removed, beam tracks */, pump:16, miner:14, bombtower:17, balloon:26, royalgiant:28, barbarians:14, tombstone:17, giantskel:30, witch:14, infernotower:30, golem:26, golemite:17, minions:13 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
 var __flareSeen = {}; // v37fix4 (owner): erupt-flare start times keyed by unit uid — RENDER state only (wall clock), lives outside the sim entirely
 function draw(){
   if(!S){ return; }
@@ -4675,7 +4679,7 @@ function draw(){
         else if(u.key==="balloon"){ ag.translate(0, swU2*7); sqU = 1 + swU2*0.08; } /* BV26d balloon bomb-drop dip */
       }
       var scU = 1; // LASERBOW2 item I: no deploy settle-scale — units drop at full size, ghosted, with the timer ring // BATCH-5.2: the X-Bow also skips the deploy settle-scale — fully formed from the first frame
-      ag.scale(scU*sqU, scU/sqU); if(u.key==="xbow") ag.rotate((u.faceA!=null?u.faceA:(u.side==="P"?-Math.PI/2:Math.PI/2)) - 2.35619449); /* BV27 xbow aim: sprite native fire axis is lower-left (+135deg); rotate it onto faceA so bow, bolt frame and beam agree at every range */
+      ag.scale(scU*sqU, scU/sqU); /* BV28 xbow: NO aim rotation — sprite restored upright exactly as BV26 (owner-approved); the BV27 faceA-135deg rotation turned the wide 3/4-view bow vertical/huge. Beam below still tracks the target at any range. */
       /* BV26f owner: original futuristic X-Bow sprite restored exactly; improved beam/recoil/frame-cycle kept, no procedural arc */ ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
 
       ag.restore();
@@ -5506,16 +5510,26 @@ function fitArena(){
      chrome is showing, clipping the hand at the bottom). */
   var colEl = $("battleCol");
   var vv27 = window.visualViewport;
-  if(colEl && vv27 && vv27.height > 200) colEl.style.height = Math.floor(vv27.height) + "px";
-  var stageH = colEl ? colEl.clientHeight : Math.floor(wrapEl.clientHeight || 0);
+  /* BV28 hand-clip root fix: BV27 pinned the stage to visualViewport.height
+     at fit time and never refit when Chrome bars appeared/shrank the visual
+     viewport (no vv listener; wrap RO cannot fire — wrap height is fixed by
+     this function). Owner screenshot 443 wide, ~766 visible: arena stayed
+     sized for 960 and the hand sat below the visible area. Now the stage is
+     the visible height BELOW the column's own top, recomputed every fit,
+     and vv resize/scroll refits (listener below). */
+  var colTop28 = colEl ? colEl.getBoundingClientRect().top : 0;
+  var visBot28 = vv27 ? (vv27.offsetTop + vv27.height) : window.innerHeight;
+  var stageH = Math.floor(Math.min(visBot28, window.innerHeight + (vv27 ? vv27.offsetTop : 0)) - colTop28);
+  if(!(stageH > 200)) stageH = colEl ? colEl.clientHeight : Math.floor(wrapEl.clientHeight || 0);
+  if(colEl && stageH > 200) colEl.style.height = stageH + "px";
   var hudEl = colEl ? colEl.querySelector(".hud") : null;
   var elixEl = $("elixirRow"), handEl = $("handRow"), logEl = $("logLine");
   var handNat = 0;
-  if(handEl){ for(var hi=0;hi<handEl.children.length;hi++) handNat = Math.max(handNat, handEl.children[hi].offsetHeight || 0); handNat = Math.min(handNat, 124); }
+  if(handEl){ for(var hi=0;hi<handEl.children.length;hi++) handNat = Math.max(handNat, handEl.children[hi].offsetHeight || 0); handNat = Math.max(118, Math.min(handNat, 170)); } /* BV28: hand natural size restored; reserve true height, sanity bounds only */
   var reserve = (hudEl ? hudEl.offsetHeight + 2 : 46)
-    + (elixEl && elixEl.offsetHeight ? elixEl.offsetHeight + 6 : 32)
-    + (handNat ? handNat + 6 : 116)
-    + (logEl ? logEl.offsetHeight + 2 : 0);
+    + (elixEl && elixEl.offsetHeight ? elixEl.offsetHeight + 6 : 38)
+    + handNat + 6
+    + (logEl ? logEl.offsetHeight + 4 : 22);
   var w = Math.floor((colEl ? colEl.clientWidth : wrapEl.clientWidth) || 0);
   var vvCapW = Math.min(document.documentElement.clientWidth || w, vv27 ? vv27.width : 1e9);
   if(w > vvCapW) w = Math.floor(vvCapW);
@@ -5527,10 +5541,10 @@ function fitArena(){
   cv.style.width = cw+"px"; cv.style.height = ch+"px";
   var bw27 = AW*SS, bh27 = AH*SS;
   if(cv.width !== bw27 || cv.height !== bh27){ cv.width = bw27; cv.height = bh27; }
-  wrapEl.style.flex = "0 0 " + ch + "px";
-  wrapEl.style.height = ch + "px";
+  wrapEl.style.flex = ""; wrapEl.style.height = ""; // BV28 wrap flex-grows (navy surround); canvas exact aspect
 }
 window.addEventListener("resize", fitArena);
+if(window.visualViewport){ var _vvFit28 = 0; var _vvRefit28 = function(){ if(_vvFit28) return; _vvFit28 = requestAnimationFrame(function(){ _vvFit28 = 0; fitArena(); }); }; window.visualViewport.addEventListener("resize", _vvRefit28); window.visualViewport.addEventListener("scroll", _vvRefit28); } /* BV28: Chrome bars appearing mid-battle shrink the visual viewport without a window resize — refit or the hand clips */
 window.addEventListener("orientationchange", function(){ setTimeout(fitArena, 80); });
 /* v36: ResizeObserver on #arenaWrap — the reliable refit signal. A second
    battle starts already fullscreen, so no fullscreenchange fires and the
@@ -5720,8 +5734,9 @@ $("diffRow").querySelectorAll("button").forEach(function(b){
 var TIER_ELO_IDX = {easy:0, medium:1, master:2, champ:3, chlg:4};
 var BOT_ELO_TABLE = { easy:[1290,1460,1530,1660,1690], medium:[1670,1730,1740,1750,1790], master:[2440,2440,2480,2520,2520], champ:[2550,2560,2560,2560,2580], chlg:CHLG_ELO }; // BV20: Master = old Champion row; Champion MEASURED on BV19 (Bradley-Terry, anchor Master Lv5 = 2520; 200 paired games per level vs Master Lv5, Lv5 400: 0.545/0.570/0.555/0.560/0.6025; isotonic-pooled, rounded to 10). Older note: fitted labels (ELO-FIT: Bradley-Terry over the Levels pairing data, Champion L5 anchored 2500 pre-smoothing, isotonic within tier; champ L4/L5 pool 2520)
 function botElo(diff, lv){ var row = BOT_ELO_TABLE[diff]; return row ? row[lv - 1] : 400; }
-function updLevelUI(){ var s = $("lvlSlider"); if(!s) return; botLevel = Math.min(5, Math.max(1, parseInt(s.value, 10) || 5)); $("lvlVal").textContent = "Lv " + botLevel + " · Elo ≈ " + botElo(difficulty, botLevel); if(typeof renderDeckPrev === "function") renderDeckPrev(); }
+function updLevelUI(){ var s = $("lvlSlider"); if(!s) return; botLevel = Math.min(5, Math.max(1, parseInt(s.value, 10) || 5)); $("lvlVal").textContent = "Lv " + botLevel + " · Elo ≈ " + botElo(difficulty, botLevel); try{ localStorage.setItem("mrDifficulty", difficulty); localStorage.setItem("mrBotLevel", String(botLevel)); }catch(e){} /* BV28: difficulty+level persist like Test Mode */ if(typeof renderDeckPrev === "function") renderDeckPrev(); }
 $("lvlSlider").addEventListener("input", updLevelUI);
+(function(){ try{ var d28 = localStorage.getItem("mrDifficulty"); if(["easy","medium","master","champ","chlg"].indexOf(d28) >= 0){ difficulty = d28; $("diffRow").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-diff") === d28); }); } var l28 = parseInt(localStorage.getItem("mrBotLevel"), 10); if(l28 >= 1 && l28 <= 5) $("lvlSlider").value = String(l28); }catch(e){} })(); /* BV28 restore before first updLevelUI so the save above cannot clobber it */
 updLevelUI();
 /* Challenge Code wiring */
 function updChallengeUI(){
@@ -8714,6 +8729,8 @@ function mrPaintMenu(){
     if(rb) rb.textContent = "▶ Resume";
     if(!mrPause.on) po.classList.remove("on");
   }
+  if(sb) sb.textContent = (mode === "ai" && mrTestMode) ? "🧪 End test (not counted)" : "🏳 Surrender"; /* BV28 test-mode rename */
+  if(su && window.__mrMenuOpen && mode === "ai" && mrTestMode) su.textContent = "🧪 Test — not counted · tick " + (S ? S.tick : 0) + " · units " + (S ? S.units.length : 0) + " · elixir " + (S ? S.elixirP.toFixed(1) : "-") + " · hash " + (typeof stateHash === "function" ? stateHash() : "-"); /* BV28 true-debug readout, render-only */
   mrPaintAudio();
 }
 /* RESTART (owner, next build): inside the Menu, vs AI. Confirming records the
