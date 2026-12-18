@@ -67,3 +67,7 @@ breakage likely affects room presence wills — flagged, out of scope.
 - Layout Test Challenger 443x960 + shrink 443x766: hand natural 109.7,
   bottom 958/764, MENU right 437/443, arena exact aspect, no green bands
   (bv29-fix/probe-layout.out + shots/layout-443x960.png inspected).
+
+## BV30
+Candidate index.html BUILD_VER 30 sha256 0efcdbe669b2f8e649db096a88bb8d6b81ade1b72e80dedf552024e4e5c762e3.
+Contents: garbage-coordinate rejection/clamp, Freeze resets Inferno ramp, P.E.K.K.A first-hit cooldown removed, bug sweep, log-line fix, center/pocket placement fix, spawn sounds. Bot candidate NOT seated. Bot/Elo re-measure owed for center sim change; owner ear check spawn sounds.

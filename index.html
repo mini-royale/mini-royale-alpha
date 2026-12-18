@@ -119,7 +119,10 @@ canvas#arena{display:block;width:100%;height:auto;touch-action:none;cursor:point
   body.battling #arenaWrap{flex:1 1 auto;min-height:0;width:100%;max-width:none;display:flex;align-items:center;justify-content:center;border-radius:0;border-color:transparent;background:transparent;box-shadow:none} body.battling #nextCard{align-self:flex-end} /* BV28 owner undo: hand cards natural size, surplus split navy above/below arena merging into HUD/elixir navy (no band seam, field at BV26 position), arena exact aspect, no green band */
   body.battling #elixirRow{flex:0 0 auto;width:100%;max-width:none;margin:6px 0 0}
   body.battling #handRow{flex:0 0 auto;width:100%;max-width:none;margin:6px 0 0}
-  body.battling #logLine{min-height:0;margin:2px auto 0}
+  body.battling #battleCol{position:relative} /* BV30 log overlay: containing block for the log pill; relative with no offsets moves nothing */
+  body.battling:not(.matchOver) #handRow{margin-bottom:2px} /* BV30: the 2px the empty in-flow log line used to contribute, so empty-state geometry is unchanged */
+  body.battling:not(.matchOver) #logLine{position:absolute;left:8px;right:8px;bottom:2px;z-index:9;max-width:600px;margin:0 auto;min-height:0;padding:4px 8px;background:rgba(10,16,32,.88);border:1px solid rgba(255,196,0,.55);border-radius:12px;font-size:.8rem;line-height:1.25;pointer-events:none} /* BV30 owner: log message overlays the stage bottom — appearing/disappearing must not move or resize arena/hand (was: in-flow, +38px jump/shrink). End screen (matchOver) keeps the in-flow rule above. */
+  body.battling:not(.matchOver) #logLine:empty{display:none}
 }
 #emoteBtn{position:absolute;right:10px;bottom:10px;z-index:6;width:52px;height:52px;min-height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(10,16,32,.85);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #emoteBtn:active{transform:scale(.94)}
@@ -336,13 +339,13 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <label for="playerTagInput" style="font-weight:800;font-size:.85rem">Your player tag <span class="sub" style="font-weight:600">(shown to your opponent · saved on this device)</span></label>
         <input class="txtin" id="playerTagInput" maxlength="16" placeholder="e.g. Nelson" autocomplete="off">
         <p class="subhead">Host a room</p>
-        <input class="code" id="roomCodeInput" maxlength="12" placeholder="Your code / number (blank = random)" title="Your own room code or number, 3–12 letters/numbers (optional — blank = random)" autocomplete="off" autocapitalize="characters" style="font-size:1.1rem">
+        <input class="code" id="roomCodeInput" maxlength="12" placeholder="Blank = random code" title="Your own room code or number, 3–12 letters/numbers (optional — blank = random)" autocomplete="off" autocapitalize="characters" style="font-size:1.1rem">
         <details class="setup" id="roomOptsBox">
-          <summary>Room name / password (optional)</summary>
+          <summary id="roomOptsSummary">Room name / password (optional)</summary>
           <div style="height:8px"></div>
           <input class="txtin" id="roomNameInput" maxlength="24" placeholder="Room name (optional)" autocomplete="off">
           <div style="height:8px"></div>
-          <input class="txtin" id="roomPwInput" type="password" maxlength="32" placeholder="Room password (optional — makes it private)" autocomplete="new-password">
+          <input class="txtin" id="roomPwInput" type="password" maxlength="32" placeholder="Room password (optional)" autocomplete="new-password">
           <p class="sub" style="margin:6px 0 0">🔒 Password = private: out of “Open rooms”, join needs code + password. The invite link carries it — share like a key. Don't reuse an important password.</p>
         </details>
         <div style="height:8px"></div>
@@ -364,9 +367,9 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
         <div style="height:10px"></div>
         <p class="subhead">Join a room</p>
         <label for="joinInput" style="font-weight:800;font-size:.85rem">Join with a code</label>
-        <input class="code" id="joinInput" maxlength="12" placeholder="Room code / number" autocomplete="off" autocapitalize="characters">
+        <input class="code" id="joinInput" maxlength="12" placeholder="Room code" autocomplete="off" autocapitalize="characters">
         <div style="height:8px"></div>
-        <input class="txtin" id="joinPwInput" type="password" maxlength="32" placeholder="Room password (only if the host set one)" autocomplete="off">
+        <input class="txtin" id="joinPwInput" type="password" maxlength="32" placeholder="Room password (if host set one)" autocomplete="off">
         <div style="height:8px"></div>
         <button class="btn red" id="joinRoomBtn" type="button">⚔️ Join Room &amp; Battle</button>
         <p class="status" id="joinStatus"></p>
@@ -531,7 +534,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
 </div>
 
 <div id="mrChallengeBar" style="display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#1b2a55;border:2px solid #ffd257;border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5);color:#fff;font-weight:800;max-width:92vw;text-align:center"><div id="mrChallengeText"></div><div class="row" style="gap:8px;margin-top:8px;justify-content:center"><button class="btn gold" id="mrChallengeYes" type="button" style="width:auto;padding:6px 16px">Accept</button><button class="btn ghost" id="mrChallengeNo" type="button" style="width:auto;padding:6px 16px">Decline</button></div></div>
-<footer>Mini Royale Live · 3-minute battles · Double elixir in the final minute · First tower wins overtime. · Build <span id="footBuild">v37</span></footer>
+<footer>Mini Royale Live · 3-minute battles · Double elixir in the final minute · First tower wins overtime. · Build <span id="footBuild">—</span></footer>
 
 <script>
 "use strict";
@@ -574,7 +577,7 @@ var CARDS = {
   fireball: {name:"Fireball", cost:4, spell:true, dmg:572, towerDmg:229, radius:46, knock:true, rarity:"rare", desc:"Big splash"},
   zap:      {name:"Zap", cost:2, spell:true, dmg:250, towerDmg:100, radius:50, stun:1.0, reset:true, rarity:"common", desc:"250 dmg · stun + resets units AND towers"},
   arrows:   {name:"Arrows", cost:3, spell:true, dmg:243, towerDmg:97, radius:62, rarity:"common", desc:"Huge area"},
-  freeze:   {name:"Freeze", cost:4, spell:true, dmg:60, towerDmg:0, radius:75, freeze:5.0, rarity:"epic", desc:"Freezes troops & towers 5s /* BV27 owner Freeze buff 4.0->5.0s */ · no tower damage, so a clipped sleeping King stays asleep"},
+  freeze:   {name:"Freeze", cost:4, spell:true, dmg:60, towerDmg:0, radius:75, freeze:5.0, rarity:"epic", desc:"Freezes troops & towers 5s · resets Inferno ramp · no tower damage, so a clipped sleeping King stays asleep"},
   cannon:   {name:"Cannon", cost:3, hp:1150, dmg:190, range:105, atkSpd:0.8, speed:0, sight:110, rarity:"common", building:true, lifetime:25, desc:"Building · ground only · decays in 25s"},
   mortar:   {name:"Mortar", cost:4, hp:1100, dmg:190, range:216 /* BATCH-5 (owner revert, 2026-11-21): the fx_mortar_range widening to 430 is REVERTED at the owner's ruling — at 430 she targeted effectively the full screen; range is back to the way it was before. Deep-back placements with no tower inside 216 sit silent again — his call; do not re-widen in either direction without his word */, minRange:50, atkSpd:3.0, firstShot:2.4, speed:0, sight:216, rarity:"common", building:true, siege:true, splash:38, lifetime:33 /* next build (owner ruling): 30 → 33s; shot-count probe on the real deploy/timer offsets: 30s = 9 shells, 33s = 10 (exactly +1), no adjustment needed */, deploy:1.0, bodyR:18, desc:"Siege building · lobbed splash shell every 3s · first shot is slow to come · placed a tile behind the bridge it still reaches the enemy Princess · blind up close (dead zone) · ground only · 33s"},
   xbow:     {name:"Laser Bow", cost:6, hp:1600, dmg:80 /* BV22 owner tone-down: 360->320 DPS, range unchanged */, range:216, atkSpd:0.25, speed:0, sight:216, rarity:"epic", building:true, siege:true, lifetime:40, deploy:3.0, bodyR:18, desc:"Siege building · rapid bolts · placed a tile behind the bridge it still reaches the enemy Princess · ground only · long 3s setup · 40s"},
@@ -588,7 +591,7 @@ var CARDS = {
   giantskel:{name:"Giant Skeleton", cost:6, hp:3193, dmg:276, range:16, atkSpd:1.4, speed:34, sight:130, rarity:"epic", bodyR:18, deathBomb:688, deathRadius:52, deathFuse:3.0, desc:"Huge skeleton · drops a massive bomb where he falls (688 dmg, 3s fuse, ground only)"},
   witch:    {name:"Witch", cost:5, hp:839, dmg:135, range:95, atkSpd:1.1, speed:34, sight:150, rarity:"epic", canAir:true, splash:26, ranged:true, spawnKey:"skeletons", spawnCount:3, spawnCd:7.0, spawnFirst:1.0, desc:"Splash caster, hits air and ground · raises 3 Skeletons every 7s"},
   lightning:{name:"Lightning", cost:6, spell:true, dmg:1056, towerDmg:422, radius:62, stun:0.5, reset:true, rarity:"epic", desc:"Strikes the 3 toughest enemies in the area · stun + resets charges, Inferno ramps and towers"},
-  infernotower:{name:"Inferno Tower", cost:5, hp:1923, dmg:43, range:105, atkSpd:0.4, speed:0, sight:115, rarity:"rare", building:true, lifetime:30, canAir:true, bodyR:17, inferno:true, infernoStages:[43,158,847], desc:"Building · beam ramps 43 > 158 > 847 per hit the longer it locks ONE target · resets on switch · decays in 30s"},
+  infernotower:{name:"Inferno Tower", cost:5, hp:1923, dmg:43, range:105, atkSpd:0.4, speed:0, sight:115, rarity:"rare", building:true, lifetime:30, canAir:true, bodyR:17, inferno:true, infernoStages:[43,158,847], desc:"Building · beam ramps 43 > 158 > 847 per hit the longer it locks ONE target · resets on switch, Freeze or Zap · decays in 30s"},
   golem:    {name:"Baby Golem", cost:8, hp:4256, dmg:259, range:16, atkSpd:2.5, speed:20, sight:999, rarity:"epic", buildingsOnly:true, bodyR:20, deploy:3.0, deathDmg:259, deathDmgRadius:35, splitKey:"golemite", desc:"Massive win-con · 3s deploy · death blast, then splits into 2 Golemites"},
   golemite: {name:"Golemite", cost:0, hp:1039, dmg:84, range:15, atkSpd:2.5, speed:20, sight:130, rarity:"epic", internal:true, bodyR:13, deathDmg:99, deathDmgRadius:35, desc:"Half of a Golem · small death blast"},
   minions:  {name:"Minions", cost:3, hp:230, dmg:102 /* next build (owner ruling): 107 → 102 */, range:40 /* next build (owner ruling): 28 → 40 */, atkSpd:1.0, speed:52, count:3, sight:150, rarity:"common", flying:true, canAir:true, desc:"Three flying gargoyles · fast melee, air and ground"}
@@ -1550,7 +1553,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 29; /* BV29: determinism integer inputs, inferno beam post-pass, report ack delivery */ /* BV28: hand-clip layout fix (visible-viewport fit + vv refit); xbow DRAW_R 18 upright, BV27 aim rotation removed; center-swarm spawn shift IS a sim change vs BV27. BV29 slice: inferno beam post-pass (draw-only) */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 30; /* BV29: determinism integer inputs, inferno beam post-pass, report ack delivery */ /* BV28: hand-clip layout fix (visible-viewport fit + vv refit); xbow DRAW_R 18 upright, BV27 aim rotation removed; center-swarm spawn shift IS a sim change vs BV27. BV29 slice: inferno beam post-pass (draw-only) */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -2354,7 +2357,7 @@ function applySpellHit(side, key, x, y){
   var towers = (side==="P" ? S.towersE : S.towersP);
   foes.forEach(function(o){
     if(Math.hypot(o.x-x,o.y-y) <= c.radius + (o.r||13)){ hit26++;
-      if(c.freeze) o.frozen = Math.max(o.frozen||0, c.freeze);
+      if(c.freeze){ o.frozen = Math.max(o.frozen||0, c.freeze); if(CARDS[o.key].inferno){ o.rampT = 0; o.rampKey = null; } } /* BV30 owner: Freeze resets Inferno ramp */
       if(c.dmg) damage(o, c.dmg, side);
       if(c.stun){ o.stun = Math.max(o.stun||0, c.stun); }
       if(c.reset) applyReset(o);
@@ -2451,6 +2454,58 @@ function resolveFootprintOverlap(u){ // BV21 hotfix (owner screenshot 2026-12-13
     u.y = Math.max(14, Math.min(AH - 14, ob.y + dy / d * desired));
   }
 }
+/* BV30 center+pocket (owner 2026-12-18): formation placement matches the
+   tap. The BV28 center pin (whole formation shoved to the aim's lane,
+   36px jump / dead zone at x=270, spawners inheriting it, ghost up to
+   18px off the landing) is REMOVED: a formation stays centered on its
+   aim, shifted only by the arena-edge clamp (member centers in
+   [26, AW-26]) and the river/pocket legality shift below. Members of a
+   center formation split lanes by their own position/targeting, like
+   a single troop at 270 already did. formationShift is the ONE source
+   deployUnit and both ghosts (aim + pending) read, so preview ==
+   landing. noPlaceClamp===2 is the spawner mode (Witch/Tombstone
+   periodic + Tombstone death burst): spawns center on the spawner
+   wherever it legitimately stands (deep enemy territory included —
+   no teleport back to the river, no center pin), keeping only the
+   arena-edge clamp so pocket spawns are not clipped. Death splits
+   (Golemite) keep noPlaceClamp===1: exactly at the death point. */
+function formationOffsets(key, n){
+  var offs = [];
+  for(var oi=0; oi<n; oi++) offs.push(n===1 ? [0,0] : (key==="speargobs" ? [[-24,0],[24,0],[0,20],[0,-20]] : (n>=5 ? [[-16,0],[16,0],[0,16],[0,-16],[0,0]] : [[-16,0],[16,0],[0,16],[0,-16]]))[oi%(n>=5?5:4)]);
+  return offs;
+}
+function formationShift(side, key, x, y, n, noPlaceClamp){
+  var c = CARDS[key], offsAll = formationOffsets(key, n), gy = 0, gx26 = 0;
+  if(!c.spell && !c.miner && (!noPlaceClamp || noPlaceClamp === 2) && n > 1){ var mnX26 = Infinity, mxX26 = -Infinity;
+    for(var ox26 = 0; ox26 < n; ox26++){ var px26 = x + offsAll[ox26][0]; if(px26 < mnX26) mnX26 = px26; if(px26 > mxX26) mxX26 = px26; }
+    if(mnX26 < 26) gx26 = 26 - mnX26; else if(mxX26 > AW - 26) gx26 = (AW - 26) - mxX26;
+  } // BV26 pocket swarm edge clamp; BV30: no center pin — formation centered on aim
+  if(!c.spell && !c.miner && !noPlaceClamp){ // every spawned body must land in the legal zone (PvP parity) — shift the whole formation back to its own river edge unless the AIM's deep-drop is open
+    var foeT = (side==="P" ? S.towersE : S.towersP), aLane = x < 270 ? 0 : 1, bothDn = foeT && foeT[0] && foeT[1] && !foeT[0].alive && !foeT[1].alive, pkP5 = bothDn ? 260 : 225, pkE5 = bothDn ? 560 : 595, aimDeep = foeT && foeT[aLane] && !foeT[aLane].alive && ((side==="P" && y >= pkP5) || (side==="E" && y <= pkE5)); // batch-5: the formation clamp honors the same pulled-back pocket edges as the zone
+    var mnY = Infinity, mxY = -Infinity;
+    for(var oj=0; oj<n; oj++){ var py2 = y + offsAll[oj][1]; if(py2 < mnY) mnY = py2; if(py2 > mxY) mxY = py2; }
+    if(side==="P" && !aimDeep && mnY < RIVER) gy = (RIVER + 4) - mnY;
+    if(side==="E" && !aimDeep && mxY > RIVER) gy = (RIVER - 4) - mxY;
+    if(side==="E" && (mode === "ai" || TRAINING)){ var aimDeepBot = (y > RIVER && y <= pkE5 && foeT && foeT[aLane] && !foeT[aLane].alive); if(!aimDeepBot && mxY + gy > RIVER) gy = (RIVER - 4) - mxY; if(aimDeepBot && mxY + gy > pkE5) gy = pkE5 - mxY; } // batch-5: the bot formation clamp uses the pulled-back E pocket edge too
+  }
+  return { x:gx26, y:gy, offs:offsAll };
+}
+/* BV30: the exact member positions a play at view point (gx,gy) will
+   land on — same offsets/shift deployUnit applies, plus the same
+   footprint-overlap resolution, on a throwaway body. Aim ghost and
+   pending ghost both draw these, so preview == landing. */
+function ghostMembers(key, gx, gy){
+  var c = CARDS[key]; if(!c) return [[gx, gy]];
+  var n = (c.spell || c.miner) ? 1 : (c.count || 1);
+  var side = (mode === "guest") ? "E" : "P", wy = (mode === "guest") ? AH - gy : gy;
+  var sh = formationShift(side, key, gx, wy, n, 0), out = [];
+  for(var i=0; i<n; i++){
+    var tmp = { key:key, x:gx + sh.offs[i][0] + sh.x, y:wy + sh.offs[i][1] + sh.y, hp:1, r:(c.bodyR || 13) };
+    resolveFootprintOverlap(tmp);
+    out.push([tmp.x, (mode === "guest") ? AH - tmp.y : tmp.y]);
+  }
+  return out;
+}
 function deployUnit(side, key, x, y, nForce, noPlaceClamp){ // LASERBOW2 item K: death splits pass noPlaceClamp — placement legality must never move a split off the death point
   var c = CARDS[key], n = nForce || c.count||1; // batch-6.2: nForce lets spawners (Witch/Tombstone/Golem) field a count other than the spawned card's own
   /* FIXED-ENGINE fx_deploy_group (hunt e/b2): the formation clamps AS A
@@ -2466,26 +2521,12 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp){ // LASERBOW2 item K:
      Single-unit deploys (n===1, incl. buildings) reduce exactly to the
      old per-member clamp. The E-bot centerline rule is preserved, also
      as a group shift. */
-  var offsAll = [];
-  for(var oi=0; oi<n; oi++) offsAll.push(n===1 ? [0,0] : (key==="speargobs" ? [[-24,0],[24,0],[0,20],[0,-20]] : (n>=5 ? [[-16,0],[16,0],[0,16],[0,-16],[0,0]] : [[-16,0],[16,0],[0,16],[0,-16]]))[oi%(n>=5?5:4)]);
-  var gy = 0, gx26 = 0;
-  if(!c.spell && !c.miner && !noPlaceClamp && n > 1){ var mnX26 = Infinity, mxX26 = -Infinity;
-    for(var ox26 = 0; ox26 < n; ox26++){ var px26 = x + offsAll[ox26][0]; if(px26 < mnX26) mnX26 = px26; if(px26 > mxX26) mxX26 = px26; }
-    if(mnX26 < 26) gx26 = 26 - mnX26; else if(mxX26 > AW - 26) gx26 = (AW - 26) - mxX26;
-    if(mnX26 + gx26 < 270 && mxX26 + gx26 > 270){ if(x < 270) gx26 += 268 - (mxX26 + gx26); else gx26 += 272 - (mnX26 + gx26); } /* BV28 center swarm no-split: whole formation to aim lane */ } // BV26 pocket swarm edge clamp
-  if(!c.spell && !c.miner && !noPlaceClamp){ // every spawned body must land in the legal zone (PvP parity) — shift the whole formation back to its own river edge unless the AIM's deep-drop is open
-    var foeT = (side==="P" ? S.towersE : S.towersP), aLane = x < 270 ? 0 : 1, bothDn = foeT && foeT[0] && foeT[1] && !foeT[0].alive && !foeT[1].alive, pkP5 = bothDn ? 260 : 225, pkE5 = bothDn ? 560 : 595, aimDeep = foeT && foeT[aLane] && !foeT[aLane].alive && ((side==="P" && y >= pkP5) || (side==="E" && y <= pkE5)); // batch-5: the formation clamp honors the same pulled-back pocket edges as the zone
-    var mnY = Infinity, mxY = -Infinity;
-    for(var oj=0; oj<n; oj++){ var py2 = y + offsAll[oj][1]; if(py2 < mnY) mnY = py2; if(py2 > mxY) mxY = py2; }
-    if(side==="P" && !aimDeep && mnY < RIVER) gy = (RIVER + 4) - mnY;
-    if(side==="E" && !aimDeep && mxY > RIVER) gy = (RIVER - 4) - mxY;
-    if(side==="E" && (mode === "ai" || TRAINING)){ var aimDeepBot = (y > RIVER && y <= pkE5 && foeT && foeT[aLane] && !foeT[aLane].alive); if(!aimDeepBot && mxY + gy > RIVER) gy = (RIVER - 4) - mxY; if(aimDeepBot && mxY + gy > pkE5) gy = pkE5 - mxY; } // batch-5: the bot formation clamp uses the pulled-back E pocket edge too // v37fix (owner): BOT formation members never land across the centerline unless the bot's AIM itself was a legal pocket play; the player's own plays are unchanged
-  }
+  var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x; // BV30 center+pocket: shared with ghosts, no center pin
   for(var i=0;i<n;i++){
     var off = offsAll[i];
     var sx2 = x+off[0]+gx26, sy2 = y+off[1]+gy; // BV26 gx26
     var nu21 = { uid:S.uid++, born:(S.tick||0), key:key, side:side, x:sx2, y:sy2, hp:c.hp, max:c.hp, /* FIXED-ENGINE fx_born: spawn tick, read only by the brain reaction shield (fx_react); snapshot/restore copies it generically and stateHash does not hash it (deterministic function of S.tick) */
-      cd:0.4, firstT:(c.firstShot||0), frozen:0, stun:0, flying:!!c.flying, r:(c.bodyR||13), chargeReady:false, chargeDist:0, chargeUsed:false, deployT:c.deploy||0, walk:sRand()*6, lifeT:c.lifetime||0, pumpT:0, dashT:0, dashCd:0, // batch-3: enraged hunt dash state (berserker only — every other card's fields simply never move)
+      cd:(key==="pekka"?0:0.4), firstT:(c.firstShot||0), /* BV30 owner: PEKKA first hit no slower than normal hit */ frozen:0, stun:0, flying:!!c.flying, r:(c.bodyR||13), chargeReady:false, chargeDist:0, chargeUsed:false, deployT:c.deploy||0, walk:sRand()*6, lifeT:c.lifetime||0, pumpT:0, dashT:0, dashCd:0, // batch-3: enraged hunt dash state (berserker only — every other card's fields simply never move)
       atkT:0, atkDur:0.22, swingFlip:false, faceA:(side==="P"?-Math.PI/2:Math.PI/2), enraged:false, charging:false, chargeT:0, dmgMul:1,
       spawnT:(c.spawnFirst||0), spawnPulse:0, rampT:0, rampKey:null, targetRef:null, pushedT:0, hitFlash:0, burrowed:false, bx:0, by:0, // batch-6.2: spawner clock/pulse + Inferno ramp state ride the unit literal (snapshot/restore copies fields generically, so rollback carries them)
       kbx:0, kby:0, spinT:0 }; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
@@ -2562,7 +2603,8 @@ function resolveBuildingSpot(side, key, x, y){
 }
 
 function playCard(side, handIdx, x, y){
-  x = Math.round(x); y = Math.round(y); /* BV29 determinism: canonical integer inputs — inputLog/lsSchedule record rounded coords, so the sim must apply rounded coords too or buffered/rollback replay diverges from the reference */
+  if(typeof x !== "number" || typeof y !== "number" || !isFinite(x) || !isFinite(y)) return false; /* BV29 audit: garbage coords never enter the sim (NaN spell spent elixir; troop at 5000,5000 deployed off-arena) */
+  x = Math.max(0, Math.min(AW, Math.round(x))); y = Math.max(0, Math.min(AH, Math.round(y))); /* BV29 determinism: canonical integer inputs — inputLog/lsSchedule record rounded coords, so the sim must apply rounded coords too or buffered/rollback replay diverges from the reference */
   var hand = side==="P" ? S.handP : S.handE, queue = side==="P" ? S.queueP : S.queueE;
   var key = hand[handIdx]; if(!key) return false;
   var c = CARDS[key];
@@ -3669,7 +3711,7 @@ function step(dt){
     if(c.spawnCd){ // BATCH-6.2: periodic spawners (Witch: 3 Skeletons / 7s, first at 1.0s; Tombstone: 2 / 3.5s, first on deploy). This point in the loop is past the deploy, frozen and stun outs, so a frozen spawner pauses (CR law) and nothing spawns mid-deploy. The spawn goes through deployUnit itself — formation clamp, spawn-impact shove and all — exactly as if the bodies were played.
       u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt;
       u.spawnPulse = Math.max(0, (u.spawnPulse||0) - dt);
-      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount); }
+      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2) /* BV30: spawns centered on spawner, edge clamp only */; if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } /* BV30 spawn sounds: periodic spawns bypass playCard/mrSfxPlay and were silent — read-only audio observer, !ROLLING excludes rollouts/re-sims */ }
     }
     // Prince charge state (PvP model): earned at 82.5px traveled
     // (55 in PvP space x1.5), never expires on its own.
@@ -4101,8 +4143,8 @@ function step(dt){
         S.parts.push({x:u.x, y:u.y, t:0.4, col:"#ffb020", ring:dc62.deathDmgRadius});
         S.units.forEach(function(o){ if(o.side!==u.side && o.hp>0 && !o.burrowed && Math.hypot(o.x-u.x, o.y-u.y) <= dc62.deathDmgRadius + (o.r||13)) damage(o, dc62.deathDmg, u.side); });
       }
-      if(dc62.deathSpawnCount) deployUnit(u.side, dc62.spawnKey, u.x, u.y, dc62.deathSpawnCount); // BATCH-6.2: Tombstone's death burst (4 Skeletons)
-      if(dc62.splitKey){ deployUnit(u.side, dc62.splitKey, u.x, u.y, 1, 1); deployUnit(u.side, dc62.splitKey, u.x, u.y, 1, 1); } // LASERBOW2 item K (owner 014-b regression): Golemites rise exactly where the Golem died // batch-6.4 (game-014-b, owner): the Golemites rise exactly where the Golem fell — two single deploys at the death point itself instead of one formation deploy (the n=2 formation offsets scattered them +/-16px off the spot); separation parts them naturally from there // BATCH-6.2: the Golem splits into 2 Golemites — spawned AFTER the blast resolves, and same-side besides, so they never eat it
+      if(dc62.deathSpawnCount){ deployUnit(u.side, dc62.spawnKey, u.x, u.y, dc62.deathSpawnCount, 2) /* BV30: burst centered on the Tombstone */; if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } } // BATCH-6.2: Tombstone's death burst (4 Skeletons) /* BV30 spawn sounds: death-burst rise was silent under the crumble */
+      if(dc62.splitKey){ deployUnit(u.side, dc62.splitKey, u.x, u.y, 1, 1); deployUnit(u.side, dc62.splitKey, u.x, u.y, 1, 1); if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(dc62.splitKey); }catch(e){} } } /* BV30 spawn sounds: Golemite split was silent (one sound for the pair) */ // LASERBOW2 item K (owner 014-b regression): Golemites rise exactly where the Golem died // batch-6.4 (game-014-b, owner): the Golemites rise exactly where the Golem fell — two single deploys at the death point itself instead of one formation deploy (the n=2 formation offsets scattered them +/-16px off the spot); separation parts them naturally from there // BATCH-6.2: the Golem splits into 2 Golemites — spawned AFTER the blast resolves, and same-side besides, so they never eat it
     }
   });
   S.units = S.units.filter(function(u){ return u.hp>0; });
@@ -4640,8 +4682,8 @@ function draw(){
       if(CARDS[u.key].building && u.atkT>0 && u.atkDur>0){ var recPh = 1 - u.atkT/u.atkDur, recM = (u.key==="xbow") ? 7*Math.exp(-3.2*Math.max(0, Math.min(1, recPh))) : (u.key==="mortar") ? 5*Math.exp(-9*Math.max(0, Math.min(1, recPh))) : Math.sin(Math.max(0, Math.min(1, recPh))*Math.PI)*4; recX = -Math.cos(u.faceA||0)*recM; recY = -Math.sin(u.faceA||0)*recM; }
       else if(u.key==="xbow" && u.targetRef && !(u.firstT>0) && !(u.frozen>0) && !(u.stun>0)){ var xphR = (((performance.now()/1000) + (u.uid||0)*0.037) % (CARDS.xbow.atkSpd||0.25)) / (CARDS.xbow.atkSpd||0.25); var recM2 = 7*Math.exp(-3.2*xphR); recX = -Math.cos(u.faceA||0)*recM2; recY = -Math.sin(u.faceA||0)*recM2; } // LASERBOW2 item A: the bow's 7px kick runs on the same stream clock as its snap frame (its atkT is never set — see frameForUnit) // batch-3 (owner): the X-Bow's recoil is a sharp 7px KICK that decays across the cycle — the old 4px sine hump read as a wobble, not a shot. Other buildings keep the sine.
       ag.save();
-      ag.translate(u.x+jx+lx+recX, cyU+jy+ly+recY);
-      if((u.spinT||0) > 0) ag.rotate(Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1));
+      var drawXU = Math.max(wU/2 + 1, Math.min(AW - wU/2 - 1, u.x + jx + lx + recX)); // BV30 pocket: sprite never clips the arena edge (draw-only; sim x untouched, HP bar already clamped the same way)
+      ag.translate(drawXU, cyU+jy+ly+recY);
       // BATCH-5.2 (owner verdict): the X-Bow has NO unfold/reload draw cycle — the approved art is the fully-formed bow in every frame: it appears fully formed on deploy (no rise off the platform, no reload dip), and its fire is the continuous stream drawn after the sprite below, not a shot cycle. (The batch-3 unfold + reload sag that used to sit here is removed.)
       if(u.key==="berserker"){
         // PvP's smack cycle, verbatim shape: the swing runs across
@@ -4729,7 +4771,7 @@ function draw(){
       }
       if(u.key==="pump"){
         var puF = Math.max(0, Math.min(1, (u.pumpT||0)/12));
-        var puGX = u.x+jx+lx+recX + wU/2 + 2, puGY = cyU+jy+ly+recY - hU/2, puGW = Math.max(6, ds*0.22), puGH = hU;
+        var puGX = Math.min(AW - Math.max(6, ds*0.22) - 1, u.x+jx+lx+recX + wU/2 + 2), /* BV30 pocket: gauge stays on-arena */ puGY = cyU+jy+ly+recY - hU/2, puGW = Math.max(6, ds*0.22), puGH = hU;
         ag.fillStyle = "rgba(20,10,24,0.55)"; ag.beginPath(); ag.roundRect(puGX, puGY, puGW, puGH, 3); ag.fill();
         var puFH = puGH*puF;
         if(puFH > 0){ ag.fillStyle = puF>=0.7 ? "#ff8bf2" : "#e93fd8"; ag.beginPath(); ag.roundRect(puGX, puGY+puGH-puFH, puGW, puFH, 3); ag.fill(); }
@@ -4749,7 +4791,8 @@ function draw(){
       // AO + rim light are BAKED into the graded sprite (see gradedCanvasFor) — no per-frame gradients here anymore.
     } else {
       var cv = drawCache(u.key, u.side);
-      ag.drawImage(cv, u.x-s*1.35+jx+lx, u.y-s*1.35+bob+jy+ly, s*2.7, s*2.7);
+      var cvX = Math.max(s*1.35 + 1, Math.min(AW - s*1.35 - 1, u.x + jx + lx)); // BV30 pocket edge clamp, fallback tile
+      ag.drawImage(cv, cvX-s*1.35, u.y-s*1.35+bob+jy+ly, s*2.7, s*2.7);
     }
     ag.globalAlpha=1;
     if(u.key==="berserker"){ // SPEED LINES — the clone's identity mark for the little maniac: pale-gold streaks wobbling off both sides of him, always on (his jitter is never still long enough to earn them away)
@@ -4823,7 +4866,7 @@ function draw(){
         var swGh = (bGh[3]-bGh[1])*iwGh, shGh = (bGh[4]-bGh[2])*ihGh;
         var hGh = 2.73*dsGh, wGh = hGh*(swGh/shGh); if(wGh>3.6*dsGh){ wGh = 3.6*dsGh; hGh = wGh/(swGh/shGh); }
         ag.save(); ag.globalAlpha = 1 - gp2;
-        ag.translate(g.x, g.y + gp2*8 + (g.flying ? -14 : 0));
+        ag.translate(Math.max(wGh/2 + 1, Math.min(AW - wGh/2 - 1, g.x)), g.y + gp2*8 + (g.flying ? -14 : 0)); // BV30 pocket edge clamp
         ag.rotate(gp2 * (80*Math.PI/180));
         ag.drawImage(sprGh.im, bGh[1]*iwGh, bGh[2]*ihGh, swGh, shGh, -wGh/2, -hGh/2, wGh, hGh);
         ag.restore();
@@ -5003,11 +5046,11 @@ function draw(){
   if(pendingPlay && !S.over){ // batch-2 (owner): CR PENDING DEPLOY — no badge, no diamond outline: the card's own MODEL waits ghosted on the field at the placed spot and spawns there the tick elixir covers the cost
     var ppC = CARDS[pendingPlay.key];
     if(ppC){
-      var ppN = ppC.spell ? 1 : (ppC.count || 1);
+      var ppMembers = ghostMembers(pendingPlay.key, pendingPlay.x, pendingPlay.y); // BV30: pending ghost == landing (true offsets incl. Spear Goblins +-24 / Barbarians center, edge+legality shift)
+      var ppN = ppMembers.length;
       var ppPulse = 0.58 + 0.10 * Math.sin(performance.now() / 260);
       for(var ppI = 0; ppI < ppN; ppI++){
-        var ppOff = ppN === 1 ? [0, 0] : [[-16, 0], [16, 0], [0, 16], [0, -16]][ppI % 4];
-        var ppX = pendingPlay.x + ppOff[0], ppY = pendingPlay.y + ppOff[1];
+        var ppX = ppMembers[ppI][0], ppY = ppMembers[ppI][1];
         ag.save();
         ag.fillStyle = "rgba(0,0,0,.22)"; ag.beginPath(); ag.ellipse(ppX, ppY + 9, 15, 5.5, 0, 0, 7); ag.fill();
         ag.globalAlpha = ppPulse;
@@ -5287,19 +5330,25 @@ function drawAimGhost(){
   var ok = elix >= c.cost;
   if(mode !== "guest" && c.building && buildingConflict(key, gx, gy)) ok = false; // v37fix (owner): a building ghost on a spot where no legal placement exists reads illegal (red) — the preview never lies
   var s = 15*(c.scale||1);
-  ag.fillStyle = "rgba(0,0,0,.25)"; ag.beginPath(); ag.ellipse(gx, gy + s*0.85, s*0.85, s*0.3, 0, 0, 7); ag.fill();
+  var gm30 = ghostMembers(key, gx, gy); // BV30: ghost previews every formation member at its exact landing spot (was one sprite at the aim, up to 18px+ off the pinned formation)
+  window.__ghostSeen = { key:key, x:gx, y:gy, members:gm30 }; // diagnostics hook (read-only, like __ringSeen)
   ag.globalAlpha = (key==="golem"||key==="golemite") ? 0.88 : 0.6; // BV26 golem aim ghost readable
   var sprG = spriteFor(key);
-  if(sprG){ // ghost previews the same direct-from-sheet sprite the arena will draw
-    var dsG = (DRAW_R[key]||13)*1.5*(c.scale||1);
-    var bG = sprG.b, iwG = sprG.im.naturalWidth || sprG.im.width, ihG = sprG.im.naturalHeight || sprG.im.height;
-    var sxG = bG[1]*iwG, syG = bG[2]*ihG, swG = (bG[3]-bG[1])*iwG, shG = (bG[4]-bG[2])*ihG;
-    var hG = 2.73*dsG, wG = hG*(swG/shG);
-    if(wG > 3.6*dsG){ wG = 3.6*dsG; hG = wG/(swG/shG); }
-    ag.drawImage(sprG.im, sxG, syG, swG, shG, gx-wG/2, gy+dsG*1.15-hG, wG, hG);
-  } else {
-    var cv = drawCache(key, "P");
-    ag.drawImage(cv, gx - s*1.35, gy - s*1.35, s*2.7, s*2.7);
+  for(var gmI=0; gmI<gm30.length; gmI++){
+    var mxG = gm30[gmI][0], myG = gm30[gmI][1];
+    ag.fillStyle = "rgba(0,0,0,.25)"; ag.beginPath(); ag.ellipse(mxG, myG + s*0.85, s*0.85, s*0.3, 0, 0, 7); ag.fill();
+    if(sprG){ // ghost previews the same direct-from-sheet sprite the arena will draw
+      var dsG = (DRAW_R[key]||13)*1.5*(c.scale||1);
+      var bG = sprG.b, iwG = sprG.im.naturalWidth || sprG.im.width, ihG = sprG.im.naturalHeight || sprG.im.height;
+      var sxG = bG[1]*iwG, syG = bG[2]*ihG, swG = (bG[3]-bG[1])*iwG, shG = (bG[4]-bG[2])*ihG;
+      var hG = 2.73*dsG, wG = hG*(swG/shG);
+      if(wG > 3.6*dsG){ wG = 3.6*dsG; hG = wG/(swG/shG); }
+      var mxDraw = Math.max(wG/2 + 1, Math.min(AW - wG/2 - 1, mxG)); // BV30 pocket: ghost sprite not clipped at the edge (shadow/diamond stay on the true spot)
+      ag.drawImage(sprG.im, sxG, syG, swG, shG, mxDraw-wG/2, myG+dsG*1.15-hG, wG, hG);
+    } else {
+      var cv = drawCache(key, "P");
+      ag.drawImage(cv, mxG - s*1.35, myG - s*1.35, s*2.7, s*2.7);
+    }
   }
   ag.globalAlpha = 1;
   if(c.spell && c.radius){ /* BV26f spell radius ring while aiming, targets in radius highlighted */
@@ -5532,7 +5581,7 @@ function fitArena(){
   var reserve = (hudEl ? hudEl.offsetHeight + 2 : 46)
     + (elixEl && elixEl.offsetHeight ? elixEl.offsetHeight + 6 : 38)
     + handNat + 6
-    + (logEl ? logEl.offsetHeight + 4 : 22);
+    + (document.body.classList.contains("matchOver") && logEl ? logEl.offsetHeight + 4 : 4); /* BV30: battling log line is an overlay — reserve only the old empty-state 4px, never its text height, or a chrome/resize refit mid-message shrinks the arena. matchOver log is in-flow and still reserves its real height. */
   var w = Math.floor((colEl ? colEl.clientWidth : wrapEl.clientWidth) || 0);
   var vvCapW = Math.min(document.documentElement.clientWidth || w, vv27 ? vv27.width : 1e9);
   if(w > vvCapW) w = Math.floor(vvCapW);
@@ -5887,7 +5936,7 @@ function mrFrMessage(topic, txt){
 function mrFrOnline(pid){ var p = mrFrPres[pid]; return p && Date.now() - p.seen <= MR_PRES_STALE && p.ver === BUILD_VER ? p : null; }
 function mrFrChallenge(pid){
   var cli = mrLobbyCli, f = mrFrLoad(), e = f.list[pid]; if(!e || !cli || !cli.connected || !mrFrOnline(pid)) return;
-  $("roomCodeInput").value = ""; var _rpw = $("roomPwInput"); if(_rpw) _rpw.value = ""; window.__mrPrivateRoom = true;
+  $("roomCodeInput").value = ""; var _rpw = $("roomPwInput"); if(_rpw) _rpw.value = ""; if(window.__mrRoomOptsPaint) window.__mrRoomOptsPaint(); window.__mrPrivateRoom = true;
   try{ $("createRoomBtn").click(); }finally{ window.__mrPrivateRoom = false; }
   var code = ($("hostCode").textContent || "").trim();
   if(!mrRoomCodeOk(code)) return;
@@ -6198,12 +6247,19 @@ function lsPendingCost(side){
   return sum;
 }
 function lsOnRemoteInput(d){
-  if(!LS || netMode!=="rollback" || !S || !d || typeof d.tick !== "number") return;
+  if(!LS || netMode!=="rollback" || !S || !d) return;
+  /* BV30 bugsweep: garbage remote inputs never enter the sim (peer-side
+     spoofing, fractional tick silently lost -> desync, NaN seq sort) */
+  if(d.side !== (mode === "host" ? "E" : mode === "guest" ? "P" : null)) return;
+  if(typeof d.tick !== "number" || !isFinite(d.tick) || Math.floor(d.tick) !== d.tick || d.tick < 0 || d.tick > (S.tick || 0) + 3600) return;
+  if(typeof d.hand !== "number" || Math.floor(d.hand) !== d.hand || d.hand < 0 || d.hand > 3) return;
+  if(typeof d.x !== "number" || typeof d.y !== "number" || !isFinite(d.x) || !isFinite(d.y)) return;
+  if(d.key != null && !CARDS[d.key]) return;
   if(S.endSent) return; // batch-6.3 (B2): post-finalize resurrection guard — see lsProcessDirty
   if(d.sd != null && d.sd !== LS.seed) return; // batch-6.3 (B9a): an input from a previous match in this room (a rematch reuses the room) is not this match's input
   var arrK = LS.known[d.tick] || (LS.known[d.tick] = []);
   for(var di = 0; di < arrK.length; di++){ if(arrK[di].side === d.side && arrK[di].hand === d.hand) return; } // batch-6.1 (arbitration #13): inputs now publish at MQTT qos:1, which can deliver twice — dedupe by (side, tick, hand). The first copy already recorded the play (and marked the rollback if it was late); a duplicate must never apply it twice
-  arrK.push({ tick:d.tick, side:d.side, hand:d.hand, x:d.x, y:d.y, key:d.key, seq:(typeof d.seq === "number" ? d.seq : null) }); // batch-6.3 (fix-1 residual): carry the sender's sequence through to the apply sort // batch-6.1 (#20): carry the sender's card key through to the apply check
+  arrK.push({ tick:d.tick, side:d.side, hand:d.hand, x:d.x, y:d.y, key:d.key, seq:(typeof d.seq === "number" && isFinite(d.seq) ? d.seq : null) }); // batch-6.3 (fix-1 residual): carry the sender's sequence through to the apply sort // batch-6.1 (#20): carry the sender's card key through to the apply check
   if(d.tick < (S.tick || 0) && (LS.dirtyFrom == null || d.tick < LS.dirtyFrom)) LS.dirtyFrom = d.tick;
 }
 function lsProcessDirty(){
@@ -7190,6 +7246,13 @@ function wireHostConn(c){
   }
   conn.on("open", function(){
     guestOpened = true; clearTimeout(openWatch);
+    if(mrRoomPw && mrAuthFails >= 8){ /* BV30 bugsweep: auth-fail cap */
+      try{ c.send({ type:"authfail" }); }catch(e){}
+      $("hostStatus").textContent = "🔒 Too many failed password proofs — this room is locked. Cancel it and create a fresh room (new code or password) for your friend.";
+      $("hostStatus").className = "status err";
+      setTimeout(function(){ try{ c.close(); }catch(e){} if(conn === c) conn = null; if(hostMqttConn === c) hostMqttConn = null; }, 350);
+      return;
+    }
     if(mrRoomPw){
       c.__mrAuth = { nonce:mrNonce(), ok:false };
       c.__mrAuth.timer = setTimeout(function(){ if(c.__mrAuth && !c.__mrAuth.ok && !S) mrAuthFail("no answer in 10s"); }, 10000);
@@ -7211,7 +7274,7 @@ function wireHostConn(c){
         mrAuthProof(mrRoomAuthKey, nonce, mrRoomCode).then(function(expect){
           if(!c.__mrAuth || c.__mrAuth.ok) return;
           if(mrTimingSafeEq(d.proof, expect)){
-            c.__mrAuth.ok = true; clearTimeout(c.__mrAuth.timer); mrSendTag(c);
+            c.__mrAuth.ok = true; mrAuthFails = 0; clearTimeout(c.__mrAuth.timer); mrSendTag(c); /* BV30 bugsweep: a proven friend clears the fail count */
             try{ c.send({ type:"authok" }); }catch(e){}
             $("hostStatus").textContent = "🔒 Password accepted — handshaking (version + decks)…";
             $("hostStatus").className = "status ok";
@@ -7224,6 +7287,7 @@ function wireHostConn(c){
       if(window.__mrRejoinWanted){ try{ conn.send({type:"rejoin-check", sd:window.__mrRejoinWanted.seed}); }catch(e){} return; } // sound-build: this host is itself rejoining — ask the staying guest for a resync instead of auto-starting a fresh match
       if(S && LS && !S.over && window.__mrPaused){ try{ mrHandleRejoin({ sd:LS.seed }); }catch(e){} return; } // sound-build: a rejoining guest re-sends its deck — mid-match that means resync, not a fresh start
       if(d.ver !== BUILD_VER){ try{ conn.send({type:"verfail"}); }catch(e){} $("hostStatus").textContent="Version mismatch — your friend's game build differs. Both of you reload the page, then create a fresh room."; $("hostStatus").className="status err"; return; }
+      if(!validDeck(d.deck)){ $("hostStatus").textContent="⚠️ Your friend's deck didn't validate (needs 8 different known cards) — match not started. Ask them to reload and rejoin."; $("hostStatus").className="status err"; return; } /* BV30 bugsweep: remote deck validation */
       remoteDeck = d.deck;
       var seed = (Math.random()*4294967296)>>>0;
       try{ conn.send({type:"start", deck:myDeck, seed:seed, ver:BUILD_VER}); }catch(e){}
@@ -7322,6 +7386,18 @@ function registerHost(code, tid){
     $("hostStatus").textContent="Relay error ("+t+") — try again, or check the setup note below."; $("hostStatus").className="status err";
   });
 }
+(function(){ /* BV30 bugsweep: collapsed room options must not hide a set password/name */
+  window.__mrRoomOptsPaint = function(){
+    var sum = $("roomOptsSummary"); if(!sum) return;
+    var pw = $("roomPwInput") ? $("roomPwInput").value : "";
+    var nm = $("roomNameInput") ? $("roomNameInput").value.trim() : "";
+    sum.textContent = pw ? ("🔒 Password set" + (nm ? " · name set" : ""))
+      : (nm ? "Room name set" : "Room name / password (optional)");
+  };
+  ["roomPwInput", "roomNameInput"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("input", window.__mrRoomOptsPaint); });
+  var box = $("roomOptsBox"); if(box) box.addEventListener("toggle", window.__mrRoomOptsPaint);
+  window.__mrRoomOptsPaint();
+})();
 $("createRoomBtn").addEventListener("click", async function(){
   if(window.__mrNavLock && window.__mrNavLock(function(){ $("createRoomBtn").click(); })) return;
   if(!window.Peer && !window.mqtt){ $("hostStatus").textContent="Neither connection script loaded — check connection and reload."; $("hostStatus").className="status err"; return; }
@@ -7497,6 +7573,7 @@ function wireGuestConn(c, st, sess, onConnected){
     }
     if(d.type==="start"){
       if(d.ver !== BUILD_VER){ st.textContent="Version mismatch — the host's game build differs from yours. Both of you reload the page, then rejoin."; st.className="status err"; return; }
+      if(!validDeck(d.deck) || typeof d.seed !== "number" || !isFinite(d.seed)){ st.textContent="⚠️ The host's match data didn't validate (deck/seed) — match not started. Ask them to reload and create a fresh room."; st.className="status err"; return; } /* BV30 bugsweep: remote deck/seed validation */
       st.textContent="Battle on — " + (transportKind === "mqtt" ? "🛰️ Relayed connection" : "⚡ Direct connection") + " · rollback sync (both devices run the same match)."; st.className="status ok";
       startLockstep(d.seed, d.deck, myDeck);
     }
@@ -8030,6 +8107,43 @@ function mrSfxDeath(key){
   else { mrTone({ type:"triangle", f0:340, f1:110, dur:0.14, vol:0.18 }); mrNoise({ f0:900, f1:250, dur:0.09, vol:0.1 }); } /* BV23: medium troop thud (knight, wizard, prince, ...) */
   if(window.__mrSndProbe){ var d = window.__mrSndProbe.deaths; d.push(key); if(d.length > 200) d.shift(); }
 }
+/* BV30 spawn sounds (owner 2026-12-18): Witch/Tombstone periodic spawns,
+   the Tombstone death burst and the Golemite split were silent — they call
+   deployUnit() directly, never playCard(), so no deploy sound ever fired.
+   Soft, short, low-gain recipes in the existing synth idiom (a spawn repeats
+   all match; it must sit UNDER deploy/attack/death, never compete):
+   Witch = faint rising magic shimmer + two staggered bone clicks (3 skels
+   rising); Tombstone = dirt shift + soft stone thud + one bone click
+   (earthier/lower than the Witch so the two spawners read apart);
+   Golemite = rubble crack + two small rock thuds, delayed 50-150ms so they
+   land after the Golem death boom instead of being masked by it.
+   Anti-spam: per-kind cooldown (synced spawners collapse to one sound) and
+   voice-cap headroom (a busy fight drops the spawn layer first). Mute and
+   hidden-tab gated like mrSfxAttack/mrSfxDeath; SFX volume applies through
+   mrSfxBus inside mrTone/mrNoise. Audio only: page globals, never on S,
+   never hashed, no sRand/Math.random — determinism untouched. */
+function mrSfxSpawn(kind){
+  if(kind !== "witch" && kind !== "tombstone" && kind !== "golemite") return;
+  if(!mrSndOn || document.hidden) return;
+  if(mrSfxRate("spawn:" + kind, kind === "golemite" ? 600 : 700)) return;
+  if(mrVoiceActive() >= MR_VOICE_CAP - 2) return;
+  if(kind === "witch"){
+    mrTone({ type:"triangle", f0:740, f1:988, dur:0.16, vol:0.045, a:0.02 });
+    mrNoise({ f0:900, f1:2400, dur:0.16, vol:0.035, a:0.03 });
+    mrNoise({ hp:true, f0:3400, dur:0.03, vol:0.026, at:0.05 });
+    mrNoise({ hp:true, f0:2900, dur:0.03, vol:0.02, at:0.11 });
+  } else if(kind === "tombstone"){
+    mrNoise({ f0:520, f1:170, dur:0.2, vol:0.055, a:0.015 });
+    mrTone({ type:"sine", f0:138, f1:72, dur:0.18, vol:0.065 });
+    mrNoise({ hp:true, f0:2600, dur:0.03, vol:0.022, at:0.08 });
+  } else { /* golemite */
+    mrNoise({ f0:850, f1:210, dur:0.16, vol:0.06, at:0.05 });
+    mrNoise({ hp:true, f0:2800, dur:0.035, vol:0.028, at:0.05 });
+    mrTone({ type:"sine", f0:112, f1:56, dur:0.18, vol:0.08, at:0.06 });
+    mrTone({ type:"sine", f0:96, f1:50, dur:0.16, vol:0.06, at:0.15 });
+  }
+  if(window.__mrSndProbe && window.__mrSndProbe.spawns){ var sp = window.__mrSndProbe.spawns; sp.push(kind); if(sp.length > 200) sp.shift(); }
+}
 function mrSfxSpell(key){
   if(mrSfxRate("spell:" + key, 70)) return;
   if(key === "fireball"){ mrNoise({ f0:500, f1:1900, dur:0.3, vol:0.2 }); mrTone({ type:"triangle", f0:300, f1:720, dur:0.24, vol:0.12 }); } /* BV26 audit2c: launch whoosh; boom is at impact (mrSfxImpact) */
@@ -8046,9 +8160,9 @@ function mrSfxImpact(key, hit26, knocked26){ /* BV26 audit2c: projectile-spell /
   else if(key === "arrows"){ for(var ai26 = 0; ai26 < 3; ai26++) mrNoise({ hp:true, f0:3200, f1:1400, dur:0.04, vol:0.13, at:ai26 * 0.045 }); }
   else if(key === "deathbomb"){ mrTone({ type:"sine", f0:125, f1:36, dur:0.28, vol:0.55 }); mrNoise({ f0:700, f1:130, dur:0.22, vol:0.3 }); }
 }
-window.__mrSndProbe = { atk: [], deaths: [], peak: 0, cap: MR_VOICE_CAP,
+window.__mrSndProbe = { atk: [], deaths: [], spawns: [], peak: 0, cap: MR_VOICE_CAP,
   music: function(){ return mrMusWant; },
-  reset: function(){ mrVoicePeak = 0; mrVoiceEnds = []; window.__mrSndProbe.atk.length = 0; window.__mrSndProbe.deaths.length = 0; window.__mrSndProbe.peak = 0; } };
+  reset: function(){ mrVoicePeak = 0; mrVoiceEnds = []; window.__mrSndProbe.atk.length = 0; window.__mrSndProbe.deaths.length = 0; if(window.__mrSndProbe.spawns) window.__mrSndProbe.spawns.length = 0; window.__mrSndProbe.peak = 0; } };
 function mrSfxTower(king){
   if(king){
     mrNoise({ f0:1800, f1:90, dur:0.75, vol:0.6 });
@@ -8565,7 +8679,12 @@ function mrReportFlushAll(done){
   if(!a.length){ if(done) done([]); return; }
   mrMqttDeliver(a, function(acked){
     if(acked.length) mrOutboxSave(mrOutboxLoad().filter(function(r){ return acked.indexOf(r.id) < 0; }));
-    if(done) done(acked);
+    /* BV30 bugsweep: periodic/load/online retry must also re-try the
+       FormSubmit relay — MQTT-only retry stranded queued reports forever
+       once the collector session lapsed. Same MQTT-then-relay order (and
+       same duplicate class) as the first send in mrReportSend. */
+    if(mrOutboxLoad().length) mrOutboxFlush(function(okIds){ if(done) done(acked.concat(okIds)); });
+    else if(done) done(acked);
   });
 }
 var MR_REPORT_RELAY = "https://formsubmit.co/ajax/nelsonassistant@muse.ai";
