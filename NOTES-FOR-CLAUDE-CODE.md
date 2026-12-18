@@ -71,3 +71,20 @@ breakage likely affects room presence wills — flagged, out of scope.
 ## BV30
 Candidate index.html BUILD_VER 30 sha256 0efcdbe669b2f8e649db096a88bb8d6b81ade1b72e80dedf552024e4e5c762e3.
 Contents: garbage-coordinate rejection/clamp, Freeze resets Inferno ramp, P.E.K.K.A first-hit cooldown removed, bug sweep, log-line fix, center/pocket placement fix, spawn sounds. Bot candidate NOT seated. Bot/Elo re-measure owed for center sim change; owner ear check spawn sounds.
+
+## BV31
+index.html BUILD_VER 31 sha256 6f540a15e1809054b1c80f61d14701d945e5aecc082308139eca82cfdbfa0d67.
+Owner-approved ship 2026-12-18: xbow/Laser Bow range/sight 216 -> 246
+(+30, exactly one tile), description wording only otherwise. Placement,
+DEPLOY_BANK 28, tile snap, damage 80/DPS 320, HP, lifetime, deploy time
+unchanged. Restores original offset geometry on current placement:
+front row y465 x15..225 (8 tiles/lane) hit Princess; one tile back y495
+x75..165 (4, incl. slight side offsets) hit; two back y525 miss.
+Princess cannot return fire on hitting spots. Audit/proof:
+bv31-xbow-range-audit/README.md, legal-placements.json, shots/contact.jpg.
+History: early range 280 cut to 186 (v37 bridge rule) then 216; BV17
+deploy bank 2->28 moved forward building row y435->y465 via tile snap,
+halving offset spots. 246 restores pre-bank hit map shifted one tile back;
+literal 280 would overshoot. Enemy tile-grid asymmetry pre-existing, not
+changed (placement must not move). Bot/Elo re-measure owed (real buff vs
+BV30); bot candidate NOT seated by this ship.
