@@ -146,3 +146,13 @@ bot/Elo re-measure still owed from BV32; online players must reload
 - Xbow beam origin on model.
 - Inferno Tower DRAW_R 30 -> 22 (original size, consistency; draw-only).
 - DIMENSION LOCK + geometry-guard.mjs must pass before layout ships.
+
+## BV35 (merged candidate, ship on owner go)
+- White-band xbow model restored everywhere; decorative rings/pads removed.
+- Test pause Switch decks + seamless restart.
+- Red/blue parity: mirrored building tile rows, tower-arrow flight parity.
+- Princess range 183 -> 196 (bridge-entrance first shot, front siege immune).
+- Inferno v5 model, range 105 -> 115 / sight 125, beam gates = damage gate.
+- Bridges unchanged: 72/78x60 since Nov 20, CR-clone x1.5; oldest Live Nov 19 was wider 80x40. No Nelson bridge-width comment found before Dec 18 2026.
+- Playtest: geometry 28/28, whiteband 53/53, test 31/31 x2, Inferno 10/10, red/blue 0 mismatches, determinism 13/13.
+- Flags: bot/Elo re-measure owed; both online players reload.
