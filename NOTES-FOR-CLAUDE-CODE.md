@@ -140,3 +140,9 @@ shots/contact.jpg. Flags: Cancel zone feel needs Nelson's thumb;
 tap-on-Next is new (formerly display-only, only while selected);
 bot/Elo re-measure still owed from BV32; online players must reload
 (BUILD_VER 33); do not mix pre-fix BV33 candidate peers.
+
+## BV34 (candidate, ship on owner go)
+- Original BV26 fill-screen geometry restored (no navy border), Chrome-bar handling kept.
+- Xbow beam origin on model.
+- Inferno Tower DRAW_R 30 -> 22 (original size, consistency; draw-only).
+- DIMENSION LOCK + geometry-guard.mjs must pass before layout ships.
