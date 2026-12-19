@@ -580,7 +580,7 @@ var CARDS = {
   freeze:   {name:"Freeze", cost:4, spell:true, dmg:60, towerDmg:0, radius:75, freeze:5.0, rarity:"epic", desc:"Freezes troops & towers 5s · resets Inferno ramp · no tower damage, so a clipped sleeping King stays asleep"},
   cannon:   {name:"Cannon", cost:3, hp:1150, dmg:190, range:105, atkSpd:0.8, speed:0, sight:110, rarity:"common", building:true, lifetime:25, desc:"Building · ground only · decays in 25s"},
   mortar:   {name:"Mortar", cost:4, hp:1100, dmg:190, range:216 /* BATCH-5 (owner revert, 2026-11-21): the fx_mortar_range widening to 430 is REVERTED at the owner's ruling — at 430 she targeted effectively the full screen; range is back to the way it was before. Deep-back placements with no tower inside 216 sit silent again — his call; do not re-widen in either direction without his word */, minRange:50, atkSpd:3.0, firstShot:2.4, speed:0, sight:216, rarity:"common", building:true, siege:true, splash:38, lifetime:33 /* next build (owner ruling): 30 → 33s; shot-count probe on the real deploy/timer offsets: 30s = 9 shells, 33s = 10 (exactly +1), no adjustment needed */, deploy:1.0, bodyR:18, desc:"Siege building · lobbed splash shell every 3s · first shot is slow to come · placed a tile behind the bridge it still reaches the enemy Princess · blind up close (dead zone) · ground only · 33s"},
-  xbow:     {name:"Laser Bow", cost:6, hp:1600, dmg:80 /* BV22 owner tone-down: 360->320 DPS, range unchanged */, range:246, atkSpd:0.25, speed:0, sight:246, rarity:"epic", building:true, siege:true, lifetime:40, deploy:3.0, bodyR:18, desc:"Siege building · rapid bolts · placed behind the bridge, even offset to the side, it still reaches the enemy Princess · ground only · long 3s setup · 40s"},
+  xbow:     {name:"Laser Bow", cost:6, hp:1600, dmg:80 /* BV22 owner tone-down: 360->320 DPS, range unchanged */, range:216, atkSpd:0.25, speed:0, sight:216, rarity:"epic", building:true, siege:true, lifetime:40, deploy:3.0, bodyR:18, desc:"Siege building · rapid bolts · placed a tile behind the bridge, offset to the side, it still reaches the enemy Princess · ground only · long 3s setup · 40s"},
   pump:     {name:"Elixir Collector", cost:6, hp:1100, dmg:0, range:0, atkSpd:99, speed:0, sight:0, rarity:"epic", building:true, pump:true, lifetime:65, bodyR:16, desc:"Economy building · +1 elixir every 12s (about 5 over its 65s life) · draws win-con aggro like any building"},
   miner:    {name:"Miner", cost:3, hp:1200, dmg:190, range:16, atkSpd:1.2, speed:40, sight:130, rarity:"legendary", miner:true, bodyR:14, desc:"Deploy ANYWHERE — he tunnels underground from your King Tower and pops out at the target · untouchable while burrowing"},
   bombtower:{name:"Bomb Tower", cost:4, hp:1350, dmg:190, range:132, atkSpd:1.6, speed:0, sight:150, rarity:"rare", building:true, ranged:true, splash:36, lifetime:35, bodyR:16, deathBomb:150, deathRadius:52, desc:"Building · lobbed splash bombs · drops a bomb when destroyed (150 dmg, ground only)"},
@@ -1371,7 +1371,7 @@ $("tabAi").addEventListener("click", function(){ builderTab="ai"; renderBuilder(
 renderDeckPrev();
 
 /* ================= Engine ================= */
-var AW=540, AH=820, RIVER=410, DEPLOY_BANK=28 /* next build (owner flag: deploys too close to the bridge): the own-half deploy edge is the river BANK, RIVER±28 — past the water (±24) and level with the bridge ends (±30); it was RIVER±2, the river centre line. Same line the bots were already held to. */;
+var AW=540, AH=820, RIVER=410, DEPLOY_BANK=25 /* BV32: legal y>=435 = front tile row, 1px past water edge 434 */ /* next build (owner flag: deploys too close to the bridge): the own-half deploy edge is the river BANK, RIVER±28 — past the water (±24) and level with the bridge ends (±30); it was RIVER±2, the river centre line. Same line the bots were already held to. */;
 /* Arena supersample (image-fidelity fix): the arena canvas backing
    store is AW*SS x AH*SS (1080x1640) and draw() renders in arena
    coordinates through a SS transform — the PvP app's exact approach
@@ -1553,7 +1553,7 @@ var guestHand = null;
    net: a periodic state-hash check runs the whole match, and if a
    desync is ever detected the session falls back to interpolation
    FOR THAT MATCH and logs it. PvE vs AI never touches the network. */
-var BUILD_VER = 31; /* BV29: determinism integer inputs, inferno beam post-pass, report ack delivery */ /* BV28: hand-clip layout fix (visible-viewport fit + vv refit); xbow DRAW_R 18 upright, BV27 aim rotation removed; center-swarm spawn shift IS a sim change vs BV27. BV29 slice: inferno beam post-pass (draw-only) */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
+var BUILD_VER = 32; /* BV32 EMERGENCY CANDIDATE - NOT UPLOADED: bank25 + xbow range/sight216 + BV25b arc + fitArena resize-defer + put-back re-drag fix */ /* BV29: determinism integer inputs, inferno beam post-pass, report ack delivery */ /* BV28: hand-clip layout fix (visible-viewport fit + vv refit); xbow DRAW_R 18 upright, BV27 aim rotation removed; center-swarm spawn shift IS a sim change vs BV27. BV29 slice: inferno beam post-pass (draw-only) */ // BV26: HUD/menu fit, pocket swarm+HP-bar edge clamp, Golem deploy-ghost readability, end-screen emote/log fit, NEXT label unoccluded // BV25: arena extension letterbox fix + Menu toggle // BV24 PHYSICS LIVE (owner go 2026-12-16): PUSH20 enemy body push x2.5 cap 2.0 px/t, heavy head-on shove gain 0.5 with 90-tick budget, skeleton rule unchanged; ported onto BV23 (Princess 175, footprint push-out, Laser 320, BV23 sounds/separation kept) // BV23 comprehensive fix batch 2026-12-16: art/audio, tower/death/deploy sounds, laser zap, music end-bus fix, Minions spit, crawl cadence, arena polish, restart/clamp/bench fixes, training-data strip (unused MLP ancestors) // BV21 hotfix (owner 2026-12-13): Princess range restored 160 -> 175 (settled middle/bridge audit) + deterministic tower/building footprint push-out so ground troops cannot spawn or remain centered on a tower. Was BV20: bot tier move — Master Lv1-5 = old Champion Lv1-5, Champion = Challenger brain on AI decks (CHAMP_EMULF); human sim unchanged. Was: BV19: bumped — look-ahead time-sliced across ticks (LA_SLICE_DEFAULT 15; stutter fix) + card-art pre-decode; human sim unchanged, bump keeps BV18/BV19 friends and rooms apart. Previous: (BV18) bumped — friends/presence protocol (pid in handshake), brain inputs (answer awareness, DEFNET head), recorded Goblin cackle; shipped bots play as BV17. Previous: (BV17) bumped — sim changed (reaction floor 22, Minions 102 dmg / range 40, Mortar 33 s, Arrows projectile, knockback fix, Princess 160, deploy bank 28, Challenger tier); a BV16 peer must not lockstep with this one. Prior note: // batch-6.4.2: bumped — sim changed (Barbarians/Giant Skeleton HP trims, Balloon speed trim); a 10-build peer must not lockstep with this one. Prior note: // batch-6.4.1: bumped — sim changed again (Skeleton walk-around rework); a 9-build peer must not lockstep with this one // batch-6.4: bumped — sim changed (Balloon overhead drop, Princess range, head-on slide split, skeleton yield); a stale 8-build peer must not lockstep with this one // batch-6.3: bumped — the {end} message changed meaning (B1 handshake: tick + hash + seed + quit flag); a 7-build peer would force-end on it // batch-6: bumped — 6 was shared by 5.1/5.2/5.3, so the version handshake could not tell those builds apart and a stale-cached friend could silently join a different build (NETCODE-ANALYSIS A2)
 var netMode = "rollback"; // "rollback" | "interp" (per-match fallback)
 var LS = null; // lockstep session: {seed, snaps, hashes, remoteHashes, known, dirtyFrom, rollbacks, fellBack}
 var LS_INPUT_DELAY = 2; // ticks — the input delay the rig measured (2 ticks ≈ 33ms)
@@ -2362,7 +2362,7 @@ function applySpellHit(side, key, x, y){
       if(c.stun){ o.stun = Math.max(o.stun||0, c.stun); }
       if(c.reset) applyReset(o);
       if(c.knock && o.hp>0 && !CARDS[o.key].building){ var a=Math.atan2(o.y-y,o.x-x); knocked26++; var kbf = (key==="fireball" ? 375 : 240) /* BV27 owner: small Fireball knockback increase 340->375 (+10.3%), mass-scaled as before */ * Math.min(2, Math.max(0.45, 2.6 / (MASS[o.key] || 3))); o.kbx=(o.kbx||0)+Math.cos(a)*kbf; o.kby=(o.kby||0)+Math.sin(a)*kbf; o.pushedT=S.tick; } // BV25 owner: Fireball knockback, mass-scaled, buildings/towers immovable; sim change — retrain/measure on BV25
-      S.parts.push({x:o.x,y:o.y,t:0.35,col:key==="freeze"?"#aee6ff":key==="zap"?"#37b6ff":"#ffb020"});
+      if(key!=="freeze") S.parts.push({x:o.x,y:o.y,t:0.35,col:key==="zap"?"#37b6ff":"#ffb020"});
     }
   });
   if(c.freeze || c.stun || c.dmg){
@@ -2377,7 +2377,7 @@ function applySpellHit(side, key, x, y){
   }
   if(key==="freeze") S.parts.push({x:x, y:y, t:0.55, dur:0.55, frz:1, ring:c.radius, col:"#aee6ff"}); // batch-5.1 (owner item 5): the cast shows the clone-era blue radius — an expanding ring reaching the spell's TRUE radius with a growing snowflake at the center (draw side, the frz branch)
     else S.parts.push({x:x,y:y,t:0.4,col:key==="zap"?"#37b6ff":"#ffb020",ring:c.radius}); // batch-3 (owner): the cast ring takes the spell's own color (same mapping as the per-unit hit dots above) — no white ring
-  S.shake = Math.max(S.shake, key==="fireball"?5:2);
+  if(key!=="freeze") S.shake = Math.max(S.shake, key==="fireball"?5:2);
   if((key==="fireball" || key==="arrows") && !ROLLING && typeof mrSfxImpact === "function"){ try{ mrSfxImpact(key, hit26, knocked26); }catch(e){} } /* BV26 audit2c: impact/knockback sound lands with the hit */
 }
 /* ENRAGE — CHARGE-UP (owner's design, 2026-11-19): crossing half HP
@@ -3615,8 +3615,10 @@ function step(dt){
   if(mode==="ai" && !S.duel && !ROLLING) aiThink(dt); // in duels the harness drives both brains itself; in lookahead rollouts the rollout driver drives them
   // towers shoot
   allTowers().forEach(function(t){
-    if(!t.alive || !t.active) return;
-    t.frozen=Math.max(0,(t.frozen||0)-dt); t.stun=Math.max(0,(t.stun||0)-dt); t.cd-=dt;
+    if(!t.alive) return;
+    t.frozen=Math.max(0,(t.frozen||0)-dt); t.stun=Math.max(0,(t.stun||0)-dt); /* BV32 fix: timers tick while the King sleeps — a clipped Freeze expires in 5s instead of being stored indefinitely and served in full on wake */
+    if(!t.active) return;
+    t.cd-=dt;
     if(t.frozen>0||t.stun>0) return;
     // STICKY TOWER LOCK (the PvP app's rule — "all units like that"):
     // a tower keeps shooting its locked unit until that unit dies or
@@ -4515,18 +4517,9 @@ function draw(){
     ag.fillStyle="rgba(0,0,0,.30)"; ag.beginPath(); ag.ellipse(t.x, t.y+R+4.5, tw*0.58, R*0.4, 0, 0, 7); ag.fill();
     if(im && im.complete && im.naturalWidth){ if(tFr===2){ var tFrame = t.targetRef ? 1 : 0; ag.drawImage(im, tFrame*im.naturalWidth/2, 0, im.naturalWidth/2, im.naturalHeight, t.x-tw/2, tTop, tw, th); } else ag.drawImage(im, t.x-tw/2, tTop, tw, th); }
     else { ag.fillStyle = t.side==="P" ? "#3b6fd4" : "#d43b4a"; ag.beginPath(); ag.roundRect(t.x-t.r,t.y-t.r,t.r*2,t.r*2,10); ag.fill(); ag.fillStyle="#fff"; ag.font="bold 20px sans-serif"; ag.textAlign="center"; ag.fillText(t.king?"👑":"🏰",t.x,t.y+7); }
-    if(t.frozen>0){ /* BV27 owner: clone-era frost everywhere on frozen towers too — ice shell, crystals, sparkles, snowflakes (draw-only) */
-      ag.fillStyle="rgba(210,240,255,0.5)"; ag.beginPath(); ag.ellipse(t.x,tBot+2,tw*0.72,th*0.13,0,0,7); ag.fill();
-      ag.fillStyle="rgba(190,235,255,0.18)"; ag.beginPath(); ag.ellipse(t.x,(tTop+tBot)/2, tw*0.58, th*0.56, 0, 0, 7); ag.fill();
-      ag.fillStyle="rgba(200,240,255,0.26)"; ag.beginPath(); ag.ellipse(t.x-tw*0.16,(tTop+tBot)/2-th*0.16, tw*0.32, th*0.38, -0.3, 0, 7); ag.fill();
-      for(var tfJ=0;tfJ<14;tfJ++){ var tfSx=t.x+Math.sin(tfJ*12.9898+t.x)*tw*0.5, tfSy=(tTop+tBot)/2+Math.cos(tfJ*78.233+t.y)*th*0.48;
-        var tfTw=0.45+0.55*Math.abs(Math.sin(performance.now()/260+tfJ*1.7));
-        ag.globalAlpha=tfTw; ag.fillStyle="#ffffff"; ag.beginPath(); ag.arc(tfSx,tfSy,1.6+tfTw*1.8,0,7); ag.fill(); }
-      ag.globalAlpha=1; ag.lineWidth=1;
-      ag.fillStyle="#eaf7ff"; ag.textAlign="center"; ag.font=Math.round(tw*0.34)+"px serif";
-      ag.fillText("\u2744", t.x, tTop - th*0.06);
-      ag.font=Math.round(tw*0.2)+"px serif";
-      ag.fillText("\u2744", t.x-tw*0.62, tTop+th*0.3); ag.fillText("\u2744", t.x+tw*0.62, tTop+th*0.45);
+    if(t.frozen>0){ /* exact CR clone Freeze tower: translucent ellipse only */
+      ag.fillStyle="rgba(150,220,255,0.30)";
+      ag.beginPath(); ag.ellipse(t.x,(tTop+tBot)/2,tw*0.55,th*0.55,0,0,7); ag.fill();
     }
     hpBar(t.x, tTop-16, t.king?87:69, t.hp/t.max, t.side==="P"?"#3ec6ff":"#ff5b6a");
     ag.fillStyle="#fff"; ag.font="bold 13px sans-serif"; ag.textAlign="center"; ag.fillText(Math.ceil(t.hp), t.x, tTop-20);
@@ -4723,7 +4716,31 @@ function draw(){
       }
       var scU = 1; // LASERBOW2 item I: no deploy settle-scale — units drop at full size, ghosted, with the timer ring // BATCH-5.2: the X-Bow also skips the deploy settle-scale — fully formed from the first frame
       ag.scale(scU*sqU, scU/sqU); /* BV28 xbow: NO aim rotation — sprite restored upright exactly as BV26 (owner-approved); the BV27 faceA-135deg rotation turned the wide 3/4-view bow vertical/huge. Beam below still tracks the target at any range. */
-      /* BV26f owner: original futuristic X-Bow sprite restored exactly; improved beam/recoil/frame-cycle kept, no procedural arc */ ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
+      if(u.key==="xbow"){ /* BV25: open bow every frame, limbs perpendicular to aim, bolt/string/beam aligned */
+        var aim25 = u.targetRef ? Math.atan2(((mode==="guest") ? AH - u.targetRef.y : u.targetRef.y) - u.y, u.targetRef.x - u.x) : (u.side==="P" ? -Math.PI/2 : Math.PI/2);
+        var fire25 = !!(u.targetRef && u.deployT<=0 && !(u.firstT>0));
+        var ph25 = fire25 ? (((performance.now()/1000) + (u.uid||0)*0.037) % 0.25) / 0.25 : 1;
+        var snap25 = fire25 ? Math.exp(-4*ph25) : 0;
+        ag.rotate(aim25 + Math.PI/2); ag.scale(0.85,0.85); /* BV25b: footprint scale, was 1.55 lane-spanning */
+        ag.fillStyle="rgba(0,0,0,0.25)"; ag.beginPath(); ag.ellipse(0,ds*1.05,ds*1.25,ds*0.34,0,0,7); ag.fill();
+        ag.fillStyle="#8b939c"; ag.beginPath(); ag.ellipse(0,ds*0.92,ds*1.15,ds*0.42,0,0,7); ag.fill();
+        ag.fillStyle="#a7b0b9"; ag.beginPath(); ag.ellipse(0,ds*0.82,ds*0.92,ds*0.34,0,0,7); ag.fill();
+        ag.fillStyle="#5b6672"; ag.fillRect(-ds*0.16,-ds*0.15,ds*0.32,ds*1.0);
+        ag.strokeStyle="#46525e"; ag.lineWidth=ds*0.42; ag.lineCap="round";
+        ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(-ds*1.15,-ds*0.75,-ds*1.55,-ds*0.15); ag.stroke();
+        ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(ds*1.15,-ds*0.75,ds*1.55,-ds*0.15); ag.stroke();
+        ag.strokeStyle="#8fa3b5"; ag.lineWidth=ds*0.22;
+        ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(-ds*1.12,-ds*0.78,-ds*1.52,-ds*0.18); ag.stroke();
+        ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(ds*1.12,-ds*0.78,ds*1.52,-ds*0.18); ag.stroke();
+        var strY25 = -ds*0.15 + ds*0.55*(1-snap25) + (u.deployT>0 ? ds*0.35 : 0); /* BV25b deploy draw */
+        ag.strokeStyle="rgba(240,240,220,0.9)"; ag.lineWidth=2;
+        ag.beginPath(); ag.moveTo(-ds*1.55,-ds*0.15); ag.lineTo(0,strY25); ag.lineTo(ds*1.55,-ds*0.15); ag.stroke();
+        ag.fillStyle="#39434d"; ag.fillRect(-ds*0.13,-ds*1.05,ds*0.26,ds*1.75); ag.fillStyle="#37d5ff"; ag.fillRect(-ds*0.045,-ds*1.05,ds*0.09,ds*1.75);
+        ag.strokeStyle="#37d5ff"; ag.lineWidth=3; ag.beginPath(); ag.moveTo(0,strY25); ag.lineTo(0,-ds*1.35); ag.stroke();
+        ag.fillStyle="#aef4ff"; ag.beginPath(); ag.moveTo(0,-ds*1.62); ag.lineTo(ds*0.20,-ds*1.18); ag.lineTo(-ds*0.20,-ds*1.18); ag.closePath(); ag.fill();
+        ag.fillStyle="#37d5ff"; [-1.55,1.55].forEach(function(tx){ ag.beginPath(); ag.arc(tx*ds,-ds*0.15,ds*0.17,0,7); ag.fill(); });
+        if(fire25){ ag.fillStyle="rgba(55,213,255,"+(0.35+0.4*snap25).toFixed(3)+")"; ag.beginPath(); ag.arc(0,-ds*1.35,ds*(0.28+0.18*snap25),0,7); ag.fill(); }
+      } else ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
 
       ag.restore();
       if(u.deployT>0 && depTotU>0){ // LASERBOW2 item I: the deploy timer — a small team-colored ring over the unit's base, sweeping with deploy progress and completing on the exact tick the unit activates (deployT hits 0, the ring is gone, the unit is fully opaque). Render only: deploy durations and activation ticks are the sim's, untouched.
@@ -4813,34 +4830,18 @@ function draw(){
       for(var psi=0; psi<2; psi++){ var py2 = u.y + 6 + psi*7; ag.beginPath(); ag.moveTo(u.x - Math.cos(u.faceA||0)*s*1.6 - 6, py2); ag.lineTo(u.x - Math.cos(u.faceA||0)*s*1.6 + 8, py2); ag.stroke(); }
     }
     if(u.frozen>0){
-      /* BV27 owner 2026-12-18: the VERY FIRST Freeze animation restored —
-         clone-era frost EVERYWHERE (ice crystals, snowflakes, translucent
-         ice), sized to today's sprite so it reads like it did originally.
-         The sparse ellipse+2-strokes version is removed. Draw-only. */
-      var fzB = (u.flying ? bob : 0), fzY = u.y - ds * 0.42 + fzB, fzSeed = (u.uid || 1) * 37.7;
-      // frost patch on the ground under the unit
-      ag.fillStyle = "rgba(210,240,255,0.55)"; ag.beginPath(); ag.ellipse(u.x, u.y + ds * 0.52 + fzB, ds * 1.15, ds * 0.34, 0, 0, 7); ag.fill();
-      ag.fillStyle = "rgba(160,225,255,0.45)"; ag.beginPath(); ag.ellipse(u.x, u.y + ds * 0.52 + fzB, ds * 0.8, ds * 0.24, 0, 0, 7); ag.fill();
-      // translucent ice encasing the whole body
-      ag.fillStyle = "rgba(190,235,255,0.20)"; ag.beginPath(); ag.ellipse(u.x, fzY, ds * 0.82, ds * 1.05, 0, 0, 7); ag.fill(); // light frost tint only, no ice cube
-      // frost sparkles scattered over the body, twinkling
-      for(var fzJ = 0; fzJ < 12; fzJ++){
-        var fzSx = u.x + Math.sin(fzSeed + fzJ * 12.9898) * ds * 0.85;
-        var fzSy = fzY + Math.cos(fzSeed + fzJ * 78.233) * ds * 1.1;
-        var fzTw = 0.45 + 0.55 * Math.abs(Math.sin(performance.now() / 260 + fzJ * 1.7 + fzSeed));
-        ag.globalAlpha = fzTw; ag.fillStyle = "#ffffff";
-        ag.beginPath(); ag.arc(fzSx, fzSy, 1.6 + fzTw * 1.6, 0, 7); ag.fill();
-        ag.strokeStyle = "rgba(220,245,255,0.9)"; ag.lineWidth = 1;
-        ag.beginPath(); ag.moveTo(fzSx - 4 * fzTw, fzSy); ag.lineTo(fzSx + 4 * fzTw, fzSy);
-        ag.moveTo(fzSx, fzSy - 4 * fzTw); ag.lineTo(fzSx, fzSy + 4 * fzTw); ag.stroke();
-      }
-      ag.globalAlpha = 1; ag.lineWidth = 1;
-      // snowflakes: big one over the head, small ones at the sides
-      ag.fillStyle = "#eaf7ff"; ag.textAlign = "center";
-      ag.font = Math.round(ds * 0.72) + "px serif"; ag.fillText("\u2744", u.x, u.y - ds * 1.78 + fzB);
-      ag.font = Math.round(ds * 0.44) + "px serif";
-      ag.fillText("\u2744", u.x - ds * 1.05, fzY - ds * 0.55);
-      ag.fillText("\u2744", u.x + ds * 1.05, fzY - ds * 0.1);
+      /* exact CR clone Freeze unit, Live scale x1.5: encased ellipse,
+         two icicle shard strokes, one overhead snowflake. Nothing else. */
+      var fzLift = (u.flying ? bob : 0), fzY = u.y - ds * 0.42 + fzLift;
+      var fr = ds + 6 * (c.scale || 1);
+      ag.fillStyle = "rgba(150,220,255,0.34)";
+      ag.beginPath(); ag.ellipse(u.x, fzY, fr, fr * 1.05, 0, 0, 7); ag.fill();
+      ag.strokeStyle = "rgba(230,248,255,0.85)"; ag.lineWidth = 2.4;
+      ag.beginPath(); ag.moveTo(u.x - fr*0.5, fzY - fr*0.7); ag.lineTo(u.x - fr*0.28, fzY - fr*1.18); ag.lineTo(u.x - fr*0.08, fzY - fr*0.68); ag.stroke();
+      ag.beginPath(); ag.moveTo(u.x + fr*0.2, fzY - fr*0.75); ag.lineTo(u.x + fr*0.42, fzY - fr*1.12); ag.lineTo(u.x + fr*0.58, fzY - fr*0.7); ag.stroke();
+      ag.lineWidth = 1;
+      ag.fillStyle = "#ffffff"; ag.font = "18px serif"; ag.textAlign = "center"; ag.textBaseline = "middle";
+      ag.fillText("\u2744\uFE0F", u.x, fzY - fr - 15 + fzLift);
     }
     if(u.stun>0){ // STUNNED — little stars circling the head, readable at a glance like the ice
       ag.fillStyle="#ffd94d"; ag.font="bold "+Math.round(ds*0.5)+"px sans-serif"; ag.textAlign="center";
@@ -4868,38 +4869,35 @@ function draw(){
         ag.save(); ag.globalAlpha = 1 - gp2;
         ag.translate(Math.max(wGh/2 + 1, Math.min(AW - wGh/2 - 1, g.x)), g.y + gp2*8 + (g.flying ? -14 : 0)); // BV30 pocket edge clamp
         ag.rotate(gp2 * (80*Math.PI/180));
-        ag.drawImage(sprGh.im, bGh[1]*iwGh, bGh[2]*ihGh, swGh, shGh, -wGh/2, -hGh/2, wGh, hGh);
+        if(g.key==="xbow") drawXbowArc25(0, 0, dsGh, g.side==="P" ? -Math.PI/2 : Math.PI/2);
+        else ag.drawImage(sprGh.im, bGh[1]*iwGh, bGh[2]*ihGh, swGh, shGh, -wGh/2, -hGh/2, wGh, hGh);
         ag.restore();
       }catch(eGh2){}
     });
   }catch(eGh){}
   view.parts.forEach(function(p){
-    if(p.frz){ /* BV27 owner: very first Freeze cast — blue radius disc + expanding ring to the TRUE radius, ice crystals around the rim, frost burst, snowflakes everywhere */
-      var fk5 = 1 - (p.t / (p.dur || 0.55)), fzFade = Math.max(0, 1 - fk5), fzRad = p.ring * (0.4 + 0.6 * fk5);
-      ag.globalAlpha = Math.min(0.85, fzFade + 0.35) * 0.55; ag.fillStyle = "#bfeaff";
-      ag.beginPath(); ag.arc(p.x, p.y, fzRad, 0, 7); ag.fill();
-      ag.globalAlpha = fzFade * 0.3; ag.fillStyle = "#d8f4ff";
-      ag.beginPath(); ag.arc(p.x, p.y, fzRad * 0.68, 0, 7); ag.fill();
-      ag.globalAlpha = fzFade; ag.strokeStyle = "#aee6ff"; ag.lineWidth = 4;
-      ag.beginPath(); ag.arc(p.x, p.y, fzRad, 0, 7); ag.stroke();
-      ag.strokeStyle = "rgba(255,255,255,0.9)"; ag.lineWidth = 1.6;
-      ag.beginPath(); ag.arc(p.x, p.y, fzRad * 0.86, 0, 7); ag.stroke();
-      // frost burst particles flying outward
-      for(var fzP = 0; fzP < 26; fzP++){
-        var fzPa = fzP / 26 * Math.PI * 2 + Math.sin(fzP * 12.9898) * 0.24;
-        var fzPd = fzRad * (0.25 + 0.85 * fk5) * (0.55 + 0.45 * Math.abs(Math.sin(fzP * 78.233)));
-        ag.globalAlpha = fzFade * 0.95; ag.fillStyle = fzP % 3 ? "#ffffff" : "#aee6ff";
-        ag.beginPath(); ag.arc(p.x + Math.cos(fzPa) * fzPd, p.y + Math.sin(fzPa) * fzPd - fk5 * 7, 1.6 + (fzP % 4) * 0.7, 0, 7); ag.fill();
+    if(p.frz){ /* exact CR clone Freeze cast, Live scale x1.5 */
+      var fk5 = 1 - (p.t / (p.dur || 0.55));
+      ag.strokeStyle = "#aee6ff"; ag.globalAlpha = 1 - fk5; ag.lineWidth = 4.5;
+      ag.beginPath(); ag.arc(p.x, p.y, p.ring * (0.4 + 0.6 * fk5), 0, 7); ag.stroke();
+      ag.font = (33 + fk5 * 15) + "px serif"; ag.textAlign = "center"; ag.textBaseline = "middle";
+      ag.fillText("\u2744\uFE0F", p.x, p.y);
+      for(var fzP = 0; fzP < 12; fzP++){
+        var fzSeed = Math.sin((p.x * 12.9898 + p.y * 78.233) + fzP * 37.719) * 43758.5453;
+        var fzFrac = fzSeed - Math.floor(fzSeed);
+        var fzSeed2 = Math.sin((p.x * 26.651 + p.y * 41.113) + fzP * 17.317) * 28001.8384;
+        var fzFrac2 = fzSeed2 - Math.floor(fzSeed2);
+        var fzDur = 0.35 + fzFrac2 * 0.25, fzAge = fk5 * 0.55;
+        if(fzAge <= fzDur){
+          var fzA = fzFrac * Math.PI * 2, fzSp = (30 + fzFrac2 * 70) * 1.5;
+          ag.globalAlpha = 1 - fzAge / fzDur; ag.fillStyle = "#aee6ff";
+          ag.beginPath();
+          ag.arc(p.x + Math.cos(fzA) * fzSp * fzAge,
+                 p.y + (Math.sin(fzA) * fzSp - 30) * fzAge,
+                 (1.5 + fzFrac * 2) * 1.5, 0, 7);
+          ag.fill();
+        }
       }
-      // snowflakes scattered inside the radius + the big growing center one
-      ag.fillStyle = "#eaf7ff"; ag.textAlign = "center";
-      for(var fzS = 0; fzS < 8; fzS++){
-        var fzSa = fzS / 8 * Math.PI * 2 + 0.6, fzSd = fzRad * (0.42 + 0.3 * Math.abs(Math.sin(fzS * 3.1)));
-        ag.globalAlpha = fzFade * 0.9; ag.font = Math.round(13 + (fzS % 3) * 4) + "px serif";
-        ag.fillText("\u2744", p.x + Math.cos(fzSa) * fzSd, p.y + Math.sin(fzSa) * fzSd + 5);
-      }
-      ag.globalAlpha = fzFade; ag.font = Math.round(26 + fk5 * 16) + "px serif";
-      ag.fillText("\u2744", p.x, p.y + 10 + fk5 * 4);
       ag.globalAlpha = 1; ag.lineWidth = 1;
     }
     else if(p.bolt){ var bk26 = 1 - (p.t/(p.dur||0.45)); ag.globalAlpha = Math.max(0,1-bk26*0.7); ag.lineCap="round";
@@ -4915,18 +4913,6 @@ function draw(){
     else if(p.streak){ var skAge = (p.dur||0.3) - p.t; var skHx = p.x + p.vx*skAge, skHy = p.y + p.vy*skAge; ag.save(); ag.globalAlpha = Math.max(0, p.t/(p.dur||0.3)); ag.strokeStyle = p.col||"#ffd94d"; ag.lineWidth = 2; ag.lineCap="round"; ag.beginPath(); ag.moveTo(skHx - p.vx*0.05, skHy - p.vy*0.05); ag.lineTo(skHx, skHy); ag.stroke(); ag.restore(); ag.globalAlpha=1; } // BATCH-5.2 (owner-approved claw redo): impact sparks are short streaks (lines), never dots
     else if(p.slash){ ag.save(); ag.translate(p.x,p.y); ag.rotate(p.a||0); ag.strokeStyle=p.col; ag.globalAlpha=Math.max(0,p.t*3.2); ag.lineWidth=3; ag.beginPath(); ag.arc(0,0,20,-0.75,0.75); ag.stroke(); ag.restore(); ag.globalAlpha=1; }
     else if(p.lineFrom){ ag.strokeStyle=p.col; ag.globalAlpha=Math.max(0,p.t*3); ag.lineWidth=2.5; ag.beginPath(); ag.moveTo(p.lineFrom.x,p.lineFrom.y); ag.lineTo(p.x,p.y); ag.stroke(); ag.globalAlpha=1; }
-    else if(p.col==="#aee6ff"){ /* BV27 owner: Freeze hit read — snowflake burst + crystals on each frozen unit, never a plain dot */
-      var fhAl = Math.max(0, Math.min(1, p.t * 2.6)), fhK = 1 - p.t / 0.35;
-      ag.globalAlpha = fhAl * 0.5; ag.fillStyle = "#aee6ff";
-      ag.beginPath(); ag.arc(p.x, p.y, 10 + fhK * 13, 0, 7); ag.fill();
-      for(var fhI = 0; fhI < 6; fhI++){
-        var fhA = fhI / 6 * Math.PI * 2 + 0.4, fhD = 7 + fhK * 15;
-        ag.globalAlpha = fhAl; ag.fillStyle = "#ffffff";
-        ag.beginPath(); ag.arc(p.x + Math.cos(fhA) * fhD, p.y + Math.sin(fhA) * fhD - fhK * 5, 2, 0, 7); ag.fill();
-      }
-      ag.globalAlpha = fhAl; ag.fillStyle = "#eaf7ff"; ag.textAlign = "center";
-      ag.font = Math.round(17 + fhK * 9) + "px serif"; ag.fillText("\u2744", p.x, p.y + 6);
-      ag.globalAlpha = 1; }
     else if(p.col==="#37b6ff"){ /* RELEASE (owner): ZAP READS AS A LIGHTNING STRIKE — the only parts carrying this color are Zap's per-unit hit dots (applySpellHit), and a plain 9px dot read as nothing at battle speed: the bot's Zap "deleted" Spear Goblins with no visible cause (the owner's snipe report). Each hit now draws a short jagged BOLT from above into the unit plus the impact flash — slight, no spectacle: one strike per hit unit, gone with the dot's own 0.35s life. Render-only: the bolt shape is a fixed function of the hit position (no RNG, no sim contact — applySpellHit is byte-identical). */
       var zAl = Math.max(0, Math.min(1, p.t*2.6));
       var zJ = Math.sin(p.x*12.9898 + p.y*78.233)*5, zJ2 = Math.sin(p.x*26.651 + p.y*41.113)*3.5;
@@ -5055,7 +5041,7 @@ function draw(){
         ag.fillStyle = "rgba(0,0,0,.22)"; ag.beginPath(); ag.ellipse(ppX, ppY + 9, 15, 5.5, 0, 0, 7); ag.fill();
         ag.globalAlpha = ppPulse;
         var ppSpr = ppC.spell ? null : spriteFor(pendingPlay.key);
-        if(ppSpr){ var ppDs = (DRAW_R[pendingPlay.key] || 13) * 1.5 * (ppC.scale || 1); var ppB = ppSpr.b, ppIw = ppSpr.im.naturalWidth || ppSpr.im.width, ppIh = ppSpr.im.naturalHeight || ppSpr.im.height; var ppSx = ppB[1] * ppIw, ppSy = ppB[2] * ppIh, ppSw = (ppB[3] - ppB[1]) * ppIw, ppSh = (ppB[4] - ppB[2]) * ppIh; var ppH = 2.73 * ppDs, ppW = ppH * (ppSw / ppSh); if(ppW > 3.6 * ppDs){ ppW = 3.6 * ppDs; ppH = ppW / (ppSw / ppSh); } ag.drawImage(ppSpr.im, ppSx, ppSy, ppSw, ppSh, ppX - ppW / 2, ppY + ppDs * 1.15 - ppH, ppW, ppH); }
+        if(ppSpr){ var ppDs = (DRAW_R[pendingPlay.key] || 13) * 1.5 * (ppC.scale || 1); var ppB = ppSpr.b, ppIw = ppSpr.im.naturalWidth || ppSpr.im.width, ppIh = ppSpr.im.naturalHeight || ppSpr.im.height; var ppSx = ppB[1] * ppIw, ppSy = ppB[2] * ppIh, ppSw = (ppB[3] - ppB[1]) * ppIw, ppSh = (ppB[4] - ppB[2]) * ppIh; var ppH = 2.73 * ppDs, ppW = ppH * (ppSw / ppSh); if(ppW > 3.6 * ppDs){ ppW = 3.6 * ppDs; ppH = ppW / (ppSw / ppSh); } if(pendingPlay.key==="xbow") drawXbowArc25(ppX, ppY + ppDs * 1.15 - ppH / 2, ppDs, -Math.PI/2); else ag.drawImage(ppSpr.im, ppSx, ppSy, ppSw, ppSh, ppX - ppW / 2, ppY + ppDs * 1.15 - ppH, ppW, ppH); }
         else { var ppCv = drawCache(pendingPlay.key, "P"); ag.drawImage(ppCv, ppX - 24, ppY - 24, 48, 48); }
         ag.restore();
       }
@@ -5156,7 +5142,7 @@ function pressHandCard(i, b, via){
   var stampKey = i + ":" + key, now = performance.now();
   if(via === "click" && _handPressStamp[stampKey] && now - _handPressStamp[stampKey] < 450) return; // the pointerdown already took this press
   if(via === "pd") _handPressStamp[stampKey] = now;
-  if(S.sel === i){ if(pendingPlay){ if(pendingPlay.hand === i) clearPendingPlay(); b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); return; } S.sel = -1; paintHand(); return; } // batch-6.5 (UX #2): with NOTHING pending, re-tapping the selected card DESELECTS it — the ghost rules are untouched (a waiting ghost still cancels only by its own re-tap, the branch above), but a plain re-tap used to be a dead end whose only exit was Escape, which phones don't have // batch-2 (owner): tapping the pending card again cancels the pending deploy; selecting NEVER shows the elixir warning (item 8 — the warning belongs to place attempts only)
+  if(S.sel === i){ if(pendingPlay){ if(pendingPlay.hand === i) clearPendingPlay(); b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); return; } S.sel = -1; __retap32 = { idx:i, until:performance.now()+1000 }; paintHand(); return; } /* BV32: remember this re-tap-deselect press; if it turns into a drag (>10px) handDragArm/move re-selects instead of the drag being dead (put-back trap) */ // batch-6.5 (UX #2): with NOTHING pending, re-tapping the selected card DESELECTS it — the ghost rules are untouched (a waiting ghost still cancels only by its own re-tap, the branch above), but a plain re-tap used to be a dead end whose only exit was Escape, which phones don't have // batch-2 (owner): tapping the pending card again cancels the pending deploy; selecting NEVER shows the elixir warning (item 8 — the warning belongs to place attempts only)
   if(pendingPlay) return; // batch-3 (owner): PENDING LOCK — while a pending ghost waits on the field, pressing any other card is fully ignored: no select, no clear (batch-2 cleared it; his first-test note overrules). The pending placement resolves only by the pending card's own re-tap cancel (the branch above), the elixir tick firing it, or the match ending.
   S.sel = i;
   /* hotfix item 4: no camera to reset on selection — hyper zoom is removed */
@@ -5319,6 +5305,27 @@ function legalDeploy(x, y, key){
   if(mode==="guest") return deployLegalFor("E", key, x, AH - y);
   return deployLegalFor("P", key, x, y);
 }
+function drawXbowArc25(cx, cy, ds, aim){ /* BV32 fix: BV25 procedural arc for xbow ghosts — spriteFor's plane-like sprite is never what the arena draws for xbow */
+  ag.save(); ag.translate(cx, cy); ag.rotate(aim + Math.PI/2); ag.scale(0.85,0.85);
+  ag.fillStyle="rgba(0,0,0,0.25)"; ag.beginPath(); ag.ellipse(0,ds*1.05,ds*1.25,ds*0.34,0,0,7); ag.fill();
+  ag.fillStyle="#8b939c"; ag.beginPath(); ag.ellipse(0,ds*0.92,ds*1.15,ds*0.42,0,0,7); ag.fill();
+  ag.fillStyle="#a7b0b9"; ag.beginPath(); ag.ellipse(0,ds*0.82,ds*0.92,ds*0.34,0,0,7); ag.fill();
+  ag.fillStyle="#5b6672"; ag.fillRect(-ds*0.16,-ds*0.15,ds*0.32,ds*1.0);
+  ag.strokeStyle="#46525e"; ag.lineWidth=ds*0.42; ag.lineCap="round";
+  ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(-ds*1.15,-ds*0.75,-ds*1.55,-ds*0.15); ag.stroke();
+  ag.beginPath(); ag.moveTo(0,-ds*0.55); ag.quadraticCurveTo(ds*1.15,-ds*0.75,ds*1.55,-ds*0.15); ag.stroke();
+  ag.strokeStyle="#8fa3b5"; ag.lineWidth=ds*0.22;
+  ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(-ds*1.12,-ds*0.78,-ds*1.52,-ds*0.18); ag.stroke();
+  ag.beginPath(); ag.moveTo(0,-ds*0.58); ag.quadraticCurveTo(ds*1.12,-ds*0.78,ds*1.52,-ds*0.18); ag.stroke();
+  var strYG = ds*0.40; /* idle string: -0.15ds + 0.55ds, as the deployed arc at rest */
+  ag.strokeStyle="rgba(240,240,220,0.9)"; ag.lineWidth=2;
+  ag.beginPath(); ag.moveTo(-ds*1.55,-ds*0.15); ag.lineTo(0,strYG); ag.lineTo(ds*1.55,-ds*0.15); ag.stroke();
+  ag.fillStyle="#39434d"; ag.fillRect(-ds*0.13,-ds*1.05,ds*0.26,ds*1.75); ag.fillStyle="#37d5ff"; ag.fillRect(-ds*0.045,-ds*1.05,ds*0.09,ds*1.75);
+  ag.strokeStyle="#37d5ff"; ag.lineWidth=3; ag.beginPath(); ag.moveTo(0,strYG); ag.lineTo(0,-ds*1.35); ag.stroke();
+  ag.fillStyle="#aef4ff"; ag.beginPath(); ag.moveTo(0,-ds*1.62); ag.lineTo(ds*0.20,-ds*1.18); ag.lineTo(-ds*0.20,-ds*1.18); ag.closePath(); ag.fill();
+  ag.fillStyle="#37d5ff"; [-1.55,1.55].forEach(function(tx){ ag.beginPath(); ag.arc(tx*ds,-ds*0.15,ds*0.17,0,7); ag.fill(); });
+  ag.restore();
+}
 function drawAimGhost(){
   if(!aim || !S || S.over || S.sel < 0) return;
   var key = (mode==="guest" && guestHand) ? guestHand.hand[S.sel] : S.handP[S.sel];
@@ -5337,14 +5344,15 @@ function drawAimGhost(){
   for(var gmI=0; gmI<gm30.length; gmI++){
     var mxG = gm30[gmI][0], myG = gm30[gmI][1];
     ag.fillStyle = "rgba(0,0,0,.25)"; ag.beginPath(); ag.ellipse(mxG, myG + s*0.85, s*0.85, s*0.3, 0, 0, 7); ag.fill();
-    if(sprG){ // ghost previews the same direct-from-sheet sprite the arena will draw
+    if(sprG){ // ghost previews what the arena will draw (xbow: BV25 arc, not the plane-like sprite)
       var dsG = (DRAW_R[key]||13)*1.5*(c.scale||1);
       var bG = sprG.b, iwG = sprG.im.naturalWidth || sprG.im.width, ihG = sprG.im.naturalHeight || sprG.im.height;
       var sxG = bG[1]*iwG, syG = bG[2]*ihG, swG = (bG[3]-bG[1])*iwG, shG = (bG[4]-bG[2])*ihG;
       var hG = 2.73*dsG, wG = hG*(swG/shG);
       if(wG > 3.6*dsG){ wG = 3.6*dsG; hG = wG/(swG/shG); }
       var mxDraw = Math.max(wG/2 + 1, Math.min(AW - wG/2 - 1, mxG)); // BV30 pocket: ghost sprite not clipped at the edge (shadow/diamond stay on the true spot)
-      ag.drawImage(sprG.im, sxG, syG, swG, shG, mxDraw-wG/2, myG+dsG*1.15-hG, wG, hG);
+      if(key==="xbow") drawXbowArc25(mxDraw, myG+dsG*1.15-hG/2, dsG, -Math.PI/2);
+      else ag.drawImage(sprG.im, sxG, syG, swG, shG, mxDraw-wG/2, myG+dsG*1.15-hG, wG, hG);
     } else {
       var cv = drawCache(key, "P");
       ag.drawImage(cv, mxG - s*1.35, myG - s*1.35, s*2.7, s*2.7);
@@ -5431,13 +5439,14 @@ function dragCancelZone(cx, cy){
   return false;
 }
 var handDrag = null; // {idx, sx, sy, active} while a hand press might become a drag
+var __retap32 = null; // BV32: {idx, until} set by a re-tap-deselect press so that same press can still become a drag
 var dragSuppressUntil = 0; // arena pointerup ignores releases a hand drag already resolved
 var handSuppressUntil = 0; // hand activation ignores the trailing release activation of a resolved drag
 var handSuppressIdx = -1; // v37: WHICH hand slot that suppression belongs to (the dragged card only)
 function handDragArm(i, e){
-  if(!S || S.over || S.sel !== i || !e || pendingPlay || handDrag) return; // batch-3 (owner): PENDING LOCK — no hand drag arms while a pending ghost waits. pressHandCard ran first on this same press: a re-tap of the pending card cancels it there, after which a drag from that press may still arm normally. BATCH-5.2: nor while another card's drag is already live (a second finger never hijacks the drag).
+  var __rt32 = (S && S.sel !== i && __retap32 && __retap32.idx === i && performance.now() < __retap32.until); if(__rt32) __retap32 = null; /* BV32 put-back trap: a re-tap-deselect press may still arm a PROVISIONAL drag; selection is restored only once it moves >10px (move handler), so a plain tap still deselects */ if(!S || S.over || (S.sel !== i && !__rt32) || !e || pendingPlay || handDrag) return; // batch-3 (owner): PENDING LOCK — no hand drag arms while a pending ghost waits. pressHandCard ran first on this same press: a re-tap of the pending card cancels it there, after which a drag from that press may still arm normally. BATCH-5.2: nor while another card's drag is already live (a second finger never hijacks the drag).
   try{ if(e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }catch(err){} // v37: keep the press's move/up stream flowing to this card even when the finger leaves it (the window handlers still do the work; capture just guarantees delivery)
-  handDrag = { idx:i, sx:e.clientX, sy:e.clientY, active:false, cancel:false, pid:(e.pointerId != null ? e.pointerId : -1) }; // BATCH-5.2: the drag answers only to its own pointer (see the window handlers)
+  handDrag = { idx:i, sx:e.clientX, sy:e.clientY, active:false, cancel:false, retap:!!__rt32, pid:(e.pointerId != null ? e.pointerId : -1) }; // BATCH-5.2: the drag answers only to its own pointer (see the window handlers)
 }
 function handDragPutBack(){
   aim = null;
@@ -5453,6 +5462,7 @@ window.addEventListener("pointermove", function(e){
   if(!handDrag.active){
     if(Math.hypot(e.clientX - handDrag.sx, e.clientY - handDrag.sy) <= 10) return;
     handDrag.active = true;
+    if(handDrag.retap){ handDrag.retap = false; if(S && !S.over){ S.sel = handDrag.idx; paintHand(); } } /* BV32: provisional re-tap drag crossed 10px - it is a drag, not a deselect tap: restore selection (paintHand is in-place, pointer capture element survives) */
   }
   var wr = arena.getBoundingClientRect();
   // v37 (owner steers A + E): the CANCEL ZONE is generous — at/below
@@ -5473,7 +5483,7 @@ window.addEventListener("pointermove", function(e){
 window.addEventListener("pointerup", function(e){
   if(!handDrag || (e.pointerId != null && handDrag.pid >= 0 && e.pointerId !== handDrag.pid)) return; // BATCH-5.2: another finger's release never resolves this drag (it used to commit or put back the first finger's card)
   var hd = handDrag; handDrag = null;
-  if(!hd.active) return; // plain tap — the existing tap flow owns it, change nothing
+  if(!hd.active){ __flushFit32(); return; } // plain tap — the existing tap flow owns it, change nothing
   dragSuppressUntil = performance.now() + 250; handSuppressUntil = performance.now() + 400; handSuppressIdx = hd.idx; // v37: suppression now names its card
   var wr2 = arena.getBoundingClientRect();
   var overArena = e.clientX >= wr2.left && e.clientX <= wr2.right && e.clientY >= wr2.top && e.clientY <= wr2.bottom;
@@ -5483,11 +5493,12 @@ window.addEventListener("pointerup", function(e){
   var inCancelU = hd.cancel || dragCancelZone(e.clientX, e.clientY); // batch-2: the release point gets the same shared cancel test as the move
   if(!inCancelU && aim){ var p = aim; aim = null; commitPlay(p); } // batch-6.5 (UX #5): the overArena test is gone — the move handler CLAMPS the aim into the arena, so a fast flick toward the pocket overshoots into the top HUD with the ghost showing at the edge, and requiring the release itself to land inside the arena silently ate the play. The shared cancel zone (inCancelU, checked first) still owns every put-back
   else handDragPutBack();
+  __flushFit32(); /* BV32: drag resolved under the old rect; now apply any queued refit */
 }, true);
 window.addEventListener("pointercancel", function(e){
   if(!handDrag || (e.pointerId != null && handDrag.pid >= 0 && e.pointerId !== handDrag.pid)) return; // BATCH-5.2: a cancel from ANOTHER pointer (e.g. the second finger of a pinch) never ends this drag
   var hdIdxC = handDrag.idx; handDrag = null;
-  dragSuppressUntil = performance.now() + 250; handSuppressUntil = performance.now() + 400; handSuppressIdx = hdIdxC; handDragCancelKeep(hdIdxC); // batch-5.1 (owner item 15): a cancel keeps the card SELECTED whether or not the drag had gone active yet — the RELEASE form only kept it for an ACTIVE drag, so a cancel arriving in the first 10px (a stationary hold, a slow drag start — exactly how he held the X-Bow) silently killed the hold and the placement with it. Now every cancel lands in handDragCancelKeep.
+  dragSuppressUntil = performance.now() + 250; handSuppressUntil = performance.now() + 400; handSuppressIdx = hdIdxC; handDragCancelKeep(hdIdxC); __flushFit32(); // batch-5.1 (owner item 15): a cancel keeps the card SELECTED whether or not the drag had gone active yet — the RELEASE form only kept it for an ACTIVE drag, so a cancel arriving in the first 10px (a stationary hold, a slow drag start — exactly how he held the X-Bow) silently killed the hold and the placement with it. Now every cancel lands in handDragCancelKeep.
 }, true);
 arena.addEventListener("pointerdown", function(e){
   if(!S || S.over || S.sel<0 || pendingPlay || handDrag) return; // batch-3 (owner): PENDING LOCK — arena presses do nothing while a pending ghost waits: no re-aim, no re-arm at a new spot, no early fire at a different point. BATCH-5.2: nor while a hand drag is live — a second finger's arena press used to set the shared aim under the first finger's drag.
@@ -5496,8 +5507,8 @@ arena.addEventListener("pointerdown", function(e){
 });
 var arenaPressLive = false, arenaAimCancel = false, arenaPressPid = -1; // BATCH-5.2: arenaPressPid — the press-drag's owning pointer id // batch-2 (owner): the arena press-drag gets the SAME forgiving cancel as the hand drag — pressing with a card selected and dragging back to the hand bar used to COMMIT at the clamped river-edge point on release (his accidental placements). The shared cancel zone now governs this path too: in the zone the ghost hides, and a release there puts the card back — no play, no spend.
 arena.addEventListener("pointermove", function(e){ if(!arenaPressLive || (e.pointerId != null && arenaPressPid >= 0 && e.pointerId !== arenaPressPid)) return; /* BATCH-5.2: another finger's moves never steer this aim — BLOCK comment: the rest of this line is live code (the aim update + handler close); a // comment here swallowed it and broke the whole script in the first 5.2 draft */ if(dragCancelZone(e.clientX, e.clientY)){ arenaAimCancel = true; aim = null; } else { arenaAimCancel = false; aim = arenaPos(e); } });
-arena.addEventListener("pointerup", function(e){ if(performance.now() < dragSuppressUntil){ arenaPressLive = false; return; } if(!arenaPressLive) return; if(e.pointerId != null && arenaPressPid >= 0 && e.pointerId !== arenaPressPid) return; arenaPressLive = false; if(arenaAimCancel || dragCancelZone(e.clientX, e.clientY)){ aim = null; arenaAimCancel = false; if(S){ paintHand(); } return; } if(!aim) return; var p = aim; aim = null; commitPlay(p); }); // BATCH-5.2: another pointer's release never resolves this press (pointer identity), and a put-back release KEEPS the selection (game-007) — aim dropped, nothing spent, nothing played
-arena.addEventListener("pointercancel", function(){ arenaPressLive = false; arenaAimCancel = false; }); // batch-5.1 (owner item 15): a browser pointercancel mid-hold (long-press, system gesture) must NOT eat the aim — the ghost stays where it was and the selection is untouched; the press is simply over (a post-cancel pointerup cannot fire, so no stale commit is possible). The old line nulled the aim: the tap-to-aim half of the mid-hold unselect.
+arena.addEventListener("pointerup", function(e){ if(performance.now() < dragSuppressUntil){ arenaPressLive = false; __flushFit32(); return; } if(!arenaPressLive) return; if(e.pointerId != null && arenaPressPid >= 0 && e.pointerId !== arenaPressPid) return; arenaPressLive = false; if(arenaAimCancel || dragCancelZone(e.clientX, e.clientY)){ aim = null; arenaAimCancel = false; if(S){ paintHand(); } __flushFit32(); return; } if(!aim){ __flushFit32(); return; } var p = aim; aim = null; commitPlay(p); __flushFit32(); }); // BATCH-5.2: another pointer's release never resolves this press (pointer identity), and a put-back release KEEPS the selection (game-007) — aim dropped, nothing spent, nothing played
+arena.addEventListener("pointercancel", function(){ arenaPressLive = false; arenaAimCancel = false; __flushFit32(); }); // batch-5.1 (owner item 15): a browser pointercancel mid-hold (long-press, system gesture) must NOT eat the aim — the ghost stays where it was and the selection is untouched; the press is simply over (a post-cancel pointerup cannot fire, so no stale commit is possible). The old line nulled the aim: the tap-to-aim half of the mid-hold unselect.
 /* Pinch zoom + double-tap reset, tracked on the same pointer stream
    as placement. A second finger cancels any live aim (nothing can
    deploy mid-pinch), and lifting back to one finger never resumes
@@ -5537,7 +5548,11 @@ arena.addEventListener("wheel", function(e){ /* v36: wheel zoom removed — fixe
    no object-fit letterbox inside it — so arenaPos() mapping through
    getBoundingClientRect stays exact at the fit and under pinch zoom. */
 var __VIEW = null; // v37fix (owner): battle VIEW EXTENSION — while battling on a screen whose aspect differs from the arena's, the canvas fills the WHOLE wrap and draw() paints the field's own edge bands over the surround (extended lawn). No dead green frame, no crop, no distortion, no scroll, no zoom. {cw, ch in CSS px; scale; ox, oy = arena origin inside the canvas, CSS px}
+var __fitDeferred32 = false, __fitRetry32 = 0; /* BV32: a refit requested mid-drag/mid-press is queued, never applied under the finger (Chrome bars/fullscreen mid-drag jumped aim up to 5 tiles); flushed on release/cancel, 400ms retry is only a belt if an end path is ever missed */
+function __flushFit32(){ if(!__fitDeferred32) return; __fitDeferred32 = false; setTimeout(fitArena, 0); }
 function fitArena(){
+  if((typeof handDrag !== "undefined" && handDrag) || (typeof arenaPressLive !== "undefined" && arenaPressLive)){ __fitDeferred32 = true; if(!__fitRetry32) __fitRetry32 = setTimeout(function(){ __fitRetry32 = 0; if(__fitDeferred32) fitArena(); }, 400); return; }
+  __fitDeferred32 = false;
   var cv = $("arena"); if(!cv) return;
   var wrapEl = $("arenaWrap");
   var mobile = window.matchMedia && window.matchMedia("(max-width:700px)").matches;

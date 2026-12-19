@@ -88,3 +88,24 @@ halving offset spots. 246 restores pre-bank hit map shifted one tile back;
 literal 280 would overshoot. Enemy tile-grid asymmetry pre-existing, not
 changed (placement must not move). Bot/Elo re-measure owed (real buff vs
 BV30); bot candidate NOT seated by this ship.
+
+## BV32
+index.html BUILD_VER 32 sha256 0fe2d007eabaf8f8a06e6054279bbec6f8256d031d2f72b3768c5736b4cfb239.
+Owner-approved ship 2026-12-18 after thorough real playtest. Corrects BV31:
+BV31 range 246 compensated for placement already one tile too far back.
+BV32 restores original geometry: DEPLOY_BANK 28->25, xbow range/sight
+246->216; front building row y435 barely behind river, one-back y465
+offset spots hit Princess, two-back y495 miss, Princess no return fire.
+Liked BV25 procedural xbow arc restored in arena, drag ghost,
+pending-deploy and death-fade ghosts; beam/recoil kept. Fullscreen/chrome
+resize during drag deferred until release; put-back re-drag trap fixed.
+Exact CR-clone Freeze animation restored (thin expanding ring, center
+snowflake, burst; ellipse + 2 icicle shards + overhead snowflake on units;
+ellipse only on towers; no filled disc/shake). Freeze radius 75, duration
+5.0s, mechanics unchanged; radius was never buffed (clone 55 scaled to 82,
+nerfed to 75). Sleeping King Freeze/stun timers now tick while asleep;
+Freeze still does not wake him. Thorough playtest: xbow 29 real-match
+scenarios 109/110 asserts (1 test artifact), every-card animation audit
+37 cards/366 shots, Freeze real UI casts, two full matches, errors [].
+Record: bv32-final-playtest/README.md. Bot/Elo re-measure owed; online
+players must reload; do not mix pre-fix BV32 candidate peers.
