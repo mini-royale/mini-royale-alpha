@@ -109,3 +109,34 @@ scenarios 109/110 asserts (1 test artifact), every-card animation audit
 37 cards/366 shots, Freeze real UI casts, two full matches, errors [].
 Record: bv32-final-playtest/README.md. Bot/Elo re-measure owed; online
 players must reload; do not mix pre-fix BV32 candidate peers.
+
+## BV33
+index.html BUILD_VER 33 sha256 df6e7290b6c922ad65f18902e6c8e4e0571d4cca13ad8fc9d1296981fab156ff.
+Owner-approved ship 2026-12-18: xbow model fix + Cancel-by-NEXT zone.
+Corrects BV32 model regression: three xbow model sources had coexisted
+(BV25 thin procedural arc left in file, detailed sprite, hand portrait);
+BV32 restored the thin arc and propagated it to ghost/pending/death.
+BV33 restores the detailed futuristic sprite in arena, aim ghost,
+pending deploy, and death fade (upright BV26/BV31 draw/scale, frame
+cycle, recoil, bold beam), deletes the thin-arc block/helper entirely
+so it cannot be resurrected, and makes beam draw gate + firing-frame
+gate exactly match the sim damage gate (beam/pose no longer show with
+no HP movement near range edge; damage exact 320 DPS). No stat/range/
+placement/Freeze/sim changes from BV32 geometry (bank 25, range 216).
+Record: bv33-xbow-model/README.md, shots/final-compare.jpg.
+Card cancel (Nelson brainstorm 2026-12-18): re-tapping the selected
+card NEVER deselects; small "✕ Cancel" chip appears above the Next box
+only while a card is selected (absolute positioning, no layout/size
+change); drag selected card onto chip or Next box and release to
+deselect with no deploy/elixir spent, zone lights red on hover; tap
+chip/Next while selected also deselects. Preserved: switch cards,
+tap/drag deploy, drag back to elixir/hand = put-back selection kept,
+unaffordable tap keeps selection, pending ghost re-tap cancels ghost
+only, pointercancel/swipe never deploys. UI-only vs BV33 xbow base.
+Real playtest headless Chrome real pointer/touch, bot live: 32/32 PASS
+at 443x960 and 443x766, exceptions []; determinism 13/13 refHash
+7766e2a5 identical to BV33 base. Record: bv33-card-cancel/README.md,
+shots/contact.jpg. Flags: Cancel zone feel needs Nelson's thumb;
+tap-on-Next is new (formerly display-only, only while selected);
+bot/Elo re-measure still owed from BV32; online players must reload
+(BUILD_VER 33); do not mix pre-fix BV33 candidate peers.
