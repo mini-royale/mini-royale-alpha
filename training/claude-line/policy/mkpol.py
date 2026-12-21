@@ -29,13 +29,9 @@ function polDagger(side, T, QT){
     var w0 = JSON.parse(W0); if(w0.t) window.__invT = w0.t; if(w0.i) window.__inv = w0.i; }
   B.push(g); if(got){ got.d = 1; B.push(got); }
 }
-function polBrain(side, D){
-  var W = D.POLICY, QT = D.POL_QT || 30, PP = S.__polPend || (S.__polPend = {P:null, E:null}), pe = D.POL_COMMIT ? PP[side] : null;
-  if(pe){ var hk = (S["hand" + side] || [])[pe.slot]; if(hk !== pe.key || (S.tick || 0) > pe.until) PP[side] = null; // committed play: fire the moment elixir allows, within this ask's window
-    else if(CARDS[hk].cost <= (side === "E" ? S.elixirE : S.elixirP)){ PP[side] = null; if(playCard(side, pe.slot, pe.x, pe.y) !== false) return; } }
-  if(((S.tick || 0) + (side === "E" ? Math.floor(QT / 2) : 0)) % QT !== 0) return;
-  if(D.DAG_T && ROLLING === 0 && window.__polSnap) polDagger(side, D.DAG_T, QT);
+function polHidden(side, W, SOON){
   if(!W._kid){ W._kid = {}; W.cards.forEach(function(k, i){ W._kid[k] = i + 1; }); }
+  var D = { POL_SOON: SOON };
   var KID = function(k){ return (k && W._kid[k]) || 0; }, foe = side === "P" ? "E" : "P", by = function(y){ return side === "E" ? y : AH - y; };
   var RT = (typeof REACT_TICKS !== "undefined" ? REACT_TICKS : 22), tick = S.tick || 0, el = side === "E" ? S.elixirE : S.elixirP, fe = side === "E" ? S.estP : (S.estE || 0);
   var MYT = S["towers" + side], FOET = S["towers" + foe], hand = S["hand" + side] || [], queue = S["queue" + side] || [];
@@ -54,6 +50,16 @@ function polBrain(side, D){
   fps.forEach(function(p){ var id = KID(p.key); if(!id) return; var e = polRelu(polMat(W, "fp", polEmb(W, id).concat([Math.min(Math.max(S.elapsed - p.t, 0), 30) / 30]))); for(var i = 0; i < 32; i++) fpS[i] += e[i]; });
   var x0 = g.concat(he, polEmb(W, KID(queue[0])), poolO, poolF, fpS);
   var hdn = polRelu(polMat(W, "trunk.2", polRelu(polMat(W, "trunk.0", x0))));
+  return { hdn: hdn, afford: afford, hand: hand, el: el, KID: KID, FOET: FOET };
+}
+function polValLogit(side, W){ return polMat(W, "val", polHidden(side, W).hdn)[0]; } /* value head: logit P(win) for side, visible info only */
+function polBrain(side, D){
+  var W = D.POLICY, QT = D.POL_QT || 30, PP = S.__polPend || (S.__polPend = {P:null, E:null}), pe = D.POL_COMMIT ? PP[side] : null;
+  if(pe){ var hk = (S["hand" + side] || [])[pe.slot]; if(hk !== pe.key || (S.tick || 0) > pe.until) PP[side] = null; // committed play: fire the moment elixir allows, within this ask's window
+    else if(CARDS[hk].cost <= (side === "E" ? S.elixirE : S.elixirP)){ PP[side] = null; if(playCard(side, pe.slot, pe.x, pe.y) !== false) return; } }
+  if(((S.tick || 0) + (side === "E" ? Math.floor(QT / 2) : 0)) % QT !== 0) return;
+  if(D.DAG_T && ROLLING === 0 && window.__polSnap) polDagger(side, D.DAG_T, QT);
+  var F0 = polHidden(side, W, D.POL_SOON), hdn = F0.hdn, afford = F0.afford, hand = F0.hand, el = F0.el, KID = F0.KID, FOET = F0.FOET;
   var lg = polMat(W, "act", hdn), mx = lg[0], best = 0, z = 0, ez = [];
   for(var q = 1; q < 5; q++) if(afford[q - 1] && lg[q] > mx) mx = lg[q];
   for(var q2 = 0; q2 < 5; q2++){ ez.push((q2 === 0 || afford[q2 - 1]) ? Math.exp(lg[q2] - mx) : 0); z += ez[q2]; }
@@ -76,5 +82,9 @@ s = s.replace(a, POL + a)
 b = "  var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};\n"
 assert s.count(b) == 1
 s = s.replace(b, b + "  if(D.POLICY && ROLLING===0){ polBrain(side, D); return; }\n")
+v1 = "if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W);"
+assert s.count(v1) == 1; s = s.replace(v1, "if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W) + (j.prof && j.prof.VNET ? (j.prof.VK || 1000) * polValLogit(j.side, j.prof.VNET) : 0);")
+v2 = "    sc = evalFor(side, W);\n  }catch(e){ sc = -1e18; }\n  ROLLING--;"
+assert s.count(v2) == 1; s = s.replace(v2, "    sc = evalFor(side, W) + (prof && prof.VNET ? (prof.VK || 1000) * polValLogit(side, prof.VNET) : 0);\n  }catch(e){ sc = -1e18; }\n  ROLLING--;")
 open(sys.argv[2], "w").write(s)
 print("wrote", sys.argv[2])

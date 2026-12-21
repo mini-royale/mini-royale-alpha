@@ -30,7 +30,7 @@ class Policy(nn.Module):
         return s.place(torch.cat([h, s.emb(card)], -1))
 
 def T(k, dt=None): return torch.tensor(D[k]) if dt is None else torch.tensor(D[k], dtype=dt)
-keep = D["bot"] == WHO
+keep = (D["bot"] == WHO) if WHO != "ALL" else np.ones(len(D["bot"]), bool)
 g, hand, afford, nx, uk, uf, fk, fa = (T(k)[keep] for k in ["g", "hand", "afford", "nx", "uk", "uf", "fk", "fa"])
 act, cell, off, game = T("act")[keep], T("cell")[keep], T("off")[keep], D["game"][keep]
 win = T("win", torch.float32)[keep]; VW = 0.5
