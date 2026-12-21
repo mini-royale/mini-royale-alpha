@@ -58,4 +58,29 @@ s = s.replace(a, a.replace(">= 5", ">= (D.convEl == null ? 5 : D.convEl)"))
 a = "          addL(afford(function(k,c){ return !c.spell && !c.buildingsOnly && c.hp >= 1300; }), leadSL.x, Math.min(392, Y(leadSL.y) + 60), \"conv\");\n"
 assert s.count(a) == 1
 s = s.replace(a, a + "          if(D.convSup) addL(afford(function(k,c){ return !c.spell && !c.buildingsOnly && !c.building && !c.pump && !c.siege && c.hp < 1300; }), leadSL.x, Math.max(130, Math.min(392, Y(leadSL.y) - 70)), \"conv\");\n")
+# FIX7 OFFENSE MENU + TEACHER v2 (owner 12-21: back builds, splits, passive/aggressive learned, not hard-coded).
+#   D.menu2 adds real back plays (King y 108; the old menu never went behind y 168): tank/wincon at y 62 in either lane, cheap split at (270, 48),
+#   and 4 extra head inputs. D.ATKNET = learned residual on the choice (absent = no change). Teacher hook (window.__offTeach, training only)
+#   rolls EVERY option + hold for __offTeachH ticks.
+a = "    var rowsL = [stF.concat(holdF)];\n    LC.forEach(function(cn){ rowsL.push(stF.concat(cn.f)); });\n"
+assert s.count(a) == 1
+s = s.replace(a, """    if(D.menu2 && hot.danger < 12 && cold.danger < 12 && !fundL && !(holdOpen && ELIX() < 7)){
+      var bkL = afford(function(k,c){ return k!=="hog" && !c.spell && !c.building && !c.pump && !c.siege && !c.miner && (c.buildingsOnly || c.hp >= 1300); });
+      addL(bkL, 118, 62, "back"); addL(bkL, 422, 62, "back");
+      addL(afford(function(k,c){ return !c.spell && !c.building && !c.pump && !c.siege && !c.miner && !c.buildingsOnly && c.cost <= 4 && c.hp < 1300; }), 270, 48, "back");
+    }
+""" + a + """    if(D.menu2){ rowsL[0] = rowsL[0].concat([0,0,0,0]); LC.forEach(function(cn, ci){ rowsL[ci+1] = rowsL[ci+1].concat([cn.kind==="back"?1:0, cn.y/410, cn.kind==="conv"?1:0, cn.kind==="back"&&cn.x===270?1:0]); }); }
+""")
+a = "    var ansNeed = !!(D.MLP && D.MLP.nIn > 104) "
+assert s.count(a) == 1
+s = s.replace(a, a + "|| !!D.menu2 ")
+a = "      valsL[0] += (D.holdBias || 0);\n"
+assert s.count(a) == 1
+s = s.replace(a, a + "      if(D.ATKNET){ var AN = D.ATKNET; valsL = valsL.map(function(v0, ri){ var r0 = rowsL[ri], hs = AN.b2; for(var ha = 0; ha < AN.h; ha++){ var z = AN.b1[ha]; for(var hb = 0; hb < AN.n; hb++) z += AN.w1[ha*AN.n+hb] * (((r0[hb] || 0) - AN.mu[hb]) / AN.sd[hb]); hs += AN.w2[ha] * Math.tanh(z); } return v0 + hs; }); }\n")
+i = s.index("if(typeof window !== \"undefined\" && window.__mrRec) window.__mrRec(side, rowsL, pickL);"); i = s.index("\n", i) + 1
+s = s[:i] + """      if(typeof window !== "undefined" && window.__offTeach && D.menu2 && ROLLING===0 && rowsL.length > 1 && S.elapsed - (mem._otT||-9) >= 2.5){ /* training only */
+        mem._otT = S.elapsed; var otSc = [];
+        for(var oti = 0; oti < rowsL.length; oti++) otSc.push(rollout(side, D, oti === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[oti-1]), D.W || LA_W, +(window.__offTeachH || 780)));
+        window.__offTeach(side, rowsL, otSc, pickL); }
+""" + s[i:]
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])

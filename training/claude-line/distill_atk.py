@@ -5,10 +5,10 @@
 import glob, json, sys, numpy as np
 src, out = sys.argv[1], sys.argv[2]; MARGIN = float(sys.argv[3]) if len(sys.argv) > 3 else 120; H = int(sys.argv[4]) if len(sys.argv) > 4 else 16
 L2 = float(sys.argv[5]) if len(sys.argv) > 5 else 1e-3; IT = int(sys.argv[6]) if len(sys.argv) > 6 else 600; LR = float(sys.argv[7]) if len(sys.argv) > 7 else 3e-3
-V = json.load(open(src)); A = V["A"]; M = A["MLP"]; nM = M.get("nIn", 104); hb = A.get("holdBias", 0) or 0; NIN = 116
+V = json.load(open(src)); A = V["A"]; M = A["MLP"]; nM = M.get("nIn", 104); hb = A.get("holdBias", 0) or 0; NIN = int(__import__("os").environ.get("NIN", "116"))
 mu0, sd0 = np.array(M["mu"]), np.array(M["sd"]); W1 = np.array(M["w1"]).reshape(M["h1n"], nM); W2 = np.array(M["w2"]).reshape(M["h2n"], M["h1n"]); w3 = np.array(M["w3"])
 def mlp(R): Z1 = np.tanh(((R[:, :nM] - mu0) / sd0) @ W1.T + M["b1"]); Z2 = np.tanh(Z1 @ W2.T + M["b2"]); return Z2 @ w3 + M["b3"]
-D = [dict(json.loads(l), i=f.split("/")[1] + ":%04d" % json.loads(l)["i"]) for f in sorted(glob.glob("runs/offteach*/rec.jsonl.*")) for l in open(f) if l.strip()]  # all teacher batches; game ids tagged by batch
+D = [dict(json.loads(l), i=f.split("/")[1] + ":%04d" % json.loads(l)["i"]) for f in sorted(glob.glob(__import__("os").environ.get("OFFGLOB", "runs/offteach*/rec.jsonl.*"))) for l in open(f) if l.strip()]  # all teacher batches; game ids tagged by batch
 D = [d for d in D if len(d["sc"]) > 1 and all(len(r) == NIN for r in d["rows"])]
 games = sorted({d["i"] for d in D}); cut = set(games[: int(len(games) * 0.8)])
 def pack(S):
