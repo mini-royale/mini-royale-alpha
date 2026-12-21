@@ -59,4 +59,5 @@ Assignment 2, first measured gain (EMUL=1, BV39 fair):
 - FIX3 "defend in our half" = CHL + one placement cap: troop defenders never placed past y 320 (brain frame); buildings exempt. Cause: CHL placed 86% of defenders at the bridge against foes still across the river (1641/1902 plays, pol4).
 - vs CHL: .539/600, then .535/600 on fresh seeds = .537/1200 (z ~2.6). King-kill losses 66 vs 84. Not SPRT-H1 at .55.
 - Builder: claude/a3-claude-line training/claude-line/fixes/mkfix.py (gene defCap; absent = live play).
-- Candidate Master brain for owner go. Tuning defCap 300 next; more placement fixes follow.
+- CORRECTION: not seat-ready. Measured vs CHL only; pool panel, exploiter check, determinism gate and browser playtest are still owed. defCap 300/340 (.514/.510) are not separable from 320.
+- Lead under test: FIX3 + longer live defense look-ahead (480 vs 210 ticks), ~.56/1990 vs CHL/ga7/ga9/adA. Frame cost not measured yet.
