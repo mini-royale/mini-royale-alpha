@@ -1,0 +1,24 @@
+T3: calls 86200 p50 0.00 p99 9.90 p99.9 25.36 max 55.58 ms; over 17ms 303
+F3: calls 86200 p50 0.00 p99 6.28 p99.9 15.16 max 30.96 ms; over 17ms 55
+deep1 block 0: A 0.475 over 40 games, llr -0.40
+deep1 block 1: A 0.438 over 80 games, llr -1.41
+deep1 block 2: A 0.417 over 120 games, llr -2.61
+deep1 block 3: A 0.444 over 160 games, llr -2.61
+deep1 block 4: A 0.465 over 200 games, llr -2.41
+deep1 block 5: A 0.487 over 240 games, llr -1.81
+deep1 block 6: A 0.496 over 280 games, llr -1.61
+deep1 block 7: A 0.500 over 320 games, llr -1.61
+deep1 block 8: A 0.500 over 360 games, llr -1.81
+deep1 block 9: A 0.505 over 400 games, llr -1.61
+deep1 block 10: A 0.498 over 440 games, llr -2.41
+deep1 block 11: A 0.498 over 480 games, llr -2.61
+deep1 block 12: A 0.500 over 520 games, llr -2.61
+deep1 block 13: A 0.507 over 560 games, llr -2.01
+deep1 block 14: A 0.507 over 600 games, llr -2.21
+deep1 SPRT verdict: max; A 0.507 over 600 games
+deep1: 0.507 +- 0.028 over 300 pairs, z 0.46; seat-swapped game identical on 10/300 seeds
+panel CHL   pairs  400 | T3 0.559+-0.025 | F3 0.556+-0.025 | T3-F3 +0.003+-0.029
+panel BEST  pairs  200 | T3 0.561+-0.038 | F3 0.520+-0.037 | T3-F3 +0.041+-0.036
+panel ga9   pairs  200 | T3 0.557+-0.039 | F3 0.535+-0.037 | T3-F3 +0.022+-0.045
+panel adA   pairs  200 | T3 0.575+-0.041 | F3 0.581+-0.040 | T3-F3 -0.006+-0.044
+panel ALL   pairs 1000 | T3 0.562+-0.017 | F3 0.550+-0.017 | T3-F3 +0.013+-0.019
