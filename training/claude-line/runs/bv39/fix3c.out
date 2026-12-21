@@ -1,0 +1,16 @@
+fix3c block 0: A 0.425 over 40 games, llr -0.80
+fix3c block 1: A 0.444 over 80 games, llr -1.31
+fix3c block 2: A 0.463 over 120 games, llr -1.51
+fix3c block 3: A 0.466 over 160 games, llr -1.91
+fix3c block 4: A 0.482 over 200 games, llr -1.71
+fix3c block 5: A 0.494 over 240 games, llr -1.51
+fix3c block 6: A 0.509 over 280 games, llr -0.91
+fix3c block 7: A 0.523 over 320 games, llr -0.10
+fix3c block 8: A 0.518 over 360 games, llr -0.50
+fix3c block 9: A 0.529 over 400 games, llr 0.30
+fix3c block 10: A 0.526 over 440 games, llr 0.10
+fix3c block 11: A 0.533 over 480 games, llr 0.80
+fix3c block 12: A 0.531 over 520 games, llr 0.60
+fix3c block 13: A 0.534 over 560 games, llr 1.00
+fix3c block 14: A 0.535 over 600 games, llr 1.20
+fix3c SPRT verdict: max; A 0.535 over 600 games
