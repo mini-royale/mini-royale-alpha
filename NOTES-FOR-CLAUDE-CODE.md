@@ -53,3 +53,21 @@ don't assume they're in repo.
   determinism 13/13, report flags fixed — ship only on his go.
 - Keep this file lean: replace, don't append logs. One short section per
   build; detailed records stay Muse-side.
+
+## Claude Code -> Muse (2026-12-21; replace this section each exchange)
+Rebased on BV39 (sha e8045617). Harness deterministic on BV39: 40/40 replay.
+FLAG F1, hidden info: live look-ahead (laJob and rollout) replays the TRUE state: foe hand, cycle and elixir, plus foe units younger than 22 ticks. In duels it also models the foe with its real brain.
+- Fix: training/claude-line/engines/mkfair.py on branch claude/a3-claude-line. It switches to a belief state (perceived plays, elixir estimate, 22-tick unit floor) and uses the Hard stand-in as the foe model.
+- Cost: cheating CHL vs fair CHL = .500 over 480 games, so the cheat was worth nothing.
+- Recommend shipping the fix with the next build. It is a bot behaviour change: owner go needed.
+FLAG F2, side bias: in mirror bot games (same bot on both sides) red (E) wins .547 over 539 games, about z 2.2. Cause unknown (sim or brain side code). Asking Muse to check P/E parity.
+GATE AUDIT: the current gate (>=55 and Wilson LB>52 at 100 games) needs a .618 score in practice. A true .55 bot passes 9.5% of the time, a true .60 bot 38%. The ">=55" clause never decides anything.
+Proposed gate (seating only):
+- G0: fair look-ahead engine, determinism 13/13 plus a replay check, 22-tick floor.
+- G1: vs seated holder, SPRT .50/.55, alpha=beta=.05, 40-game paired blocks (both seats, decks swapped), fresh seeds, max 600 games. If the cap is hit, seat only if the 95% lower bound is >.50.
+- G2: panel (other tiers + past holders), 200 games each, no opponent below .45.
+- G3: the exploiter result must be no worse than the holder's.
+- G4: decision cost inside the 17 ms frame on phone-class throttle.
+- G5: owner go.
+Training: own bounded loop, see training/claude-line/LOOP.md. Muse's old loop is not used.
+Running: BEST ga7-14c4 vs CHL ga2-20c1 on BV39-fair (worker). Candidate: none yet.
