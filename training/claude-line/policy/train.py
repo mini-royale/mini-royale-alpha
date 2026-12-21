@@ -49,6 +49,7 @@ m = Policy(); opt = torch.optim.Adam(m.parameters(), float(__import__("os").envi
 import os
 INIT, AWR = os.environ.get("INIT"), float(os.environ.get("AWR", "0"))
 if INIT: m.load_state_dict(torch.load(INIT)); print("warm start", INIT)
+ANC = float(os.environ.get("ANCHOR", "0")); TH0 = [q.detach().clone() for q in m.parameters()]  # L2 tether to the warm start
 AW_ = torch.ones(len(win))
 if AWR > 0:
     m.eval()
@@ -75,7 +76,7 @@ idx_tr = torch.nonzero(tr).squeeze(1)
 for ep in range(EP):
     m.train(); perm = idx_tr[torch.randperm(len(idx_tr))]; tot = 0
     for b in range(0, len(perm), 512):
-        la, lp, _, _, _ = batch_loss(perm[b:b + 512]); loss = la + lp; opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item()
+        la, lp, _, _, _ = batch_loss(perm[b:b + 512]); loss = la + lp + (ANC * sum(((q - q0) ** 2).sum() for q, q0 in zip(m.parameters(), TH0)) if ANC > 0 else 0); opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item()
     m.eval()
     with torch.no_grad():
         ix = torch.nonzero(te).squeeze(1); la, lp, lg, h, lv = batch_loss(ix, False)
