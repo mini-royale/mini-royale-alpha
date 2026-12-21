@@ -17,3 +17,4 @@ fix3 SPRT verdict: max; A 0.539 over 600 games
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 A | 600 | 0.538 | 21% (3739) | 12% (752) | 44% (504) | 77% (260) | 0.03 | 0.00 | 1.15 | 7/66
 B | 600 | 0.460 | 22% (3852) | 11% (736) | 45% (587) | 76% (205) | 0.03 | 0.00 | 1.29 | 11/84
+FIX3 DONE

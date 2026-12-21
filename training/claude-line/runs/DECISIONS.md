@@ -36,3 +36,4 @@
 12-21 sel1 (look-ahead selector, 12k self-play games EMUL=1) vs CHL .500/600 H0 -> dropped (strike 3). Copy net alone vs CHL .467/120 -> start self-play AWR on the net.
 12-21 AWR self-play on copy net (v2, 2000 games): learner flat .40-.42; greedy gen5 vs CHL .375/120 (net0 .467/120) -> stopped, no learning signal at this scale.
 12-21 FIX1 punishAdv / FIX2 split genes: dead code for CHL live (MLP offense + defense sections decide; legacy push/split only runs inside rollouts). FIX1 600 games identical to CHL. Check live reach (dbg counters) before every fix.
+12-21 FIX3 defCap 320 vs CHL .539/600 (SPRT max, llr 1.70; King-kill losses 66 vs 84). Best yet; confirm on fresh seeds + try defCap 300.
