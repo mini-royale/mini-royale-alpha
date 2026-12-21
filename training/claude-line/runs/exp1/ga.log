@@ -1,0 +1,16 @@
+gen 0: games 384 (total 384) | best g0c1 0.604/48 vsCHL 0.604/48 | control 0.500/48 | pop mean 0.536
+gen 1: games 384 (total 768) | best g0c1 0.552/96 vsCHL 0.552/96 | control dropped | pop mean 0.477
+gen 2: games 384 (total 1152) | best g0c1 0.542/144 vsCHL 0.542/144 | control dropped | pop mean 0.477
+gen 3: games 384 (total 1536) | best g0c1 0.526/192 vsCHL 0.526/192 | control dropped | pop mean 0.471
+gen 4: games 384 (total 1920) | best g4c3 0.542/48 vsCHL 0.542/48 | control dropped | pop mean 0.490
+gen 5: games 384 (total 2304) | best g5c3 0.542/48 vsCHL 0.542/48 | control dropped | pop mean 0.490
+gen 6: games 384 (total 2688) | best g6c0 0.542/48 vsCHL 0.542/48 | control dropped | pop mean 0.516
+gen 7: games 384 (total 3072) | best g7c0 0.625/48 vsCHL 0.625/48 | control dropped | pop mean 0.549
+gen 8: games 384 (total 3456) | best g7c0 0.573/96 vsCHL 0.573/96 | control dropped | pop mean 0.508
+gen 9: games 384 (total 3840) | best g6c0 0.542/192 vsCHL 0.542/192 | control dropped | pop mean 0.466
+gen 10: games 384 (total 4224) | best g10c0 0.583/48 vsCHL 0.583/48 | control dropped | pop mean 0.555
+gen 11: games 384 (total 4608) | best g11c2 0.563/48 vsCHL 0.563/48 | control dropped | pop mean 0.518
+gen 12: games 384 (total 4992) | best g12c3 0.583/48 vsCHL 0.583/48 | control dropped | pop mean 0.471
+gen 13: games 384 (total 5376) | best g11c2 0.528/144 vsCHL 0.528/144 | control dropped | pop mean 0.479
+gen 14: games 384 (total 5760) | best g14c0 0.521/48 vsCHL 0.521/48 | control dropped | pop mean 0.474
+DONE
