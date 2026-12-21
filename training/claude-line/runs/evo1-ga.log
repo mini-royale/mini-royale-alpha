@@ -1,0 +1,7 @@
+gen 0: games 384 (total 384) | best g0c2 0.542/48 vsCHL 0.625/24 | control 0.500/48 | pop mean 0.495
+gen 1: games 384 (total 768) | best g0c2 0.552/96 vsCHL 0.563/48 | control dropped | pop mean 0.542
+gen 2: games 384 (total 1152) | best g0c2 0.528/144 vsCHL 0.542/72 | control dropped | pop mean 0.479
+gen 3: games 384 (total 1536) | best g3c1 0.604/48 vsCHL 0.542/24 | control dropped | pop mean 0.583
+gen 4: games 384 (total 1920) | best g3c1 0.563/96 vsCHL 0.521/48 | control dropped | pop mean 0.516
+gen 5: games 384 (total 2304) | best g5c2 0.583/48 vsCHL 0.500/24 | control dropped | pop mean 0.549
+gen 6: games 384 (total 2688) | best g6c1 0.542/48 vsCHL 0.458/24 | control dropped | pop mean 0.495
