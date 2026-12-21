@@ -29,4 +29,9 @@ s = s.replace(a, a + "\n    if(D.supAim && A.tank && A.lead){ var supU = null; A
 a = "    function placeFor(cc){\n      var px, py;"
 assert s.count(a) == 1
 s = s.replace(a, a + "\n      if(D.supAim && P.sup && !cc.building && cc.hp < 1300 && (cc.range > 40 || cc.splash > 0 || isSwarm(cc))){ px = P.sup.x; py = Math.max(150, Y(P.sup.y) - (cc.range > 40 ? 110 : 40)); if(py > 400) py = 400; if(D.defCap != null && py > D.defCap) py = D.defCap; return [px, py]; }")
+# FIX5 cheaper answers (sin 2 negative trades: CHL answers 21% of exchanges for >= push cost + 2). The defense ranker only docks
+#   an answer costing > threat value + 3.5, at 0.35/elixir (the live copy of this line; a second copy at 0.25 is not reached live). Genes D.ovpT (threshold), D.ovpK (per-elixir penalty), D.ovpD (danger ceiling; live 90 skips almost every real defense).
+a = "      if(A.danger < 90 && c.cost > A.value + 3.5) s -= (c.cost - A.value - 3.5)*0.35; // overkill discipline"
+assert s.count(a) == 1
+s = s.replace(a, "      if(A.danger < (D.ovpD == null ? 90 : D.ovpD) && c.cost > A.value + (D.ovpT == null ? 3.5 : D.ovpT)) s -= (c.cost - A.value - (D.ovpT == null ? 3.5 : D.ovpT))*(D.ovpK == null ? 0.35 : D.ovpK); // overkill discipline")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
