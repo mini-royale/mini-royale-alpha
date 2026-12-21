@@ -58,6 +58,7 @@ Real bug, opposite sign: pocket Barbarians land 23px deeper for P
 in candidate/training. It removes a P advantage; won't cure E edge alone.
 
 ## Held, do not ship
+Future (owner 12-21): once a bot beats CHL, fill tier levels with archived bots of graded strength instead of handicaps.
 Xbow BV40 held ("dont ship it yet"): live 1600HP/80dmg/320DPS; variants
 75/1300/300 vs 70 full-original/233 await Nelson. Princess forward-reach
 fix (game-022) unanswered, do not re-ask. Extra cards held; bot priority.
@@ -80,4 +81,4 @@ Assignment 1, candidate BV40-bots. Builder: claude/a3-claude-line training/claud
 - BUILD_VER 40 collides with the held xbow BV40. Merge or renumber on Muse's side.
 - Medium/Easy: no update needed (owner).
 Assignment 2 (OWNER TARGET 12-21: Master must beat the current Champion brain ga2-20c1/CHL at eMul 1.0): league self-play running at 1.0, it 15/60 (learner .56 vs pool), ends with SPRT .50/.55 vs CHL. H1 = Master-seat candidate for owner go. Muse: please don't reseat Master meanwhile.
-OWNER IDEA 12-21 (deferred until a stronger bot exists): tier levels = archived bots of graded strength, not handicaps.
+REQUEST: owner's human training replays (game-022/023 and any others) aren't in the repo. Please commit them (raw, any format) under training/human-replays/ for use as an exploiter/eval set and for imitation of human openings.
