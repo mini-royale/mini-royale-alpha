@@ -34,4 +34,8 @@ s = s.replace(a, a + "\n      if(D.supAim && P.sup && !cc.building && cc.hp < 13
 a = "      if(A.danger < 90 && c.cost > A.value + 3.5) s -= (c.cost - A.value - 3.5)*0.35; // overkill discipline"
 assert s.count(a) == 1
 s = s.replace(a, "      if(A.danger < (D.ovpD == null ? 90 : D.ovpD) && c.cost > A.value + (D.ovpT == null ? 3.5 : D.ovpT)) s -= (c.cost - A.value - (D.ovpT == null ? 3.5 : D.ovpT))*(D.ovpK == null ? 0.35 : D.ovpK); // overkill discipline")
+# REC hook (training-only, no play change): the sliced defense look-ahead (the live path) never called __mrRecDef; record its verdicts.
+a = "          var bSc = sc[0] + 120, bC = null; if(sc[1] > bSc){ bSc = sc[1]; bC = \"HOLD\"; }"
+assert s.count(a) == 1
+s = s.replace(a, "          if(typeof window !== \"undefined\" && window.__mrRecDef) window.__mrRecDef(side, rk.map(function(r, ri){ return { fx: r.fx, ro: ri === 0 ? sc[0] : sc[ri + 1] }; }), sc[1]);\n" + a)
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
