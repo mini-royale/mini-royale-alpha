@@ -47,3 +47,4 @@
 12-21 AUDIT (raw games, paired error bars): FIX3 .539+-.030, .535+-.030 vs CHL = real, but only vs CHL: no panel, exploiter, determinism or browser gate yet. defCap 300/340 not separable from 320.
 12-21 AUDIT corrections: evo1 control CHL0 was DROPPED after gen 0 (not kept each round as reported) and evo1's final SPRT never ran; ranking on 48 games was mostly luck. Exploiter run = settings tweaks of CHL only, weak evidence of "no hole". sel1 played identically to CHL on 150/300 seeds (learned little that changes play).
 12-21 LEAD: T3 = FIX3 + tHdef 480 live scored ~.56 over ~1990 games vs CHL/ga7/ga9/adA while recording. Testing as a player: fixes/deep1.sh (frame cost, head-to-head, paired panel).
+12-21 DIST2 deep teacher (480) distilled into DEFNET (agreement .66): FIX3+DEFNET vs FIX3 .492+-.026/600 H0 -> dropped. DEFNET line closed (DIST1 .510).
