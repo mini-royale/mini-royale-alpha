@@ -25,3 +25,5 @@ runs/polrec/*.out
 runs/polrec/*.log
 runs/bv39/*.out
 runs/bv39/*-variants.json
+runs/sel1/
+runs/sel1.log

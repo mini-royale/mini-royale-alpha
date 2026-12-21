@@ -104,6 +104,7 @@ function setup(file){
   run(FAIR_SRC);
   run(INV_SRC);
   run(IDLE_SRC);
+  if(process.env.SELREC) run("window.__selBuf = [];");
   if(process.env.POLREC) run((process.env.POLQT ? "window.__polQT = " + (+process.env.POLQT) + ";" : "") + POLREC_SRC);
   if(process.env.AUDIT) run(require("./audit.js").AUDIT_SRC);
   // REC=<file.bin>: decision recorder for gradient training (BV18+ engines): every net-scored free play, the chosen
@@ -136,6 +137,7 @@ module.exports.addVariants = addVariants;
 if(require.main === module){
   const [jobsF, outF, shard, n, varF] = process.argv.slice(2);
   const env = setup(); if(varF) addVariants(env, JSON.parse(fs.readFileSync(varF, "utf8")));
+  if(process.env.EMUL){ const em = +process.env.EMUL; Object.keys(env.g.__POOL).forEach(n => { env.g.__POOL[n].eMul = em; }); } // EMUL=1: every bot at the normal elixir rate (owner 12-21: normal tiers 1.0, no hidden multiplier)
   const jobs = JSON.parse(fs.readFileSync(jobsF, "utf8"));
   const decks = env.run("AI_DECKS");
   const done = new Set(); if(fs.existsSync(outF)) fs.readFileSync(outF, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} }); // resume after a container restart
@@ -149,6 +151,7 @@ if(require.main === module){
       db.forEach(x => { const seat = x[0] ? "E" : "P", lab = r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; o2.push(lab, i, ...x); }); // def record = [label, job, seat, holdSc, n, ro0, 24 f0, ro1, 24 f1] = 55 float32
       if(o2.length) fs.appendFileSync(process.env.REC + ".def." + shard, Buffer.from(new Float32Array(o2).buffer)); }
     if(process.env.OFFT){ const ob = env.run("var __o = window.__offBuf || []; window.__offBuf = []; __o"); if(ob.length) fs.appendFileSync(process.env.OFFT + "." + shard, ob.map(x => JSON.stringify(Object.assign({ i, win: r.winner === x.seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5 }, x))).join("\n") + "\n"); }
+    if(process.env.SELREC){ const sb = env.run("var __s = window.__selBuf || []; window.__selBuf = []; __s"); fs.appendFileSync(process.env.SELREC + "." + shard, JSON.stringify({ i, a: j.a, b: j.b, winner: r.winner, cP: r.cP, cE: r.cE, hpP: r.hpP, hpE: r.hpE, d: sb }) + "\n"); }
     if(process.env.POLREC){ const pb = env.run("var __p = window.__polBuf || []; window.__polBuf = []; __p"); if(pb.length) fs.appendFileSync(process.env.POLREC + "." + shard, pb.map(x => JSON.stringify(Object.assign({ i, w: r.winner === x.s ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5, bot: x.s === "P" ? j.a : j.b }, x))).join("\n") + "\n"); }
     fs.appendFileSync(outF, JSON.stringify(Object.assign({ i }, j, r)) + "\n"); });
 }
