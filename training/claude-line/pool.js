@@ -125,7 +125,7 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
     return { audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd, nt:(S.__sv||{}).nt, ex:(S.__sv||{}).ex, ps:(S.__sv||{}).ps, po:(S.__sv||{}).po, pa:(S.__sv||{}).pa, sa:(S.__sv||{}).sa, tp:(S.__sv||{}).tp, ta:(S.__sv||{}).ta} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
-module.exports = { setup, duel, POOL };
+module.exports = { setup, duel, POOL, addVariants };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot
 function addVariants(env, variants){
   Object.keys(variants || {}).forEach(n => { const v = variants[n], p = JSON.parse(JSON.stringify(env.g.__POOL[v.base]));

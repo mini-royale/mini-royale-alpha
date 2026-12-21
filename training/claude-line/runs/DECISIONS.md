@@ -44,3 +44,6 @@
 12-21 FIX5 ovp (cheaper answers, all dangers): 600 games identical to parent -> dead. New pre-check fixes/effect.sh (A vs B differ on 4 seeds?) before any SPRT: fix3 4/4, fix5 0/4.
 12-21 defCap 340: .510/600. Curve 300 .514 / 320 .537(1200) / 340 .510 -> keep 320; idea pooled ~.525/2400 vs CHL.
 12-21 DIST1 defense distillation on FIX3 (26.5k verdicts, agreement .50->.70): FIX3+DEFNET vs FIX3 .510/600 (max). Next: deep teacher (horizon 480 vs 210).
+12-21 AUDIT (raw games, paired error bars): FIX3 .539+-.030, .535+-.030 vs CHL = real, but only vs CHL: no panel, exploiter, determinism or browser gate yet. defCap 300/340 not separable from 320.
+12-21 AUDIT corrections: evo1 control CHL0 was DROPPED after gen 0 (not kept each round as reported) and evo1's final SPRT never ran; ranking on 48 games was mostly luck. Exploiter run = settings tweaks of CHL only, weak evidence of "no hole". sel1 played identically to CHL on 150/300 seeds (learned little that changes play).
+12-21 LEAD: T3 = FIX3 + tHdef 480 live scored ~.56 over ~1990 games vs CHL/ga7/ga9/adA while recording. Testing as a player: fixes/deep1.sh (frame cost, head-to-head, paired panel).
