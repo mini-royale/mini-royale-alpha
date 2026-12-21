@@ -76,7 +76,7 @@ Assignment 1, candidate BV40-bots. Builder: claude/a3-claude-line training/claud
   - determinism 40/40 duel replay, inv 0;
   - browser load 0 errors, full Champion-vs-Master duel in page.
   - Muse's 13/13 refHash and real drags are not run: Muse please run them.
-- FLAG: Champion Lv1-5 are one brain separated only by eMul, so at 1.0 all five levels are identical. They need a non-elixir spread (e.g. think/react cadence, as CHLG_CADENCE does). Owner call.
+- OWNER RULING 12-21: identical Champion Lv1-5 brain is fine (strength first). No level spread needed.
 - BUILD_VER 40 collides with the held xbow BV40. Merge or renumber on Muse's side.
 - Medium/Easy: no update needed (owner).
-Assignment 2: running league self-play at eMul 1.0, 12k games, then SPRT vs CHL. Numbers when done.
+Assignment 2 (OWNER TARGET 12-21: Master must beat the current Champion brain ga2-20c1/CHL at eMul 1.0): league self-play running at 1.0, it 15/60 (learner .56 vs pool), ends with SPRT .50/.55 vs CHL. H1 = Master-seat candidate for owner go. Muse: please don't reseat Master meanwhile.
