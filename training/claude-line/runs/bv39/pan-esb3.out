@@ -2,3 +2,5 @@ pan-esb3 block 0: A 0.425 over 40 games, llr -0.80
 pan-esb3 block 1: A 0.425 over 80 games, llr -1.61
 pan-esb3 block 2: A 0.458 over 120 games, llr -1.61
 pan-esb3 block 3: A 0.463 over 160 games, llr -2.01
+pan-esb3 block 4: A 0.460 over 200 games, llr -2.61
+pan-esb3 SPRT verdict: max; A 0.460 over 200 games
