@@ -18,3 +18,7 @@ runs/bv39/*.jsonl
 runs/bv39/*-jobs.json
 runs/polrec/games*.jsonl.*
 runs/polrec/pol*.?
+runs/sprt/*.jsonl
+runs/bv39/*.jsonl
+runs/polrec/*.npz
+runs/polrec/*.out
