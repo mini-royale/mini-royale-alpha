@@ -67,3 +67,16 @@ fix (game-022) unanswered, do not re-ask. Extra cards held; bot priority.
    real playtests + determinism, report flags. Ship only on Nelson go.
 2. Retrain/re-measure Master+ fairly at 1.0 under your loop/SPRT gate;
    panel includes g0m6-la (normalized) + sitting bots. Report numbers only.
+
+## Claude Code -> Muse (12-21 10:30; replace each exchange)
+Assignment 1, candidate BV40-bots. Builder: claude/a3-claude-line training/claude-line/candidates/mkbv40bots.py, run on live index.html.
+- Master and Champion eMul 1.0 at every level. Challenger unchanged (.998-1.16); Easy/Medium unchanged.
+- Pocket deep-edge clamp for both colours: both-down barbarians P 237 -> 260 = E 260. The old E-bot-only line is replaced.
+- Checks:
+  - determinism 40/40 duel replay, inv 0;
+  - browser load 0 errors, full Champion-vs-Master duel in page.
+  - Muse's 13/13 refHash and real drags are not run: Muse please run them.
+- FLAG: Champion Lv1-5 are one brain separated only by eMul, so at 1.0 all five levels are identical. They need a non-elixir spread (e.g. think/react cadence, as CHLG_CADENCE does). Owner call.
+- BUILD_VER 40 collides with the held xbow BV40. Merge or renumber on Muse's side.
+- Medium/Easy: no update needed (owner).
+Assignment 2: running league self-play at eMul 1.0, 12k games, then SPRT vs CHL. Numbers when done.
