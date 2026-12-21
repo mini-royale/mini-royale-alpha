@@ -1,0 +1,25 @@
+records 26554 (train 21243, held-out 5311); alt-better share 0.498
+heuristic  held-out agreement (margin-weighted, plain): 0.499 0.497
+  step 200: train 0.696  held-out 0.688 (weighted)
+  step 400: train 0.713  held-out 0.700 (weighted)
+  step 600: train 0.721  held-out 0.697 (weighted)
+  step 800: train 0.721  held-out 0.699 (weighted)
+net-adjusted held-out agreement (margin-weighted, plain): 0.699 0.682
+wrote runs/teacher/defnet.json
+differs 3/4
+dist1 block 0: A 0.600 over 40 games, llr 0.60
+dist1 block 1: A 0.537 over 80 games, llr 0.20
+dist1 block 2: A 0.525 over 120 games, llr -0.00
+dist1 block 3: A 0.534 over 160 games, llr 0.30
+dist1 block 4: A 0.530 over 200 games, llr 0.20
+dist1 block 5: A 0.521 over 240 games, llr -0.20
+dist1 block 6: A 0.518 over 280 games, llr -0.40
+dist1 block 7: A 0.516 over 320 games, llr -0.60
+dist1 block 8: A 0.511 over 360 games, llr -1.01
+dist1 block 9: A 0.517 over 400 games, llr -0.61
+dist1 block 10: A 0.516 over 440 games, llr -0.81
+dist1 block 11: A 0.515 over 480 games, llr -1.01
+dist1 block 12: A 0.517 over 520 games, llr -0.81
+dist1 block 13: A 0.512 over 560 games, llr -1.41
+dist1 block 14: A 0.510 over 600 games, llr -1.81
+dist1 SPRT verdict: max; A 0.510 over 600 games
