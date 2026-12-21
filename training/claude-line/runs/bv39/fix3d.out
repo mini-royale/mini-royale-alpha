@@ -1,0 +1,19 @@
+fix3d block 0: A 0.625 over 40 games, llr 0.80
+fix3d block 1: A 0.563 over 80 games, llr 0.60
+fix3d block 2: A 0.508 over 120 games, llr -0.40
+fix3d block 3: A 0.519 over 160 games, llr -0.20
+fix3d block 4: A 0.535 over 200 games, llr 0.40
+fix3d block 5: A 0.533 over 240 games, llr 0.40
+fix3d block 6: A 0.536 over 280 games, llr 0.60
+fix3d block 7: A 0.534 over 320 games, llr 0.60
+fix3d block 8: A 0.531 over 360 games, llr 0.40
+fix3d block 9: A 0.527 over 400 games, llr 0.20
+fix3d block 10: A 0.527 over 440 games, llr 0.20
+fix3d block 11: A 0.521 over 480 games, llr -0.41
+fix3d block 12: A 0.515 over 520 games, llr -1.01
+fix3d block 13: A 0.512 over 560 games, llr -1.41
+fix3d block 14: A 0.510 over 600 games, llr -1.81
+fix3d SPRT verdict: max; A 0.510 over 600 games
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+B | 600 | 0.490 | 21% (3864) | 13% (775) | 41% (552) | 76% (187) | 0.01 | 0.00 | 1.17 | 7/87
+A | 600 | 0.510 | 21% (3820) | 10% (720) | 47% (533) | 71% (215) | 0.04 | 0.00 | 1.17 | 11/66
