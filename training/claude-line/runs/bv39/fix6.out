@@ -53,3 +53,4 @@ fix6: 0.511 +- 0.013 over 1000 pairs, z 1.70; seat-swapped game identical on 326
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 A | 2000 | 0.511 | 21% (12749) | 11% (2385) | 43% (1662) | 75% (671) | 0.03 | 0.00 | 1.07 | 33/229
 B | 2000 | 0.488 | 22% (12857) | 12% (2416) | 46% (1710) | 74% (716) | 0.03 | 0.00 | 1.06 | 28/218
+STEP DONE
