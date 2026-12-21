@@ -39,3 +39,4 @@
 12-21 FIX3 defCap 320 vs CHL .539/600 (SPRT max, llr 1.70; King-kill losses 66 vs 84). Best yet; confirm on fresh seeds + try defCap 300.
 12-21 FIX3 confirm fresh seeds .535/600 -> combined .537/1200 vs CHL (z~2.6). Evo1 stopped at gen 6 (leaders ~.46-.54 vs CHL, no trend) to free CPU for fixes.
 12-21 Exploiter evolution vs CHL (15 gens, 5760 g, worker branch claude/w-exp1): best .528/144 -> no exploit found by setting tweaks.
+12-21 FIX4 supAim (aim at support behind tank): fires ~1x/4 games live -> too rare to measure, not run.

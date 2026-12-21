@@ -21,4 +21,12 @@ s = s.replace(a, "if(splitI>=0){ PC(splitI, cold.x, D.splitY == null ? 340 : D.s
 a = "      if(py > 400) py = 400; if(py < 120) py = 120;\n      return [px, py];"
 assert s.count(a) == 1
 s = s.replace(a, "      if(py > 400) py = 400; if(py < 120) py = 120;\n      if(D.defCap != null && !cc.building && py > D.defCap) py = D.defCap;\n      return [px, py];")
+# FIX4 answer the support, not the tank (sin 4; CHL poorTroop 44%: first target a tank with a damage-dealer within 200 px).
+#   Gene D.supAim: vs a tank push with support behind, ranged/splash/swarm defenders are placed on the support unit.
+a = "      wincon:A.wincon, tank:A.tank, swarm:A.swarm, berserker:A.berserker };"
+assert s.count(a) == 1
+s = s.replace(a, a + "\n    if(D.supAim && A.tank && A.lead){ var supU = null; A.units.forEach(function(u){ var cu = CARDS[u.key]; if(u !== A.lead && cu && cu.hp < 1300 && cu.dmg >= 100 && Math.hypot(u.x - A.lead.x, u.y - A.lead.y) <= 200 && (!supU || Y(u.y) < Y(supU.y))) supU = u; }); P.sup = supU; }")
+a = "    function placeFor(cc){\n      var px, py;"
+assert s.count(a) == 1
+s = s.replace(a, a + "\n      if(D.supAim && P.sup && !cc.building && cc.hp < 1300 && (cc.range > 40 || cc.splash > 0 || isSwarm(cc))){ px = P.sup.x; py = Math.max(150, Y(P.sup.y) - (cc.range > 40 ? 110 : 40)); if(py > 400) py = 400; if(D.defCap != null && py > D.defCap) py = D.defCap; return [px, py]; }")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
