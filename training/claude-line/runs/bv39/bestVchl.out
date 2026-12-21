@@ -1,0 +1,13 @@
+bestVchl block 0: A 0.425 over 40 games, llr -0.80
+bestVchl block 1: A 0.463 over 80 games, llr -1.00
+bestVchl block 2: A 0.475 over 120 games, llr -1.21
+bestVchl block 3: A 0.484 over 160 games, llr -1.31
+bestVchl block 4: A 0.472 over 200 games, llr -2.11
+bestVchl block 5: A 0.487 over 240 games, llr -1.81
+bestVchl block 6: A 0.489 over 280 games, llr -2.01
+bestVchl block 7: A 0.481 over 320 games, llr -2.81
+bestVchl block 8: A 0.475 over 360 games, llr -3.62
+bestVchl SPRT verdict: H0 (A not stronger); A 0.475 over 360 games
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+A | 360 | 0.472 | 27% (2441) | 12% (581) | 42% (527) | 74% (139) | 0.02 | 0.00 | 1.58 | 13/69
+B | 360 | 0.522 | 26% (2435) | 13% (547) | 43% (563) | 67% (167) | 0.03 | 0.00 | 1.56 | 8/57
