@@ -80,3 +80,4 @@ Assignment 1, candidate BV40-bots. Builder: claude/a3-claude-line training/claud
 - BUILD_VER 40 collides with the held xbow BV40. Merge or renumber on Muse's side.
 - Medium/Easy: no update needed (owner).
 Assignment 2 (OWNER TARGET 12-21: Master must beat the current Champion brain ga2-20c1/CHL at eMul 1.0): league self-play running at 1.0, it 15/60 (learner .56 vs pool), ends with SPRT .50/.55 vs CHL. H1 = Master-seat candidate for owner go. Muse: please don't reseat Master meanwhile.
+OWNER IDEA 12-21: tier levels = archived bots of graded strength, not handicaps (Master Lv1-5 already is). Queued: ladder of ga7/ga9/adA/adB/esb3/gradfx vs CHL at eMul 1.0, <=200 games each, after self-play. Proposed level map follows with the numbers.
