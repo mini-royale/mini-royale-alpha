@@ -1,0 +1,16 @@
+fairCost block 0: A 0.525 over 40 games, llr -0.00
+fairCost block 1: A 0.487 over 80 games, llr -0.60
+fairCost block 2: A 0.517 over 120 games, llr -0.20
+fairCost block 3: A 0.506 over 160 games, llr -0.60
+fairCost block 4: A 0.500 over 200 games, llr -1.01
+fairCost block 5: A 0.500 over 240 games, llr -1.21
+fairCost block 6: A 0.507 over 280 games, llr -1.01
+fairCost block 7: A 0.506 over 320 games, llr -1.21
+fairCost block 8: A 0.506 over 360 games, llr -1.41
+fairCost block 9: A 0.505 over 400 games, llr -1.61
+fairCost block 10: A 0.502 over 440 games, llr -2.01
+fairCost block 11: A 0.500 over 480 games, llr -2.41
+fairCost block 12: A 0.501 over 520 games, llr -2.51
+fairCost block 13: A 0.501 over 560 games, llr -2.71
+fairCost block 14: A 0.504 over 600 games, llr -2.51
+fairCost SPRT verdict: max; A 0.504 over 600 games
