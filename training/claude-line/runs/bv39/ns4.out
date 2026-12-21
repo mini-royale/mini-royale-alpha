@@ -1,0 +1,12 @@
+ns4 block 0: A 0.450 over 40 games, llr -0.60
+ns4 block 1: A 0.463 over 80 games, llr -1.00
+ns4 block 2: A 0.492 over 120 games, llr -0.80
+ns4 block 3: A 0.481 over 160 games, llr -1.41
+ns4 block 4: A 0.475 over 200 games, llr -2.01
+ns4 block 5: A 0.475 over 240 games, llr -2.41
+ns4 block 6: A 0.475 over 280 games, llr -2.81
+ns4 block 7: A 0.466 over 320 games, llr -3.82
+ns4 SPRT verdict: H0 (A not stronger); A 0.466 over 320 games
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+B | 320 | 0.534 | 28% (2194) | 14% (412) | 39% (347) | 71% (157) | 0.10 | 0.00 | 1.54 | 6/45
+A | 320 | 0.466 | 24% (2275) | 11% (580) | 41% (503) | 62% (8) | 0.00 | 0.00 | 1.72 | 5/58
