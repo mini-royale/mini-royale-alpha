@@ -22,3 +22,4 @@ runs/sprt/*.jsonl
 runs/bv39/*.jsonl
 runs/polrec/*.npz
 runs/polrec/*.out
+runs/polrec/*.log
