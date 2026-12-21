@@ -1,0 +1,105 @@
+{
+  "prepared": "2026-12-21 (repo profiles/)",
+  "files": [
+    {
+      "file": "g0m6-la.json",
+      "description": "full measured profile + meta (load via .profile)",
+      "bytes": 647464,
+      "sha256": "e8432b788a241a5b6584cba44408ffaa5d2e4ce52054ef90835893c894cc34ce",
+      "repo_path": "profiles/g0m6-la.json"
+    },
+    {
+      "file": "g0m6-la-mlp.json",
+      "description": "bare MLP, house-pool format extract (lossy, unmeasured alone)",
+      "bytes": 181578,
+      "sha256": "7bf23c158348c528e6852a949f885827068233b3ddc6188b2a8b574ed416a381",
+      "repo_path": "profiles/g0m6-la-mlp.json"
+    }
+  ],
+  "seated_after_bv35": [],
+  "seated_after_bv35_note": "None found. BV36/BV37/BV38 were candidates only; BV39 shipped 2026-12-20 with sitting bots unchanged (Champion/Challenger brain ga2-20c1 per bv38-bot-remeasure probe; g0m6-la explicitly not seated). No post-BV35 seated-bot profile file to package.",
+  "candidate": {
+    "name": "g0m6-la",
+    "kind": "mini-royale bot candidate profile (NOT seated)",
+    "seated": false,
+    "format": "self-describing wrapper; 'profile' is the exact measured profile object (harness loaders reading w.profile||w load it unchanged, extra 'meta' ignored). 'g0m6-la-mlp.json' alongside is the bare-MLP house-pool format extract.",
+    "provenance": {
+      "source_file": "workspace/hosting/tower-footprint-fix/bv34-train-bv29/candidate-g0m6-la.json",
+      "identical_copy": "workspace/hosting/tower-footprint-fix/bv34-train-bv29/cands/g0m6-la.json",
+      "source_sha256": "0fd9d4d21078df88e0c3ec00348d545433aecbbdbb8d7b4ab400008a0027305a",
+      "source_bytes": 675879,
+      "training": "BV34 PFSP on BV29 engine (deploy-bv29 BUILD_VER29 sha256 90633cc3...), 2026-12-18; g0m6-la = 'all' heads (DEFNET37+ATKNET+SPELLNET/veto) + laSlice5/laDefMargin20/laDefCd0.5, FAIR:true, 22-tick reaction floor in harness",
+      "record": "workspace/hosting/tower-footprint-fix/bv34-train-bv29/README.md",
+      "remeasure_record": "workspace/hosting/tower-footprint-fix/bv38-bot-remeasure/README.md"
+    },
+    "gate": {
+      "seat_gate": "point >=55/100 AND Wilson LB >52 vs Champion Lv5 (champ5), sleepK=0; seat also needs Nelson go",
+      "bv29_pooled": {
+        "games": 840,
+        "score_per100": 55.3,
+        "score": "464.5/840",
+        "wilson95": [
+          51.9,
+          58.6
+        ],
+        "margin_per_game": 361,
+        "vs": "champ5 uniform decks0-9 both seats, paired seeds",
+        "verdict": "NOT MET (LB 51.9, miss by ~0.1); not seated"
+      },
+      "bv38_remeasure": {
+        "games": 80,
+        "score_per100": 51.2,
+        "score": "41/80",
+        "wilson95": [
+          40.5,
+          61.9
+        ],
+        "margin_per_game": 796,
+        "vs": "champ5 uniform ai0-9 mirror decks both seats (U38)",
+        "verdict": "NOT MET (point and LB); nothing seated, no deck change"
+      },
+      "bv38_vs_challenger": {
+        "games": 60,
+        "score_per100": 55.0,
+        "wilson95": [
+          42.5,
+          66.9
+        ],
+        "margin_per_game": -64,
+        "note": "H38 vs chlg5; chlg-weighted synthetic 49.9/100"
+      }
+    },
+    "load_requirements": {
+      "full_profile": "Needs ATKNET/SPELLNET/laDefMargin profile hooks (BV34 grafts: bv34-train-bv29/make_stage1.py+make_stage2.py). BV39 live index.html (sha256 e8045617...fbcd5) contains DEFNET and laSlice but NOT ATKNET/SPELLNET/laDefMargin/laDefCd (verified by string count 2026-12-21), so dropping this profile into BV39 unmodified does NOT reproduce the measured bot.",
+      "mlp_only_extract": "g0m6-la-mlp.json matches repo training/house-pool/*.json bare-net format (mu/sd/w1/b1/h1n/w2/b2/h2n/w3/b3, 104-64-32-1) for mounting on a seated scaffold, but that mount drops DEFNET/ATKNET/SPELLNET heads and all scalar/LA knobs and is therefore a DIFFERENT, unmeasured bot - do not cite g0m6-la gate numbers for it.",
+      "fairness": "profile.FAIR=true; measured under 22-tick fair mask. Sitting champ5/chlg5 profiles are FAIR:false (historical anchor condition, disclosed in remeasure README)."
+    },
+    "seated_after_bv35": "None found. BV36/BV37/BV38 were candidates only; BV39 shipped 2026-12-20 with sitting bots unchanged (Champion/Challenger brain ga2-20c1 per bv38-bot-remeasure probe; g0m6-la explicitly not seated). No post-BV35 seated-bot profile file to package.",
+    "params_summary": {
+      "label": "g0m6-la",
+      "eMul": 1.16,
+      "think": 0.0743,
+      "react": 0.1262,
+      "brain": 3,
+      "spellBar": 5.891363802389851,
+      "saveFor": 8.879661020504034,
+      "holdBias": 0.10126367278176343,
+      "tieEps": 0.002925163949911808,
+      "FAIR": true,
+      "ATKSCALE": 0.15,
+      "SPELLSCALE": 1.0,
+      "SPELLCUT": 99,
+      "SPELLVETO": 0.4,
+      "laSlice": 5,
+      "laDefMargin": 20,
+      "laDefCd": 0.5
+    },
+    "nets": {
+      "MLP": "104-64-32-1",
+      "DEFNET": "37-96-1",
+      "ATKNET": "110-144-1",
+      "SPELLNET": "32-72-1"
+    }
+  },
+  "owner_ruling_2026_12_21": "Hidden eMul>1 in normal Master/Champion bots was missed; normalize to 1.0, train/re-measure fairly. g0m6-la profile eMul=1.16 historical; old gate numbers inflated, do not carry over."
+}
