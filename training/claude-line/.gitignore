@@ -28,3 +28,4 @@ runs/bv39/*-variants.json
 runs/sel1/
 runs/sel1.log
 runs/awr/
+runs/awr.nohup

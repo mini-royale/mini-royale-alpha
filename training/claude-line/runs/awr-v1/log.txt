@@ -1,0 +1,2 @@
+gen 0: learner 0.383/400 CHL 0.40 BEST 0.33 PREV 0.41 | AWR beta 0.5: weight mean 1.171, wins 1.905, losses 0.694 | same card on plays 0.081, wait when bot waited 0.980, spot within 1 tile 0.906
+gen 1: learner 0.315/400 CHL 0.29 BEST 0.30 PREV 0.38 | AWR beta 0.5: weight mean 1.145, wins 1.937, losses 0.765 | same card on plays 0.020, wait when bot waited 0.996, spot within 1 tile 0.886
