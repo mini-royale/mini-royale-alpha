@@ -35,3 +35,6 @@ HARD RULES:
 - W5 LIVE: FormSubmit end-to-end over HTTPS (send + outbox); lobby/friends/rooms complete + stand-in tested + 2-device checklist ("live test pending"); Goblin cackle = one swappable DRAFT asset.
 - Owner's games: NOT a dependency (owner 11:40). If any arrive via the repo = optional extra evaluation material; nothing waits on them, no design assumes them.
 - W5 FormSubmit: first use sends an activation email to nelsonassistant@muse.ai; activation-required = expected, flag it, don't retry around it; receipt confirmed on Muse's side. Cackle: real recorded CC0 (OpenGameArt/Kenney) first, generate only if none.
+
+## Token rule (owner 12-21, permanent)
+Read only what the task needs: grep/headings first, then the relevant section or lines. Read deeper or search wider only when uncertain. Never load whole large files, raw logs, profiles or replays into context; summarize with scripts.
