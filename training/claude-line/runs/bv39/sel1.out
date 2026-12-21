@@ -1,0 +1,19 @@
+sel1 block 0: A 0.450 over 40 games, llr -0.60
+sel1 block 1: A 0.487 over 80 games, llr -0.60
+sel1 block 2: A 0.483 over 120 games, llr -1.00
+sel1 block 3: A 0.481 over 160 games, llr -1.41
+sel1 block 4: A 0.485 over 200 games, llr -1.61
+sel1 block 5: A 0.496 over 240 games, llr -1.41
+sel1 block 6: A 0.493 over 280 games, llr -1.81
+sel1 block 7: A 0.487 over 320 games, llr -2.41
+sel1 block 8: A 0.489 over 360 games, llr -2.61
+sel1 block 9: A 0.495 over 400 games, llr -2.41
+sel1 block 10: A 0.498 over 440 games, llr -2.41
+sel1 block 11: A 0.500 over 480 games, llr -2.41
+sel1 block 12: A 0.498 over 520 games, llr -2.81
+sel1 block 13: A 0.500 over 560 games, llr -2.81
+sel1 block 14: A 0.500 over 600 games, llr -3.02
+sel1 SPRT verdict: H0 (A not stronger); A 0.500 over 600 games
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+A | 600 | 0.500 | 22% (3840) | 10% (732) | 39% (628) | 74% (249) | 0.02 | 0.00 | 1.18 | 18/94
+B | 600 | 0.500 | 22% (3837) | 10% (723) | 42% (597) | 74% (245) | 0.02 | 0.00 | 1.14 | 18/93
