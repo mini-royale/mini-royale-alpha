@@ -43,3 +43,4 @@
 12-21 FIX3 defCap 300: .514/600 (< 320's .537) -> keep 320.
 12-21 FIX5 ovp (cheaper answers, all dangers): 600 games identical to parent -> dead. New pre-check fixes/effect.sh (A vs B differ on 4 seeds?) before any SPRT: fix3 4/4, fix5 0/4.
 12-21 defCap 340: .510/600. Curve 300 .514 / 320 .537(1200) / 340 .510 -> keep 320; idea pooled ~.525/2400 vs CHL.
+12-21 DIST1 defense distillation on FIX3 (26.5k verdicts, agreement .50->.70): FIX3+DEFNET vs FIX3 .510/600 (max). Next: deep teacher (horizon 480 vs 210).

@@ -38,4 +38,12 @@ s = s.replace(a, "      if(A.danger < (D.ovpD == null ? 90 : D.ovpD) && c.cost >
 a = "          var bSc = sc[0] + 120, bC = null; if(sc[1] > bSc){ bSc = sc[1]; bC = \"HOLD\"; }"
 assert s.count(a) == 1
 s = s.replace(a, "          if(typeof window !== \"undefined\" && window.__mrRecDef) window.__mrRecDef(side, rk.map(function(r, ri){ return { fx: r.fx, ro: ri === 0 ? sc[0] : sc[ri + 1] }; }), sc[1]);\n" + a)
+# DEEP TEACHER (training-only gene D.tHdef): horizon of the live (sliced) defense look-ahead; default LA_HORIZON_DEF (210).
+#   Recording profiles use a longer horizon so the distilled DEFNET learns verdicts the runtime search cannot see.
+a = "var nCandS = Math.min(2, ranked.length), specsD = [{ fn:function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W:W, h:LA_HORIZON_DEF }, { fn:null, W:W, h:LA_HORIZON_DEF }];"
+assert s.count(a) == 1
+s = s.replace(a, a.replace("h:LA_HORIZON_DEF", "h:(D.tHdef || LA_HORIZON_DEF)"))
+a = "specsD.push({ fn:function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W:W, h:LA_HORIZON_DEF });"
+assert s.count(a) == 1
+s = s.replace(a, a.replace("h:LA_HORIZON_DEF", "h:(D.tHdef || LA_HORIZON_DEF)"))
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
