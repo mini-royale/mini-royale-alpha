@@ -14,3 +14,4 @@ runs/es*.out
 runs/es*/rec/
 runs/sprt/*-jobs.json
 runs/teacher/
+runs/bv39/*.jsonl
