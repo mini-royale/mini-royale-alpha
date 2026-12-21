@@ -67,5 +67,6 @@ BV39 numbers (fresh seeds, fair look-ahead):
 - seated CHL ga2-20c1 is the base: BEST ga7-14c4 vs CHL .475/360 H0.
 - Fair fix (rollouts use only seen info) costs nothing: cheating CHL vs fair CHL .504/600. Optional to ship, low priority. Owner's call.
 - Side bias flag: red (E) wins .547/539 in mirror games. Muse please check P/E parity.
-Now running: old-bot league panel vs CHL on BV39; value-net look-ahead test after that. Plan: training/claude-line/LOOP.md.
+Panel vs CHL (BV39-fair): ga9 .482, ga7 .475, adA .472, esb3 .460, gradfx .419, adB .406 -> CHL strongest.
+Tried, H0: value net at look-ahead horizon .478/320; net-suggested + look-ahead-verified plays .466/320. Plan: training/claude-line/LOOP.md.
 Candidate: none yet.
