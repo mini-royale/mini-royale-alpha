@@ -75,13 +75,40 @@ function polBrain(side, D){
     if(cd.cost > el){ if(!D.POL_COMMIT) return; PP[side] = { slot: slot, key: key, x: px, y: wy, until: (S.tick || 0) + QT }; return; } // not affordable yet: commit, fire when elixir allows
     if(playCard(side, slot, px, wy) !== false) return; }
 }
+
+/* NET-SUGGESTED, SEARCH-VERIFIED PLAYS (LOOP 3b): the rule bot plays as usual; every 30 ticks the net proposes its top-3
+   affordable plays, the fair sliced look-ahead rolls each against "no extra play" (rule bot continues in all branches), and a
+   suggestion is played only if it beats that baseline by a real margin. Deterministic; rollouts restore. */
+function polNS(side, D){
+  var W = D.NS, NP = S.__nsPend || (S.__nsPend = {P:null, E:null}), pd = NP[side], QT = 30, H = D.NS_H || 150, SLn = 30, M = D.NS_M == null ? 120 : D.NS_M;
+  var el = side === "E" ? S.elixirE : S.elixirP, hand = S["hand" + side] || [];
+  if(pd){ if(pd.S !== S){ NP[side] = null; return; }
+    if((S.tick || 0) < pd.at){ laJobAdvance(pd.job, pd.per); return; }
+    laJobAdvance(pd.job, 1e9); NP[side] = null;
+    var sc = pd.job.scores, bi = 0, bs = sc[0] + M; for(var i = 1; i < sc.length; i++) if(sc[i] > bs){ bs = sc[i]; bi = i; }
+    if(bi > 0){ var c = pd.c[bi - 1]; if(hand[c.slot] === c.key && CARDS[c.key].cost <= el){ window.__nsPlays = (window.__nsPlays || 0) + 1; playCard(side, c.slot, c.x, c.y); } }
+    return; }
+  if(((S.tick || 0) + (side === "E" ? 15 : 0)) % QT !== 0) return;
+  var F0 = polHidden(side, W), lg = polMat(W, "act", F0.hdn), cands = [], foe = side === "P" ? "E" : "P", K = S["towers" + foe][2];
+  var order = [1, 2, 3, 4].filter(function(q){ return F0.afford[q - 1]; }).sort(function(a, b){ return lg[b] - lg[a] || a - b; }).slice(0, 3);
+  order.forEach(function(q){ var key = hand[q - 1], cd = CARDS[key], pl = polMat(W, "place.2", polRelu(polMat(W, "place.0", F0.hdn.concat(polEmb(W, F0.KID(key)))))), n = pl.length - 2, best = -1;
+    for(var ci = 0; ci < n; ci++){ var px = (ci % 18) * 30 + 15, py = Math.floor(ci / 18) * 30 + 15, wy = side === "E" ? py : AH - py;
+      if(cd.spell && K && K.alive && !K.active && Math.hypot(K.x - px, K.y - wy) <= (cd.radius || 0) + K.r) continue;
+      if(best < 0 || pl[ci] > pl[best]) best = ci; }
+    if(best < 0) return; var sg = function(v){ return 1 / (1 + Math.exp(-v)); }, py2 = Math.floor(best / 18) * 30 + sg(pl[n + 1]) * 30;
+    cands.push({ slot: q - 1, key: key, x: (best % 18) * 30 + sg(pl[n]) * 30, y: side === "E" ? py2 : AH - py2 }); });
+  if(!cands.length) return;
+  var Wv = D.W || LA_W, specs = [{ fn: null, W: Wv, h: H }];
+  cands.forEach(function(c){ specs.push({ fn: function(){ playCard(side, c.slot, c.x, c.y); }, W: Wv, h: H }); });
+  var job = laJob(side, D, specs); NP[side] = { S: S, job: job, at: (S.tick || 0) + SLn, per: Math.ceil(job.total / SLn), c: cands };
+}
 '''
 a = "function aiBrain(dt, side, prof){"
 assert s.count(a) == 1
 s = s.replace(a, POL + a)
 b = "  var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};\n"
 assert s.count(b) == 1
-s = s.replace(b, b + "  if(D.POLICY && ROLLING===0){ polBrain(side, D); return; }\n")
+s = s.replace(b, b + "  if(D.POLICY && ROLLING===0){ polBrain(side, D); return; }\n  if(D.NS && ROLLING===0) polNS(side, D);\n")
 v1 = "if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W);"
 assert s.count(v1) == 1; s = s.replace(v1, "if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W) + (j.prof && j.prof.VNET ? (j.prof.VK || 1000) * polValLogit(j.side, j.prof.VNET) : 0);")
 v2 = "    sc = evalFor(side, W);\n  }catch(e){ sc = -1e18; }\n  ROLLING--;"
