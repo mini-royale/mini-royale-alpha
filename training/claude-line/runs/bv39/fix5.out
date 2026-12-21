@@ -17,3 +17,4 @@ fix5 SPRT verdict: H0 (A not stronger); A 0.500 over 600 games
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 A | 600 | 0.500 | 21% (3816) | 13% (694) | 48% (429) | 76% (250) | 0.04 | 0.00 | 1.04 | 7/67
 B | 600 | 0.500 | 21% (3818) | 13% (694) | 48% (429) | 76% (250) | 0.04 | 0.00 | 1.04 | 7/67
+FIX5 DONE
