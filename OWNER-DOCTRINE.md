@@ -6,7 +6,7 @@ Build the strongest Mini Royale bots: bots that beat HUMANS, robust in all situa
 
 METHOD (proven recipe):
 - League self-play, always warm-start from the current best, never scratch. Cold start = imitation-pretrain on the strongest available replays, then self-play. New brain parts start at zero weight. Last 3 champions stay in the pool.
-- Promotion = survival rule: beat the league pool incl. past champions, with no clear loss to your parent (paired seeds, both seats, decks swapped). SPRT early stopping (50% vs 55%, 5% error, max ~600 games). Max 8 candidates/generation; full panels before any seat claim. (owner amendment 2026-12-08)
+- Promotion = survival rule: beat the league pool incl. past champions, with no clear loss to your parent (paired seeds, both seats, decks swapped). Test size (owner OK 12-21, replaces SPRT 50/55 max 600, which misses gains under ~5 pts): each small step = ~2000 fresh games vs its parent, keep if z >= 1.64 on seed pairs, drop if <= 50%, in between extend once to ~4000; stacked bot = final ~4000+ fresh games vs the current Champion plus the pool panel before any seat claim. Self-play: tens of thousands of games with 1000+ game checks. Max 8 candidates/generation; full panels before any seat claim. (owner amendment 2026-12-08)
 - Train across all archetypes (Beatdown, Control, Cycle, Bridge Spam, Hog Cycle, bait, siege) so strength is situational. Check deck/Berserker splits when a result looks lopsided.
 
 REWARDS AND PENALTIES (researched ranking):
