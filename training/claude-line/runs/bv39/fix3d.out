@@ -17,3 +17,4 @@ fix3d SPRT verdict: max; A 0.510 over 600 games
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 B | 600 | 0.490 | 21% (3864) | 13% (775) | 41% (552) | 76% (187) | 0.01 | 0.00 | 1.17 | 7/87
 A | 600 | 0.510 | 21% (3820) | 10% (720) | 47% (533) | 71% (215) | 0.04 | 0.00 | 1.17 | 11/66
+FIX3D DONE
