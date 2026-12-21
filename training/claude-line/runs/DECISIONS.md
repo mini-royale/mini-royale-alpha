@@ -35,3 +35,4 @@
 2026-12-21 Coverage check (8 games CHL v CHL, BV39-fair): look-ahead jobs ~25/side/game (push 2-spec 316, defense 3-spec 89) vs ~37 plays/side/game -> look-ahead already reviews most plays; distilling it to cover more decisions has little to gain. Not built.
 12-21 sel1 (look-ahead selector, 12k self-play games EMUL=1) vs CHL .500/600 H0 -> dropped (strike 3). Copy net alone vs CHL .467/120 -> start self-play AWR on the net.
 12-21 AWR self-play on copy net (v2, 2000 games): learner flat .40-.42; greedy gen5 vs CHL .375/120 (net0 .467/120) -> stopped, no learning signal at this scale.
+12-21 FIX1 punishAdv / FIX2 split genes: dead code for CHL live (MLP offense + defense sections decide; legacy push/split only runs inside rollouts). FIX1 600 games identical to CHL. Check live reach (dbg counters) before every fix.

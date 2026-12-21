@@ -15,4 +15,10 @@ s = s.replace(a, "if(brain>=3 && ELIX() >= (D.splitEl == null ? 5.5 : D.splitEl)
 a = "if(splitI>=0){ PC(splitI, cold.x, 340); return; }"
 assert s.count(a) == 1
 s = s.replace(a, "if(splitI>=0){ PC(splitI, cold.x, D.splitY == null ? 340 : D.splitY); return; }")
+# FIX3 defend in our half (owner 12-21 "spams the bridge"; CHL troop plays with foe units approaching on THEIR side (y 410-560):
+#   86% placed at the bridge, 1641/1902, pol4 shard 0). placeFor aims at foe lead y minus an offset, so a foe still across the river
+#   pulls the defender to the bridge (clamp 400). Gene D.defCap: max defender y for non-buildings (default 400 = live).
+a = "      if(py > 400) py = 400; if(py < 120) py = 120;\n      return [px, py];"
+assert s.count(a) == 1
+s = s.replace(a, "      if(py > 400) py = 400; if(py < 120) py = 120;\n      if(D.defCap != null && !cc.building && py > D.defCap) py = D.defCap;\n      return [px, py];")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
