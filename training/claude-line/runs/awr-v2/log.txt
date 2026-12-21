@@ -1,0 +1,6 @@
+gen 0: learner 0.400/400 CHL 0.40 BEST 0.37 PREV 0.43 | AWR beta 1.0: weight mean 1.011, wins 1.334, losses 0.785 | same card on plays 0.175, wait when bot waited 0.957, spot within 1 tile 0.956
+gen 1: learner 0.412/400 CHL 0.39 BEST 0.42 PREV 0.45 | AWR beta 1.0: weight mean 1.077, wins 1.425, losses 0.829 | same card on plays 0.094, wait when bot waited 0.980, spot within 1 tile 0.960
+gen 2: learner 0.425/400 CHL 0.44 BEST 0.42 PREV 0.40 | AWR beta 1.0: weight mean 1.072, wins 1.414, losses 0.815 | same card on plays 0.045, wait when bot waited 0.990, spot within 1 tile 0.952
+gen 3: learner 0.398/400 CHL 0.37 BEST 0.39 PREV 0.46 | AWR beta 1.0: weight mean 1.044, wins 1.382, losses 0.816 | same card on plays 0.026, wait when bot waited 0.995, spot within 1 tile 0.967
+gen 4: learner 0.415/400 CHL 0.42 BEST 0.43 PREV 0.38 | AWR beta 1.0: weight mean 1.080, wins 1.427, losses 0.824 | same card on plays 0.024, wait when bot waited 0.996, spot within 1 tile 0.949
+awr-e5 SPRT verdict: H0 (A not stronger); A 0.375 over 120 games
