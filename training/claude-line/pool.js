@@ -81,8 +81,8 @@ const POLREC_SRC = `(function(){ if(window.__polInstalled) return; window.__polI
     return { t: Math.round(S.elapsed * 100) / 100, ot: S.ot ? 1 : 0, el: Math.round((S["elixir" + side]) * 100) / 100, fe: Math.round((side === "E" ? S.estP : (S.estE || 0)) * 100) / 100,
       hand: (S["hand" + side] || []).slice(), nx: (S["queue" + side] || [])[0] || null, cr: [S["crowns" + side], S["crowns" + foe]],
       tw: S["towers" + side].map(T), ft: S["towers" + foe].map(T),
-      u: S.units.filter(function(u){ return u && u.hp > 0; }).slice(0, 60).map(function(u){ return [u.side === side ? 1 : 0, u.key, R(u.x), R(by(side, u.y)), u.max ? Math.round(100 * u.hp / u.max) / 100 : 1]; }),
-      fp: Q[foe].slice(-8) }; }
+      u: S.units.filter(function(u){ return u && u.hp > 0 && (u.side === side || (u.born || 0) <= (S.tick || 0) - 22); }).slice(0, 60).map(function(u){ return [u.side === side ? 1 : 0, u.key, R(u.x), R(by(side, u.y)), u.max ? Math.round(100 * u.hp / u.max) / 100 : 1]; }),
+      fp: Q[foe].filter(function(p){ return p[1] <= S.elapsed - 22 / 60 + 1e-9; }).slice(-8) }; } /* 22-tick floor: foe units/plays younger than that are invisible, as at runtime */
   window.__polSnap = snap; var dagOff = function(sd){ var pr = S && S.duel && (sd === "P" ? S.duel.profP : S.duel.profE); return !!(pr && pr.DAG_T && !window.__dagIn); }; // DAgger: the policy side's own plays/grid are not expert data
   var oPC = playCard; playCard = function(side, hi, x, y){ var pre = (ROLLING <= 0 && S && S.duel && !dagOff(side)) ? snap(side) : null, key = pre && pre.hand[hi];
     var r = oPC.apply(this, arguments);

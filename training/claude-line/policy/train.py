@@ -16,6 +16,7 @@ class Policy(nn.Module):
         s.trunk = nn.Sequential(nn.Linear(24 + 4 * (E + 1) + E + 128 + 32, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU())
         s.act = nn.Linear(256, 5)
         s.place = nn.Sequential(nn.Linear(256 + E, 256), nn.ReLU(), nn.Linear(256, GW * GH + 2))
+        s.val = nn.Linear(256, 1)  # value head (BV39 loop step 2): P(win) from this side's visible state
     def forward(s, g, hand, afford, nx, uk, uf, fk, fa):
         ue = s.unit(torch.cat([s.emb(uk), uf], -1)) * (uk > 0).unsqueeze(-1)
         own = (uf[..., :1] > 0.5).float()
@@ -32,9 +33,16 @@ def T(k, dt=None): return torch.tensor(D[k]) if dt is None else torch.tensor(D[k
 keep = D["bot"] == WHO
 g, hand, afford, nx, uk, uf, fk, fa = (T(k)[keep] for k in ["g", "hand", "afford", "nx", "uk", "uf", "fk", "fa"])
 act, cell, off, game = T("act")[keep], T("cell")[keep], T("off")[keep], D["game"][keep]
+win = T("win", torch.float32)[keep]; VW = 0.5
 GRIDMODE = "grid" in D.files and D["grid"][keep].any(); grid = T("grid", torch.int64)[keep] if GRIDMODE else None; print("grid mode", bool(GRIDMODE))
 cut = np.quantile(np.unique(game), 0.9); te = torch.tensor(game > cut); tr = ~te
 print(f"{WHO}: {int(keep.sum())} samples ({int((act > 0).sum())} plays); train {int(tr.sum())} / held-out {int(te.sum())}")
+# value baseline: logistic regression on crowns, tower HP fractions and time (what the hand eval mostly sees)
+def bfe(gg): return torch.stack([gg[:, 4], gg[:, 5], gg[:, 6:15:3].sum(1), gg[:, 15:24:3].sum(1), gg[:, 2], gg[:, 2] * (gg[:, 6:15:3].sum(1) - gg[:, 15:24:3].sum(1))], 1)
+lr_ = nn.Linear(6, 1); o2 = torch.optim.Adam(lr_.parameters(), 0.05); Xb, Yb = bfe(g[tr]), win[tr]
+for _ in range(300): l2 = F.binary_cross_entropy_with_logits(lr_(Xb).squeeze(1), Yb); o2.zero_grad(); l2.backward(); o2.step()
+with torch.no_grad(): BASE = F.binary_cross_entropy_with_logits(lr_(bfe(g[te])).squeeze(1), win[te]).item()
+print(f"value baseline held-out logloss {BASE:.4f}")
 m = Policy(); opt = torch.optim.Adam(m.parameters(), 1e-3)
 def batch_loss(ix, train=True):
     h, lg = m(g[ix], hand[ix], afford[ix], nx[ix], uk[ix], uf[ix], fk[ix], fa[ix])
@@ -47,15 +55,16 @@ def batch_loss(ix, train=True):
         card = hand[ix][p].gather(1, (act[ix][p] - 1).unsqueeze(1)).squeeze(1)
         pl = m.placement(h[p], card); lp = F.cross_entropy(pl[:, :GW * GH], cell[ix][p]) + F.mse_loss(torch.sigmoid(pl[:, GW * GH:]), off[ix][p])
     else: lp = torch.tensor(0.0)
-    return la, lp, lg, h
+    lv = F.binary_cross_entropy_with_logits(m.val(h).squeeze(1), win[ix])
+    return la, lp + VW * lv, lg, h, lv
 idx_tr = torch.nonzero(tr).squeeze(1)
 for ep in range(EP):
     m.train(); perm = idx_tr[torch.randperm(len(idx_tr))]; tot = 0
     for b in range(0, len(perm), 512):
-        la, lp, _, _ = batch_loss(perm[b:b + 512]); loss = la + lp; opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item()
+        la, lp, _, _, _ = batch_loss(perm[b:b + 512]); loss = la + lp; opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item()
     m.eval()
     with torch.no_grad():
-        ix = torch.nonzero(te).squeeze(1); la, lp, lg, h = batch_loss(ix, False)
+        ix = torch.nonzero(te).squeeze(1); la, lp, lg, h, lv = batch_loss(ix, False)
         pred = lg.argmax(1); a = act[ix]; pm = a > 0
         if GRIDMODE:
             gm = grid[ix] == 1; pr = torch.softmax(lg[gm], 1); pp = 1 - pr[:, 0]; ag = a[gm]
@@ -65,5 +74,5 @@ for ep in range(EP):
         card = hand[ix][pm].gather(1, (a[pm] - 1).unsqueeze(1)).squeeze(1); pc = m.placement(h[pm], card)[:, :GW * GH].argmax(1)
         cx, cy = pc % GW, pc // GW; tx, ty = cell[ix][pm] % GW, cell[ix][pm] // GW
         near = ((cx - tx).abs() <= 1) & ((cy - ty).abs() <= 1)
-    print(f"ep {ep}: train loss {tot / (len(perm) / 512):.3f} | held-out act loss {la.item():.3f} place loss {lp.item():.3f} | same card on plays {acc_play:.3f}, wait when bot waited {acc_wait:.3f}, spot within 1 tile {near.float().mean().item():.3f}")
+    print(f"ep {ep}: train loss {tot / (len(perm) / 512):.3f} | held-out act loss {la.item():.3f} place+value loss {lp.item():.3f}, value logloss {lv.item():.4f} (baseline {BASE:.4f}) | same card on plays {acc_play:.3f}, wait when bot waited {acc_wait:.3f}, spot within 1 tile {near.float().mean().item():.3f}")
 torch.save(m.state_dict(), OUT); print("saved", OUT)
