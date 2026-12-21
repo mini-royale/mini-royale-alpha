@@ -31,3 +31,4 @@
 2026-12-21 Baseline BV39-fair: BEST ga7-14c4 vs seated CHL ga2-20c1 .475/360 H0 (worker) -> base bot = CHL. Recording pol4 5000 games done.
 2026-12-21 LOOP 3a: net4 value logloss .362 vs baseline .443 (learns), but value at look-ahead horizon (VK 1000) vs CHL .478/320 H0 -> dropped (strike 1/3). Next 3b: net-suggested plays verified by fair look-ahead, rule bot default.
 2026-12-21 League panel vs CHL on BV39-fair (worker): ga9 .482/200, esb3 .460/200, gradfx .419/160 H0, adA .472/200, ga7 .475/360, adB .406/160 H0. CHL is the strongest; PFSP pool = ga9, ga7, adA, esb3.
+2026-12-21 LOOP 3b: net-suggested search-verified plays vs CHL .466/320 H0 (strike 2/3). A cut passivity (62% vs 71%) but lost more King towers (58 vs 45): short look-ahead score approves plays that look good at 2.5 s. Both search ideas failed on the same cause (short-horizon judge). Step 4 has no winner to distill -> loop paused for owner direction.
