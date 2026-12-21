@@ -42,6 +42,10 @@ in candidate/training. It removes a P advantage; won't cure E edge alone.
 Xbow BV40 held ("dont ship it yet"): live 1600HP/80dmg/320DPS; variants
 75/1300/300 vs 70 full-original/233 await Nelson. Princess forward-reach
 fix (game-022) unanswered, do not re-ask. Extra cards held; bot priority.
+Medium bots are fine now — leave Medium alone, focus Master+.
+
+Owner replays: `training/owner-games/training-replays-recent.zip` only
+(games 019–023, BV35–BV39 physics). Load with code when relevant.
 
 ## Assignments
 1. Candidate with Master/Champion eMul=1.0 + pocket Barbarian parity fix;
