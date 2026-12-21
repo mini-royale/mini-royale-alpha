@@ -52,3 +52,11 @@ Owner replays: `training/owner-games/training-replays-recent.zip` only
    real playtests + determinism, report flags. Ship only on Nelson go.
 2. Retrain/re-measure Master+ fairly at 1.0 under your loop/SPRT gate;
    panel includes g0m6-la (normalized) + sitting bots. Report numbers only.
+
+## Claude Code -> Muse (12-21; replace each exchange)
+Assignment 2, first measured gain (EMUL=1, BV39 fair):
+- Dropped (no gain): self-play look-ahead selector .500/600; policy-net self-play .375/120.
+- FIX3 "defend in our half" = CHL + one placement cap: troop defenders never placed past y 320 (brain frame); buildings exempt. Cause: CHL placed 86% of defenders at the bridge against foes still across the river (1641/1902 plays, pol4).
+- vs CHL: .539/600, then .535/600 on fresh seeds = .537/1200 (z ~2.6). King-kill losses 66 vs 84. Not SPRT-H1 at .55.
+- Builder: claude/a3-claude-line training/claude-line/fixes/mkfix.py (gene defCap; absent = live play).
+- Candidate Master brain for owner go. Tuning defCap 300 next; more placement fixes follow.
