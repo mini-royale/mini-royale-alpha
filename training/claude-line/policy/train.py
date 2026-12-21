@@ -43,17 +43,31 @@ lr_ = nn.Linear(6, 1); o2 = torch.optim.Adam(lr_.parameters(), 0.05); Xb, Yb = b
 for _ in range(300): l2 = F.binary_cross_entropy_with_logits(lr_(Xb).squeeze(1), Yb); o2.zero_grad(); l2.backward(); o2.step()
 with torch.no_grad(): BASE = F.binary_cross_entropy_with_logits(lr_(bfe(g[te])).squeeze(1), win[te]).item()
 print(f"value baseline held-out logloss {BASE:.4f}")
-m = Policy(); opt = torch.optim.Adam(m.parameters(), 1e-3)
+m = Policy(); opt = torch.optim.Adam(m.parameters(), float(__import__("os").environ.get("LR", "1e-3")))
+# Self-play AWR (owner 12-21: learn to WIN, not to copy): INIT warm-starts from a net; AWR=beta weights every sample by
+# exp((outcome - V_old(state)) / beta), clipped [.2, 5]: winning choices are copied harder, losing ones fade. V_old = INIT's value head.
+import os
+INIT, AWR = os.environ.get("INIT"), float(os.environ.get("AWR", "0"))
+if INIT: m.load_state_dict(torch.load(INIT)); print("warm start", INIT)
+AW_ = torch.ones(len(win))
+if AWR > 0:
+    m.eval()
+    with torch.no_grad():
+        for b0 in range(0, len(win), 4096):
+            ix = torch.arange(b0, min(b0 + 4096, len(win))); h, _ = m(g[ix], hand[ix], afford[ix], nx[ix], uk[ix], uf[ix], fk[ix], fa[ix])
+            AW_[ix] = torch.exp(((win[ix] - torch.sigmoid(m.val(h).squeeze(1))) / AWR)).clamp(0.2, 5.0)
+    print(f"AWR beta {AWR}: weight mean {AW_.mean():.3f}, wins {AW_[win > .5].mean():.3f}, losses {AW_[win < .5].mean():.3f}")
 def batch_loss(ix, train=True):
     h, lg = m(g[ix], hand[ix], afford[ix], nx[ix], uk[ix], uf[ix], fk[ix], fa[ix])
     if GRIDMODE:  # act head learns only on runtime-cadence grid snapshots (calibrated); placement only on exact play snapshots
         w = grid[ix].float(); p = (act[ix] > 0) & (grid[ix] == 0)
     else:
         w = torch.where(act[ix] == 0, torch.tensor(WAIT_W), torch.tensor(1.0)); p = act[ix] > 0
+    w = w * AW_[ix]
     la = (F.cross_entropy(lg, act[ix], reduction="none") * w).sum() / w.sum().clamp(min=1)
     if p.any():
         card = hand[ix][p].gather(1, (act[ix][p] - 1).unsqueeze(1)).squeeze(1)
-        pl = m.placement(h[p], card); lp = F.cross_entropy(pl[:, :GW * GH], cell[ix][p]) + F.mse_loss(torch.sigmoid(pl[:, GW * GH:]), off[ix][p])
+        pl = m.placement(h[p], card); aw = AW_[ix][p]; lp = (F.cross_entropy(pl[:, :GW * GH], cell[ix][p], reduction="none") * aw).sum() / aw.sum() + F.mse_loss(torch.sigmoid(pl[:, GW * GH:]), off[ix][p])
     else: lp = torch.tensor(0.0)
     lv = F.binary_cross_entropy_with_logits(m.val(h).squeeze(1), win[ix])
     return la, lp + VW * lv, lg, h, lv

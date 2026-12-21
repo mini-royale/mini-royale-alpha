@@ -66,9 +66,11 @@ function polBrain(side, D){
   var pPlay = 1 - Math.pow(ez[0] / z, QT / 30); /* net trained for 30-tick asks: same play rate per second at any cadence */
   if(!(pPlay > 0) || sRand() >= pPlay) return; /* play with its probability (seeded sim RNG -> deterministic) */
   for(var q3 = 1; q3 < 5; q3++) if(ez[q3] > (best ? ez[best] : 0)) best = q3;
+  if(D.POL_T){ var zt = 0, wt = [0]; for(var q4 = 1; q4 < 5; q4++){ wt.push(ez[q4] > 0 ? Math.pow(ez[q4] / ez[best], 1 / D.POL_T) : 0); zt += wt[q4]; } var rr = sRand() * zt; for(var q5 = 1; q5 < 5; q5++){ rr -= wt[q5]; if(rr <= 0 && wt[q5] > 0){ best = q5; break; } } } /* exploration (self-play training only): card sampled at temperature POL_T */
   if(best === 0) return;
   var slot = best - 1, key = hand[slot], pl = polMat(W, "place.2", polRelu(polMat(W, "place.0", hdn.concat(polEmb(W, KID(key)))))), nCell = pl.length - 2;
   var order = []; for(var ci = 0; ci < nCell; ci++) order.push(ci); order.sort(function(a, b){ return pl[b] - pl[a] || a - b; });
+  if(D.POL_T){ var tz = 0, tw2 = []; for(var t8 = 0; t8 < 8; t8++){ tw2.push(Math.exp((pl[order[t8]] - pl[order[0]]) / D.POL_T)); tz += tw2[t8]; } var r2 = sRand() * tz, pick = 0; for(var t9 = 0; t9 < 8; t9++){ r2 -= tw2[t9]; if(r2 <= 0){ pick = t9; break; } } if(pick){ var cpk = order.splice(pick, 1)[0]; order.unshift(cpk); } } /* exploration: spot sampled among the top 8 */
   var sg = function(v){ return 1 / (1 + Math.exp(-v)); }, cd = CARDS[key], K = FOET[2];
   for(var tr = 0; tr < 5; tr++){ var cell = order[tr], px = (cell % 18) * 30 + sg(pl[nCell]) * 30, py = Math.floor(cell / 18) * 30 + sg(pl[nCell + 1]) * 30, wy = side === "E" ? py : AH - py;
     if(cd.spell && K && K.alive && !K.active && Math.hypot(K.x - px, K.y - wy) <= (cd.radius || 0) + K.r) continue; // never spell a sleeping King
