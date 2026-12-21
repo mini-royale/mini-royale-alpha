@@ -83,14 +83,15 @@ const POLREC_SRC = `(function(){ if(window.__polInstalled) return; window.__polI
       tw: S["towers" + side].map(T), ft: S["towers" + foe].map(T),
       u: S.units.filter(function(u){ return u && u.hp > 0; }).slice(0, 60).map(function(u){ return [u.side === side ? 1 : 0, u.key, R(u.x), R(by(side, u.y)), u.max ? Math.round(100 * u.hp / u.max) / 100 : 1]; }),
       fp: Q[foe].slice(-8) }; }
-  var oPC = playCard; playCard = function(side, hi, x, y){ var pre = (ROLLING <= 0 && S && S.duel) ? snap(side) : null, key = pre && pre.hand[hi];
+  window.__polSnap = snap; var dagOff = function(sd){ var pr = S && S.duel && (sd === "P" ? S.duel.profP : S.duel.profE); return !!(pr && pr.DAG_T && !window.__dagIn); }; // DAgger: the policy side's own plays/grid are not expert data
+  var oPC = playCard; playCard = function(side, hi, x, y){ var pre = (ROLLING <= 0 && S && S.duel && !dagOff(side)) ? snap(side) : null, key = pre && pre.hand[hi];
     var r = oPC.apply(this, arguments);
     if(pre && r !== false){ window.__polBuf.push({ s: side, k: S.tick || 0, o: pre, a: [hi, key, Math.round(x), Math.round(by(side, y))] });
       var Q = S.__polQ || (S.__polQ = {P:[], E:[]}); Q[side].push([key, Math.round(S.elapsed * 10) / 10]); var L = S.__polL || (S.__polL = {P:-999, E:-999}); L[side] = S.tick || 0; }
     return r; };
   var oSt = step; step = function(dt){ var r = oSt.apply(this, arguments);
     if(ROLLING <= 0 && S && S.duel && !S.winner){ var QT = +(window.__polQT || 120);
-      ["P","E"].forEach(function(sd){ if(((S.tick || 0) + (sd === "E" ? Math.floor(QT / 2) : 0)) % QT === 0){ var L = S.__polL || (S.__polL = {P:-999, E:-999});
+      ["P","E"].forEach(function(sd){ if(!dagOff(sd) && ((S.tick || 0) + (sd === "E" ? Math.floor(QT / 2) : 0)) % QT === 0){ var L = S.__polL || (S.__polL = {P:-999, E:-999});
         if(QT < 120 || (S.tick || 0) - L[sd] >= 60) window.__polBuf.push({ s: sd, k: S.tick || 0, o: snap(sd), a: null, g: 1 }); } }); }
     return r; }; })();`;
 function setup(file){

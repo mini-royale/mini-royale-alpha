@@ -11,11 +11,30 @@ function polMat(W, k, x){ var w = W[k + ".weight"], b = W[k + ".bias"], sh = W.s
   for(var i = 0; i < o; i++){ var s2 = b[i], r = i * n; for(var j = 0; j < n; j++) s2 += w[r + j] * x[j]; y[i] = s2; } return y; }
 function polRelu(v){ for(var i = 0; i < v.length; i++) if(v[i] < 0) v[i] = 0; return v; }
 function polEmb(W, id){ var d = W.shape["emb.weight"][1]; return W["emb.weight"].slice(id * d, id * d + d); }
+/* DAGGER SHADOW (12-14, R4 step 1): at each ask, the teacher (rule brain) plays this exact state forward up to one ask window
+   from a snapshot; its first play is the label for the state the POLICY reached. Foe frozen during the shadow (its plays inside the
+   window are mostly hidden by the 22-tick floor anyway). Everything is restored (state, RNG, look-ahead job, recorder queues), and an
+   end inside the shadow is kept off the UI path, so the real game is bit-identical to one without the shadow (determinism gate). */
+function polDagger(side, T, QT){
+  var B = window.__polBuf || (window.__polBuf = []), n0 = B.length, g = { s: side, k: S.tick || 0, o: window.__polSnap(side), a: null, g: 1, d: 1 };
+  var snap = snapState(), lp = LA_PEND[side], oEM = endMatch, got = null, X = {}, W0 = JSON.stringify({ t: window.__invT || null, i: window.__inv || null });
+  for(var kx in S) if(kx.slice(0, 2) === "__") X[kx] = JSON.stringify(S[kx]); /* harness observers (recorder queues, sin/idle stats) live on S.__*: restored too */
+  LA_PEND[side] = null; window.__dagIn = 1;
+  endMatch = function(){ ROLLING++; try{ return oEM.apply(this, arguments); } finally { ROLLING--; } };
+  try{ for(var i = 0; i < QT && !got; i++){ aiBrain(SIM_H, side, T);
+      for(var j = n0; j < B.length; j++) if(B[j].s === side && B[j].a){ got = B[j]; break; }
+      if(got || S.over) break; ROLLING++; try{ step(SIM_H); } finally { ROLLING--; } if(!S || S.over) break; } }
+  finally { endMatch = oEM; window.__dagIn = 0; B.length = n0; restoreState(snap); LA_PEND[side] = lp;
+    for(var ky in S) if(ky.slice(0, 2) === "__" && !(ky in X)) delete S[ky]; for(var kz in X) S[kz] = X[kz] === undefined ? undefined : JSON.parse(X[kz]);
+    var w0 = JSON.parse(W0); if(w0.t) window.__invT = w0.t; if(w0.i) window.__inv = w0.i; }
+  B.push(g); if(got){ got.d = 1; B.push(got); }
+}
 function polBrain(side, D){
   var W = D.POLICY, QT = D.POL_QT || 30, PP = S.__polPend || (S.__polPend = {P:null, E:null}), pe = D.POL_COMMIT ? PP[side] : null;
   if(pe){ var hk = (S["hand" + side] || [])[pe.slot]; if(hk !== pe.key || (S.tick || 0) > pe.until) PP[side] = null; // committed play: fire the moment elixir allows, within this ask's window
     else if(CARDS[hk].cost <= (side === "E" ? S.elixirE : S.elixirP)){ PP[side] = null; if(playCard(side, pe.slot, pe.x, pe.y) !== false) return; } }
   if(((S.tick || 0) + (side === "E" ? Math.floor(QT / 2) : 0)) % QT !== 0) return;
+  if(D.DAG_T && ROLLING === 0 && window.__polSnap) polDagger(side, D.DAG_T, QT);
   if(!W._kid){ W._kid = {}; W.cards.forEach(function(k, i){ W._kid[k] = i + 1; }); }
   var KID = function(k){ return (k && W._kid[k]) || 0; }, foe = side === "P" ? "E" : "P", by = function(y){ return side === "E" ? y : AH - y; };
   var RT = (typeof REACT_TICKS !== "undefined" ? REACT_TICKS : 22), tick = S.tick || 0, el = side === "E" ? S.elixirE : S.elixirP, fe = side === "E" ? S.estP : (S.estE || 0);
