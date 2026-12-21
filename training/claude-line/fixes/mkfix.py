@@ -46,4 +46,16 @@ s = s.replace(a, a.replace("h:LA_HORIZON_DEF", "h:(D.tHdef || LA_HORIZON_DEF)"))
 a = "specsD.push({ fn:function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W:W, h:LA_HORIZON_DEF });"
 assert s.count(a) == 1
 s = s.replace(a, a.replace("h:LA_HORIZON_DEF", "h:(D.tHdef || LA_HORIZON_DEF)"))
+# FIX6 defend -> counter-push (owner 12-21): in 60 bot-games the learned attack brain was OFFERED a counter-push in 1 window (5 elixir
+#   needed right after defending; mean elixir when quiet 2.54). Genes: D.convEl (elixir floor, live 5), D.convY (how far survivors may
+#   have walked, live 380), D.convSup (also offer a cheap troop BEHIND the strongest survivor). The net still decides.
+a = "var survL = myUnits.filter(function(u){ return u.hp < u.max && Y(u.y) < 380 "
+assert s.count(a) == 1
+s = s.replace(a, a.replace("< 380 ", "< (D.convY || 380) "))
+a = "if(survL.length && hot.danger < 12 && cold.danger < 12 && ELIX() >= 5){"
+assert s.count(a) == 1
+s = s.replace(a, a.replace(">= 5", ">= (D.convEl == null ? 5 : D.convEl)"))
+a = "          addL(afford(function(k,c){ return !c.spell && !c.buildingsOnly && c.hp >= 1300; }), leadSL.x, Math.min(392, Y(leadSL.y) + 60), \"conv\");\n"
+assert s.count(a) == 1
+s = s.replace(a, a + "          if(D.convSup) addL(afford(function(k,c){ return !c.spell && !c.buildingsOnly && !c.building && !c.pump && !c.siege && c.hp < 1300; }), leadSL.x, Math.max(130, Math.min(392, Y(leadSL.y) - 70)), \"conv\");\n")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])

@@ -49,3 +49,4 @@
 12-21 LEAD: T3 = FIX3 + tHdef 480 live scored ~.56 over ~1990 games vs CHL/ga7/ga9/adA while recording. Testing as a player: fixes/deep1.sh (frame cost, head-to-head, paired panel).
 12-21 DIST2 deep teacher (480) distilled into DEFNET (agreement .66): FIX3+DEFNET vs FIX3 .492+-.026/600 H0 -> dropped. DEFNET line closed (DIST1 .510).
 12-21 Test size raised (owner OK): fixes/step.sh = 2000 fresh games per step. DEFNET v1 (DIST1 .510+-.028/600) was unresolved, not dead -> re-test at 2000 (tag defnet1b). T3 vs F3 .507+-.028/600; paired panel running.
+12-21 FIX6 defend->counter-push (convEl 2, convY 520, convSup): live check, counter-push offered 1 window/60 bot-games before, 30/20 after (taken 13). Step test vs FIX3 queued ahead of defnet1b.
