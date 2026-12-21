@@ -1,0 +1,14 @@
+runs/polrec/data4.npz 3751156 samples, 786279 plays
+grid mode True
+ALL: 3751156 samples (786279 plays); train 3376850 / held-out 374306
+value baseline held-out logloss 0.4434
+   grid: expert play rate 0.117 vs net mean P(play) 0.127; card right when expert played 0.798
+ep 0: train loss 2.289 | held-out act loss 0.229 place+value loss 1.676, value logloss 0.3482 (baseline 0.4434) | same card on plays 0.448, wait when bot waited 0.898, spot within 1 tile 0.852
+   grid: expert play rate 0.117 vs net mean P(play) 0.117; card right when expert played 0.795
+ep 1: train loss 1.724 | held-out act loss 0.224 place+value loss 1.474, value logloss 0.3501 (baseline 0.4434) | same card on plays 0.354, wait when bot waited 0.924, spot within 1 tile 0.894
+   grid: expert play rate 0.117 vs net mean P(play) 0.112; card right when expert played 0.800
+ep 2: train loss 1.575 | held-out act loss 0.221 place+value loss 1.396, value logloss 0.3619 (baseline 0.4434) | same card on plays 0.349, wait when bot waited 0.927, spot within 1 tile 0.904
+   grid: expert play rate 0.117 vs net mean P(play) 0.113; card right when expert played 0.797
+ep 3: train loss 1.491 | held-out act loss 0.219 place+value loss 1.364, value logloss 0.3622 (baseline 0.4434) | same card on plays 0.344, wait when bot waited 0.931, spot within 1 tile 0.909
+saved runs/polrec/net4.pt
+train4 done 09:41
