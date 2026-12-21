@@ -4,13 +4,13 @@ Engine: live index.html + engines/mkfair.py (fair look-ahead). Determinism repla
 Measure: sprt.js (paired seeds, both seats, 66-deck lib, fresh seed range per test, never reused for training).
 
 ## Budget and stop rules (apply to every step)
-- One idea = one SPRT (.50/.55, α=β=.05, max 600 games). H0 -> idea dropped. No re-runs with tweaks unless a bug is diagnosed and logged.
+- One idea = one step test (fixes/step.sh): 2000 fresh games vs parent, keep z >= 1.64 on seed pairs, drop <= .50, else extend once to 4000 (owner OK 12-21; 600-game SPRT missed gains under ~5 pts). Stacked bot: 4000+ fresh games vs Champion + pool panel. No re-runs with tweaks unless a bug is diagnosed and logged.
 - Global stop: 3 ideas in a row end H0, or 24 h of compute with no H1 -> STOP, write results to notes, wait for owner. No scheduled self-wakeups.
 - Every job has a fixed size. Nothing runs open-ended.
 
 ## Owner ruling 12-21
 Strongest bots first. Fairness is the target but low priority (fix measured free). Old bots are the league pool.
-Gate = doctrine SPRT (see main notes).
+Gate = doctrine test sizes (OWNER-DOCTRINE.md on main).
 
 ## Steps (in order; skip forward only on the stated result)
 0. League panel: old bots vs CHL on BV39 (worker, 200 games each). Best ones = PFSP opponents and gate panel.

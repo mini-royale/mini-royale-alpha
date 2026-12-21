@@ -13,5 +13,6 @@ const L1 = Math.log(0.55 / 0.5), L0 = Math.log(0.45 / 0.5), AB = Math.log(19); l
     await Promise.all([0, 1, 2, 3].map(sh => new Promise(r => cp.spawn("nice", ["-n", "5", "node", path.join(__dirname, "pool.js"), jf, of, String(sh), "4", vf], { stdio: "ignore" }).on("close", r))));
     fs.readFileSync(of, "utf8").trim().split("\n").forEach(l => { const r = JSON.parse(l), seat = r.a === "A" ? "P" : "E", x = r.winner === seat ? 1 : (r.winner === "P" || r.winner === "E") ? 0 : 0.5; s += x; n++; llr += x * L1 + (1 - x) * L0; });
     console.log(`${tag} block ${b}: A ${(s / n).toFixed(3)} over ${n} games, llr ${llr.toFixed(2)}`);
+    if(process.env.FIXED) continue; // FIXED=1: play all MAXB blocks (step tests, owner 12-21); judge with tools/audit_pairs.py
     if(llr >= AB){ verdict = "H1 (A stronger)"; break; } if(llr <= -AB){ verdict = "H0 (A not stronger)"; break; } }
   console.log(`${tag} SPRT verdict: ${verdict}; A ${(s / n).toFixed(3)} over ${n} games`); })();
