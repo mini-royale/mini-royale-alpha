@@ -23,3 +23,4 @@ dist1 block 12: A 0.517 over 520 games, llr -0.81
 dist1 block 13: A 0.512 over 560 games, llr -1.41
 dist1 block 14: A 0.510 over 600 games, llr -1.81
 dist1 SPRT verdict: max; A 0.510 over 600 games
+DIST1 DONE
