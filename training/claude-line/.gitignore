@@ -15,3 +15,6 @@ runs/es*/rec/
 runs/sprt/*-jobs.json
 runs/teacher/
 runs/bv39/*.jsonl
+runs/bv39/*-jobs.json
+runs/polrec/games*.jsonl.*
+runs/polrec/pol*.?
