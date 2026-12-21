@@ -8,8 +8,8 @@ const [outDir, gensS, popS] = process.argv.slice(2), GENS = +gensS, POP = +(popS
 fs.mkdirSync(outDir, { recursive: true });
 const V = JSON.parse(fs.readFileSync(D + "/runs/polrec/variants.json")), LIB = JSON.parse(fs.readFileSync(D + "/runs/decklib.json"));
 const OPP = { CHL: V.CHL, BEST: V.BEST, ga9: JSON.parse(fs.readFileSync(D + "/runs/bv39/pan-ga9-variants.json")).A, adA: JSON.parse(fs.readFileSync(D + "/runs/bv39/pan-adA-variants.json")).A };
-const NS = { CHL: 12, BEST: 4, ga9: 4, adA: 4 };
-let rs = 39012; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
+const NS = process.env.EXPLOIT ? { CHL: 24 } : { CHL: 12, BEST: 4, ga9: 4, adA: 4 }; // EXPLOIT=1: exploiter run, fitness = beat CHL only
+let rs = process.env.EXPLOIT ? 77001 : 39012; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
 const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
 const deckOf = (seed, slot) => { let h = 2166136261; const k = seed + "|" + slot; for(let i = 0; i < k.length; i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); } return LIB[(h >>> 0) % LIB.length]; };
 const SCAL = ["spellBar", "saveFor", "holdBias", "tieEps"], WK = ["tower", "elixir", "unit", "threat", "crown"];
