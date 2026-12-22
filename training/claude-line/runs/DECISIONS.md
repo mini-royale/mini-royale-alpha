@@ -62,3 +62,5 @@
 12-22 BRAIN-PLAN.md written (owner asked for a large brain upgrade). Order: teacher ceiling -> sim speed -> full-board recorder -> 100-300k residual brain -> repeat.
 12-22 MATCHUP LAB: 7992 sims -> runs/matchups.json [attack][defender][spot, +S = Musketeer behind] = [tower dmg taken, survivors HP, counter-push dmg, s to clear, cleared]. Same card, best vs worst spot: median 484 tower damage -> placement matters. Counter-push unanswered (potential, not proof).
 12-22 BOSS (partial, 207 paired seeds = ~414 games each): O1 .184 vs boosted Challenger on library decks, unboosted Challenger brain .129; paired diff +.051+-.039.
+12-22 TEACHER CEILING vs O1 (fair elixir, bv39-t1): defense teacher (every answer x 4 spots + hold + race, 13 s) TD13 .869+-.054/130; 20 s .800/70; defense+attack .882/68; attack only .462/130 (no gain -> attack teacher round 2 on hold). Defense is the lever, spot choice the most common change. Ablations running (instant vs lag, spots, cards, hold/race, short horizon).
+12-22 BOSS stopped at 2456/4000: O1 .211 vs boosted Challenger (library), unboosted Challenger .143, paired diff +.070+-.036; Challenger decks .050 vs .031 (n.s.).

@@ -91,14 +91,15 @@ a = "      if(SL > 0){\n        var nCandS = Math.min(2, ranked.length), specsD"
 assert s.count(a) == 1
 s = s.replace(a, """      if(D.dTeach){
         var DT = D.dTeach, laneT = P.ax < 270 ? 118 : 422, optT = [], mkT = function(i, x, y, tag){ optT.push({ i:i, x:Math.round(x), y:Math.round(y), tag:tag, k:i < 0 ? null : HAND[i] }); };
-        ranked.forEach(function(r, ri){ var p0 = placeFor(r.c); mkT(r.i, p0[0], p0[1], "ans"); if(r.c.spell) return;
+        ranked.forEach(function(r, ri){ if(DT.top && ri >= DT.top) return; var p0 = placeFor(r.c); mkT(r.i, p0[0], p0[1], "ans"); if(r.c.spell || DT.noSpot) return;
           [[laneT, 300], [270, 290], [laneT, 190]].forEach(function(q){ if(Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 45) mkT(r.i, q[0], q[1], "ans"); }); });
-        mkT(-1, 0, 0, "hold");
-        HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) mkT(i, 540 - laneT, 380, "race"); });
+        if(!DT.noHold) mkT(-1, 0, 0, "hold");
+        if(!DT.noRace) HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) mkT(i, 540 - laneT, 380, "race"); });
         var rollT = function(o, h){ return rollout(side, D, o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W, h); };
+        if(DT.lag){ if(mem._dtAt == null || S.tick - mem._dtAt > DT.lag + 20){ mem._dtAt = S.tick; mem._laT = S.elapsed - 9; return true; } if(S.tick - mem._dtAt < DT.lag){ mem._laT = S.elapsed - 9; return true; } mem._dtAt = null; }
         optT.forEach(function(o){ o.s = rollT(o, DT.h0); }); var top0 = optT[0];
         var keepT = optT.slice().sort(function(a, b){ return b.s - a.s; }).slice(0, DT.keep); [top0].concat(optT.filter(function(o){ return o.tag === "hold"; })).forEach(function(o){ if(keepT.indexOf(o) < 0) keepT.push(o); });
-        keepT.forEach(function(o){ o.s = rollT(o, DT.h); }); var bT = top0; keepT.forEach(function(o){ if(o !== top0 && o.s > (bT === top0 ? top0.s + DT.m : bT.s)) bT = o; });
+        if(DT.h) keepT.forEach(function(o){ o.s = rollT(o, DT.h); }); else keepT = optT; var bT = top0; keepT.forEach(function(o){ if(o !== top0 && o.s > (bT === top0 ? top0.s + DT.m : bT.s)) bT = o; });
         if(typeof window !== "undefined" && window.__dtLog) window.__dtLog(side, bT === top0 ? "same" : bT.tag === "ans" ? (bT.k === top0.k ? "spot" : "card") : bT.tag);
         mem._dtHold = bT.tag === "hold"; if(bT.i < 0) return false; mem.lastDefKey = bT.k; return PC(bT.i, bT.x, bT.y);
       }
