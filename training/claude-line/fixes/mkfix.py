@@ -137,4 +137,39 @@ s = s.replace(a, "restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn &
 a = "while(n > 0 && j.i < sp.h && !j.dead){ aiBrain(SIM_H, j.foeSide, j.foeProf); aiBrain(SIM_H, j.side, j.prof); step(SIM_H);"
 assert s.count(a) == 1
 s = s.replace(a, "while(n > 0 && j.i < sp.h && !j.dead){ if(sp.dl && j.i === sp.dl && sp.fn) sp.fn(); aiBrain(SIM_H, j.foeSide, j.foeProf); if(!sp.dl || j.i >= sp.dl) aiBrain(SIM_H, j.side, j.prof); step(SIM_H);")
+# FIX10 PUSH-PLAN TEACHER (offline only, BRAIN-PLAN 1c). D.pTeach = {h0, h, keep, jit, m, cd, strong}: at a quiet moment roll whole PLANS of 1-2 cards
+#   (tank back + support behind it, bridge pair, solo, support behind a survivor, wait) against "play as usual"; strong = the simulated foe defends with
+#   this bot's own brain instead of the Hard stand-in. The plan lives in mem._plan, so it also runs inside rollouts. Absent gene and no plan = no change.
+a = "  if(brain>=2 && cold.danger > (brain>=3 ? 26 : 34) && ELIX() >= 5 && defend(cold)) return;\n"
+assert s.count(a) == 1
+s = s.replace(a, a + """  if(D.pTeach && ROLLING===0 && !mem._plan && hot.danger < 12 && cold.danger < 12 && ELIX() >= 3 && S.elapsed - (mem._ptT||-9) >= D.pTeach.cd){
+    var PT = D.pTeach, plans = [null], okT = function(k){ var c = CARDS[k]; return c && !c.spell && !c.building && !c.pump && !c.siege && !c.miner; }, hx = HAND.concat([QUEUE[0]]);
+    mem._ptT = S.elapsed;
+    plans.push({ n:"wait", s:[], exp:S.tick + 150 }, { n:"wait", s:[], exp:S.tick + 300 });
+    var supT = hx.filter(function(k){ return okT(k) && !CARDS[k].buildingsOnly && CARDS[k].hp < 1700; }).sort(function(a, b){ return (CARDS[b].range > 40 ? 1 : 0) - (CARDS[a].range > 40 ? 1 : 0) || CARDS[b].cost - CARDS[a].cost; });
+    HAND.forEach(function(k){ var c = CARDS[k]; if(!okT(k) || !(c.buildingsOnly || c.hp >= 1300) || c.cost > ELIX() + 3) return;
+      var sp = supT.filter(function(q){ return q !== k; }).slice(0, 2);
+      [118, 422].forEach(function(lx){
+        plans.push({ n:"solo", s:[{ k:k, x:lx, y:380 }], exp:S.tick + 360 });
+        sp.forEach(function(q){ plans.push({ n:"pair", s:[{ k:k, x:lx, y:380, e:Math.min(10, c.cost + CARDS[q].cost) }, { k:q, f:k }], exp:S.tick + 720 });
+          if(k !== "hog" && !c.flying) plans.push({ n:"back", s:[{ k:k, x:lx, y:62 }, { k:q, f:k }], exp:S.tick + 720 }); }); }); });
+    var svT = null; S.units.forEach(function(u){ var c = CARDS[u.key]; if(u.side === side && u.hp > 0 && c && !c.building && u.hp >= 350 && Y(u.y) > 230 && (!svT || u.hp > svT.hp)) svT = u; });
+    if(svT) supT.slice(0, 3).forEach(function(q){ if(q !== svT.key) plans.push({ n:"conv", s:[{ k:q, f:svT.key }], exp:S.tick + 240 }); });
+    var foe0 = LA_FOE_OVR; if(PT.strong) LA_FOE_OVR = D;
+    var rollP = function(p, h, J){ var acc = 0; for(var z = 1; z <= J; z++) (function(zz){ acc += rollout(side, D, function(){ S.rngState = (S.rngState ^ Math.imul(zz, 2654435761) ^ Math.imul(S.tick + 1, 40503)) >>> 0; var m2 = side === "E" ? S.aiMem : S.aiMemP; m2._plan = p ? JSON.parse(JSON.stringify(p)) : null; }, D.W || LA_W, h); })(z); return acc / J; };
+    var scP = plans.map(function(p){ return rollP(p, PT.h0, 1); }), idP = plans.map(function(_, i){ return i; }).slice(1).sort(function(a, b){ return scP[b] - scP[a]; }).slice(0, PT.keep), b0 = rollP(null, PT.h, PT.jit) + PT.m, bI = 0;
+    idP.forEach(function(i){ var v = rollP(plans[i], PT.h, PT.jit); if(v > b0){ b0 = v; bI = i; } }); LA_FOE_OVR = foe0;
+    if(typeof window !== "undefined" && window.__ptLog) window.__ptLog(side, bI ? plans[bI].n : "usual");
+    if(bI) mem._plan = plans[bI];
+  }
+  if(mem._plan){ var pN = mem._plan, sN = pN.s[0];
+    if(S.tick > pN.exp || (!sN && !pN.exp)) mem._plan = null;
+    else { if(!sN) return; var iN = HAND.indexOf(sN.k), xN = sN.x, yN = sN.y;
+      if(sN.f){ var uN = null; S.units.forEach(function(u){ if(u.side === side && u.hp > 0 && u.key === sN.f && (!uN || Y(u.y) > Y(uN.y))) uN = u; }); if(!uN){ mem._plan = null; return; } xN = uN.x; yN = Math.max(62, Math.min(392, Y(uN.y) - 70)); }
+      if(iN >= 0 && ELIX() >= Math.max(CARDS[sN.k].cost, sN.e || 0) && PC(iN, xN, yN)){ pN.s.shift(); if(!pN.s.length) mem._plan = null; }
+      return; } }
+""")
+a = "function foeProfFor(side){\n"
+assert s.count(a) == 1
+s = s.replace(a, "var LA_FOE_OVR = null; // training only: a stronger simulated foe\n" + a + "  if(LA_FOE_OVR) return LA_FOE_OVR;\n")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
