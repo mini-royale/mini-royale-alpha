@@ -56,3 +56,5 @@
 12-21 FIX6 counter-push vs FIX3 .511+-.013/2000, z 1.70 -> KEPT provisionally (bar 1.64; ~1 in 20 no-effect changes pass). F6 = new parent; final stacked test decides. Owner games 020-023: owner plays 11% from very back (own-frame y<130), 24% bridge; Challenger 0% / 49%.
 12-22 OFF1 built: menu2 back plays + 13 s teacher over every attack option. Smoke 4 games: 27 decisions, teacher best = hold 11, counter-push 5 of 7 offered, back-split 5 of 13. Queued: record 2400 games, train ATKNET, step test vs FIX6.
 12-22 DEFNET1b (DIST1 net, 2000 fresh games vs FIX3) .481+-.016, z -2.34 -> dropped. DEFNET line closed for good.
+12-22 OWNER tier targets: every tier at the player's elixir rate (1.0). Easy/Medium keep about today's difficulty (via play gap, not elixir). Master = about the hardest bot we have, incl. O1 (can be tuned down a bit). Champion/Challenger = whatever we train beyond that. Live Challenger deck set was never in the test library -> o1chlg test.
+12-22 OFF1 offense teacher (2400 games, 17.4k decisions; held-out agreement .27->.41) + back-play menu: O1 = M6+ATKNET vs F6 .557+-.017/2000, z 6.4 -> KEPT, new parent. Server frame cost (4 games): max 12.6 ms.
