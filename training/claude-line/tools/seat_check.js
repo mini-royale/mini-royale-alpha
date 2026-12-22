@@ -1,0 +1,6 @@
+// seat_check.js — every ladder seat in a release file plays exactly like the tested bot. usage: ENGINE=.. BUILD_VER=.. node tools/seat_check.js <variants.json> <seats.json> <ship|test> ; compare the two outputs. Easy/Medium games are printed too (compare with the live file).
+const fs = require("fs"), { setup, duel, addVariants } = require("../pool.js"), env = setup(), P = env.g.__POOL, V = JSON.parse(fs.readFileSync(process.argv[2])), S = JSON.parse(fs.readFileSync(process.argv[3])), L = JSON.parse(fs.readFileSync(__dirname + "/../runs/decklib.json")), N = [];
+if(process.argv[4] === "test") addVariants(env, V);
+for(const t of ["master", "champ", "chlg"]) S[t].forEach((n, i) => { const k = "s" + t + i; if(process.argv[4] === "ship") P[k] = env.run(`BOT_LEVELS.${t}[${i}]()`); else { P[k] = Object.assign({}, P[n], { eMul:1 }); } N.push(k); });
+N.forEach((k, i) => { const r = duel(env, 5000 + i, k, N[(i + 4) % 15], L[i * 3], L[i * 5 + 1]); console.log(k, r.winner, r.hpP, r.hpE, r.ticks); });
+for(const t of ["easy", "medium"]) for(const i of [0, 2, 4]){ P.x = env.run(`BOT_LEVELS.${t}[${i}]()`); const r = duel(env, 6000 + i, "x", "x", L[i * 3], L[i * 5 + 1]); console.log(t, i, r.winner, r.hpP, r.hpE, r.ticks); }
