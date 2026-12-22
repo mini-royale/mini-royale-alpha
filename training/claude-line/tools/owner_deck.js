@@ -1,0 +1,7 @@
+// owner_deck.js <variants.json> <name> <foe> <pairs>: name plays the owner's opponent deck against foe piloting the owner's X-Bow deck (and swapped colours); prints win rate and elixir held before each play
+const fs=require("fs"),{setup,addVariants}=require("../pool.js"),vm=require("vm");const [vf,A,B,N]=process.argv.slice(2),env=setup();addVariants(env,JSON.parse(fs.readFileSync(vf)));const P=env.g.__POOL;P[A].eMul=P[B].eMul=1;
+const X=["knight","xbow","minions","fireball","zap","archers","infernotower","skeletons"],Y=["babydrag","archers","prince","skeletons","knight","minipekka","arrows","valkyrie"];
+env.g.__A=A;env.g.__B=B;env.g.__X=X;env.g.__Y=Y;
+console.log(A,env.run(`(function(){var w=0,n=0,e=[],lo=0,hi=0,xb=[],pc=playCard,me;playCard=function(s,h,x,y){var q=ROLLING?0:(s==="P"?S.elixirP:S.elixirE),k=ROLLING?0:(s==="P"?S.handP:S.handE)[h],o=ROLLING?0:(s==="P"?S.elixirE:S.elixirP),r=pc.apply(this,arguments),ok=!ROLLING&&(s==="P"?S.elixirP:S.elixirE)<q-.5;if(ok){if(s===me)e.push(q);else if(k==="xbow")xb.push(o);}return r;};
+for(var i=0;i<${N};i++)for(var z=0;z<2;z++){me=z?"P":"E";var r=runDuel(5000+i,__POOL[z?__A:__B],__POOL[z?__B:__A],z?__Y:__X,z?__X:__Y);n++;w+=r.winner===me?1:(r.winner==="P"||r.winner==="E")?0:.5;}
+var m=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};return "win "+(w/n).toFixed(2)+"/"+n+"  avg elixir before play "+m(e).toFixed(1)+"  <=4.5: "+Math.round(100*e.filter(function(q){return q<=4.5}).length/e.length)+"%  elixir when X-Bow lands "+(xb.length?m(xb).toFixed(1):"-");})()`));

@@ -140,6 +140,14 @@ s = s.replace(a, "restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn &
 a = "while(n > 0 && j.i < sp.h && !j.dead){ aiBrain(SIM_H, j.foeSide, j.foeProf); aiBrain(SIM_H, j.side, j.prof); step(SIM_H);"
 assert s.count(a) == 1
 s = s.replace(a, "while(n > 0 && j.i < sp.h && !j.dead){ if(sp.dl && j.i === sp.dl && sp.fn) sp.fn(); aiBrain(SIM_H, j.foeSide, j.foeProf); if(!sp.dl || j.i >= sp.dl) aiBrain(SIM_H, j.side, j.prof); step(SIM_H);")
+# FIX9B PATIENCE (owner games 022/023: owner holds 6.9-7.9 elixir before a play, every bot 3.0-3.2). Trace of 1002 plays: 46% are attacks at ~3 elixir while an enemy is
+#   alive but far or mid - defend() declines or holds, then the attack section spends the saved elixir. Gene D.bank = {el, adv, near, sup}: once defense has had its say, start
+#   nothing below el elixir unless I lead the counted elixir by adv, an enemy is inside near (own-frame y), or (sup) a strong survivor of mine is past y 330.
+a = "  if(brain>=2 && cold.danger > (brain>=3 ? 26 : 34) && ELIX() >= 5 && defend(cold)) return;\n"
+assert s.count(a) == 1
+s = s.replace(a, a + """  if(D.bank && ELIX() < D.bank.el && ELIX() - EST() < D.bank.adv && !(hot.lead && Y(hot.lead.y) < D.bank.near) && !(cold.lead && Y(cold.lead.y) < D.bank.near)
+     && !(D.bank.sup && S.units.some(function(u){ var c = CARDS[u.key]; return u.side === side && u.hp >= 350 && c && !c.building && Y(u.y) > 330; }))) return;
+""")
 # FIX10 PUSH-PLAN TEACHER (offline only, BRAIN-PLAN 1c). D.pTeach = {h0, h, keep, jit, m, cd, strong}: at a quiet moment roll whole PLANS of 1-2 cards
 #   (tank back + support behind it, bridge pair, solo, support behind a survivor, wait) against "play as usual"; strong = the simulated foe defends with
 #   this bot's own brain instead of the Hard stand-in. The plan lives in mem._plan, so it also runs inside rollouts. Absent gene and no plan = no change.
