@@ -95,7 +95,7 @@ s = s.replace(a, """      if(D.dTeach){
           [[laneT, 300], [270, 290], [laneT, 190]].forEach(function(q){ if(Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 45) mkT(r.i, q[0], q[1], "ans"); }); });
         if(!DT.noHold) mkT(-1, 0, 0, "hold");
         if(!DT.noRace) HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) mkT(i, 540 - laneT, 380, "race"); });
-        var rollT = function(o, h){ return rollout(side, D, o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W, h); };
+        var rollT = function(o, h){ if(!DT.jit) return rollout(side, D, o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W, h); var acc = 0; for(var jt = 1; jt <= DT.jit; jt++) (function(z){ acc += rollout(side, D, function(){ S.rngState = (S.rngState ^ Math.imul(z, 2654435761) ^ Math.imul(S.tick + 1, 40503)) >>> 0; if(o.i >= 0) PC(o.i, o.x, o.y); }, W, h); })(jt); return acc / DT.jit; };
         if(DT.lag){ if(mem._dtAt == null || S.tick - mem._dtAt > DT.lag + 20){ mem._dtAt = S.tick; mem._laT = S.elapsed - 9; return true; } if(S.tick - mem._dtAt < DT.lag){ mem._laT = S.elapsed - 9; return true; } mem._dtAt = null; }
         optT.forEach(function(o){ o.s = rollT(o, DT.h0); }); var top0 = optT[0];
         var keepT = optT.slice().sort(function(a, b){ return b.s - a.s; }).slice(0, DT.keep); [top0].concat(optT.filter(function(o){ return o.tag === "hold"; })).forEach(function(o){ if(keepT.indexOf(o) < 0) keepT.push(o); });
@@ -124,11 +124,17 @@ s = s.replace(a, """      if(SL > 0 && D.dLive){
         var DL = D.dLive, r0 = ranked[0], pL = placeFor(r0.c), laneL = P.ax < 270 ? 118 : 422, SPT = { front:[laneL, 300], mid:[270, 290], tower:[laneL, 190] }, optL = [{ i:r0.i, k:r0.k, x:pL[0], y:pL[1] }];
         if(!r0.c.spell) DL.sp.forEach(function(n){ var q = SPT[n]; if(Math.hypot(q[0] - pL[0], q[1] - pL[1]) > 45) optL.push({ i:r0.i, k:r0.k, x:q[0], y:q[1] }); });
         if(DL.hold) optL.push({ i:-1 }); if(DL.alt && ranked[1]){ var pA = placeFor(ranked[1].c); optL.push({ i:ranked[1].i, k:ranked[1].k, x:pA[0], y:pA[1] }); }
-        var jobL = laJob(side, D, optL.map(function(o){ return { fn:o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W:W, h:DL.h }; }));
+        var jobL = laJob(side, D, optL.map(function(o){ return { fn:o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W:W, h:DL.h + (DL.dly ? SL : 0), dl:DL.dly ? SL : 0 }; }));
         LA_PEND[side] = { S:S, at:S.tick + SL, job:jobL, per:Math.ceil(jobL.total / SL), finish:function(sc){
           var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] > (b ? sc[b] : sc[0] + DL.m)) b = q;
           var o = optL[b]; if(o.i < 0) return; mem.lastDefKey = o.k; PC(o.i, o.x, o.y); } };
         return true;
       }
 """ + a)
+a = "restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn) sp.fn(); }catch(e){ j.dead = true; } }"
+assert s.count(a) == 1
+s = s.replace(a, "restoreState(j.base); j.i = 0; j.dead = false; try{ if(sp.fn && !sp.dl) sp.fn(); }catch(e){ j.dead = true; } }")
+a = "while(n > 0 && j.i < sp.h && !j.dead){ aiBrain(SIM_H, j.foeSide, j.foeProf); aiBrain(SIM_H, j.side, j.prof); step(SIM_H);"
+assert s.count(a) == 1
+s = s.replace(a, "while(n > 0 && j.i < sp.h && !j.dead){ if(sp.dl && j.i === sp.dl && sp.fn) sp.fn(); aiBrain(SIM_H, j.foeSide, j.foeProf); if(!sp.dl || j.i >= sp.dl) aiBrain(SIM_H, j.side, j.prof); step(SIM_H);")
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
