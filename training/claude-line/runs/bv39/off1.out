@@ -53,3 +53,4 @@ off1: 0.557 +- 0.017 over 1000 pairs, z 6.44; seat-swapped game identical on 0/1
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 A | 2000 | 0.557 | 20% (12897) | 11% (2432) | 44% (1468) | 72% (290) | 0.01 | 0.00 | 1.12 | 27/182
 B | 2000 | 0.443 | 25% (13073) | 11% (2628) | 45% (1906) | 74% (595) | 0.03 | 0.00 | 1.25 | 32/245
+STEP DONE
