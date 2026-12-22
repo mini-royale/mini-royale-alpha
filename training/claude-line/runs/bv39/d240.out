@@ -1,0 +1,55 @@
+d240 block 0: A 0.688 over 40 games, llr 1.30
+d240 block 1: A 0.681 over 80 games, llr 2.51
+d240 block 2: A 0.654 over 120 games, llr 3.11
+d240 block 3: A 0.678 over 160 games, llr 4.92
+d240 block 4: A 0.662 over 200 games, llr 5.52
+d240 block 5: A 0.656 over 240 games, llr 6.32
+d240 block 6: A 0.655 over 280 games, llr 7.32
+d240 block 7: A 0.670 over 320 games, llr 9.33
+d240 block 8: A 0.662 over 360 games, llr 9.93
+d240 block 9: A 0.661 over 400 games, llr 10.93
+d240 block 10: A 0.665 over 440 games, llr 12.34
+d240 block 11: A 0.668 over 480 games, llr 13.74
+d240 block 12: A 0.670 over 520 games, llr 15.15
+d240 block 13: A 0.674 over 560 games, llr 16.75
+d240 block 14: A 0.674 over 600 games, llr 17.95
+d240 block 15: A 0.679 over 640 games, llr 19.76
+d240 block 16: A 0.679 over 680 games, llr 20.96
+d240 block 17: A 0.676 over 720 games, llr 21.77
+d240 block 18: A 0.676 over 760 games, llr 22.97
+d240 block 19: A 0.672 over 800 games, llr 23.57
+d240 block 20: A 0.672 over 840 games, llr 24.78
+d240 block 21: A 0.677 over 880 games, llr 26.78
+d240 block 22: A 0.671 over 920 games, llr 26.98
+d240 block 23: A 0.673 over 960 games, llr 28.59
+d240 block 24: A 0.672 over 1000 games, llr 29.59
+d240 block 25: A 0.672 over 1040 games, llr 30.59
+d240 block 26: A 0.671 over 1080 games, llr 31.60
+d240 block 27: A 0.672 over 1120 games, llr 33.00
+d240 block 28: A 0.673 over 1160 games, llr 34.51
+d240 block 29: A 0.672 over 1200 games, llr 35.51
+d240 block 30: A 0.670 over 1240 games, llr 36.11
+d240 block 31: A 0.670 over 1280 games, llr 37.11
+d240 block 32: A 0.670 over 1320 games, llr 38.52
+d240 block 33: A 0.671 over 1360 games, llr 39.72
+d240 block 34: A 0.669 over 1400 games, llr 40.52
+d240 block 35: A 0.668 over 1440 games, llr 41.43
+d240 block 36: A 0.667 over 1480 games, llr 42.23
+d240 block 37: A 0.665 over 1520 games, llr 42.83
+d240 block 38: A 0.662 over 1560 games, llr 42.83
+d240 block 39: A 0.665 over 1600 games, llr 45.04
+d240 block 40: A 0.665 over 1640 games, llr 46.04
+d240 block 41: A 0.664 over 1680 games, llr 46.84
+d240 block 42: A 0.664 over 1720 games, llr 48.05
+d240 block 43: A 0.662 over 1760 games, llr 48.25
+d240 block 44: A 0.660 over 1800 games, llr 48.65
+d240 block 45: A 0.659 over 1840 games, llr 49.45
+d240 block 46: A 0.658 over 1880 games, llr 50.25
+d240 block 47: A 0.657 over 1920 games, llr 50.85
+d240 block 48: A 0.657 over 1960 games, llr 52.06
+d240 block 49: A 0.659 over 2000 games, llr 53.66
+d240 SPRT verdict: max; A 0.659 over 2000 games
+d240: 0.659 +- 0.017 over 1000 pairs, z 17.91; seat-swapped game identical on 0/1000 seeds
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+B | 2000 | 0.341 | 25% (13376) | 13% (2364) | 47% (1854) | 73% (191) | 0.01 | 0.00 | 1.49 | 37/288
+A | 2000 | 0.658 | 20% (12563) | 11% (2273) | 43% (1301) | 71% (291) | 0.01 | 0.00 | 0.99 | 17/98
