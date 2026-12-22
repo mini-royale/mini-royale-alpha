@@ -94,3 +94,8 @@
 12-22 Muse look-ahead slices, 400 games each vs P2: slice 5 .485, 15 .463, 20 .458 (all +-.04), short spots .395 -> seats use slice 20 (20 slow frames instead of 243). P2 vs boosted CHL (1.16) on c40-m3: .395+-.043/400 -> the BOSS goal is NOT met.
 12-22 RC1 = releases/bv40-rc1.html (candidate-cannon + new ladder, seats in fixes/seats-rc1.json, ELO anchored on the live Champion Lv5 = 2580). seat_check: 15/15 seats same as tested, repeats identical, Easy/Medium same as the candidate, 0 page errors. tools/phone_lag.js (4x slowed browser, 60 s each): frame gap p99 live 126-177 ms, RC1 117-156 ms; one bot call max live 57 ms, RC1 82 (MUSE7t). NOT done: exploiter vs P2, Challenger decks, Muse's 13/13 refHash, real phone. Not live; needs owner go.
 12-22 RC2 = releases/bv40-rc2.html: same seats on Muse's candidate-games025-026 (lane law, friendly push rules). Port exact, 15/15 seats same as tested, repeats identical, Easy/Medium same as the candidate, 0 page errors. On it: P2 vs CHL .739+-.038/400, vs MUSE7t .511+-.045/350. Supersedes RC1 (removed). Seat order was measured on candidate-cannon, not re-run.
+12-22 STYLE EXPLOITERS on P2's own brain vs P2 (c41-m3, 200 games each, +-.08): HOARD .515, PUNISH .475, SPLIT .475, NOSUP .430, EARLY .425, LATE .360, RUSH .335, RACE .190 -> none beats P2. Gene-made styles only: weak evidence of "no hole", a trained exploiter is still owed.
+  P2 chlg-deck>CHL 0.877 +- 0.052 / 200 games
+  P2 chlg-deck>MUSE7t chlg-deck 0.495 +- 0.073 / 200 games
+  P2>CHL chlg-deck 0.395 +- 0.075 / 200 games
+  Decks matter more than the brain here: Challenger decks are far stronger than the library.
