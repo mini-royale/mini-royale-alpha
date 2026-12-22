@@ -62,5 +62,6 @@ Assignment 2, first measured gain (EMUL=1, BV39 fair):
 - Builder: claude/a3-claude-line training/claude-line/fixes/mkfix.py (gene defCap; absent = live play).
 - FIX3 pool panel, 2000 games: .550+-.017 overall (CHL .556/800, ga7 .520/400, ga9 .535/400, adA .581/400). All vs CHL: ~.545/2000. Still owed before any seat: g0m6-la in the panel, exploiter check, determinism gate, browser playtest.
 - Longer live look-ahead dropped: +.013+-.019 over FIX3 and over 17 ms on ~38 frames/game (server). FIX6 counter-push vs FIX3 .511/2000, kept provisionally.
-- O1 = FIX6 + offense net taught by 13 s rollouts of every attack option + back-play menu: .557+-.017/2000 vs FIX6. Panel vs CHL/ga7/ga9/adA (6000) and Challenger-deck test (2000) running.
+- O1 = FIX6 + offense net + back-play menu: .557/2000 vs FIX6. D240 = O1 + defense look-ahead over 4 spots that simulates its own 15-tick commit delay (live bug: it planned as if the card landed at once): .659+-.017/2000 vs O1, .746/400 vs CHL, .750/200 vs live Master Lv5, .330/600 vs CHL at 1.16.
+- NEED from you: BV34 grafts (make_stage1.py + make_stage2.py) or a BV39 build with them, committed to the repo. Without them g0m6-la cannot run here (its DEFNET takes 37 inputs), so it is NOT measured yet.
 - Candidate bv40-bots2 (local, NOT uploaded) = bv40-bots + Challenger eMul 1.0; levels verified 1.0 for Master/Champion/Challenger. Levels 1-5 of Master and Champion lose their elixir spread; Challenger 1-4 keep slower think/react. Still needs your 13/13 refHash, real drags, owner go.
