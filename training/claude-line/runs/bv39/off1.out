@@ -1,0 +1,55 @@
+off1 block 0: A 0.600 over 40 games, llr 0.60
+off1 block 1: A 0.537 over 80 games, llr 0.20
+off1 block 2: A 0.542 over 120 games, llr 0.40
+off1 block 3: A 0.563 over 160 games, llr 1.20
+off1 block 4: A 0.555 over 200 games, llr 1.20
+off1 block 5: A 0.554 over 240 games, llr 1.40
+off1 block 6: A 0.550 over 280 games, llr 1.40
+off1 block 7: A 0.544 over 320 games, llr 1.20
+off1 block 8: A 0.556 over 360 games, llr 2.20
+off1 block 9: A 0.546 over 400 games, llr 1.70
+off1 block 10: A 0.542 over 440 games, llr 1.50
+off1 block 11: A 0.543 over 480 games, llr 1.70
+off1 block 12: A 0.547 over 520 games, llr 2.30
+off1 block 13: A 0.549 over 560 games, llr 2.70
+off1 block 14: A 0.556 over 600 games, llr 3.71
+off1 block 15: A 0.560 over 640 games, llr 4.51
+off1 block 16: A 0.563 over 680 games, llr 5.11
+off1 block 17: A 0.562 over 720 games, llr 5.31
+off1 block 18: A 0.570 over 760 games, llr 6.92
+off1 block 19: A 0.567 over 800 games, llr 6.72
+off1 block 20: A 0.566 over 840 games, llr 6.92
+off1 block 21: A 0.561 over 880 games, llr 6.31
+off1 block 22: A 0.561 over 920 games, llr 6.71
+off1 block 23: A 0.561 over 960 games, llr 6.92
+off1 block 24: A 0.560 over 1000 games, llr 7.12
+off1 block 25: A 0.561 over 1040 games, llr 7.52
+off1 block 26: A 0.557 over 1080 games, llr 6.91
+off1 block 27: A 0.554 over 1120 games, llr 6.51
+off1 block 28: A 0.555 over 1160 games, llr 6.91
+off1 block 29: A 0.555 over 1200 games, llr 7.31
+off1 block 30: A 0.555 over 1240 games, llr 7.51
+off1 block 31: A 0.557 over 1280 games, llr 8.32
+off1 block 32: A 0.553 over 1320 games, llr 7.51
+off1 block 33: A 0.553 over 1360 games, llr 7.51
+off1 block 34: A 0.555 over 1400 games, llr 8.32
+off1 block 35: A 0.553 over 1440 games, llr 8.12
+off1 block 36: A 0.555 over 1480 games, llr 8.92
+off1 block 37: A 0.555 over 1520 games, llr 9.12
+off1 block 38: A 0.558 over 1560 games, llr 10.32
+off1 block 39: A 0.558 over 1600 games, llr 10.72
+off1 block 40: A 0.557 over 1640 games, llr 10.52
+off1 block 41: A 0.555 over 1680 games, llr 10.12
+off1 block 42: A 0.554 over 1720 games, llr 10.12
+off1 block 43: A 0.555 over 1760 games, llr 10.52
+off1 block 44: A 0.555 over 1800 games, llr 10.72
+off1 block 45: A 0.555 over 1840 games, llr 10.92
+off1 block 46: A 0.556 over 1880 games, llr 11.52
+off1 block 47: A 0.555 over 1920 games, llr 11.52
+off1 block 48: A 0.556 over 1960 games, llr 12.32
+off1 block 49: A 0.557 over 2000 games, llr 12.93
+off1 SPRT verdict: max; A 0.557 over 2000 games
+off1: 0.557 +- 0.017 over 1000 pairs, z 6.44; seat-swapped game identical on 0/1000 seeds
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+A | 2000 | 0.557 | 20% (12897) | 11% (2432) | 44% (1468) | 72% (290) | 0.01 | 0.00 | 1.12 | 27/182
+B | 2000 | 0.443 | 25% (13073) | 11% (2628) | 45% (1906) | 74% (595) | 0.03 | 0.00 | 1.25 | 32/245

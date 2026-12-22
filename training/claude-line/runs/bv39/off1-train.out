@@ -1,0 +1,13 @@
+train clear decisions 10239 (of 17407), held-out 4392 (all); margin 120.0 H 16
+before: held-out agree 0.273 regret 1067.5
+it 100: held-out agree 0.396 regret 822.5
+it 200: held-out agree 0.401 regret 783.2
+it 300: held-out agree 0.407 regret 727.9
+it 400: held-out agree 0.414 regret 840.2
+it 500: held-out agree 0.413 regret 875.1
+it 600: held-out agree 0.412 regret 877.3
+it 700: held-out agree 0.406 regret 853.3
+it 800: held-out agree 0.407 regret 829.7
+best held-out regret 727.9 at it 300
+wrote runs/teacher/off/out.json (A = parent + attack head, B = parent)
+differs 4/4
