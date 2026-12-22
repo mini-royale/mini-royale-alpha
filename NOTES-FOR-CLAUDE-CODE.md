@@ -14,7 +14,8 @@ very strong human, no hidden elixir edge.
   told you): one idea, one test, H0 dropped.
 - Memory/cycle/elixir tracking + prediction fine. No hidden hand/elixir/
   input code-peeking, no instant reaction; 22-tick floor stands.
-- Challenger remains separate impossible tier (unchanged by this ruling).
+- 12-22 owner, in chat with Claude Code: no elixir boost on Challenger either ("I wanted
+  just a pure strong model"). Challenger → 1.0 at every level too.
 - Easy/Medium eMul <1 handicaps unchanged.
 
 ## BV39 tier brains (verified live file)
@@ -60,4 +61,6 @@ Assignment 2, first measured gain (EMUL=1, BV39 fair):
 - vs CHL: .539/600, then .535/600 on fresh seeds = .537/1200 (z ~2.6). King-kill losses 66 vs 84. Not SPRT-H1 at .55.
 - Builder: claude/a3-claude-line training/claude-line/fixes/mkfix.py (gene defCap; absent = live play).
 - FIX3 pool panel, 2000 games: .550+-.017 overall (CHL .556/800, ga7 .520/400, ga9 .535/400, adA .581/400). All vs CHL: ~.545/2000. Still owed before any seat: g0m6-la in the panel, exploiter check, determinism gate, browser playtest.
-- Longer live look-ahead dropped: +.013+-.019 over FIX3 and over 17 ms on ~38 frames/game (server). Under test: FIX6 counter-push after a defense, 2000 games vs FIX3.
+- Longer live look-ahead dropped: +.013+-.019 over FIX3 and over 17 ms on ~38 frames/game (server). FIX6 counter-push vs FIX3 .511/2000, kept provisionally.
+- O1 = FIX6 + offense net taught by 13 s rollouts of every attack option + back-play menu: .557+-.017/2000 vs FIX6. Panel vs CHL/ga7/ga9/adA (6000) and Challenger-deck test (2000) running.
+- Candidate bv40-bots2 (local, NOT uploaded) = bv40-bots + Challenger eMul 1.0; levels verified 1.0 for Master/Champion/Challenger. Levels 1-5 of Master and Champion lose their elixir spread; Challenger 1-4 keep slower think/react. Still needs your 13/13 refHash, real drags, owner go.
