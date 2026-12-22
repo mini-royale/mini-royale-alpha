@@ -60,3 +60,5 @@
 12-22 OFF1 offense teacher (2400 games, 17.4k decisions; held-out agreement .27->.41) + back-play menu: O1 = M6+ATKNET vs F6 .557+-.017/2000, z 6.4 -> KEPT, new parent. Server frame cost (4 games): max 12.6 ms.
 12-22 OWNER goal: our bot at fair elixir (1.0) beats the hardest old bot WITH its 1.16 boost. BOSS yardstick = fixes/mkboss.py + tools/boss_score.py, baseline C1 (same brain at 1.0). Benchmark and a small share of the league only; main training stays fair vs fair.
 12-22 BRAIN-PLAN.md written (owner asked for a large brain upgrade). Order: teacher ceiling -> sim speed -> full-board recorder -> 100-300k residual brain -> repeat.
+12-22 MATCHUP LAB: 7992 sims -> runs/matchups.json [attack][defender][spot, +S = Musketeer behind] = [tower dmg taken, survivors HP, counter-push dmg, s to clear, cleared]. Same card, best vs worst spot: median 484 tower damage -> placement matters. Counter-push unanswered (potential, not proof).
+12-22 BOSS (partial, ~415 paired seeds): O1 .184 vs boosted Challenger on library decks, unboosted Challenger brain .129; paired diff +.051+-.039.
