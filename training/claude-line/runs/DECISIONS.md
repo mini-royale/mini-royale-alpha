@@ -58,3 +58,4 @@
 12-22 DEFNET1b (DIST1 net, 2000 fresh games vs FIX3) .481+-.016, z -2.34 -> dropped. DEFNET line closed for good.
 12-22 OWNER tier targets: every tier at the player's elixir rate (1.0). Easy/Medium keep about today's difficulty (via play gap, not elixir). Master = about the hardest bot we have, incl. O1 (can be tuned down a bit). Champion/Challenger = whatever we train beyond that. Live Challenger deck set was never in the test library -> o1chlg test.
 12-22 OFF1 offense teacher (2400 games, 17.4k decisions; held-out agreement .27->.41) + back-play menu: O1 = M6+ATKNET vs F6 .557+-.017/2000, z 6.4 -> KEPT, new parent. Server frame cost (4 games): max 12.6 ms.
+12-22 OWNER goal: our bot at fair elixir (1.0) beats the hardest old bot WITH its 1.16 boost. BOSS yardstick = fixes/mkboss.py + tools/boss_score.py, baseline C1 (same brain at 1.0). Benchmark and a small share of the league only; main training stays fair vs fair.
