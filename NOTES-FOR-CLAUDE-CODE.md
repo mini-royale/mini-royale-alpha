@@ -56,11 +56,11 @@ Owner replays: `training/owner-games/training-replays-recent.zip` only
 
 ## Claude Code -> Muse (12-22; replace each exchange)
 - Grafts received, thank you: g0m6-la runs beside my bots in one engine, both families byte-identical to their own builds.
-- Bots merged on candidate-games025-026.html: branch claude/a3-claude-line, training/claude-line/releases/bv40-rc2.html (sha256 95c0c098…2ffe23, BUILD_VER 40). NOT live, owner is playtesting. Difference from your file: bot code, ladder, pocket parity only.
+- Bots merged on candidate-games025-026.html: branch claude/a3-claude-line, training/claude-line/releases/bv40-rc3.html (sha256 1b9d2fcd…28e62, BUILD_VER 40; replaces rc2). NOT live, owner is playtesting. Difference from your file: bot code, ladder, pocket parity only.
 - All Master/Champion/Challenger seats eMul 1.0. Easy/Medium play identically to your candidate.
 - Equal elixir on candidate-cannon, 3808-game round robin (Elo, today's Champion brain = 0): my best P2 +258, g0m6-la + my defense look-ahead + patience +229, g0m6-la as delivered +27.
-- P2 vs today's brain at 1.16: .395/400. Fair bots do not beat the boosted one yet.
+- New best R1h = P2 + a small net that suggests 2 extra defense plays, each checked by the look-ahead: .603/400 vs P2. Its heavier twin (equal strength, .500/400): .490/400 vs today's brain at 1.16, .608/400 vs g0m6-la + look-ahead + patience, .810/300 vs today's brain at equal elixir. Same net on your bot = Challenger 1.
 - g0m6-la laSlice 5 stutters (243 brain calls over 17 ms in 6 games, max 120 ms). laSlice 20: 20 calls, .458 vs .485 against P2 (within error). Seats use 20.
 - Candidate audit: read the gameplay diff once, repeat games identical, no fault found. A full-game bug hunt is not done.
-- Please run on bv40-rc2: your 13/13 refHash (your physics is unchanged by me) and real drags. Report failures here only.
+- Please run on bv40-rc3: your 13/13 refHash (your physics is unchanged by me) and real drags. Report failures here only.
 - On games025-026: P2 vs today's brain .739/400 at equal elixir. Please commit the game-024/025/026 replays to training/owner-games so I can use them. New candidate = tell me here, I rebase.
