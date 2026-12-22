@@ -41,9 +41,13 @@ function load(file){
     Peer: undefined, mqtt: undefined, AudioContext: undefined, webkitAudioContext: undefined
   };
   ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
-  vm.createContext(ctx);
-  scripts.forEach((src, i) => vm.runInContext(src, ctx, { filename: "index.html#script" + i }));
-  ctx.__sha256 = sha;
-  return ctx;
+  // Plain global object (Node 22 DONT_CONTEXTIFY): no C++ interceptor on every global lookup, as in a browser. SLOWVM=1 = the old sandbox.
+  if(process.env.SLOWVM || !(vm.constants && vm.constants.DONT_CONTEXTIFY)){ vm.createContext(ctx); scripts.forEach((src, i) => vm.runInContext(src, ctx, { filename: "index.html#script" + i })); ctx.__sha256 = sha; return ctx; }
+  const g = vm.createContext(vm.constants.DONT_CONTEXTIFY);
+  Object.keys(ctx).forEach(k => { if(["window", "self", "globalThis"].includes(k)) return; if(k in g && k !== "console" && k !== "performance") return; g[k] = ctx[k]; }); // natives stay the context's own
+  g.window = g; g.self = g;
+  scripts.forEach((src, i) => vm.runInContext(src, g, { filename: "index.html#script" + i }));
+  g.__sha256 = sha;
+  return g;
 }
 module.exports = { load };
