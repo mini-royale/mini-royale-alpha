@@ -53,3 +53,4 @@ defnet1b: 0.481 +- 0.016 over 1000 pairs, z -2.34; seat-swapped game identical o
 bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
 A | 2000 | 0.481 | 20% (12472) | 14% (2641) | 48% (1814) | 78% (574) | 0.00 | 0.00 | 1.10 | 22/230
 B | 2000 | 0.519 | 21% (12809) | 13% (2338) | 44% (1538) | 74% (799) | 0.04 | 0.00 | 1.09 | 28/224
+STEP DONE

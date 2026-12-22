@@ -55,3 +55,4 @@
 12-21 DEEP1 paired panel, 2000 games each (CHL/ga7/ga9/adA): FIX3 .550+-.017, T3 .562+-.017, T3-FIX3 +.013+-.019 = unresolved; T3 breaks 17 ms (~38 frames/game on server) -> dropped as live bot. FIX3 pool panel passed; vs CHL total ~.545/2000.
 12-21 FIX6 counter-push vs FIX3 .511+-.013/2000, z 1.70 -> KEPT provisionally (bar 1.64; ~1 in 20 no-effect changes pass). F6 = new parent; final stacked test decides. Owner games 020-023: owner plays 11% from very back (own-frame y<130), 24% bridge; Challenger 0% / 49%.
 12-22 OFF1 built: menu2 back plays + 13 s teacher over every attack option. Smoke 4 games: 27 decisions, teacher best = hold 11, counter-push 5 of 7 offered, back-split 5 of 13. Queued: record 2400 games, train ATKNET, step test vs FIX6.
+12-22 DEFNET1b (DIST1 net, 2000 fresh games vs FIX3) .481+-.016, z -2.34 -> dropped. DEFNET line closed for good.
