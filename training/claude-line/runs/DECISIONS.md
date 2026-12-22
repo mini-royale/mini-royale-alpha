@@ -99,3 +99,5 @@
   P2 chlg-deck>MUSE7t chlg-deck 0.495 +- 0.073 / 200 games
   P2>CHL chlg-deck 0.395 +- 0.075 / 200 games
   Decks matter more than the brain here: Challenger decks are far stronger than the library.
+12-22 HEADROOM over P2 (c41-t, 150 games each): defense teacher TD (all cards x 4 spots + hold + race, 7 s, 8 scrambled tries, 15-tick lag) .647+-.064; attack teacher 13 s .533+-.065, 7 s .513+-.070 -> attack teacher not worth recording; defense is still the lever.
+  Next idea (differs from the dead DIST/DEFNET line, where a net REPLACED the card ranking): a net PROPOSES the few (card, spot) options, the live look-ahead checks them. First an ablation: does a one-try, 4-7 s check over all options already carry the gain?
