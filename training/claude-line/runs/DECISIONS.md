@@ -82,3 +82,5 @@
 12-22 D240 (1.0) vs MUSE at its own 1.16: .310+-.062/200. D240 vs MUSE equal: .693+-.091/88. MUSEd vs D240 .465+-.089/86, vs MUSE .698+-.087/86.
 12-22 LADDER (~165 games each, CHL=0): D240 +153, CHLd +128, D195 +98, D145 +71, O1 +35, F6d +33, F3 -20, ga7 -29, ga9 -37, adA -57, M4 -67, F6 -69, M3 -76, M5 -96, M1 -137, M2 -180 (+-65..100).
 12-22 FIX9B patience gene D.bank; test vs D240 running (el 5/6/7/8.5) with MUSE defense net / spell net on D240 (MIXd, MIXs).
+12-22 FIX9B patience (bank) vs D240, stopped early:|B5 0.523 +- 0.086 / 86 games|B6 0.488 +- 0.103 / 84 games|B7 0.465 +- 0.105 / 86 games|B7n 0.452 +- 0.093 / 84 games|B85 0.477 +- 0.103 / 86 games|MIXd 0.536 +- 0.039 / 84 games|MIXs 0.500 +- 0.000 / 86 games
+  Why bank alone did little: most plays come from defend(), which fires on ANY living enemy (danger ignores distance), and dLive offers no wait option. MIXs identical to D240 (spell veto never fires). FIX9C defY (do not defend until the enemy is near) + dLive hold: test running.

@@ -148,6 +148,11 @@ assert s.count(a) == 1
 s = s.replace(a, a + """  if(D.bank && ELIX() < D.bank.el && ELIX() - EST() < D.bank.adv && !(hot.lead && Y(hot.lead.y) < D.bank.near) && !(cold.lead && Y(cold.lead.y) < D.bank.near)
      && !(D.bank.sup && S.units.some(function(u){ var c = CARDS[u.key]; return u.side === side && u.hp >= 350 && c && !c.building && Y(u.y) > 330; }))) return;
 """)
+# FIX9C LET THEM COME (owner games: every enemy is answered the moment it is on the field, 400+ away included). Gene D.defY = {y, el}: do not start a defense while the lane's
+#   nearest enemy is further than y (own frame, river 410) unless el elixir is banked; enemy siege/buildings are exempt.
+a = "    if(!A.lead) return false;\n    var leadC = CARDS[A.lead.key];\n"
+assert s.count(a) == 1
+s = s.replace(a, a + "    if(D.defY && !A.bldg && Y(A.lead.y) > D.defY.y && ELIX() < D.defY.el) return false;\n")
 # FIX10 PUSH-PLAN TEACHER (offline only, BRAIN-PLAN 1c). D.pTeach = {h0, h, keep, jit, m, cd, strong}: at a quiet moment roll whole PLANS of 1-2 cards
 #   (tank back + support behind it, bridge pair, solo, support behind a survivor, wait) against "play as usual"; strong = the simulated foe defends with
 #   this bot's own brain instead of the Hard stand-in. The plan lives in mem._plan, so it also runs inside rollouts. Absent gene and no plan = no change.
