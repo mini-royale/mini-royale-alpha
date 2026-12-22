@@ -1,0 +1,55 @@
+defnet1b block 0: A 0.450 over 40 games, llr -0.60
+defnet1b block 1: A 0.487 over 80 games, llr -0.60
+defnet1b block 2: A 0.467 over 120 games, llr -1.41
+defnet1b block 3: A 0.469 over 160 games, llr -1.81
+defnet1b block 4: A 0.450 over 200 games, llr -3.01
+defnet1b block 5: A 0.454 over 240 games, llr -3.41
+defnet1b block 6: A 0.450 over 280 games, llr -4.22
+defnet1b block 7: A 0.456 over 320 games, llr -4.42
+defnet1b block 8: A 0.461 over 360 games, llr -4.62
+defnet1b block 9: A 0.463 over 400 games, llr -5.02
+defnet1b block 10: A 0.466 over 440 games, llr -5.22
+defnet1b block 11: A 0.469 over 480 games, llr -5.42
+defnet1b block 12: A 0.465 over 520 games, llr -6.23
+defnet1b block 13: A 0.471 over 560 games, llr -6.02
+defnet1b block 14: A 0.470 over 600 games, llr -6.63
+defnet1b block 15: A 0.469 over 640 games, llr -7.23
+defnet1b block 16: A 0.462 over 680 games, llr -8.63
+defnet1b block 17: A 0.460 over 720 games, llr -9.44
+defnet1b block 18: A 0.461 over 760 games, llr -9.84
+defnet1b block 19: A 0.465 over 800 games, llr -9.64
+defnet1b block 20: A 0.467 over 840 games, llr -9.84
+defnet1b block 21: A 0.467 over 880 games, llr -10.24
+defnet1b block 22: A 0.468 over 920 games, llr -10.44
+defnet1b block 23: A 0.473 over 960 games, llr -10.04
+defnet1b block 24: A 0.474 over 1000 games, llr -10.24
+defnet1b block 25: A 0.477 over 1040 games, llr -10.04
+defnet1b block 26: A 0.477 over 1080 games, llr -10.44
+defnet1b block 27: A 0.477 over 1120 games, llr -10.85
+defnet1b block 28: A 0.478 over 1160 games, llr -10.85
+defnet1b block 29: A 0.478 over 1200 games, llr -11.25
+defnet1b block 30: A 0.477 over 1240 games, llr -12.05
+defnet1b block 31: A 0.473 over 1280 games, llr -13.26
+defnet1b block 32: A 0.477 over 1320 games, llr -12.85
+defnet1b block 33: A 0.479 over 1360 games, llr -12.65
+defnet1b block 34: A 0.481 over 1400 games, llr -12.25
+defnet1b block 35: A 0.482 over 1440 games, llr -12.45
+defnet1b block 36: A 0.480 over 1480 games, llr -13.26
+defnet1b block 37: A 0.480 over 1520 games, llr -13.66
+defnet1b block 38: A 0.481 over 1560 games, llr -13.66
+defnet1b block 39: A 0.483 over 1600 games, llr -13.46
+defnet1b block 40: A 0.482 over 1640 games, llr -14.06
+defnet1b block 41: A 0.482 over 1680 games, llr -14.66
+defnet1b block 42: A 0.483 over 1720 games, llr -14.46
+defnet1b block 43: A 0.482 over 1760 games, llr -15.07
+defnet1b block 44: A 0.479 over 1800 games, llr -16.67
+defnet1b block 45: A 0.481 over 1840 games, llr -16.27
+defnet1b block 46: A 0.481 over 1880 games, llr -16.67
+defnet1b block 47: A 0.481 over 1920 games, llr -16.87
+defnet1b block 48: A 0.480 over 1960 games, llr -17.68
+defnet1b block 49: A 0.481 over 2000 games, llr -17.68
+defnet1b SPRT verdict: max; A 0.481 over 2000 games
+defnet1b: 0.481 +- 0.016 over 1000 pairs, z -2.34; seat-swapped game identical on 39/1000 seeds
+bot | games | win | negTrade% | poorSpell% | poorTroop% | passive% | leak/g | kingWake/g | panicDump/g | dwa/KingLoss
+A | 2000 | 0.481 | 20% (12472) | 14% (2641) | 48% (1814) | 78% (574) | 0.00 | 0.00 | 1.10 | 22/230
+B | 2000 | 0.519 | 21% (12809) | 13% (2338) | 44% (1538) | 74% (799) | 0.04 | 0.00 | 1.09 | 28/224
