@@ -6,7 +6,8 @@ K = json.load(open(D + '/keys.json')); KI = {k: i for i, k in enumerate(K)}; NK 
 U, UL, GL, O, OL, S, HO = [], [], [], [], [], [], []
 for f in sorted(glob.glob(D + '/g.?')):
     for l in open(f):
-        g = json.loads(l)
+        try: g = json.loads(l)
+        except ValueError: continue  # last line cut when a recording is stopped
         for x in g['d']:
             if len(x['o']) < 2: continue
             fl = x['ax'] >= 270; X = (lambda v: (540 - v if fl else v) / 540); tm, tf = x['tm'], x['tf']
@@ -40,6 +41,10 @@ def pred(ix):
 def ev():
     v = pred(te).masked_fill(~m[te], -1e9); s = sc[te].masked_fill(~m[te], -1e9); p = v.argmax(1); take = s.gather(1, p[:, None])[:, 0]; v2 = v.clone(); v2[:, 0] = -1e9; p2 = v2.topk(2, 1).indices; o1 = torch.maximum(s[:, 0], s.gather(1, p2[:, :1])[:, 0]); o2 = torch.maximum(o1, s.gather(1, p2[:, 1:])[:, 0]) if MO > 2 else o1
     print('  held-out gain over usual pick (x500 score): net alone %.3f | usual+1 checked %.3f | usual+2 checked %.3f | every option %.3f | net keeps usual %.2f' % (take.mean(), o1.mean(), o2.mean(), s.max(1).values.mean(), (p == 0).float().mean()), flush=True); return take.mean().item()
+def rnd():  # same check with RANDOM options: what the noisy max gives for free
+    s = sc[te].masked_fill(~m[te], -1e9); r = torch.rand(s.shape).masked_fill(~m[te], -1); r[:, 0] = -1; q = r.topk(2, 1).indices; a = torch.maximum(s[:, 0], s.gather(1, q[:, :1])[:, 0]); b = torch.maximum(a, s.gather(1, q[:, 1:])[:, 0])
+    print('  RANDOM baseline: usual+1 checked %.3f | usual+2 checked %.3f' % (a.mean(), b.mean()), flush=True)
+rnd()
 best = -9; st = 0
 for ep in range(EP):
     for i in np.array_split(np.random.permutation(tr), len(tr) // 256):
