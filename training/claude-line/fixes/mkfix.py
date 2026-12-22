@@ -116,4 +116,19 @@ s = s.replace(a, """      if(D.oTeach && ROLLING===0 && rowsL.length > 1){ if(S.
         for(var opi = 0; opi < rowsL.length; opi++) opSc.push(rollout(side, D, opi === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[opi-1]), D.W || LA_W, D.oTeach.h));
         pickL = opSc.indexOf(Math.max.apply(null, opSc)); } }
 """ + a)
+# FIX9 LIVE SPOT CHECK (gene D.dLive = {h, sp, hold, alt, m}): the sliced live defense look-ahead compares SPOTS for the chosen card (what the
+#   ablation showed wins) instead of hold + a second card. sp = which of front/mid/tower to try. Same slicing and commit tick as before. Absent = no change.
+a = "      if(SL > 0){\n        var nCandS = Math.min(2, ranked.length), specsD"
+assert s.count(a) == 1
+s = s.replace(a, """      if(SL > 0 && D.dLive){
+        var DL = D.dLive, r0 = ranked[0], pL = placeFor(r0.c), laneL = P.ax < 270 ? 118 : 422, SPT = { front:[laneL, 300], mid:[270, 290], tower:[laneL, 190] }, optL = [{ i:r0.i, k:r0.k, x:pL[0], y:pL[1] }];
+        if(!r0.c.spell) DL.sp.forEach(function(n){ var q = SPT[n]; if(Math.hypot(q[0] - pL[0], q[1] - pL[1]) > 45) optL.push({ i:r0.i, k:r0.k, x:q[0], y:q[1] }); });
+        if(DL.hold) optL.push({ i:-1 }); if(DL.alt && ranked[1]){ var pA = placeFor(ranked[1].c); optL.push({ i:ranked[1].i, k:ranked[1].k, x:pA[0], y:pA[1] }); }
+        var jobL = laJob(side, D, optL.map(function(o){ return { fn:o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W:W, h:DL.h }; }));
+        LA_PEND[side] = { S:S, at:S.tick + SL, job:jobL, per:Math.ceil(jobL.total / SL), finish:function(sc){
+          var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] > (b ? sc[b] : sc[0] + DL.m)) b = q;
+          var o = optL[b]; if(o.i < 0) return; mem.lastDefKey = o.k; PC(o.i, o.x, o.y); } };
+        return true;
+      }
+""" + a)
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
