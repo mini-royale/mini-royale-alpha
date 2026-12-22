@@ -2,7 +2,10 @@
 # usage: python3 fixes/mkfix.py <in.html> <out.html>
 # FIX1 punish window (sin 6 passivity: CHL leaves 74% of rich-vs-broke openings unpunished, sel1 sins 600 g):
 #   D.punishAdv replaces the hard-coded 3.5 elixir advantage that starts a push, D.punishMin the 6-elixir floor.
-import sys
+import sys, os, re
+if os.environ.get("SHIP") and "__file__" in globals():  # SHIP=1: leave out the offline teachers (FIX8, FIX10); their code never enters a release file
+    src = open(__file__).read(); src = re.sub(r"\n# FIX8 .*?(?=\n# FIX9 )", "", src, flags=re.S); src = re.sub(r"\n# FIX10 .*?(?=\nopen\(sys\.argv\[2\])", "", src, flags=re.S)
+    exec(compile(src, "mkfix-ship", "exec"), {"__name__": "ship"}); sys.exit(0)
 s = open(sys.argv[1]).read()
 a = "(brain>=2 && advantage >= 3.5 && ELIX() >= 6)"
 assert s.count(a) == 1
