@@ -83,4 +83,33 @@ s = s[:i] + """      if(typeof window !== "undefined" && window.__offTeach && D.
         for(var oti = 0; oti < rowsL.length; oti++) otSc.push(rollout(side, D, oti === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[oti-1]), D.W || LA_W, +(window.__offTeachH || 780)));
         window.__offTeach(side, rowsL, otSc, pickL); }
 """ + s[i:]
+# FIX8 PLAYING TEACHERS (offline only, far over the frame budget; to measure a teacher's ceiling before copying it - BRAIN-PLAN step 1).
+#   D.dTeach = {h, h0, keep, m}: at a defense decision roll EVERY affordable answer at several spots, HOLD (let the tower take it) and
+#   RACE (ignore it, push the other lane); short pass h0 for all, long pass h for the best few + the heuristic pick; m = margin over that pick.
+#   D.oTeach = {h}: the attack choice is the argmax of the long rollouts instead of the net. Absent genes = no change.
+a = "      if(SL > 0){\n        var nCandS = Math.min(2, ranked.length), specsD"
+assert s.count(a) == 1
+s = s.replace(a, """      if(D.dTeach){
+        var DT = D.dTeach, laneT = P.ax < 270 ? 118 : 422, optT = [], mkT = function(i, x, y, tag){ optT.push({ i:i, x:Math.round(x), y:Math.round(y), tag:tag, k:i < 0 ? null : HAND[i] }); };
+        ranked.forEach(function(r, ri){ var p0 = placeFor(r.c); mkT(r.i, p0[0], p0[1], "ans"); if(r.c.spell) return;
+          [[laneT, 300], [270, 290], [laneT, 190]].forEach(function(q){ if(Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 45) mkT(r.i, q[0], q[1], "ans"); }); });
+        mkT(-1, 0, 0, "hold");
+        HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) mkT(i, 540 - laneT, 380, "race"); });
+        var rollT = function(o, h){ return rollout(side, D, o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W, h); };
+        optT.forEach(function(o){ o.s = rollT(o, DT.h0); }); var top0 = optT[0];
+        var keepT = optT.slice().sort(function(a, b){ return b.s - a.s; }).slice(0, DT.keep); [top0].concat(optT.filter(function(o){ return o.tag === "hold"; })).forEach(function(o){ if(keepT.indexOf(o) < 0) keepT.push(o); });
+        keepT.forEach(function(o){ o.s = rollT(o, DT.h); }); var bT = top0; keepT.forEach(function(o){ if(o !== top0 && o.s > (bT === top0 ? top0.s + DT.m : bT.s)) bT = o; });
+        if(typeof window !== "undefined" && window.__dtLog) window.__dtLog(side, bT === top0 ? "same" : bT.tag === "ans" ? (bT.k === top0.k ? "spot" : "card") : bT.tag);
+        mem._dtHold = bT.tag === "hold"; if(bT.i < 0) return false; mem.lastDefKey = bT.k; return PC(bT.i, bT.x, bT.y);
+      }
+""" + a)
+a = "    var top = ranked[0], pp0 = placeFor(top.c);\n    mem.lastDefKey = top.k;"
+assert s.count(a) == 1
+s = s.replace(a, "    if(D.dTeach && ROLLING===0 && mem._dtHold) return false; // teacher chose to hold: do not fall back to the heuristic inside the cooldown\n" + a)
+a = "      if(typeof window !== \"undefined\" && window.__mrRec) window.__mrRec(side, rowsL, pickL);"
+assert s.count(a) == 1
+s = s.replace(a, """      if(D.oTeach && ROLLING===0 && rowsL.length > 1){ if(S.elapsed - (mem._otP||-9) < 1.0) pickL = 0; else { mem._otP = S.elapsed; var opSc = [];
+        for(var opi = 0; opi < rowsL.length; opi++) opSc.push(rollout(side, D, opi === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[opi-1]), D.W || LA_W, D.oTeach.h));
+        pickL = opSc.indexOf(Math.max.apply(null, opSc)); } }
+""" + a)
 open(sys.argv[2], "w").write(s); print("wrote", sys.argv[2])
