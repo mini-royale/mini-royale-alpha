@@ -153,6 +153,40 @@ s = s.replace(a, a + """  if(D.bank && ELIX() < D.bank.el && ELIX() - EST() < D.
 a = "    if(!A.lead) return false;\n    var leadC = CARDS[A.lead.key];\n"
 assert s.count(a) == 1
 s = s.replace(a, a + "    if(D.defY && !A.bldg && Y(A.lead.y) > D.defY.y && ELIX() < D.defY.el) return false;\n")
+# FIX11 PROPOSAL NET (ablation 12-22: the defense teacher's edge = every card x spot + hold + race at 7 s; too slow live). Gene D.PROP = {net, k, h, m}: a small net scores all
+#   those options from the visible board (foe units only after 22 ticks, counted elixir), then the usual sliced look-ahead compares the usual pick with the net's best k at h ticks. Absent = no change.
+a = "function laJobAdvance(j, n){"
+assert s.count(a) == 1
+s = s.replace(a, """function propScore(N, x){ /* x = { ax, el, es, ot, t, tm, tf, lx, ly, dg, h:[keys], u:[[key, mine, x, y, hp]], o:[[key|null, x, y, tag]] } in the own frame; relu only, so identical on every device */
+  var K = N.k, nk = K.length, e = N.e, H = N.h, C = N.c, fl = x.ax >= 270, X = function(v){ return (fl ? 540 - v : v) / 540; }, sw = function(t){ return fl ? [t[1], t[0], t[2]] : t; }, i, j, q, z;
+  var us = []; x.u.forEach(function(u){ var ki = K.indexOf(u[0]); if(ki >= 0 && us.length < 40) us.push([(ki + (u[1] ? 0 : nk)) * e, X(u[2]), u[3] / 820, u[4] / 2000]); });
+  var lin = function(W, B, v, n){ var r = new Array(n), m = v.length; for(var a = 0; a < n; a++){ var s = B[a], o = a * m; for(var b = 0; b < m; b++) s += W[o + b] * v[b]; r[a] = s > 0 ? s : 0; } return r; };
+  var pool = new Array(H).fill(0), ue = us.map(function(u){ var v = N.uew.slice(u[0], u[0] + e); v.push(u[1], u[2], u[3]); lin(N.u1w, N.u1b, v, H).forEach(function(w, a){ pool[a] += w / 8; }); return v; });
+  var hand = new Array(nk).fill(0); x.h.forEach(function(k){ var ki = K.indexOf(k); if(ki >= 0) hand[ki] = 1; });
+  var st = lin(N.g1w, N.g1b, [x.el / 10, x.es / 10, x.ot, x.t / 10800].concat(sw(x.tm).concat(sw(x.tf)).map(function(v){ return v / 2534; }), [X(x.lx), x.ly / 820, Math.min(x.dg, 2000) / 1000], hand, pool), C);
+  return x.o.map(function(o, oi){ var kk = o[0] ? K.indexOf(o[0]) : nk, oe = N.oew.slice(kk * e, kk * e + e), ox = o[0] ? X(o[1]) : 0, oy = o[2] / 820, qv = new Array(H).fill(0);
+    oe.push(ox, oy, o[3] === "ans" ? 1 : 0, o[3] === "hold" ? 1 : 0, o[3] === "race" ? 1 : 0, oi === 0 ? 1 : 0);
+    ue.forEach(function(v){ lin(N.uow, N.uob, v.concat(oe, [v[e] - ox, v[e + 1] - oy]), H).forEach(function(w, a){ qv[a] += w / 8; }); });
+    var r = lin(N.o1w, N.o1b, st.concat(qv, oe), C), s = N.o2b[0]; for(var a = 0; a < C; a++) s += N.o2w[a] * r[a]; return s; });
+}
+""" + a)
+a = "      if(SL > 0 && D.dLive){\n"
+assert s.count(a) == 1
+s = s.replace(a, """      if(SL > 0 && D.PROP){
+        var PR = D.PROP, lnP = P.ax < 270 ? 118 : 422, oP = [], tw = function(t){ return Math.round(Math.max(0, t.hp)); };
+        ranked.forEach(function(r){ var p0 = placeFor(r.c); oP.push([r.k, Math.round(p0[0]), Math.round(p0[1]), "ans", r.i]); if(r.c.spell) return;
+          [[lnP, 300], [270, 290], [lnP, 190]].forEach(function(q){ if(Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 45) oP.push([r.k, q[0], q[1], "ans", r.i]); }); });
+        oP.push([null, 0, 0, "hold", -1]); HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) oP.push([k, 540 - lnP, 380, "race", i]); });
+        var vP = propScore(PR.net, { ax:P.ax, el:Math.round(ELIX()*10)/10, es:Math.round(EST()*10)/10, ot:S.ot?1:0, t:S.tick, h:HAND, tm:(side==="E"?S.towersE:S.towersP).map(tw), tf:(side==="E"?S.towersP:S.towersE).map(tw), lx:Math.round(P.leadX), ly:Math.round(P.leadYB), dg:Math.round(A.danger),
+          u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:oP });
+        var kP = [0]; vP.map(function(v, i){ return [v, i]; }).slice(1).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, PR.k).forEach(function(q){ if(PR.min == null || q[0] - vP[0] > PR.min) kP.push(q[1]); });
+        var doP = function(o){ if(o[4] < 0) return; if(o[3] === "ans") mem.lastDefKey = o[0]; PC(o[4], o[1], o[2]); }, cP = kP.map(function(i){ return oP[i]; });
+        if(PR.direct){ var bD = 0; vP.forEach(function(v, i){ if(v > (bD ? vP[bD] : vP[0] + PR.m / 500)) bD = i; }); cP = [oP[bD]]; }
+        var jobP = laJob(side, D, cP.length < 2 ? [] : cP.map(function(o){ return { fn:o[4] < 0 ? null : function(){ PC(o[4], o[1], o[2]); }, W:W, h:PR.h + SL, dl:SL }; })); if(cP.length < 2) jobP.done = true;
+        LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] + (PR.mix || 0) * vP[kP[q]] > (b ? sc[b] + (PR.mix || 0) * vP[kP[b]] : sc[0] + (PR.mix || 0) * vP[0] + PR.m)) b = q; doP(cP[b]); } };
+        return true;
+      }
+""" + a)
 # FIX10 PUSH-PLAN TEACHER (offline only, BRAIN-PLAN 1c). D.pTeach = {h0, h, keep, jit, m, cd, strong}: at a quiet moment roll whole PLANS of 1-2 cards
 #   (tank back + support behind it, bridge pair, solo, support behind a survivor, wait) against "play as usual"; strong = the simulated foe defends with
 #   this bot's own brain instead of the Hard stand-in. The plan lives in mem._plan, so it also runs inside rollouts. Absent gene and no plan = no change.
