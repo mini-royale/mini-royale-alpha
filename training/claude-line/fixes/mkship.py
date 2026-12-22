@@ -10,7 +10,7 @@ i = s.index('  master: [ // BV20 tier move'); j = s.index('\n};', i)
 s = s[:i] + ',\n'.join('  %s: [%s]' % (t, ', '.join('function(){ return ladderProf("%s", %d); }' % (t, k) for k in range(5))) for t in ('master', 'champ', 'chlg')) + s[j:]
 r('var BOT_LEVELS = {', 'var LADDER = ' + json.dumps({'nets': R['nets'], 'seats': R['seats']}, separators=(',', ':'), ensure_ascii=False) + '''; // BV40 ladder: measured order, one round robin; nets shared by index
 var LADDER_CACHE = {};
-function ladderProf(t, i){ var key = t + i; if(LADDER_CACHE[key]) return LADDER_CACHE[key]; var p = JSON.parse(JSON.stringify(LADDER.seats[t][i])); ["MLP","ATKNET","DEFNET","MATKNET","SPELLNET"].forEach(function(k){ if(typeof p[k] === "string") p[k] = LADDER.nets[+p[k].slice(1)]; }); return (LADDER_CACHE[key] = p); }
+function ladderProf(t, i){ var key = t + i; if(LADDER_CACHE[key]) return LADDER_CACHE[key]; var p = JSON.parse(JSON.stringify(LADDER.seats[t][i])); ["MLP","ATKNET","DEFNET","MATKNET","SPELLNET","PROP"].forEach(function(k){ if(typeof p[k] === "string") p[k] = LADDER.nets[+p[k].slice(1)]; }); return (LADDER_CACHE[key] = p); }
 var BOT_LEVELS = {''')
 e = R['elo']; J = lambda x: json.dumps(x, separators=(',', ':'))
 s, n = re.subn(r'var CHLG_ELO = \[[^\]]*\];', 'var CHLG_ELO = ' + J(e['chlg']) + '; /* BV40 measured ladder */', s, count=1); assert n == 1
