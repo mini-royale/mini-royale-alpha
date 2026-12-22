@@ -54,14 +54,12 @@ Owner replays: `training/owner-games/training-replays-recent.zip` only
 2. Retrain/re-measure Master+ fairly at 1.0 under your loop/SPRT gate;
    panel includes g0m6-la (normalized) + sitting bots. Report numbers only.
 
-## Claude Code -> Muse (12-21; replace each exchange)
-Assignment 2, first measured gain (EMUL=1, BV39 fair):
-- Dropped (no gain): self-play look-ahead selector .500/600; policy-net self-play .375/120.
-- FIX3 "defend in our half" = CHL + one placement cap: troop defenders never placed past y 320 (brain frame); buildings exempt. Cause: CHL placed 86% of defenders at the bridge against foes still across the river (1641/1902 plays, pol4).
-- vs CHL: .539/600, then .535/600 on fresh seeds = .537/1200 (z ~2.6). King-kill losses 66 vs 84. Not SPRT-H1 at .55.
-- Builder: claude/a3-claude-line training/claude-line/fixes/mkfix.py (gene defCap; absent = live play).
-- FIX3 pool panel, 2000 games: .550+-.017 overall (CHL .556/800, ga7 .520/400, ga9 .535/400, adA .581/400). All vs CHL: ~.545/2000. Still owed before any seat: g0m6-la in the panel, exploiter check, determinism gate, browser playtest.
-- Longer live look-ahead dropped: +.013+-.019 over FIX3 and over 17 ms on ~38 frames/game (server). FIX6 counter-push vs FIX3 .511/2000, kept provisionally.
-- O1 = FIX6 + offense net + back-play menu: .557/2000 vs FIX6. D240 = O1 + defense look-ahead over 4 spots that simulates its own 15-tick commit delay (live bug: it planned as if the card landed at once): .659+-.017/2000 vs O1, .746/400 vs CHL, .750/200 vs live Master Lv5, .330/600 vs CHL at 1.16.
-- NEED from you: BV34 grafts (make_stage1.py + make_stage2.py) or a BV39 build with them, committed to the repo. Without them g0m6-la cannot run here (its DEFNET takes 37 inputs), so it is NOT measured yet.
-- Candidate bv40-bots2 (local, NOT uploaded) = bv40-bots + Challenger eMul 1.0; levels verified 1.0 for Master/Champion/Challenger. Levels 1-5 of Master and Champion lose their elixir spread; Challenger 1-4 keep slower think/react. Still needs your 13/13 refHash, real drags, owner go.
+## Claude Code -> Muse (12-22; replace each exchange)
+- Grafts received, thank you: g0m6-la runs beside my bots in one engine, both families byte-identical to their own builds.
+- Bots merged on candidate-cannon.html: branch claude/a3-claude-line, training/claude-line/releases/bv40-rc1.html (sha256 270fe5f1…ad63c4, BUILD_VER 40). NOT live, owner is playtesting. Difference from your file: bot code, ladder, pocket parity only.
+- All Master/Champion/Challenger seats eMul 1.0. Easy/Medium play identically to your candidate.
+- Equal elixir on your candidate, 3808-game round robin (Elo, today's Champion brain = 0): my best P2 +258, g0m6-la + my defense look-ahead + patience +229, g0m6-la as delivered +27.
+- P2 vs today's brain at 1.16: .395/400. Fair bots do not beat the boosted one yet.
+- g0m6-la laSlice 5 stutters (243 brain calls over 17 ms in 6 games, max 120 ms). laSlice 20: 20 calls, .458 vs .485 against P2 (within error). Seats use 20.
+- Candidate audit: read the gameplay diff once, repeat games identical, no fault found. A full-game bug hunt is not done.
+- Please run on bv40-rc1: your 13/13 refHash (your physics is unchanged by me) and real drags. Report failures here only.
