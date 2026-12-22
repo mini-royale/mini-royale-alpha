@@ -1926,6 +1926,7 @@ function acrossRiverBlocked(u, v){
 }
 function backwardBuildingLure26(u, v){ return !!(v && CARDS[v.key] && CARDS[v.key].building && !CARDS[u.key].building && ((u.side==="P" && u.y<RIVER && v.y>RIVER) || (u.side==="E" && u.y>RIVER && v.y<RIVER))); } /* BV38 flags-D: a building across the river BEHIND a marcher who already crossed (pocket Cannon 105,465 vs P Knight 118,400) never lures/acquires/pulls him back across; same-side and forward (centre/lane) building lures untouched, buildings as attackers exempt, contact with a building still physical */
 function backwardSpawnerLure27(u, v){ return !!(v && v._spawnY != null && CARDS[u.key] && !CARDS[u.key].building && !(CARDS[v.key] && CARDS[v.key].building) && ((u.side==="P" && u.y<=RIVER && v._spawnY>RIVER && v.y>u.y) || (u.side==="E" && u.y>=RIVER && v._spawnY<RIVER && v.y<u.y))); } /* BV39 flags-E: the pocket-Tombstone bypass of the backward building guard — its Skeletons spawned across the river behind a crossed marcher pulled him back to the bridge edge to stall fighting spawns. While such a spawner troop is BEHIND him it is invisible to lure/acquisition/contact/peel exactly like its building; a Skeleton CARD behind him (no spawn origin), a same-side spawn, a spawner troop that gets in FRONT of him, and centre-Tombstone spawns (origin in front territory) all still distract normally. Mirror: centreline counts as crossed for both colours. */
+function laneDownExcluded2526(u, t, towers){ /* BV40-games025-026 lane law */ if(!t || t.king || u.x === 270) return false; var lane2526 = u.x < 270 ? 0 : 1; var tLane2526 = t.x < 270 ? 0 : 1; return tLane2526 !== lane2526 && towers[lane2526] && !towers[lane2526].alive && towers[2] && towers[2].alive; }
 function nearestBuildingTarget(u){
   // The clone's nearestTower, widened to buildings per the game's own
   // rule (win conditions target towers/buildings only): nearest enemy
@@ -1933,7 +1934,7 @@ function nearestBuildingTarget(u){
   // distance (center - radius), the metric troop acquisition uses.
   var best = null, bd = 1e9;
   var towers = (u.side==="P" ? S.towersE : S.towersP);
-  towers.forEach(function(t){ if(!t.alive) return; var d = tDist(u, t) - (t.r || 0); if(d < bd){ bd = d; best = t; } });
+  towers.forEach(function(t){ if(!t.alive || laneDownExcluded2526(u, t, towers)) return; var d = tDist(u, t) - (t.r || 0); if(d < bd){ bd = d; best = t; } }); /* BV40-games025-026 */
   S.units.forEach(function(o){ if(o.side===u.side || o.hp<=0 || !CARDS[o.key].building || backwardBuildingLure26(u, o)) return; var d = tDist(u, o) - (o.r || 13); if(d < bd){ bd = d; best = o; } });
   return best;
 }
@@ -1950,7 +1951,7 @@ function winConTarget(u){
   // and every normal troop).
   var towers = (u.side==="P" ? S.towersE : S.towersP);
   var T = null, td = 1e9;
-  towers.forEach(function(t){ if(!t.alive) return; var d = tDist(u, t) - (t.r || 0); if(d < td){ td = d; T = t; } });
+  towers.forEach(function(t){ if(!t.alive || laneDownExcluded2526(u, t, towers)) return; var d = tDist(u, t) - (t.r || 0); if(d < td){ td = d; T = t; } }); /* BV40-games025-026: win-con objective King through open lane, centre-building lure segment follows */
   if(!T) return nearestBuildingTarget(u);
   var best = null, bd = 1e9;
   var vx = T.x - u.x, vy = T.y - u.y, vv = vx*vx + vy*vy;
@@ -2056,7 +2057,7 @@ function pickTarget(u){
     }
     var twS = (u.side === "P" ? S.towersE : S.towersP);
     for(iS = 0; iS < 3; iS++){
-      vS = twS[iS]; if(!vS.alive) continue;
+      vS = twS[iS]; if(!vS.alive || laneDownExcluded2526(u, vS, twS)) continue; /* BV40-games025-026 siege lane law */
       dS = tDist(u, vS);
       if(dS < (c.minRange || 0)) continue;
       if(dS - (vS.r || 34) > c.sight) continue;
@@ -2276,7 +2277,7 @@ function pickTarget(u){
   var btT17 = null, btTD17 = Infinity;
   var tws17 = (u.side === "P" ? S.towersE : S.towersP);
   var laneTw27 = null; if(u._lane != null){ var lt27 = tws17[u._lane]; laneTw27 = (lt27 && lt27.alive) ? lt27 : (tws17[2] && tws17[2].alive ? tws17[2] : null); } /* BV39 flags-E: formation member tower objective is its lane Princess, or the King through the open pocket when that Princess is down — never the other lane by member-x accident. Troop/building candidates above still compete and can split the formation. */
-  for(var tt17 = 0; tt17 < tws17.length; tt17++){ var tw17 = tws17[tt17]; if(!tw17.alive) continue; if(laneTw27 && tw17 !== laneTw27) continue; var td17 = tDist(u, tw17) - (tw17.r || 34); if(td17 < btTD17){ btTD17 = td17; btT17 = tw17; } }
+  for(var tt17 = 0; tt17 < tws17.length; tt17++){ var tw17 = tws17[tt17]; if(!tw17.alive) continue; if(laneTw27 && tw17 !== laneTw27) continue; if(!laneTw27 && laneDownExcluded2526(u, tw17, tws17)) continue; /* BV40-games025-026 single-troop lane law */ var td17 = tDist(u, tw17) - (tw17.r || 34); if(td17 < btTD17){ btTD17 = td17; btT17 = tw17; } }
   var btB17 = null, btBD17 = Infinity;
   for(var tb17 = 0; tb17 < S.units.length; tb17++){ var bv17 = S.units[tb17]; if(bv17.side === u.side || bv17.hp <= 0 || !(CARDS[bv17.key] && CARDS[bv17.key].building) || backwardBuildingLure26(u, bv17)) continue; var bd17 = tDist(u, bv17) - (bv17.r || 13); if(bd17 <= c.sight && bd17 < btBD17){ btBD17 = bd17; btB17 = bv17; } }
   var win17 = null, winD17 = Infinity;
@@ -3706,6 +3707,8 @@ function elixirRate(){
 }
 var PUSH20 = true, PUSH20_GAIN = 2.5, PUSH20_CAP = 0.85 /* BV27 owner: enemy press is genuine shove, capped 0.85px/tick not 2.0 takeoff */, PUSH20_HVY = 0.5, PUSH20_HVYT = 90; // BV24 PUSH PHYSICS LIVE (owner 12-09 attempt, go-live 12-16): enemy sustained press x2.5, cap 1.2 -> 2.0 px/tick; heavy head-on pairs (both mass >= 10) shove instead of sliding past. PUSH20=false restores BV23 physics exactly.
 function pushCapFrac26(mR,mF){ return Math.min(0.10, 0.125*mR/Math.max(1,mF)); } /* BV26 owner mass law: friendly push boost cap scales rear/front mass (Mini4/Giant18=2.8%, Prince6/Giant18=4.2%) */
+function wakeCap2526(light, mHeavy, mLight, vx, vy){ var fx = Math.cos(light.faceA || 0), fy = Math.sin(light.faceA || 0), fw = vx * fx + vy * fy; if(fw <= 0) return [vx, vy]; if(light._fbT !== S.tick){ light._fbT = S.tick; light._fbAmt = 0; } var allow = Math.max(0, Math.hypot(light._pvx || 0, light._pvy || 0) * pushCapFrac26(mHeavy, mLight) + 0.001 - light._fbAmt); var applied = Math.min(fw, allow); light._fbAmt += applied; return [vx - (fw - applied) * fx, vy - (fw - applied) * fy]; } /* BV40-games025-026 */
+function frontBlocked2526(u){ var fx = Math.cos(u.faceA || 0), fy = Math.sin(u.faceA || 0); for(var i = 0; i < S.units.length; i++){ var v = S.units[i]; if(v.side === u.side || v.hp <= 0 || v.burrowed || CARDS[v.key].building || !!v.flying !== !!u.flying) continue; var dx = v.x - u.x, dy = v.y - u.y; if(dx * fx + dy * fy > 0 && Math.hypot(dx, dy) < (u.r || 13) + (v.r || 13) + 6) return true; } return false; } /* BV40-games025-026 */ /* BV26 owner mass law: friendly push boost cap scales rear/front mass (Mini4/Giant18=2.8%, Prince6/Giant18=4.2%) */
 var MASS = { skeletons:1, goblins:2, speargobs:1, archers:3, bomber:4, musketeer:5, wizard:5, berserker:2, babydrag:5, knight:6, valkyrie:5, miner:6, hog:4, prince:6, minipekka:4, giant:18, pekka:18, balloon:5, royalgiant:12, barbarians:4, giantskel:10, witch:5, golem:18, golemite:6, minions:2 };
 // batch-6.3 (B6): Math.pow(1/m, 0.85) as decimal literals for every mass in the table. A decimal literal parses to the correctly rounded double on EVERY engine, and on this engine each literal below is bit-identical to the pow it replaces (the build script asserts the round-trip), so no sim result changes here — the cross-engine pow half of B6 is closed; the trig half stays a documented residual (no second engine exists in the harness to prove it against).
 var MF85 = { 1: 1, 2: 0.5547847360339225, 3: 0.39304921522712216, 4: 0.3077861033362291, 5: 0.2546100231092847, 6: 0.21805770511811937, 10: 0.14125375446227545, 12: 0.12097508637411876, 18: 0.08570740987090403 };
@@ -4110,13 +4113,13 @@ function step(dt){
           if(pdA > 0){ var pfA = Math.min(1, Math.sqrt(mbS * mTotS / (maS * maS + mbS * mbS))), plA = pushA * pdA * (1 - pfA); pushA -= plA; pushB += plA;
             /* BV26f boost budget: total friendly push <= ~+10% front step/tick, shared across pushers */
             if(sa._fbT !== S.tick){ sa._fbT = S.tick; sa._fbAmt = 0; }
-            var capA26 = Math.hypot(sa._pvx||0,sa._pvy||0)*pushCapFrac26(mbS,maS) + 0.001, fwdA26 = pushA * pdA;
+            var capA26 = Math.hypot(sa._pvx||0,sa._pvy||0)*pushCapFrac26(mbS,maS) + 0.001; if(mbS >= 2 * maS && frontBlocked2526(sa)) capA26 = Math.max(capA26, Math.hypot(sb._pvx||0,sb._pvy||0) * (mbS * mbS) / (maS * maS + mbS * mbS) + 0.001); /* BV40-games025-026 blocked light front yields to heavy rear */ var fwdA26 = pushA * pdA;
             if(fwdA26 > Math.max(0, capA26 - sa._fbAmt)){ var exA26 = (fwdA26 - Math.max(0, capA26 - sa._fbAmt)) / pdA; pushA -= exA26; pushB += exA26; fwdA26 = Math.max(0, capA26 - sa._fbAmt); }
             sa._fbAmt += fwdA26; fbChgA26 = fwdA26; }
           var puBx = sdx/sdd, puBy = sdy/sdd, pdB = puBx * Math.cos(sb.faceA||0) + puBy * Math.sin(sb.faceA||0);
           if(pdB > 0){ var pfB = Math.min(1, Math.sqrt(maS * mTotS / (maS * maS + mbS * mbS))), plB = pushB * pdB * (1 - pfB); pushB -= plB; pushA += plB;
             if(sb._fbT !== S.tick){ sb._fbT = S.tick; sb._fbAmt = 0; }
-            var capB26 = Math.hypot(sb._pvx||0,sb._pvy||0)*pushCapFrac26(maS,mbS) + 0.001, fwdB26 = pushB * pdB;
+            var capB26 = Math.hypot(sb._pvx||0,sb._pvy||0)*pushCapFrac26(maS,mbS) + 0.001; if(maS >= 2 * mbS && frontBlocked2526(sb)) capB26 = Math.max(capB26, Math.hypot(sa._pvx||0,sa._pvy||0) * (maS * maS) / (maS * maS + mbS * mbS) + 0.001); /* BV40-games025-026 mirror */ var fwdB26 = pushB * pdB;
             if(fwdB26 > Math.max(0, capB26 - sb._fbAmt)){ var exB26 = (fwdB26 - Math.max(0, capB26 - sb._fbAmt)) / pdB; pushB -= exB26; pushA += exB26; fwdB26 = Math.max(0, capB26 - sb._fbAmt); }
             sb._fbAmt += fwdB26; fbChgB26 = fwdB26; }
         }
@@ -4143,12 +4146,12 @@ function step(dt){
           var pvAm13 = Math.hypot(sa._pvx || 0, sa._pvy || 0);
           if(pvAm13 > 0.05 && ((sa._pvx || 0) * sdx + (sa._pvy || 0) * sdy) / sdd > 0.15){
             var latA13 = Math.abs(sa._pvy || 0) >= Math.abs(sa._pvx || 0) ? Math.abs(sdx) : Math.abs(sdx * (sa._pvy || 0) / pvAm13 - sdy * (sa._pvx || 0) / pvAm13);
-            if(latA13 > (sb.r || 13)){ misA = true; pushA += pushB; pushB = 0; if(sb._fbT === S.tick) sb._fbAmt = Math.max(0, sb._fbAmt - fbChgB26); }
+            if(latA13 > (sb.r || 13)){ misA = true; var keepB2526 = maS >= 2 * mbS ? pushB * (1 - mbS / maS) : 0; /* BV40-games025-026 heavy rear muscles through offset light front (Giant18/Barb4 keeps 78% of Barb yield); lighter/equal rear keeps old full hand-off */ var origB2526 = pushB; pushA += pushB - keepB2526; pushB = keepB2526; if(sb._fbT === S.tick) sb._fbAmt = Math.max(0, sb._fbAmt - fbChgB26 * (origB2526 ? 1 - keepB2526 / origB2526 : 0)); }
           }
           var pvBm13 = Math.hypot(sb._pvx || 0, sb._pvy || 0);
           if(pvBm13 > 0.05 && -(((sb._pvx || 0) * sdx + (sb._pvy || 0) * sdy) / sdd) > 0.15){
             var latB13 = Math.abs(sb._pvy || 0) >= Math.abs(sb._pvx || 0) ? Math.abs(sdx) : Math.abs(sdx * (sb._pvy || 0) / pvBm13 - sdy * (sb._pvx || 0) / pvBm13);
-            if(latB13 > (sa.r || 13)){ misB = true; pushB += pushA; pushA = 0; if(sa._fbT === S.tick) sa._fbAmt = Math.max(0, sa._fbAmt - fbChgA26); }
+            if(latB13 > (sa.r || 13)){ misB = true; var keepA2526 = mbS >= 2 * maS ? pushA * (1 - maS / mbS) : 0; /* BV40-games025-026 mirror */ var origA2526 = pushA; pushB += pushA - keepA2526; pushA = keepA2526; if(sa._fbT === S.tick) sa._fbAmt = Math.max(0, sa._fbAmt - fbChgA26 * (origA2526 ? 1 - keepA2526 / origA2526 : 0)); }
           }
         }
         // batch-6 (audit fix): SEPARATION GATE GUARANTEE — a unit parked in the in-fight band just OUTSIDE its own attack gate (gate < distance <= gate + 26, the stuck watch's own band) must not be HELD there by this pair's separation: if its share of the push points AWAY from its target, the share is handed to its pair partner (the established hand-off idiom), so the unit's own approach step lands it inside the gate and it fires. (The audit's silent Spear Goblin: the rear goblin of a trio stopped 2px outside his gate in a short-approach formation stop and never fired again — separation exactly cancelled his approach step every tick while his cooldown free-ran.) If both partners are in the band and both pushes point away from their targets, both shares zero out: their own approach steps separate them next tick.
@@ -4166,13 +4169,17 @@ function step(dt){
         if(gkA && gkB){ pushA = 0; pushB = 0; }
         else if(gkA){ pushB += pushA; pushA = 0; }
         else if(gkB){ pushA += pushB; pushB = 0; }
-        var sPush = sPushT / 2; sa.x -= sdx/sdd*pushA; sa.y -= sdy/sdd*pushA; sb.x += sdx/sdd*pushB; sb.y += sdy/sdd*pushB;
+        if(sa.side === sb.side){ /* BV40-games025-026 lateral cap */ var pvA2526 = Math.hypot(sa._pvx || 0, sa._pvy || 0), pvB2526 = Math.hypot(sb._pvx || 0, sb._pvy || 0);
+          if(pvA2526 > 0.05 && mbS >= 2 * maS && !frontBlocked2526(sa)){ var fxA2526 = (sa._pvx || 0) / pvA2526, fyA2526 = (sa._pvy || 0) / pvA2526, vxA2526 = -sdx / sdd * pushA, vyA2526 = -sdy / sdd * pushA, fwA2526 = vxA2526 * fxA2526 + vyA2526 * fyA2526, pxA2526 = vxA2526 - fwA2526 * fxA2526, pyA2526 = vyA2526 - fwA2526 * fyA2526, pmA2526 = Math.hypot(pxA2526, pyA2526), capA2526 = pvA2526 * pushCapFrac26(mbS, maS) + 0.001; if(pmA2526 > capA2526){ var scA2526 = capA2526 / pmA2526; vxA2526 = fwA2526 * fxA2526 + pxA2526 * scA2526; vyA2526 = fwA2526 * fyA2526 + pyA2526 * scA2526; pushA = -(vxA2526 * sdx + vyA2526 * sdy) / sdd; sa._lat2526 = [vxA2526, vyA2526]; } }
+          if(pvB2526 > 0.05 && maS >= 2 * mbS && !frontBlocked2526(sb)){ var fxB2526 = (sb._pvx || 0) / pvB2526, fyB2526 = (sb._pvy || 0) / pvB2526, vxB2526 = sdx / sdd * pushB, vyB2526 = sdy / sdd * pushB, fwB2526 = vxB2526 * fxB2526 + vyB2526 * fyB2526, pxB2526 = vxB2526 - fwB2526 * fxB2526, pyB2526 = vyB2526 - fwB2526 * fyB2526, pmB2526 = Math.hypot(pxB2526, pyB2526), capB2526 = pvB2526 * pushCapFrac26(maS, mbS) + 0.001; if(pmB2526 > capB2526){ var scB2526 = capB2526 / pmB2526; vxB2526 = fwB2526 * fxB2526 + pxB2526 * scB2526; vyB2526 = fwB2526 * fyB2526 + pyB2526 * scB2526; pushB = (vxB2526 * sdx + vyB2526 * sdy) / sdd; sb._lat2526 = [vxB2526, vyB2526]; } }
+        }
+        var sPush = sPushT / 2; if(sa._lat2526){ sa.x += sa._lat2526[0]; sa.y += sa._lat2526[1]; sa._lat2526 = null; } else { sa.x -= sdx/sdd*pushA; sa.y -= sdy/sdd*pushA; } if(sb._lat2526){ sb.x += sb._lat2526[0]; sb.y += sb._lat2526[1]; sb._lat2526 = null; } else { sb.x += sdx/sdd*pushB; sb.y += sdy/sdd*pushB; }
         if(!saSkel641){ sa.dispX -= sdx/sdd*pushA; sa.dispY -= sdy/sdd*pushA; } if(!sbSkel641){ sb.dispX += sdx/sdd*pushB; sb.dispY += sdy/sdd*pushB; } // BV26c skeleton rim push is not displacement
         // WAKE CARRY: a much heavier unit drags lighter ones along its heading — they part around it and ride its wake instead of bouncing straight back off it
         // batch-4 (owner): BRACE — a lighter unit ACTIVELY FIGHTING the heavy one (locked onto it and inside her own attack reach of it) is NOT dragged in its wake: she holds her ground and trades blows. The batch-3 pathology was a Mini P.E.K.K.A glued to a Giant's chest being wake-carried ~90px while "pushing" him 0px — the drag only makes sense for units merely walking into the heavy, so it still applies to those, unchanged (and its dispT lock-break signal goes with it: a braced fighter's lock no longer breaks from wake drag either).
         // batch-6.4.1 (014-c correction): a Skeleton is never wake-dragged — the !s*Skel641 guards on both wake branches below see to it; bodies flow around a Skeleton, they do not carry it along in their wake
-        if(maS > mbS){ var brB = (sb.targetRef === sa && (sdd - (sa.r||13)) <= ((sbc && sbc.range) || 15) + 6); if(!brB && !misA && !sbSkel641){ var wkB = Math.min(0.2, sPushT * 0.6 * (1 - mbS / maS)) /* BV27 wake capped, no stacked speed-up */, wxB = Math.cos(sa.faceA||0), wyB = Math.sin(sa.faceA||0); sb.x += wxB*wkB; sb.y += wyB*wkB; sb.dispX += wxB*wkB; sb.dispY += wyB*wkB; } } // v37fix (owner): the wake carry is PROPORTIONAL for every unequal pair — strength 0.6 x (1 - mLight/mHeavy): a giant drags a skeleton hard, a knight drags an archer gently, equals never drag
-        else if(mbS > maS){ var brA = (sa.targetRef === sb && (sdd - (sb.r||13)) <= ((sac && sac.range) || 15) + 6); if(!brA && !misB && !saSkel641){ var wkA = Math.min(0.2, sPushT * 0.6 * (1 - maS / mbS)), wxA = Math.cos(sb.faceA||0), wyA = Math.sin(sb.faceA||0); sa.x += wxA*wkA; sa.y += wyA*wkA; sa.dispX += wxA*wkA; sa.dispY += wyA*wkA; } }
+        if(maS > mbS){ var brB = (sb.targetRef === sa && (sdd - (sa.r||13)) <= ((sbc && sbc.range) || 15) + 6); if(!brB && !misA && !sbSkel641){ var wkB = Math.min(0.2, sPushT * 0.6 * (1 - mbS / maS)) /* BV27 wake capped, no stacked speed-up */, wxB = Math.cos(sa.faceA||0), wyB = Math.sin(sa.faceA||0); var wvB2526 = sa.side === sb.side ? wakeCap2526(sb, maS, mbS, wxB*wkB, wyB*wkB) : [wxB*wkB, wyB*wkB]; sb.x += wvB2526[0]; sb.y += wvB2526[1]; sb.dispX += wvB2526[0]; sb.dispY += wvB2526[1]; /* BV40-games025-026 */ } } // v37fix (owner): the wake carry is PROPORTIONAL for every unequal pair — strength 0.6 x (1 - mLight/mHeavy): a giant drags a skeleton hard, a knight drags an archer gently, equals never drag
+        else if(mbS > maS){ var brA = (sa.targetRef === sb && (sdd - (sb.r||13)) <= ((sac && sac.range) || 15) + 6); if(!brA && !misB && !saSkel641){ var wkA = Math.min(0.2, sPushT * 0.6 * (1 - maS / mbS)), wxA = Math.cos(sb.faceA||0), wyA = Math.sin(sb.faceA||0); var wvA2526 = sa.side === sb.side ? wakeCap2526(sa, mbS, maS, wxA*wkA, wyA*wkA) : [wxA*wkA, wyA*wkA]; sa.x += wvA2526[0]; sa.y += wvA2526[1]; sa.dispX += wvA2526[0]; sa.dispY += wvA2526[1]; /* BV40-games025-026 */ } }
         if(misA){ // batch-5.1 item 13: the misaligned follower paths AROUND the friendly (the batch-5 shoulder-clearance slide, friendly edition) — it holds its own side instead of funnelling in behind
           var spxA13 = -sdy / sdd, spyA13 = sdx / sdd, cA1 = 1e9, cA2 = 1e9, q1x = sa.x + spxA13 * 26, q1y = sa.y + spyA13 * 26, q2x = sa.x - spxA13 * 26, q2y = sa.y - spyA13 * 26;
           for(var ciA = 0; ciA < S.units.length; ciA++){ var coA = S.units[ciA]; if(coA === sa || coA === sb || coA.hp <= 0) continue; var cdA1 = Math.hypot(coA.x - q1x, coA.y - q1y), cdA2 = Math.hypot(coA.x - q2x, coA.y - q2y); if(cdA1 < cA1) cA1 = cdA1; if(cdA2 < cA2) cA2 = cdA2; }
@@ -4203,18 +4210,19 @@ function step(dt){
           var prA53 = ((sa._pvx || 0) * sdx + (sa._pvy || 0) * sdy) / sdd;
           var prB53 = -(((sb._pvx || 0) * sdx + (sb._pvy || 0) * sdy) / sdd);
           var blk53 = prA53 + prB53;
-          if(blk53 > 0.02 && prA53 > 0.02 && prB53 < 0.02){
-            if(sb._fbT !== S.tick){ sb._fbT = S.tick; sb._fbAmt = 0; } var sh53 = Math.min(1.2, blk53 * (maS * maS) / (maS * maS + mbS * mbS), Math.max(0, Math.hypot(sb._pvx||0,sb._pvy||0)*pushCapFrac26(maS,mbS) + 0.001 - sb._fbAmt)); sb._fbAmt += sh53; /* BV26 mass-scaled shared boost budget */
+          var blkA2526 = (maS >= 2 * mbS && frontBlocked2526(sb)) ? prA53 : blk53; /* BV40-games025-026 front intended step away is not actual advance when enemy-blocked */
+          if(blkA2526 > 0.02 && prA53 > 0.02 && prB53 < 0.02){
+            if(sb._fbT !== S.tick){ sb._fbT = S.tick; sb._fbAmt = 0; } var pvB53 = Math.hypot(sb._pvx||0,sb._pvy||0), budB2526 = pvB53 * pushCapFrac26(maS,mbS); if((pvB53 <= 0.05 || frontBlocked2526(sb)) && maS >= 2 * mbS) budB2526 = Math.max(budB2526, Math.hypot(sa._pvx||0,sa._pvy||0) * (maS * maS) / (maS * maS + mbS * mbS)); /* BV40-games025-026 planted light front yields to heavy rear */ var sh53 = Math.min(1.2, blkA2526 * (maS * maS) / (maS * maS + mbS * mbS), Math.max(0, budB2526 + 0.001 - sb._fbAmt)); sb._fbAmt += sh53; /* BV26 mass-scaled shared boost budget */
             var shX53 = sdx / sdd * sh53, shY53 = sdy / sdd * sh53, fX53 = shX53, fY53 = shY53; // batch-5.3 REWORK H7 (owner weight ruling, 2026-11-22 ~06:40 — the H6 feed budget is REMOVED; pushing is by weight, full stop): the follower (here sa) spends its blocked advance in full along the pair axis, but a PLANTED front (here sb; recorded step ~0, braced in its engagement) yields to the press ONLY ALONG ITS OWN FACING — pressure pushes a braced unit into its engagement, never sideways off its spot, so a diagonally wedged follower can no longer ratchet a planted front laterally (the slot-widening shove / conveyor wander). Press magnitude is the unchanged mass pair-law share; marching fronts keep the full transfer.
             if(Math.hypot(sb._pvx || 0, sb._pvy || 0) <= 0.05){ var fxA53 = Math.cos(sb.faceA || 0), fyA53 = Math.sin(sb.faceA || 0), pjA53 = shX53 * fxA53 + shY53 * fyA53; if(pjA53 <= 0){ fX53 = 0; fY53 = 0; } else { fX53 = fxA53 * pjA53; fY53 = fyA53 * pjA53; } }
-            sa.x += shX53; sa.y += shY53; sb.x += fX53; sb.y += fY53;
-            sa.dispX += shX53; sa.dispY += shY53; sb.dispX += fX53; sb.dispY += fY53;
-          } else if(blk53 > 0.02 && prB53 > 0.02 && prA53 < 0.02){
-            if(sa._fbT !== S.tick){ sa._fbT = S.tick; sa._fbAmt = 0; } var sh53b = Math.min(1.2, blk53 * (mbS * mbS) / (maS * maS + mbS * mbS), Math.max(0, Math.hypot(sa._pvx||0,sa._pvy||0)*pushCapFrac26(mbS,maS) + 0.001 - sa._fbAmt)); sa._fbAmt += sh53b;
+            sb.x += fX53; sb.y += fY53; /* BV40-games025-026 press shifts only pressed front, presser advances at own walk (no friendly speed boost) */
+            sb.dispX += fX53; sb.dispY += fY53;
+          } else if(((mbS >= 2 * maS && frontBlocked2526(sa)) ? prB53 : blk53) > 0.02 && prB53 > 0.02 && prA53 < 0.02){ /* BV40-games025-026 mirror blkEff */
+            if(sa._fbT !== S.tick){ sa._fbT = S.tick; sa._fbAmt = 0; } var pvA53 = Math.hypot(sa._pvx||0,sa._pvy||0), budA2526 = pvA53 * pushCapFrac26(mbS,maS); if((pvA53 <= 0.05 || frontBlocked2526(sa)) && mbS >= 2 * maS) budA2526 = Math.max(budA2526, Math.hypot(sb._pvx||0,sb._pvy||0) * (mbS * mbS) / (maS * maS + mbS * mbS)); /* BV40-games025-026 mirror */ var sh53b = Math.min(1.2, ((mbS >= 2 * maS && frontBlocked2526(sa)) ? prB53 : blk53) * (mbS * mbS) / (maS * maS + mbS * mbS), Math.max(0, budA2526 + 0.001 - sa._fbAmt)); sa._fbAmt += sh53b;
             var shX53b = -sdx / sdd * sh53b, shY53b = -sdy / sdd * sh53b, fX53b = shX53b, fY53b = shY53b; // REWORK H7 (see branch A): the follower (here sb) shifts in full; the planted front (here sa) yields only along its facing
             if(Math.hypot(sa._pvx || 0, sa._pvy || 0) <= 0.05){ var fxB53 = Math.cos(sa.faceA || 0), fyB53 = Math.sin(sa.faceA || 0), pjB53 = shX53b * fxB53 + shY53b * fyB53; if(pjB53 <= 0){ fX53b = 0; fY53b = 0; } else { fX53b = fxB53 * pjB53; fY53b = fyB53 * pjB53; } }
-            sa.x += fX53b; sa.y += fY53b; sb.x += shX53b; sb.y += shY53b;
-            sa.dispX += fX53b; sa.dispY += fY53b; sb.dispX += shX53b; sb.dispY += shY53b;
+            sa.x += fX53b; sa.y += fY53b; /* BV40-games025-026 mirror front-only */
+            sa.dispX += fX53b; sa.dispY += fY53b;
           }
         }
         if(sa.side === sb.side && !skel641){
