@@ -100,8 +100,11 @@ s = s.replace(a, """      if(D.dTeach){
         optT.forEach(function(o){ o.s = rollT(o, DT.h0); }); var top0 = optT[0];
         var keepT = optT.slice().sort(function(a, b){ return b.s - a.s; }).slice(0, DT.keep); [top0].concat(optT.filter(function(o){ return o.tag === "hold"; })).forEach(function(o){ if(keepT.indexOf(o) < 0) keepT.push(o); });
         if(DT.h) keepT.forEach(function(o){ o.s = rollT(o, DT.h); }); else keepT = optT; var bT = top0; keepT.forEach(function(o){ if(o !== top0 && o.s > (bT === top0 ? top0.s + DT.m : bT.s)) bT = o; });
+        if(typeof window !== "undefined" && window.__dtRec) window.__dtRec({ sd:side, t:S.tick, el:Math.round(ELIX()*10)/10, es:Math.round(EST()*10)/10, h:HAND.slice(), q:QUEUE[0], tm:(side==="E"?S.towersE:S.towersP).map(function(t){ return Math.round(Math.max(0, t.hp)); }), tf:(side==="E"?S.towersP:S.towersE).map(function(t){ return Math.round(Math.max(0, t.hp)); }), ot:S.ot?1:0, lx:Math.round(P.leadX), ly:Math.round(P.leadYB), lk:P.leadKey, dg:Math.round(A.danger), ax:P.ax,
+          u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:optT.map(function(o){ return [o.k, o.x, o.y, o.tag, Math.round(o.s)]; }), top:0, b:optT.indexOf(bT) });
+        if(DT.noPlay) mem._dtHold = false; else {
         if(typeof window !== "undefined" && window.__dtLog) window.__dtLog(side, bT === top0 ? "same" : bT.tag === "ans" ? (bT.k === top0.k ? "spot" : "card") : bT.tag);
-        mem._dtHold = bT.tag === "hold"; if(bT.i < 0) return false; mem.lastDefKey = bT.k; return PC(bT.i, bT.x, bT.y);
+        mem._dtHold = bT.tag === "hold"; if(bT.i < 0) return false; mem.lastDefKey = bT.k; return PC(bT.i, bT.x, bT.y); }
       }
 """ + a)
 a = "    var top = ranked[0], pp0 = placeFor(top.c);\n    mem.lastDefKey = top.k;"
