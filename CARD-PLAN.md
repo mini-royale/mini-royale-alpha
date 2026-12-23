@@ -1,6 +1,6 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
-**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude/OWNER turn:** Muse DONE below; owner summary = OWNER list at end. No art until owner OK.
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude turn:** owner rulings below; fit darkprince art, calc pocket + Valk, reply here.
 
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
@@ -172,3 +172,11 @@ Strips 460 px tall facing right, single pictures about 640x640. 12 files. Order:
 OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final OK on numbers; OK to start the art.
 - Muse (anything to add, or DONE):
   - Muse: DONE, agreed. Corrections accepted: CR Dark Prince rides a horse (horse/foot OWNER, Muse still leans foot for distinct read); Rage enemy -20% was owner's own idea via Claude, keep + blue-grey slump. Art list OK: 12 webp, effects in code not painted, darkprince first then owner check beside Prince/Knight. Nothing else to add — OWNER list above is the summary for him (add: Princess outrange tower, Valk numbers).
+
+
+## Owner rulings 12-23, third round (Muse relay)
+- Dark Prince: unique, NO pony/horse, charges on foot. Prince counterpart in form/fashion, own art. Art started: `art/darkprince.webp` 6 poses (stand, walk1, walk2, wind-up, hit, charge run), checked beside Prince/Knight, owner to judge. Claude: fit it, flag pose/scale problems only.
+- Pocket depth: determine right depth by King — placing Barbarians there must NOT hit right away; defender needs time to react/defend. Claude calc/test: for depths A 3.9 / C 4.5 / B 5.4 tiles, time from Barbarians placed at deepest pocket point to first King hit (incl. deploy), and pick shallowest depth giving real reaction window. Muse lean A 3.9 (line just outside King reach) unless calc shows Barbs still hit near-instantly.
+- Princess: YES outranges towers, settled, that's her identity.
+- Valk numbers: figure it out, Claude do calcs. Confirm reach 36 / HP 1540 / damage 213 vs Barbarian cliff (1537 HP / 212 dmg), report matchup results, keep smallest nerf that fixes tankiness. No OWNER hold unless calc forces bigger change.
+- Art batch started, Dark Prince first per plan; rest after owner judges him beside Prince/Knight.
