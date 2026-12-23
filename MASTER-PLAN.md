@@ -142,3 +142,6 @@ This chat's part is making bots able to use the cards; another chat trains stren
 
 ### Speed changes approved by the owner (12-23), in the test copy
 Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skeleton Army) 34 to 40. Giant, Hog, Goblins, Prince, Dark Prince and Balloon unchanged; he will look at the last three later. All checks passed. Effect on win rates still being measured. Test page version 16 has this.
+
+### Flagged for later (owner, 12-23)
+- Rage look: he now thinks a glowing purple might be better than the current orange-red. Other visual ideas also open. Try them later, on his word; nothing changed. When it is tried, change the area, unit tint, arrows and card picture together, and keep Poison clearly different (he wanted Poison not purple).
