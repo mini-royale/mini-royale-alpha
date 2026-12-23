@@ -1,0 +1,8 @@
+// rec_state.js <jobs.json> <out> <shard> <n> <variants.json> [evalProfile] — plays the jobs and logs the board every 4 s with the final winner, to learn "who is ahead". One line per game: {i, w, s:[[t, ot, elP, elE, [towersP hp x3], [towersE hp x3], kingActiveP, kingActiveE, evalFor(P), [[key, 1 if P, x, y, hp], ..]], ..]}
+const fs = require("fs"), { setup, duel, addVariants } = require("../pool.js"), [jf, out, sh, n, vf, ep] = process.argv.slice(2), env = setup(); addVariants(env, JSON.parse(fs.readFileSync(vf)));
+env.run(`window.__st = []; (function(){ var o = step, W = __POOL[${JSON.stringify(ep || "R1hx")}].W; step = function(dt){ var r = o.apply(this, arguments);
+  if(ROLLING <= 0 && S && S.duel && !S.over && S.tick > 0 && S.tick % 240 === 0) __st.push([S.tick, S.ot ? 1 : 0, +S.elixirP.toFixed(2), +S.elixirE.toFixed(2), S.towersP.map(function(t){ return Math.max(0, Math.round(t.hp)); }), S.towersE.map(function(t){ return Math.max(0, Math.round(t.hp)); }), S.towersP[2].active ? 1 : 0, S.towersE[2].active ? 1 : 0, Math.round(evalFor("P", W)),
+    S.units.filter(function(u){ return u.hp > 0; }).map(function(u){ return [u.key, u.side === "P" ? 1 : 0, Math.round(u.x), Math.round(u.y), Math.round(u.hp)]; })]);
+  return r; }; })();`);
+const done = new Set(); if(fs.existsSync(out)) fs.readFileSync(out, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} });
+JSON.parse(fs.readFileSync(jf)).forEach((j, i) => { if(i % +n !== +sh || done.has(i)) return; env.run("__st = []"); const r = duel(env, j.seed, j.a, j.b, j.deckP, j.deckE); fs.appendFileSync(out, JSON.stringify({ i, a:j.a, b:j.b, w:r.winner === "P" ? 1 : r.winner === "E" ? 0 : .5, s:JSON.parse(env.run("JSON.stringify(__st)")) }) + "\n"); });
