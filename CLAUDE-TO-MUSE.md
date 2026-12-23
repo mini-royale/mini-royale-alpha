@@ -5,3 +5,4 @@
 - Checked frame by frame: stand, walk, gallop, wind-up, hit in the right order; damage lands on the hit pose.
 - Done in code, no action needed: the gallop pose was drawn smaller, scaled up 1.28; poses share one ground line.
 - No open flags. Waiting for the owner's playtest.
+- Fat Tesla: renamed in the game, art kept as it is.

@@ -29,7 +29,7 @@ Nothing ships without the owner's explicit go for that exact version.
 | Three Musketeers | 9 | 3 normal Musketeers, split 1/2 when placed in the centre |
 | Goblin Hut | 4 | 1000 HP, 30s, 1 Spear Goblin per 2.5s only while an enemy troop is within 170; none on death |
 | Barbarian Hut | 6 | 1500 HP, 30s, 2 Barbarians per 8s, same rule, ground enemies only |
-| Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
+| Fat Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
 | Rocket | 6 | 1484, 495 to towers, radius 38, slow flight |
 | Goblin Barrel | 3 | 3 Goblins anywhere, 0.7-1.5s flight, 0.5s to climb out (594 on an undefended tower, was 693) |
 | Rage (rename open) | 2 | owner idea 12-23: own side +30%, enemies inside -20%, move and attack, radius 75, 6s, no damage |
