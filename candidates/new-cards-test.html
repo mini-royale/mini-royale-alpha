@@ -6661,7 +6661,7 @@ function hostBroadcast(){
   conn.send({ type:"state",
     t:S.t, ot:S.ot, over:S.over, crownsP:S.crownsP, crownsE:S.crownsE,
     elixirE:S.elixirE, handE:S.handE, nextE:S.queueE[0],
-    units:S.units.map(function(u){ return {i:u.uid,k:u.key,s:u.side,x:Math.round(u.x),y:Math.round(u.y),hp:Math.round(u.hp),m:u.max,f:u.frozen>0?1:0,cr:u.chargeReady?1:0,dt:Math.round((u.deployT||0)*100)/100,w:u.walk,at:Math.round((u.atkT||0)*100)/100,ad:u.atkDur||0.22,sf:u.swingFlip?1:0,fa:Math.round((u.faceA||0)*100)/100,en:u.enraged?1:0,cg:u.charging?1:0,st:Math.round((u.spinT||0)*100)/100,kx:Math.round(u.kbx||0),hx:(u.hitX==null?-1:Math.round(u.hitX)),hy:(u.hitY==null?-1:Math.round(u.hitY))}; }),
+    units:S.units.map(function(u){ return {i:u.uid,k:u.key,s:u.side,x:Math.round(u.x),y:Math.round(u.y),hp:Math.round(u.hp),m:u.max,f:u.frozen>0?1:0,cr:u.chargeReady?1:0,dt:Math.round((u.deployT||0)*100)/100,w:u.walk,at:Math.round((u.atkT||0)*100)/100,ad:u.atkDur||0.22,sf:u.swingFlip?1:0,fa:Math.round((u.faceA||0)*100)/100,en:u.enraged?1:0,cg:u.charging?1:0,st:Math.round((u.spinT||0)*100)/100,kx:Math.round(u.kbx||0),hx:(u.hitX==null?-1:Math.round(u.hitX)),hy:(u.hitY==null?-1:Math.round(u.hitY)), nf:(u.slowT||u.rageT||u.weakT||u.shield||u.burrowed||u.spawnPulse) ? [Math.round((u.slowT||0)*100)/100, u.rageT>0?1:0, u.weakT>0?1:0, Math.round(u.shield||0), u.burrowed?1:0, u.spawnPulse>0?1:0] : 0}; }),
     towersP:S.towersP.map(function(t){ return {hp:Math.round(t.hp),a:t.alive?1:0,ac:t.active?1:0,f:t.frozen>0?1:0}; }),
     towersE:S.towersE.map(function(t){ return {hp:Math.round(t.hp),a:t.alive?1:0,ac:t.active?1:0,f:t.frozen>0?1:0}; }),
     parts:S.parts.slice(-24), floats:S.floats, zones:S.zones || [], lastE:S.lastE || null, lastP:S.lastP || null
@@ -6963,6 +6963,7 @@ function applyGuestState(d){
       if(iu.hx != null && iu.hx >= 0){ u.hitX = iu.hx; u.hitY = iu.hy; } // Berserker strike point — the guest's hammers land on the same contact
       u.deployT = iu.dt || 0; // the host's real remaining deploy seconds (P.E.K.K.A's 2s materialize included), decayed locally
       u.faT = iu.fa || 0;
+      var nfG = iu.nf || [0,0,0,0,0,0]; u.slowT = nfG[0]; u.rageT = nfG[1]; u.weakT = nfG[2]; u.shield = nfG[3]; u.burrowed = !!nfG[4]; u.spawnPulse = nfG[5]; if(u.burrowed){ u.bx = iu.x; u.by = iu.y; }
       if(iu.hp < prevHp - 0.5) u.hitFlash = 0.12; // it took a hit since the last packet — flash it
       u.snaps.push({ t:now, x:iu.x, y:iu.y });
       while(u.snaps.length > 6) u.snaps.shift();

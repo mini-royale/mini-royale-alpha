@@ -451,6 +451,9 @@ function unitTint(u, view){ var zs = view.zones; if(zs) for(var i = 0; i < zs.le
   if(u.slowT > 0) return ["#2f9dff", 0.55]; if(u.rageT > 0) return ["#ff3a10", 0.42 + 0.14*Math.sin(performance.now()/90)]; if(u.weakT > 0) return ["#26345e", 0.55]; return null; }
 ''')
 rep('ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);\n', 'ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU); var tnU = u.hp > 0 && !(u.frozen > 0) ? unitTint(u, view) : null; if(tnU && sprU.b[1] === 0 && sprU.b[3] === 1){ var gaU = ag.globalAlpha; ag.globalAlpha = gaU*tnU[1]; ag.drawImage(tintSprite(sprU.im, tnU[0]), -wU/2, -hU/2, wU, hU); ag.globalAlpha = gaU; }\n')
+# Backup online mode (state streaming): the other phone also gets slow / Rage / shield / underground / hut door
+rep('hy:(u.hitY==null?-1:Math.round(u.hitY))}; }),', 'hy:(u.hitY==null?-1:Math.round(u.hitY)), nf:(u.slowT||u.rageT||u.weakT||u.shield||u.burrowed||u.spawnPulse) ? [Math.round((u.slowT||0)*100)/100, u.rageT>0?1:0, u.weakT>0?1:0, Math.round(u.shield||0), u.burrowed?1:0, u.spawnPulse>0?1:0] : 0}; }),')
+after('      u.faT = iu.fa || 0;\n', '      var nfG = iu.nf || [0,0,0,0,0,0]; u.slowT = nfG[0]; u.rageT = nfG[1]; u.weakT = nfG[2]; u.shield = nfG[3]; u.burrowed = !!nfG[4]; u.spawnPulse = nfG[5]; if(u.burrowed){ u.bx = iu.x; u.by = iu.y; }\n')
 # ---------------------------------------------------------------- 10. sound cues (audio only: read-only observers, never in rollouts)
 CUE = 'if(!ROLLING && typeof mrSfxCue === "function") mrSfxCue(%s);'
 before('function mrSfxImpact(key, hit26, knocked26){', """function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */

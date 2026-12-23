@@ -105,3 +105,26 @@ Brand-new abilities
 - [ ] New lists on the match `S` must be added to `snapState` AND `restoreState`, and to `stateHash` (1559).
 - [ ] Random only through `sRand`. Mirror any up/down offset for the red side.
 - [ ] Check the effect on towers, buildings, flyers and burrowed Miners.
+
+## Overnight work, started 12-23 (owner: audit, compare with the version before the changes, balance, then hand to the bot chat)
+Rules for tonight: no upload of the test page and no ship. Walking and walking speed wait for the owner's answer. Existing cards' numbers need his yes.
+
+### Compared with the live game (BV40, before any of this work)
+- 20 full matches with old cards: identical, move for move (`parity.js`, card code in, pocket and Valkyrie changes out).
+- 31 old units filmed for 36 frames each: same positions, health and poses. Only Valkyrie differs, by her approved health.
+- 1530 card pairings: 0 bad. Online-sync rig: 4 decks, 13 of 13 conditions each.
+- Known quirks that are also in the live game: Goblins knocked slightly past the edge, 16 to 34 px crowd hops, standing pose flashing while walking.
+
+**Differences that are meant to be there:** 15 new cards; Valkyrie 1540 HP, 213 damage, splash 36; pocket depth 270/550; unit drawing sizes (P.E.K.K.A, Santa Giant, Giant Skeleton, Balloon smaller, Giant and Baby Golem bigger); units fade in with a tiny circle; every spell marks its hits with the damage; units change colour under Rage, chill and Poison; bot deck screen (random shown, lock, same deck again); "New" filter.
+
+### Fixed tonight
+- Three Musketeers: the third one was blocked 4 px out of range and never fired at towers. Now 544 placements, 0 stuck, all with normal Musketeer range.
+- Tesla lightning missing on killing shots. Minion Horde circles 0.6 s before the first bite on a target (win rate .60 to .53, 180 matches, +-.07).
+
+### Open for the owner
+- Walking: every unit takes 5 steps a second whatever its speed. Idea clip: `cards/concepts/walking-now-vs-idea.mp4`. NOT in the game.
+- Laser Bow and all buildings: sideways limits never changed (BV22 to now). The front row moved one tile toward the river between BV30 and BV34, so it is in the live game.
+- Princess is weak with the stock bot (.30, splash 46 gives .33, inside the noise). Mirror's new name. Rage picture idea (horn).
+
+### Before the bot chat starts
+Balance run on this build finished and read, new-card numbers settled, then send: commit, card keys and numbers, which cards bots may use.
