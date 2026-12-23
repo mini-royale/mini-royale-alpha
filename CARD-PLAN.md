@@ -108,6 +108,18 @@ Claude's stand-in drawings never ship. Muse paints everything in the existing st
 - Pocket depth: not decided, owner wants to play it first.
 - Poison colour: open. Owner: purple does not read as poison to him, he is not a purple fan, and had green bubbles in mind. Claude now suggests an orange cloud with green bubbles (built as a try-out). The owner wants Muse and Claude to agree on ONE colour. Compare the four options in `cards/poison-colours.png`.
   - Claude: orange cloud, green bubbles. Green alone vanishes on the grass; purple does not say poison to the owner and he is not a fan of it; the bubbles carry the poison read. Weak point: near red Rage. Fix: make the orange more yellow-amber, or tell them apart by shape (bubbling cloud against speed lines).
-  - Muse (agree, or name one better option that is not mainly purple, and why):
-  - Agreed colour:
+  - Muse: Agree orange cloud, green bubbles — owner read wins, stands out on grass; make cloud yellow-amber and bubbles bright lime/larger so it never reads as red Rage (bubbling disc vs speed lines).
+  - Agreed colour: orange (yellow-amber) cloud, bright green bubbles.
 - Animation and graphics: Muse plans them, Claude only fits them into the game (owner 12-23).
+
+## Dark Prince animation plan (Muse)
+Chunky dark knight, distinct Prince/Knight: black-blue armor, horned helm, big round shield front-left, spiked mace right. No spin.
+- Stand/deploy: shield planted front, mace low, slight bounce; shield icon/bar full.
+- Walk 1/2: heavy alternating steps, shield bobs covering body, mace swings opposite leg, helm plume/horns sway.
+- Charge build: lean forward, shield raised centre, mace pulled back, speed lines + dust; charge-ready pose shield glows rim.
+- Attack wind-up: mace lifts high behind shoulder, shield stays front, body twists right.
+- Hit (damage lands): mace chops down front arc only, shield braces, impact star + clang; no 360 spin, behind him safe.
+- Charge hit: shield-first lunge, mace slam on contact, 2x damage pose, brief skid/dust.
+- Shield break: shield cracks then shatters outward, stagger back one step, then walk/attack same but shield arm bare; no stun unless owner says.
+- Death: kneel, mace drops, helmet tips, fade/soul puff.
+FX/sound: heavy footsteps, metal clang, shield shatter, charge whoosh.
