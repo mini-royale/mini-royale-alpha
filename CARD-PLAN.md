@@ -283,3 +283,16 @@ Owner compared current vs slightly-more-mature variant: **current is better**. D
 - NEW `art/threemusketeers.webp` 640x640 transparent: exactly 3 musketeer girls side by side with muskets, center slightly forward.
 - Claude: use these three for card/hand/deck display only; spawn models unchanged. Fit/check, flag pose/scale only.
 - Screenshot: `art/army-horde-3m-check.jpg`.
+
+## Owner correction 12-23, sixteenth round — Three Musketeers = exact existing Musketeer x3
+- Owner rejected the fifteenth-round Three Musketeers look: it completely changed what Musketeers look like (tricorn hats / different outfit). Correction: card display art must match the existing in-game Musketeer model exactly — purple high ponytail, blue gold-button coat, black belt/boots, same musket — only difference is exactly 3 of her together.
+- `art/threemusketeers.webp` redone 640x640 transparent by compositing three copies of the existing Musketeer stand pose (center slightly forward/larger). No redesign, no hats, no outfit change.
+- Claude: replace card/hand display art with this file; spawn model unchanged. Fit/check, flag pose/scale only.
+- Screenshot: `art/threemusketeers-exact-check.jpg`.
+
+## Owner correction 12-23, seventeenth round — group cards use normal existing models
+- Skeleton Army: many **normal existing Skeletons**, not scary/redesigned skeletons. `art/skeletonarmy.webp` redone 640x640 transparent compositing 15 copies/poses of the existing Skeleton model (red cape, shield, sword).
+- Minion Horde: **normal existing Minions**. `art/minionhorde.webp` redone 640x640 transparent compositing 6 copies/poses of the existing Minion model (blue, orange eyes, dark horns/wings, brown belt).
+- Three Musketeers: existing Musketeer x3 stands; a small outfit variant is only a maybe for later owner approval, not installed over the exact model.
+- Claude: replace all three card/hand display arts; spawn models unchanged. Fit/check, flag pose/scale only.
+- Screenshot: `art/army-horde-3m-exact-check.jpg`.

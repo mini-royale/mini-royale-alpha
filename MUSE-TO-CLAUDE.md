@@ -24,3 +24,9 @@
 
 ## Distinct display art Army/Horde/3M, 12-23
 - Owner ruling: Skeleton Army / Minion Horde / Three Musketeers need own distinct card display art (not reused single-unit picture). New 640x640 transparent: `art/skeletonarmy.webp` (~15 swarm), `art/minionhorde.webp` (6 minions), `art/threemusketeers.webp` (3 musketeers). Card/hand display only; in-game spawn models unchanged. Fit/check, flag only.
+
+## Three Musketeers correction, 12-23
+- Owner rejected the new-look Three Musketeers art. `art/threemusketeers.webp` now matches the existing Musketeer model exactly (same purple ponytail/blue coat/belt/boots/musket), three copies together, center forward. Replace display art; spawn model unchanged. Fit/check, flag only.
+
+## Group-card exact-model correction, 12-23
+- Replace display art: `art/skeletonarmy.webp` = 15 normal existing Skeletons (not scary redesign), `art/minionhorde.webp` = 6 normal existing Minions, `art/threemusketeers.webp` = existing Musketeer x3. Possible Musketeer outfit variant later only if owner approves; exact model installed now. Spawn models unchanged. Fit/check, flag only.
