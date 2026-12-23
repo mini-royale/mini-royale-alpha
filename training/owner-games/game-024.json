@@ -1,0 +1,295 @@
+{
+ "id": "rmxy7wc2miiyi",
+ "ts": 1797914543134,
+ "type": "Bug",
+ "note": "Valk helloooo? Ally valk completely ignored enemy. Giant still got speed boosted idk if intentional because I didn't see anything run into a bump it just leftover speed boost not intended again feel free to completly adjust that mechanic. This full replay needs studied frame by frame. Also Princess tower still hits things on bridge. Maybe size? Training game too",
+ "game": {
+  "kind": "mini-royale-game",
+  "build": 39,
+  "seed": 4145406848,
+  "deckP": [
+   "lightning",
+   "zap",
+   "babydrag",
+   "giant",
+   "prince",
+   "valkyrie",
+   "barbarians",
+   "minipekka"
+  ],
+  "deckE": [
+   "babydrag",
+   "archers",
+   "prince",
+   "skeletons",
+   "knight",
+   "minipekka",
+   "arrows",
+   "valkyrie"
+  ],
+  "difficulty": "chlg",
+  "level": 5,
+  "inputs": [
+   {
+    "tick": 72,
+    "side": "E",
+    "hand": 3,
+    "x": 118,
+    "y": 225
+   },
+   {
+    "tick": 236,
+    "side": "E",
+    "hand": 3,
+    "x": 118,
+    "y": 200
+   },
+   {
+    "tick": 271,
+    "side": "P",
+    "hand": 3,
+    "x": 58,
+    "y": 567
+   },
+   {
+    "tick": 368,
+    "side": "E",
+    "hand": 1,
+    "x": 73,
+    "y": 382
+   },
+   {
+    "tick": 665,
+    "side": "P",
+    "hand": 1,
+    "x": 61,
+    "y": 602
+   },
+   {
+    "tick": 716,
+    "side": "E",
+    "hand": 1,
+    "x": 172,
+    "y": 330
+   },
+   {
+    "tick": 1183,
+    "side": "E",
+    "hand": 1,
+    "x": 172,
+    "y": 222
+   },
+   {
+    "tick": 1438,
+    "side": "P",
+    "hand": 1,
+    "x": 189,
+    "y": 603
+   },
+   {
+    "tick": 1623,
+    "side": "E",
+    "hand": 2,
+    "x": 150,
+    "y": 525
+   },
+   {
+    "tick": 1886,
+    "side": "E",
+    "hand": 2,
+    "x": 106,
+    "y": 319
+   },
+   {
+    "tick": 2075,
+    "side": "P",
+    "hand": 3,
+    "x": 30,
+    "y": 587
+   },
+   {
+    "tick": 2113,
+    "side": "E",
+    "hand": 2,
+    "x": 46,
+    "y": 382
+   },
+   {
+    "tick": 2344,
+    "side": "E",
+    "hand": 2,
+    "x": 96,
+    "y": 382
+   },
+   {
+    "tick": 2798,
+    "side": "E",
+    "hand": 1,
+    "x": 118,
+    "y": 225
+   },
+   {
+    "tick": 2870,
+    "side": "P",
+    "hand": 1,
+    "x": 16,
+    "y": 539
+   },
+   {
+    "tick": 3013,
+    "side": "P",
+    "hand": 1,
+    "x": 105,
+    "y": 477
+   },
+   {
+    "tick": 3148,
+    "side": "E",
+    "hand": 1,
+    "x": 99,
+    "y": 380
+   },
+   {
+    "tick": 3508,
+    "side": "E",
+    "hand": 1,
+    "x": 110,
+    "y": 192
+   },
+   {
+    "tick": 3854,
+    "side": "P",
+    "hand": 3,
+    "x": 164,
+    "y": 594
+   },
+   {
+    "tick": 3895,
+    "side": "E",
+    "hand": 1,
+    "x": 194,
+    "y": 382
+   },
+   {
+    "tick": 3972,
+    "side": "E",
+    "hand": 1,
+    "x": 227,
+    "y": 382
+   },
+   {
+    "tick": 4208,
+    "side": "P",
+    "hand": 2,
+    "x": 110,
+    "y": 525
+   },
+   {
+    "tick": 4440,
+    "side": "E",
+    "hand": 1,
+    "x": 422,
+    "y": 192
+   },
+   {
+    "tick": 4813,
+    "side": "P",
+    "hand": 2,
+    "x": 314,
+    "y": 662
+   },
+   {
+    "tick": 4909,
+    "side": "E",
+    "hand": 3,
+    "x": 422,
+    "y": 382
+   },
+   {
+    "tick": 5239,
+    "side": "E",
+    "hand": 3,
+    "x": 118,
+    "y": 200
+   },
+   {
+    "tick": 5387,
+    "side": "P",
+    "hand": 2,
+    "x": 25,
+    "y": 583
+   },
+   {
+    "tick": 5703,
+    "side": "E",
+    "hand": 2,
+    "x": 118,
+    "y": 200
+   },
+   {
+    "tick": 6068,
+    "side": "E",
+    "hand": 2,
+    "x": 84,
+    "y": 382
+   },
+   {
+    "tick": 6126,
+    "side": "P",
+    "hand": 1,
+    "x": 302,
+    "y": 754
+   },
+   {
+    "tick": 6186,
+    "side": "E",
+    "hand": 3,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 6599,
+    "side": "P",
+    "hand": 2,
+    "x": 370,
+    "y": 590
+   },
+   {
+    "tick": 6627,
+    "side": "E",
+    "hand": 1,
+    "x": 372,
+    "y": 542
+   },
+   {
+    "tick": 6888,
+    "side": "E",
+    "hand": 1,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 6931,
+    "side": "P",
+    "hand": 3,
+    "x": 264,
+    "y": 225
+   },
+   {
+    "tick": 7285,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   },
+   {
+    "tick": 7464,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   }
+  ]
+ },
+ "_ackNonce": "up4vpm7iar"
+}
