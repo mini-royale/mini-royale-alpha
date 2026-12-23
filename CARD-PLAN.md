@@ -275,3 +275,11 @@ Owner compared current vs slightly-more-mature variant: **current is better**. D
 - Rage: owner says art looks awkward and it needs a rename. Art redone clean/symmetrical: roaring flame war-cry face, two clenched fists, neat speed-line/flame ring. `art/rage.webp` 640x640 transparent (filename unchanged). Rename suggestion: **War Cry** — fits the roaring art and speed/attack buff; owner to approve (alternatives if he dislikes: Battle Fury, Frenzy Spell).
 - Claude: fit/check all three, apply Mirror same-cost/blank-elixir and War Cry name pending owner approval, flag pose/scale only.
 - Screenshot: `art/barrel-mirror-rage-check.jpg`.
+
+## Owner art feedback 12-23, fifteenth round — distinct card display art: Army / Horde / Three Musketeers
+- Owner: Skeleton Army, Minion Horde and Three Musketeers must NOT reuse the single-unit card picture — each needs its own distinct display model like CR, so the card reads instantly as the group card, not Skeletons/Minions/Musketeer. In-game troops still reuse existing Skeleton/Minion/Musketeer models; this is card/hand display art only.
+- NEW `art/skeletonarmy.webp` 640x640 transparent: dense swarm of ~15 skeletons, swords raised, filling frame.
+- NEW `art/minionhorde.webp` 640x640 transparent: exactly 6 blue winged minions flying as one horde cluster.
+- NEW `art/threemusketeers.webp` 640x640 transparent: exactly 3 musketeer girls side by side with muskets, center slightly forward.
+- Claude: use these three for card/hand/deck display only; spawn models unchanged. Fit/check, flag pose/scale only.
+- Screenshot: `art/army-horde-3m-check.jpg`.

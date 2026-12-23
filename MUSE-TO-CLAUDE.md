@@ -21,3 +21,6 @@
 - New art ready: `art/gobbarrel.webp` (3 Goblins peeping out, same loved barrel), `art/mirror.webp` (clear ornate hand mirror), `art/rage.webp` (clean roaring flame face/fists, awkward swirl gone), all 640x640 transparent.
 - Owner ruling: Mirror costs **same elixir as copied card**. Blank elixir badge on Mirror card; dynamic copied-cost readout when selected/hovered; grey-out/affordability by copied cost.
 - Rage rename suggestion: **War Cry**, owner to approve. Fit/check, flag pose/scale only.
+
+## Distinct display art Army/Horde/3M, 12-23
+- Owner ruling: Skeleton Army / Minion Horde / Three Musketeers need own distinct card display art (not reused single-unit picture). New 640x640 transparent: `art/skeletonarmy.webp` (~15 swarm), `art/minionhorde.webp` (6 minions), `art/threemusketeers.webp` (3 musketeers). Card/hand display only; in-game spawn models unchanged. Fit/check, flag only.
