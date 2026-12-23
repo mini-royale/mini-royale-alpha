@@ -139,3 +139,6 @@ Balance run on this build finished and read, new-card numbers settled, then send
 Their values: slow 45, medium 60, fast 90, very fast 120. Our number divided by theirs: Giant .44, Golem .44, Goblins .43, Hog .47, Miner .44, Mini P.E.K.K.A .49, Skeletons .38, Balloon .33, Minions .58, Baby Dragon .56, the whole Knight group (34) .57, Prince and Dark Prince .73.
 So Hog, Goblins and Giant agree with each other. The odd ones are the 34 group and the Princes (too quick), Skeletons and Balloon (too slow). Clip: `cards/concepts/speed-now-vs-idea.mp4` (Knight and Musketeer 27, Skeletons 40, Goblins 54). Nothing changed. A speed change affects bot training, so tell the bot chat first.
 This chat's part is making bots able to use the cards; another chat trains strength (owner 12-23).
+
+### Speed changes approved by the owner (12-23), in the test copy
+Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skeleton Army) 34 to 40. Giant, Hog, Goblins, Prince, Dark Prince and Balloon unchanged; he will look at the last three later. All checks passed. Effect on win rates still being measured. Test page version 16 has this.

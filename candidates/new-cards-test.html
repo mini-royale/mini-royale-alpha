@@ -568,13 +568,13 @@ var MQTT_CONFIG = { url: "wss://broker.emqx.io:8084/mqtt", topicPrefix: "mr-live
 
 /* ---------------- Card data (same pool & rules as the clone) ---------------- */
 var CARDS = {
-  knight:   {name:"Knight", cost:3, hp:1450, dmg:167, range:16, atkSpd:1.1, speed:34, sight:130, rarity:"common", canAir:false, desc:"Sturdy melee"},
+  knight:   {name:"Knight", cost:3, hp:1450, dmg:167, range:16, atkSpd:1.1, speed:31, sight:130, rarity:"common", canAir:false, desc:"Sturdy melee"},
   archers:  {name:"Archers", cost:3, hp:252, dmg:95, range:90, atkSpd:1.1, speed:34, count:2, sight:150, rarity:"common", canAir:true, ranged:true, desc:"Two ranged"},
-  musketeer:{name:"Musketeer", cost:4, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, sight:160, rarity:"rare", canAir:true, ranged:true, desc:"Long-range shot"},
+  musketeer:{name:"Musketeer", cost:4, hp:598, dmg:181, range:105, atkSpd:1.1, speed:31, sight:160, rarity:"rare", canAir:true, ranged:true, desc:"Long-range shot"},
   giant:    {name:"Giant", cost:5, hp:3275, dmg:211, range:17, atkSpd:1.5, speed:20, sight:999, rarity:"rare", buildingsOnly:true, bodyR:19, desc:"Targets towers"},
   minipekka:{name:"Mini P.E.K.K.A", cost:4, hp:1193, dmg:598, range:15, atkSpd:1.6, speed:44, sight:130, rarity:"rare", desc:"Huge single hits"},
   babydrag: {name:"Baby Dragon", cost:4, hp:958, dmg:121, range:80, atkSpd:1.6, speed:50, /* BV25 owner: -3.8% speed, 78->75 px/s */ sight:150, rarity:"epic", flying:true, canAir:true, splash:26, ranged:true, desc:"Flying splash"},
-  skeletons:{name:"Skeletons", cost:1, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:3, sight:130, rarity:"common", desc:"Cheap swarm"},
+  skeletons:{name:"Skeletons", cost:1, hp:81, dmg:81, range:13, atkSpd:1.0, speed:40, count:3, sight:130, rarity:"common", desc:"Cheap swarm"},
   hog:      {name:"Hog Rider", cost:4, hp:1408, dmg:264, range:15, atkSpd:1.6, speed:56, sight:999, rarity:"rare", buildingsOnly:true, jump:true, desc:"Jumps the river"},
   prince:   {name:"Prince", cost:5, hp:1317, dmg:325, range:26, atkSpd:1.4, speed:44, sight:150, rarity:"epic", charge:true, desc:"Rides in with his lance couched · runs to earn his charge, then DASHES at 2.1× for 2.2× damage"},
   valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"},
@@ -606,9 +606,9 @@ var CARDS = {
   golemite: {name:"Golemite", cost:0, hp:1039, dmg:84, range:15, atkSpd:2.5, speed:20, sight:130, rarity:"epic", internal:true, bodyR:13, deathDmg:99, deathDmgRadius:35, desc:"Half of a Golem · small death blast"},
   minions:  {name:"Minions", cost:3, hp:230, dmg:102 /* next build (owner ruling): 107 → 102 */, range:40 /* next build (owner ruling): 28 → 40 */, atkSpd:1.0, speed:52, count:3, sight:150, rarity:"common", flying:true, canAir:true, desc:"Three flying gargoyles · fast melee, air and ground"},
   /* ==== NEW CARDS (NEW-CARDS.md). unitKey = the card deploys that existing unit. noBot = never dealt to a bot by an automatic deck roll. ==== */
-  skelarmy: {name:"Skeleton Army", cost:3, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:15, sight:130, rarity:"epic", unitKey:"skeletons", desc:"15 Skeletons at once · melts to any splash"},
+  skelarmy: {name:"Skeleton Army", cost:3, hp:81, dmg:81, range:13, atkSpd:1.0, speed:40, count:15, sight:130, rarity:"epic", unitKey:"skeletons", desc:"15 Skeletons at once · melts to any splash"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
-  threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
+  threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:31, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
   goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
   barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:170, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},

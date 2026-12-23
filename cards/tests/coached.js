@@ -1,4 +1,5 @@
 // Real decks, with scripted sensible plays for cards the bots do not understand. Same deck on both sides except one slot: new card vs a comparable old card.
+// env BARREL=tank (barrel only behind a tank), CORE="seven cards" (other deck)
 // node coached.js <file> <shard> <shards> <seeds> <out> [only,cards]
 const run=require("./lib.js")(process.argv[2]),fs=require("fs");const [i,n,N]=[+process.argv[3],+process.argv[4],+process.argv[5]],out=process.argv[6],only=(process.argv[7]||"").split(",").filter(Boolean);
 const T={rocket:["hog knight musketeer skeletons cannon goblins zap","fireball"],poison:["giant musketeer minipekka minions skeletons zap knight","fireball"],gobbarrel:["knight goblins skeletons infernotower archers fireball zap","hog"],log:["hog knight musketeer cannon skeletons archers fireball","zap"],
@@ -14,6 +15,8 @@ function coach(s,X){ if(!(S.tick%12))S["__hold"+s]=false; if(ROLLING>0||S.over||
  function lead(o,t){var sp=o.targetRef&&Math.hypot(o.targetRef.x-o.x,o.targetRef.y-o.y)<=(CARDS[o.key].range||15)+30?0:(CARDS[o.key].speed||0)*1.5*t*0.8;return [o.x+Math.cos(o.faceA||0)*sp,o.y+Math.sin(o.faceA||0)*sp]}
  if(X==="rocket"){var t=ft.filter(function(t){return t.hp<=495})[0];if(t)return playCard(s,h,t.x,t.y);var b=best(38,function(){return true},function(q){return val(q)*Math.min(1,1484/q.hp)});if(b.o)ft.forEach(function(t){if(Math.hypot(t.x-b.o.x,t.y-b.o.y)<=55)b.v+=1.2});if(!(b.o&&b.v>=3.2)&&e>=8&&tv<2&&ft.length){ft.sort(function(a,b){return a.hp-b.hp});return playCard(s,h,ft[0].x,ft[0].y)}if(b.o&&b.v>=3.2){var p=lead(b.o,1.4);playCard(s,h,p[0],p[1])}}
  else if(X==="poison"){var b=best(55,function(){return true},function(q){return val(q)*Math.min(1,450/q.hp)});if(b.o&&b.v>=2.8){var p=lead(b.o,1.2);playCard(s,h,p[0],p[1])}}
+ else if(X==="gobbarrel"&&${process.env.BARREL==="tank"}){ /* owner 12-23: defend first, then throw it behind a tank that is already taking the tower's shots */
+  if(ft.length&&tv<1.5){var go=ft.filter(function(t){return mine.some(function(u){return u.hp>=350&&Math.hypot(u.x-t.x,u.y-t.y)<=t.r+175})}).sort(function(a,b){return a.hp-b.hp})[0];if(go)playCard(s,h,go.x,go.y);else if(e>=9.5){ft.sort(function(a,b){return a.hp-b.hp});playCard(s,h,ft[0].x,ft[0].y)}}else if(!ft.length&&e>=6)playCard(s,h,S["towers"+f][2].x,S["towers"+f][2].y)}
  else if(X==="gobbarrel"){if(ft.length&&tv<3&&(e>=6||S["elixir"+f]<=4)){ft.sort(function(a,b){return a.hp-b.hp});playCard(s,h,ft[0].x,ft[0].y)}else if(!ft.length&&e>=6)playCard(s,h,S["towers"+f][2].x,S["towers"+f][2].y)}
  else if(X==="log"){var g=foes.filter(function(q){return !q.flying});var bv=0,bo=null;g.forEach(function(o){if(Y(o.y)<270)return;var v=0;g.forEach(function(q){if(Math.abs(q.x-o.x)<40&&Y(q.y)<=Y(o.y)+15&&Y(q.y)>Y(o.y)-120)v+=val(q)*Math.min(1,200/q.hp)});if(v>bv){bv=v;bo=o}});if(bo&&bv>=1.4)play(bo.x,Math.max(437,Math.min(790,Y(bo.y)+45)))}
  else if(X==="rage"){var bv=0,bo=null;mine.forEach(function(o){if(!foes.some(function(q){return Math.hypot(q.x-o.x,q.y-o.y)<110})&&Y(o.y)>330)return;var v=0;mine.forEach(function(q){if(Math.hypot(q.x-o.x,q.y-o.y)<70)v+=val(q)});foes.forEach(function(q){if(Math.hypot(q.x-o.x,q.y-o.y)<80)v+=0.6*val(q)});if(v>bv){bv=v;bo=o}});if(bo&&bv>=6)playCard(s,h,bo.x,bo.y+(s==="P"?-20:20))}
@@ -24,6 +27,7 @@ function coach(s,X){ if(!(S.tick%12))S["__hold"+s]=false; if(ROLLING>0||S.over||
  else if(X==="icewizard"){if(tv>=2)play(thr[0].x<270?190:350,600)}
 }
 function duelC(seed,p,dP,dE,cs,X){var pt=TRAINING;TRAINING=true;var r=setupDuel(seed,p,p,dP,dE),q=asProf(p),N=0;while(N<11400&&S&&!S.over){coach(cs,X);if(!S.__holdP)aiBrain(SIM_H,"P",q);if(!S.__holdE)aiBrain(SIM_H,"E",q);step(SIM_H);N++}var w=S.winner;r();TRAINING=pt;return [w,N]}`);
+if(process.env.CORE)T[only[0].split(":")[0]][0]=process.env.CORE;
 // "card" = its usual comparison, "card:other" = against another old card in the same slot
 const J=(only.length?only:Object.keys(T)).map(x=>x.split(":"));let q=0;for(let s=0;s<N;s++)for(const [c,alt] of J){const vs=alt||T[c][1];for(const seat of ["P","E"]){if(q++%n!==i)continue;const core=T[c][0].split(" "),a=[...core,c],b=[...core,vs];
  const r=JSON.parse(run(`(function(){__u={};var r=duelC(${9000+s*17},champProf(3),${JSON.stringify(seat==="P"?a:b)},${JSON.stringify(seat==="P"?b:a)},"${seat}","${c}");return JSON.stringify({w:r[0]==="${seat}"?1:r[0]==="D"?0.5:0,u:__u["${seat}${c}"]||0,t:r[1]})})()`));fs.appendFileSync(out,JSON.stringify({c,vs,s,seat,...r})+"\n")}}

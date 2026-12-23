@@ -1,6 +1,6 @@
 # Hand-off to the bot chat, 12-23
 
-**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 c15b42ad3e47b27b4540f20afe1379e8, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
+**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 606de31ce1e98d306b8e2ce7ad81b742, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
 
 **Owner, 12-23:** once it is good enough and mechanically bug free, start with the bot chat and have it "coordinate and comprehensively retrain the bots on all the new cards and continue to upgrade all the models".
 
@@ -49,4 +49,8 @@ Win share when the card replaces an old one: barbhut .85 / .66 / .50, threemusk 
 2. Win share per new card with trained bots. Balance changes to new cards are made in `cards/build.py` by the projects chat, so ask here instead of editing numbers.
 3. Any crash, stuck unit or odd behaviour, with the seed.
 
-Numbers may still move after the owner's own playtest. The walking animation was fixed on 12-23 (picture only). Game rules and numbers are identical to the earlier build f3f78badd58f0081eda6bbd12b5b6acb, so training on that one stays valid.
+Numbers may still move after the owner's own playtest. The walking animation was fixed on 12-23 (picture only). 
+
+## Changed since build f3f78bad (owner, 12-23)
+- Speed only, no new mechanics: Knight 34 to 31, Musketeer and Three Musketeers 34 to 31, Skeletons and Skeleton Army 34 to 40 (Tombstone and Witch raise the same Skeletons). `noBot` unchanged.
+- Goblin Barrel use (owner: tank for it, and learn to defend first). `cards/tests/barrel-tank.js`, tower damage: alone 594 with nobody defending and 0 against Knight, Valkyrie, Goblins, Skeletons, Arrows, Zap or Log. Extra damage when it lands while a Giant takes the tower's shots: 930 undefended, 422 vs Knight, 2360 vs Goblins, 2409 vs Skeletons, 0 vs Valkyrie, Zap and Log. So: defend first, throw it when a tank is already at the tower, and hold it while the other side may have a cheap spell.

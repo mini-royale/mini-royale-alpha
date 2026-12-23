@@ -500,6 +500,9 @@ rep("Math.abs(Math.sin(u.walk))*2)", "Math.abs(Math.sin(strideOf(u).n*Math.PI))*
 if not CARDS_ONLY:
     # Valkyrie (owner 12-23): spin easier to see and reaches all the way round; slightly less health and damage
     rep('valkyrie: {name:"Valkyrie", cost:4, hp:1571, dmg:221, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spinning splash"}', 'valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"}')
+    # Speeds (owner 12-23): Skeletons quicker (Skeleton Army, Tombstone and Witch raise the same Skeletons), Knight and Musketeer slightly slower
+    for k, sp in (("knight", 31), ("musketeer", 31), ("threemusk", 31), ("skeletons", 40), ("skelarmy", 40)):
+        row = re.search(r'\n  ' + k + r': *\{name:[^\n]*', h).group(0); rep(row, row.replace("speed:34", "speed:%d" % sp))
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)
 
