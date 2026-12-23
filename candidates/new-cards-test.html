@@ -4978,7 +4978,7 @@ function draw(){
        stopped to attack — part of why her physics felt wrong here. */
     var bob = -jumpLift26 + (u.flying ? (u.key === "balloon" ? -14 - Math.sin(performance.now()/1000*1.8 + (u.uid||u.x)*1.7)*2.5 : -14 - Math.sin(performance.now()/1000*6 + (u.uid||u.x)*1.7)*5) : Math.abs(Math.sin(u.walk))*2); // batch-6.4 PT-7: the Balloon's hover is a slow, shallow drift (1.8 rad/s, +/-2.5px), not the Baby Dragon's 6 rad/s flutter
     var depTotU = c.deploy||0, depKU = (u.deployT>0 && depTotU>0) ? 1 - u.deployT/depTotU : 1;
-    if(u.deployT>0 && u.key!=="xbow"){ ag.globalAlpha = occl26 ? 0.92 : ((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); } // BV26 golem ghost readable; BV26e behind-tower deploy near-opaque // LASERBOW2 item I: deploying units sit at a constant faint 0.45 (the CR ghost read) while the timer ring below does the progress work — the old 0.35->1 fade ramp is gone // heavy deploy materializes (PvP) — BATCH-5.2: the X-Bow is exempt: the owner ordered it to APPEAR FULLY FORMED on deploy, no materialize fade (its 3s setup timer itself is unchanged)
+    if(u.deployT>0 && u.key!=="xbow"){ ag.globalAlpha = occl26 ? 0.92 : ((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); if(depTotU>0) ag.globalAlpha = 0.25 + 0.75*Math.max(0, Math.min(1, depKU)); } // BV26 golem ghost readable; BV26e behind-tower deploy near-opaque // LASERBOW2 item I: deploying units sit at a constant faint 0.45 (the CR ghost read) while the timer ring below does the progress work — the old 0.35->1 fade ramp is gone // heavy deploy materializes (PvP) — BATCH-5.2: the X-Bow is exempt: the owner ordered it to APPEAR FULLY FORMED on deploy, no materialize fade (its 3s setup timer itself is unchanged)
     // Berserker hyper jitter — the PvP version's, verbatim shape: he
     // vibrates at 28Hz (x) with a 23Hz hop, amplitudes x1.5 for Live's
     // arena scale, and the jitter itself ACCELERATES x1.5 once he's
@@ -5065,10 +5065,10 @@ function draw(){
       ag.restore();
       if(u.deployT>0 && depTotU>0){ // LASERBOW2 item I: the deploy timer — a small team-colored ring over the unit's base, sweeping with deploy progress and completing on the exact tick the unit activates (deployT hits 0, the ring is gone, the unit is fully opaque). Render only: deploy durations and activation ticks are the sim's, untouched.
         ag.save(); ag.globalAlpha = 1;
-        var drR = ds*0.8, drY = u.y + ds*0.7;
-        ag.lineWidth = 3; ag.strokeStyle = "rgba(10,14,28,0.35)";
+        var drR = 6, drY = u.y + ds*1.15 + 9;
+        ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.14)";
         ag.beginPath(); ag.arc(u.x, drY, drR, 0, 7); ag.stroke();
-        ag.lineWidth = 3.5; ag.strokeStyle = (u.side === "P") ? "#37b6ff" : "#ff5347";
+        ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.38)";
         ag.beginPath(); ag.arc(u.x, drY, drR, -Math.PI/2, -Math.PI/2 + depKU*Math.PI*2); ag.stroke();
         ag.restore();
       }

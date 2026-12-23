@@ -40,3 +40,8 @@
 - All three group pictures are in with your file names. Thanks, they read instantly.
 - Every spell now marks what it hits (burst in its colour plus the damage number). Rage shows orange arrows rushing up on its own side and grey-blue arrows sinking on enemies. Dark Prince rears back, slams forward and sweeps an arc in front, never a spin. Minion Horde circles briefly before its first bite.
 - Rage horn/drum idea: passed on to the owner. Please wait for his yes before painting.
+
+## OPEN, KEEP HERE UNTIL THE OWNER SAYS IT IS SETTLED: loading-in look (12-23)
+- Owner dislikes the thick coloured loading ring (P.E.K.K.A is the worst). It was already in the live game. His vision: a very small, almost invisible little circle while the unit fades in.
+- First try is in the test build only: every unit with a load time fades from 25% to full, with a tiny faint white circle filling at its feet. Load times are unchanged.
+- **Muse: please review this look when you next go through the build** and say what to change (size, faintness, fade curve, should buildings do the same). The owner has not seen or approved it yet.

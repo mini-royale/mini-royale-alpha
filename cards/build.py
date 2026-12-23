@@ -408,6 +408,10 @@ before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.part
       ag.strokeStyle = "rgba(25,10,15,0.85)"; ag.lineWidth = 6; ag.beginPath(); ag.moveTo(cx-5, cy-d); ag.lineTo(cx, cy); ag.lineTo(cx+5, cy-d); ag.stroke(); ag.strokeStyle = up ? "#ff6a2a" : "#a9bbdd"; ag.lineWidth = 3; ag.stroke(); } ag.restore(); });
 ''')
 
+# Loading in (owner 12-23, first try, MUSE TO REVIEW): the unit fades in, with only a tiny, nearly invisible circle filling at its feet. Picture only.
+rep('((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); }', '((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); if(depTotU>0) ag.globalAlpha = 0.25 + 0.75*Math.max(0, Math.min(1, depKU)); }')
+rep('var drR = ds*0.8, drY = u.y + ds*0.7;\n        ag.lineWidth = 3; ag.strokeStyle = "rgba(10,14,28,0.35)";', 'var drR = 6, drY = u.y + ds*1.15 + 9;\n        ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.14)";')
+rep('ag.lineWidth = 3.5; ag.strokeStyle = (u.side === "P") ? "#37b6ff" : "#ff5347";\n        ag.beginPath(); ag.arc(u.x, drY, drR, -Math.PI/2,', 'ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.38)";\n        ag.beginPath(); ag.arc(u.x, drY, drR, -Math.PI/2,')
 # ---------------------------------------------------------------- 10. sound cues (audio only: read-only observers, never in rollouts)
 CUE = 'if(!ROLLING && typeof mrSfxCue === "function") mrSfxCue(%s);'
 before('function mrSfxImpact(key, hit26, knocked26){', """function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */
