@@ -190,3 +190,5 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
   - Only this one, then stop for the owner.
 - **Pocket, measured** (deepest central spot, one tower down, seconds until Barbarians first hit the King): live 0.7 | 4.5 tiles 1.2 | 3.8 tiles 1.6 | 3 tiles 2.0. From the lane side: 1.8, 2.1, 2.5, 2.9. Claude: keep 3.8, the deepest line that starts outside the King's reach. Test: `pocket-time.js`.
 - **Valkyrie, measured**: 1540 / 213 / reach 36 is right. Average tower damage let through on defence: live 812, now 818. At 1500 health she drops to 1108 and loses to a Knight. Smallest safe nerf, keep.
+- **Dark Prince armour (owner):** make it look more distinct, clearly his own and not a recoloured Knight or Prince.
+- **Concept pictures for inspiration only** (owner's idea; Muse designs the real models): `cards/concepts/icewizard-concept.png` (icy blue version the owner liked; keep the frozen feel, not just a pale copy of the Wizard) and `cards/concepts/stand-ins.png`.
