@@ -25,7 +25,7 @@ Nothing ships without the owner's explicit go for that exact version.
 |---|---|---|
 | Skeleton Army | 3 | 15 normal Skeletons |
 | Minion Horde | 5 | 6 normal Minions |
-| Three Musketeers | 9 | 3 normal Musketeers, all in one lane |
+| Three Musketeers | 9 | 3 normal Musketeers, split 1/2 when placed in the centre |
 | Goblin Hut | 4 | 1000 HP, 30s, 1 Spear Goblin per 2.5s only while an enemy troop is within 170; none on death |
 | Barbarian Hut | 6 | 1500 HP, 30s, 2 Barbarians per 8s, same rule, ground enemies only |
 | Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
@@ -39,7 +39,7 @@ Nothing ships without the owner's explicit go for that exact version.
 | Princess | 3 | 261 HP, 140 dmg per 3s (outranges the Princess tower), range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
-Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg, spin reach 30 -> 36 (`valk.js`: live misses 30 of 137 foes just out of contact, test 0). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
+Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (reach stays 30). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
 
 ## Left before shipping
 Muse + Claude settle `CARD-PLAN.md` -> owner approves and locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.

@@ -575,7 +575,7 @@ var CARDS = {
   skeletons:{name:"Skeletons", cost:1, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:3, sight:130, rarity:"common", desc:"Cheap swarm"},
   hog:      {name:"Hog Rider", cost:4, hp:1408, dmg:264, range:15, atkSpd:1.6, speed:56, sight:999, rarity:"rare", buildingsOnly:true, jump:true, desc:"Jumps the river"},
   prince:   {name:"Prince", cost:5, hp:1317, dmg:325, range:26, atkSpd:1.4, speed:44, sight:150, rarity:"epic", charge:true, desc:"Rides in with his lance couched · runs to earn his charge, then DASHES at 2.1× for 2.2× damage"},
-  valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"},
+  valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spins in a full circle, hitting everything around her"},
   wizard:   {name:"Wizard", cost:5, hp:583, dmg:234, range:95, atkSpd:1.4, speed:34, sight:160, rarity:"rare", canAir:true, splash:28, ranged:true, desc:"Fire splash"},
   bomber:   {name:"Bomber", cost:3, hp:350, dmg:285, /* BV27 owner: small buff hp 332->350 (+5.4%), dmg 271->285 (+5.2%) */ range:85, atkSpd:1.8, speed:34, sight:150, rarity:"common", splash:30, ranged:true, desc:"Bomb splash · ground only"},
   goblins:  {name:"Goblins", cost:2, hp:169, dmg:99, range:13, atkSpd:1.1, speed:52, count:3, sight:130, rarity:"common", desc:"Fast trio"},
@@ -2461,7 +2461,7 @@ function eruptEnrage(u){
   /* v37fix (owner): the enrage EXPLOSION is removed — the enrage visual is the fire ring only (the hunter ring render), no burst, no shake. */
 }
 function damage(u, dmg, bySide){
-  if(u.shield > 0){ u.shield = Math.max(0, u.shield - dmg); u.hitFlash = 0.15; if(!u.shield) S.parts.push({x:u.x, y:u.y, t:0.35, col:"#cfd8e6", ring:(u.r||13)+10}); return; } /* Dark Prince: the hit that breaks the shield stops there */
+  if(u.shield > 0){ u.shield = Math.max(0, u.shield - dmg); u.hitFlash = 0.15; if(!u.shield) S.parts.push({x:u.x, y:u.y, t:0.35, col:"#cfd8e6", ring:(u.r||13)+10}); if(!u.shield && !ROLLING && typeof mrSfxCue === "function") mrSfxCue("shield"); return; } /* Dark Prince: the hit that breaks the shield stops there */
   u.hp -= dmg; u.hitFlash = 0.15;
   // ENRAGE — deterministic: it fires inside the damage call itself, the
   // exact moment a hit crosses him to ≤50% HP, so turn order, freeze,
@@ -2517,9 +2517,8 @@ function resolveFootprintOverlap(u){ // BV21 hotfix (owner screenshot 2026-12-13
    (Golemite) keep noPlaceClamp===1: exactly at the death point. */
 function formationOffsets(key, n, side){ /* BV36 red/blue parity: y-offsets mirror for E — BV35 used [0,+16]/[0,+20] for both sides, so blue 3-member formations (Skeletons/Goblins/Spear Goblins/Minions, Witch spawns) had the third member BEHIND while red had it IN FRONT toward the enemy. Blue (P) offsets byte-identical; red flips y. */
   var offs = [], ysgn = (side === "E" ? -1 : 1);
-  if(n > 5){ var cols = n > 6 ? 5 : 3, rows = Math.ceil(n / cols); /* NEW CARDS: grid for 6+ bodies (Skeleton Army 5x3, Minion Horde 3x2), mirrored for E */
-    for(var gi = 0; gi < n; gi++) offs.push([ (gi % cols - (cols-1)/2) * (n > 6 ? 24 : 32), ysgn * (Math.floor(gi / cols) - (rows-1)/2) * (n > 6 ? 22 : 30) ]);
-    return offs; }
+  if(n > 6){ for(var gi = 0; gi < n; gi++){ var inn = gi < 5, ga = inn ? gi*Math.PI*2/5 : (gi-5)*Math.PI*2/(n-5), gr = inn ? 19 : 42; offs.push([Math.round(Math.cos(ga)*gr), ysgn*Math.round(Math.sin(ga)*gr)]); } return offs; } /* Skeleton Army: tight double ring */
+  if(n === 6) return [[-15,-24],[15,-24],[-40,0],[40,0],[-65,24],[65,24]].map(function(o){ return [o[0], ysgn*o[1]]; }); /* Minion Horde: wide V, tip forward */
   if(key === "threemusk") return [[-32,0],[32,0],[0,ysgn*28]].slice(0, n);
   for(var oi=0; oi<n; oi++){ var fo = n===1 ? [0,0] : (key==="speargobs" ? [[-24,0],[24,0],[0,20],[0,-20]] : (n>=5 ? [[0,-23],[-22,-7],[22,-7],[-14,19],[14,19]] : (n===4 ? [[-15,-15],[15,-15],[-15,15],[15,15]] : (n===3 ? [[-15,0],[15,0],[0,26]] : [[-16,0],[16,0],[0,16],[0,-16]]))))[oi%((key==="speargobs")?4:(n>=5?5:4))]; /* BV37 flags-C swarm separation: min pairwise 22.6->30 (n=3/4), 16->27.2 (n=5), y-mirrored for E; ghost/landing share this table */ /* BV36 audit latent speargobs n>=5 */ offs.push([fo[0], fo[1] * ysgn]); }
   return offs;
@@ -2593,6 +2592,7 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp, spawnOriginY){ /* BV3
      old per-member clamp. The E-bot centerline rule is preserved, also
      as a group shift. */
   var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;
+  var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */
   if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */
   var lane27 = null; /* BV39 flags-E formation lane coherence: members of one CARD share (spawner formations exempt — Tombstone/Witch skeletons keep their old split, centre-Tombstone pull unchanged) a lane objective instead of splitting by their own x across the centre line (centre Barbarians went 3 west / 2 east). Aim lane wins; exact centre (x=270) reads the nearest enemy threat lane, else the live-Princess lane, else west (the centre single-troop tie, guest-view mirror). Positions and ghost are untouched — only the tower fallback in pickTarget reads this. */
   if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ lane27 = x < 270 ? 0 : x > 270 ? 1 : null;
@@ -2607,7 +2607,7 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp, spawnOriginY){ /* BV3
       cd:(key==="pekka"?0:0.4), firstT:(c.firstShot||0), /* BV30 owner: PEKKA first hit no slower than normal hit */ frozen:0, stun:0, flying:!!c.flying, r:(c.bodyR||13), chargeReady:false, chargeDist:0, chargeUsed:false, deployT:c.deploy||0, walk:sRand()*6, lifeT:c.lifetime||0, pumpT:0, dashT:0, dashCd:0, // batch-3: enraged hunt dash state (berserker only — every other card's fields simply never move)
       atkT:0, atkDur:0.22, swingFlip:false, faceA:(side==="P"?-Math.PI/2:Math.PI/2), enraged:false, charging:false, chargeT:0, dmgMul:1,
       spawnT:(c.spawnFirst||0), spawnPulse:0, rampT:0, rampKey:null, targetRef:null, pushedT:0, _spawnY:(spawnOriginY == null ? null : spawnOriginY), _lane:lane27, /* BV39 flags-E stamps */ hitFlash:0, burrowed:false, bx:0, by:0, // batch-6.2: spawner clock/pulse + Inferno ramp state ride the unit literal (snapshot/restore copies fields generically, so rollback carries them)
-      kbx:0, kby:0, spinT:0 }; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
+      kbx:0, kby:0, spinT:0 }; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
     if(!c.miner) S.parts.push({x:sx2, y:sy2, t:0.3, col:"#d8cfb8", ring:14}); // deploy poof (v35 animation pass)
     if(!c.miner && !c.building){ // batch-2 (owner, weight law): SPAWN IMPACT — a unit placed directly onto or directly in front of an enemy physically SHOVES it. Universal, no exceptions by card: every unit pushes and is pushed strictly per its MASS — shove depth = footprint overlap (plus a 14px shoulder) times mSpawn/(mSpawn+mVictim), capped at 30px. Heavies move less but ARE movable by sufficient force; a light unit dropped on a heavy one barely budges it. No randomness. The shove is a real displacement, so it sets the victim's dispT — the settled model's displacement signal (interact first, distract second): the shoved enemy re-reads the fight from where it lands, and the placed body in contact can then pull its target. Buildings never shove and are never victims (planted); altitude classes never touch; the Miner burrows in untouched.
       var mS = MASS[key] || 3;
@@ -4803,9 +4803,9 @@ function draw(){
     }
   }
   // NEW CARDS: Poison / Rage ground areas, under everything that stands on them
-  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "190,70,230" : "235,120,30";
+  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : "150,70,190";
     ag.save(); ag.fillStyle = "rgba(" + zcl + "," + (0.24*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); ag.fill(); ag.lineWidth = 2.5; ag.strokeStyle = "rgba(" + zcl + "," + (0.8*Math.max(0,zf)).toFixed(3) + ")"; ag.stroke();
-    for(var zb = 0; zb < 7; zb++){ var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
+    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? "120,200,70" : "150,70,190"; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
     ag.restore(); });
   // towers
   view.towersE.concat(view.towersP).forEach(function(t){
@@ -5115,7 +5115,7 @@ function draw(){
 
     hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
-    if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(200,80,240,0.9)" : u.weakT > 0 ? "rgba(120,120,130,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
+    if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(230,60,50,0.9)" : u.weakT > 0 ? "rgba(110,125,150,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
     if(u.key==="tesla" && u.atkT > 0 && u.targetRef){ var tzy = (u.targetRef.y != null) ? ((typeof mode !== "undefined" && mode === "guest") ? AH - u.targetRef.y : u.targetRef.y) : u.y; ag.strokeStyle = "rgba(170,235,255,0.95)"; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(u.x, u.y-22); for(var tz = 1; tz < 5; tz++) ag.lineTo(u.x + (u.targetRef.x-u.x)*tz/5 + ((tz%2) ? 7 : -7), u.y-22 + (tzy-u.y+22)*tz/5); ag.lineTo(u.targetRef.x, tzy); ag.stroke(); ag.lineWidth = 1; }
     if(uEnr && !u.charging){ ag.font="12px serif"; ag.textAlign="center"; ag.textBaseline="middle"; ag.fillText("🔥", hpAX + ds + 7, hpAY + 2); /* BV37 flags-C flame rides the anchored bar */ } // PvP's enrage marker: the flame rides beside his HP bar while he's raged (and only then)
   });
@@ -5418,7 +5418,7 @@ function paintHand(){
       var csB = b.querySelector(".cost"); if(csB) csB.textContent = costLabel(key);
       b.removeAttribute("data-paint"); // the class sync below must re-run for the new card's rarity
     }
-    if(key === "mirror"){ var csM = b.querySelector(".cost"), nmM = b.querySelector(".nm"), rkM = realKey(key, mySide()); if(csM && csM.textContent !== String(costLabel(key))) csM.textContent = costLabel(key); var ntM = rkM === "mirror" ? "Mirror" : "Mirror: " + CARDS[rkM].name; if(nmM && nmM.textContent !== ntM) nmM.textContent = ntM; }
+    if(key === "mirror"){ var csM = b.querySelector(".cost"), nmM = b.querySelector(".nm"), rkM = realKey(key, mySide()); if(csM && csM.textContent !== String(costLabel(key))) csM.textContent = costLabel(key); var ntM = rkM === "mirror" ? "Mirror" : "Mirror: " + CARDS[rkM].name; if(nmM && nmM.textContent !== ntM) nmM.textContent = ntM; var cvM = b.querySelector("canvas"); if(cvM && b.getAttribute("data-mir") !== rkM){ b.setAttribute("data-mir", rkM); drawPortrait(cvM, rkM, "P"); } } else if(b.hasAttribute("data-mir")){ b.removeAttribute("data-mir"); drawPortrait(b.querySelector("canvas"), key, "P"); }
     var st = (S.sel===i ? "sel" : "") + "|" + (S.sel>=0 && S.sel!==i ? "dim" : "") + "|" + (elix < realCard(key, mySide()).cost ? "cant" : "");
     if(b.getAttribute("data-paint") !== st){
       b.setAttribute("data-paint", st);
@@ -8545,7 +8545,7 @@ function mrSfxSpell(key){
   else if(key === "gobbarrel"){ mrTone({ type:"triangle", f0:240, f1:620, dur:0.3, vol:0.2 }); }
   else if(key === "log"){ for(var li = 0; li < 5; li++) mrTone({ type:"sine", f0:110, f1:60, dur:0.12, vol:0.3, at:li * 0.16 }); }
   else if(key === "poison"){ mrNoise({ f0:700, f1:250, dur:0.6, vol:0.18 }); mrTone({ type:"sine", f0:180, f1:90, dur:0.5, vol:0.14 }); }
-  else if(key === "rage"){ mrTone({ type:"sawtooth", f0:160, f1:520, dur:0.4, vol:0.14 }); mrTone({ type:"triangle", f0:320, f1:900, dur:0.35, vol:0.12, at:0.08 }); }
+  else if(key === "rage"){ for(var ri = 0; ri < 3; ri++) mrTone({ type:"sine", f0:130, f1:52, dur:0.2, vol:0.45, at:ri * 0.2 }); mrNoise({ f0:400, f1:1600, dur:0.4, vol:0.12, at:0.4 }); }
   else mrSfxCast(false);
 }
 function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */
@@ -8558,6 +8558,7 @@ function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */
   else if(kind === "charge"){ for(var hi = 0; hi < 4; hi++) mrTone({ type:"triangle", f0:170, f1:90, dur:0.05, vol:0.28, at:hi * 0.09 }); }
   else if(kind === "pump"){ mrTone({ type:"sine", f0:520, f1:880, dur:0.12, vol:0.2 }); mrTone({ type:"sine", f0:780, f1:1240, dur:0.12, vol:0.14, at:0.08 }); }
   else if(kind === "king"){ mrTone({ type:"sawtooth", f0:196, dur:0.28, vol:0.2 }); mrTone({ type:"sawtooth", f0:294, dur:0.4, vol:0.2, at:0.2 }); }
+  else if(kind === "shield"){ mrTone({ type:"square", f0:900, f1:260, dur:0.12, vol:0.2 }); mrNoise({ hp:true, f0:3500, dur:0.16, vol:0.22 }); }
   else if(kind === "ramp"){ mrTone({ type:"sawtooth", f0:300, f1:760, dur:0.25, vol:0.12 }); }
 }
 function mrSfxImpact(key, hit26, knocked26){ /* BV26 audit2c: projectile-spell / death-bomb impact, fired from the sim hit site (!ROLLING) */
