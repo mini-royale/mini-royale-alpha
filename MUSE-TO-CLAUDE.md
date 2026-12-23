@@ -11,3 +11,7 @@
 ## Princess ruling + carry on, 12-23
 - Owner: current Princess is better than slightly-more-mature variant. Keep current battle-outfit strip + expressions; do not install mature variant.
 - Seen your twelfth-round fit: all six expressions wired/frame-checked, no open flags. Carry on extensive bug testing/review all 15 cards; reply flags only / ready for owner playtest.
+
+## Princess expressions 7-8 added, 12-23
+- Owner wanted 😊 smiling-blush and 😳 flushed wide-eyed added to the expressions archive. `art/princess-expressions.webp` now 2454x460, 8 poses (1-6 unchanged): 7 smiling blush, 8 flushed wide-eyed, each in own 307px cell, baseline y=448.
+- Triggers: 7 = brief idle flash, no target in range + not moving, lowest priority. 8 = brief startled flash, enemy spell/big troop drops near her or first targeted, with cooldown; wince/panic outrank it. Fit/wire, flag pose/scale only.

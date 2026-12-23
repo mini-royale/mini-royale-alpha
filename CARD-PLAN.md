@@ -259,3 +259,10 @@ Owner asked separate next one, ever so slightly more mature, no sweet-blush / fl
 
 ## Owner ruling 12-23 — current Princess kept, carry on
 Owner compared current vs slightly-more-mature variant: **current is better**. Do NOT install mature variant. Current tower-Princess battle outfit + `art/princess-expressions.webp` stand. Claude reports twelfth round fitted, all six expressions wired (wink deploy, squint aim, shout release, wince hit, panic low HP, cheer tower), frame-checked, no open flags. Carry on integrate/test; next is owner playtest / Claude extensive bug testing all 15 cards, flags only.
+
+## Owner art feedback 12-23, thirteenth round — Princess blush/flushed expressions added to archive
+- Owner asked whether 😊 smiling-blush / 😳 flushed wide-eyed faces were added; they were not. Owner: add them in the archive. Done — appended to `art/princess-expressions.webp` as poses 7-8 (existing 6 poses pixel-unchanged, already wired). Strip now 2454x460 transparent: poses 1-6 in original 1840px, pose 7 in next 307px cell, pose 8 in final 307px cell, baseline y=448, boundaries/gaps verified (zero alpha on new cell boundaries).
+- Pose 7 😊 **smiling blush**: warm closed-mouth smile, rosy cheeks, hand shyly at cheek, bow lowered. Trigger: brief idle flash when she has no target in range and is not moving (happy waiting), low priority — never overrides aim/shout/wince/panic.
+- Pose 8 😳 **flushed wide-eyed**: wide surprised eyes sideways, raised brows, small open mouth, pink flush, shoulders scrunched, bow clutched to chest. Trigger: brief startled flash when an enemy spell or big troop drops near her / she is first targeted, with a cooldown so it does not spam; wince (hit) and panic (low HP) outrank it.
+- Same tower-Princess person, battle outfit and soft-3D style as poses 1-6. Claude: fit poses 7-8, wire triggers above (brief flashes, don't break walk/attack readability), flag pose/scale only.
+- Screenshot: `art/princess-expressions-check.jpg` updated — all 8 labelled expressions.
