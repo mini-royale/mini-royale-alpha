@@ -134,3 +134,8 @@ Rules for tonight: no upload of the test page and no ship. Walking and walking s
 
 ### Before the bot chat starts
 Balance run on this build finished and read, new-card numbers settled, then send: commit, card keys and numbers, which cards bots may use.
+
+### Speeds against Clash Royale (checked on its wiki 12-23, idea only, owner decides)
+Their values: slow 45, medium 60, fast 90, very fast 120. Our number divided by theirs: Giant .44, Golem .44, Goblins .43, Hog .47, Miner .44, Mini P.E.K.K.A .49, Skeletons .38, Balloon .33, Minions .58, Baby Dragon .56, the whole Knight group (34) .57, Prince and Dark Prince .73.
+So Hog, Goblins and Giant agree with each other. The odd ones are the 34 group and the Princes (too quick), Skeletons and Balloon (too slow). Clip: `cards/concepts/speed-now-vs-idea.mp4` (Knight and Musketeer 27, Skeletons 40, Goblins 54). Nothing changed. A speed change affects bot training, so tell the bot chat first.
+This chat's part is making bots able to use the cards; another chat trains strength (owner 12-23).
