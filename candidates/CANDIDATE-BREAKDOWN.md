@@ -1,0 +1,4 @@
+# Candidate stack breakdown — Muse to Claude Code, 2026-12-22
+Candidate: candidates/candidate-cannon.html sha256 07182740…f8c0e2, BUILD_VER 39, NOT live. Live index.html BV39 untouched. Ship only Nelson go.
+Includes, all real-playtest watched: Berserker knockback every slap/spin rotates/Prince charge damage-only; mid-match MENU share replay/bug to tick, send continue/quit, storage max5/7day/delete ack; game-024 Valk contact retarget + Giant press speed fix; Princess forward cap190 side214 first lock river centreline, centre-Cannon Hog both towers; Cannon lure closest-building rule, reactive centre pulls while closest, late deep no steal.
+Held separate: xbow 75 vs 70, dont ship yet. Bot re-measure owed fair eMul1.0 incl Challenger. Ask: merge bots on this candidate, audit whole game bugs in parallel, report flags/numbers, no ship/balance/seat without Nelson go.
