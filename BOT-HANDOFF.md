@@ -1,6 +1,6 @@
 # Hand-off to the bot chat, 12-23
 
-**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 f3f78badd58f0081eda6bbd12b5b6acb, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
+**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 c15b42ad3e47b27b4540f20afe1379e8, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
 
 **Owner, 12-23:** once it is good enough and mechanically bug free, start with the bot chat and have it "coordinate and comprehensively retrain the bots on all the new cards and continue to upgrade all the models".
 
@@ -49,4 +49,4 @@ Win share when the card replaces an old one: barbhut .85 / .66 / .50, threemusk 
 2. Win share per new card with trained bots. Balance changes to new cards are made in `cards/build.py` by the projects chat, so ask here instead of editing numbers.
 3. Any crash, stuck unit or odd behaviour, with the seed.
 
-Numbers may still move after the owner's own playtest. Walking animation is under discussion with him; it is picture only and does not affect training.
+Numbers may still move after the owner's own playtest. The walking animation was fixed on 12-23 (picture only). Game rules and numbers are identical to the earlier build f3f78badd58f0081eda6bbd12b5b6acb, so training on that one stays valid.

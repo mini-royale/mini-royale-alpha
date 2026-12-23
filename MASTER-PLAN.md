@@ -113,7 +113,7 @@ Rules for tonight: no upload of the test page and no ship. Walking and walking s
 - 20 full matches with old cards: identical, move for move (`parity.js`, card code in, pocket and Valkyrie changes out).
 - 31 old units filmed for 36 frames each: same positions, health and poses. Only Valkyrie differs, by her approved health.
 - 1530 card pairings: 0 bad. Online-sync rig: 4 decks, 13 of 13 conditions each.
-- Known quirks that are also in the live game: Goblins knocked slightly past the edge, 16 to 34 px crowd hops, standing pose flashing while walking.
+- Known quirks that are also in the live game: Goblins knocked slightly past the edge, 16 to 34 px crowd hops.
 
 **Differences that are meant to be there:** 15 new cards; Valkyrie 1540 HP, 213 damage, splash 36; pocket depth 270/550; unit drawing sizes (P.E.K.K.A, Santa Giant, Giant Skeleton, Balloon smaller, Giant and Baby Golem bigger); units fade in with a tiny circle; every spell marks its hits with the damage; units change colour under Rage, chill and Poison; bot deck screen (random shown, lock, same deck again); "New" filter.
 
@@ -122,7 +122,7 @@ Rules for tonight: no upload of the test page and no ship. Walking and walking s
 - Tesla lightning missing on killing shots. Minion Horde circles 0.6 s before the first bite on a target (win rate .60 to .53, 180 matches, +-.07).
 
 ### Open for the owner
-- Walking: every unit takes 5 steps a second whatever its speed. Idea clip: `cards/concepts/walking-now-vs-idea.mp4`. NOT in the game.
+- Walking (owner approved 12-23, in the test copy): steps follow the distance covered, bigger bodies take longer strides, at most 9 steps a second, slow and Rage change the step rate, and the standing pose no longer flashes. Looks only. Clip: `cards/concepts/walk-now-vs-fixed.mp4`. Test: `cards/tests/walk-steps.js`.
 - Laser Bow and all buildings: sideways limits never changed (BV22 to now). The front row moved one tile toward the river between BV30 and BV34, so it is in the live game.
 - Princess is weak with the stock bot (.30, splash 46 gives .33, inside the noise). Mirror's new name. Rage picture idea (horn).
 

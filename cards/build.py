@@ -479,6 +479,22 @@ rep('t.active = true; showBanner("👑 King Tower awake!");', 't.active = true; 
 rep('    u.chargeReady = !!c.charge && !u.chargeUsed && u.chargeDist > 82.5;', '    var wasRdy = u.chargeReady; u.chargeReady = !!c.charge && !u.chargeUsed && u.chargeDist > 82.5; if(u.chargeReady && !wasRdy && !ROLLING && typeof mrSfxCue === "function") mrSfxCue("charge");')
 after('        u.rampT = (u.rampT || 0) + dt;', ' if(((u.rampT >= 2 && u.rampT - dt < 2) || (u.rampT >= 4 && u.rampT - dt < 4)) && !ROLLING && typeof mrSfxCue === "function") mrSfxCue("ramp");')
 
+# ---------------------------------------------------------------- 10b. walking (owner approved 12-24): steps follow the distance covered. Looks only: reads the match, never changes it
+before('function frameForUnit(u){', """var _stride = {};
+function strideOf(u){ /* n = steps taken so far, on = walking right now (held 110 ms so the standing pose never flashes between steps) */
+  var now = performance.now(), m = _stride[u.uid]; if(!m || m.key !== u.key || Math.hypot(u.x-m.x, u.y-m.y) > 60) m = _stride[u.uid] = {key:u.key, x:u.x, y:u.y, w:u.walk, n:(u.uid||0)*0.37, t:-1e9, now:now, on:false};
+  var stp = Math.hypot(u.x-m.x, u.y-m.y); if(u.walk !== m.w && stp > 0.02) m.t = now;
+  m.on = now - m.t < 110; if(m.on) m.n += Math.min(stp / ((DRAW_R[u.key]||13) * 0.73 * Math.sqrt((CARDS[u.key].speed||34)/34)), Math.min(60, now - m.now) * 0.009); /* bigger body = longer stride; at most 9 steps a second */
+  m.x = u.x; m.y = u.y; m.w = u.walk; if(stp > 0) m.now = now; return m;
+}
+""")
+i0 = h.index('  if(moved) return 1 + (((Math.floor(u.walk/'); i1 = h.index('\n', i0)
+rep(h[i0:i1], '  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;')
+rep("  var moved = false;\n  try{ var prevW = _walkCache[u.uid]; if(prevW!==undefined && prevW!==u.walk) moved = true; _walkCache[u.uid] = u.walk; }catch(e){}\n", "  var moved = strideOf(u).on;\n")
+rep("prevW = _walkCache[u.uid], moving = prevW !== undefined && prevW !== u.walk;", "moving = strideOf(u).on;")
+rep("if(pf >= 0){ try{ _walkCache[u.uid] = u.walk; }catch(e){} return pf; }", "if(pf >= 0) return pf;")
+rep("Math.abs(Math.sin(u.walk))*2)", "Math.abs(Math.sin(strideOf(u).n*Math.PI))*2)")
+
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:
