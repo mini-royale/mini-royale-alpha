@@ -34,7 +34,7 @@ Nothing ships without the owner's explicit go for that exact version.
 | Princess | 3 | 261 HP, 169 dmg per 3s, range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
-Known limits: bots cannot use Rage, Mirror, Goblin Barrel or Log yet (`noBot` keeps them out of automatic bot decks).
+Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
 Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.
 
 ## Tests every batch must pass

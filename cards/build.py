@@ -35,11 +35,13 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   princess: {name:"Princess", cost:3, hp:261, dmg:169, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
   log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:200, rarity:"legendary", noBot:true, desc:"Rolls forward, hitting ground troops and pushing them back · weak damage"}
 };
+var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
 var RAGE_MUL = 1.35, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
 function realKey(key, side){ if(key !== "mirror") return key; var l = S && (side === "E" ? S.lastE : S.lastP); return (l && CARDS[l]) ? l : "mirror"; }
 function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:Math.max(1, CARDS[l].cost - 1)}); }
 function mySide(){ return (typeof mode !== "undefined" && mode === "guest") ? "E" : "P"; }
+NEW_CARDS_2612.forEach(function(k){ CARDS[k].noBot = true; }); /* until the bots are retrained: automatic bot decks never deal a new card */
 function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "–" : c.cost; }'''
 rep(minions_end, rows)
 rep('var ALL_SPELLS = ["fireball","arrows","zap","freeze","lightning"];', 'var ALL_SPELLS = ["fireball","arrows","zap","freeze","lightning","rocket","poison","log"];')
