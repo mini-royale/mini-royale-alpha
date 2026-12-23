@@ -5116,11 +5116,6 @@ function draw(){
     hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
     if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(200,80,240,0.9)" : u.weakT > 0 ? "rgba(120,120,130,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
-    if((u.key==="valkyrie" || u.key==="darkprince") && u.atkT > 0 && u.atkDur > 0){ var svP = 1 - u.atkT/u.atkDur, svV = u.key==="valkyrie", svR = svV ? c.splash : (u.bigSwing ? c.chargeR : c.sweepR), svA = u.faceA||0, svC = svV ? "255,150,60" : "190,175,255";
-      ag.save(); ag.globalAlpha = 1 - svP*0.6; ag.fillStyle = "rgba(" + svC + ",0.22)"; ag.strokeStyle = "rgba(" + svC + ",0.95)"; ag.lineWidth = 4; ag.lineCap = "round"; ag.beginPath();
-      if(svV){ ag.arc(u.x, u.y, svR, 0, 7); ag.fill(); for(var svI = 0; svI < 2; svI++){ var svS = svP*Math.PI*2 + svI*Math.PI; ag.beginPath(); ag.arc(u.x, u.y, svR, svS, svS + 2.2); ag.stroke(); } }
-      else { ag.moveTo(u.x, u.y); ag.arc(u.x, u.y, svR, svA - Math.PI/2, svA + Math.PI/2); ag.closePath(); ag.fill(); ag.beginPath(); ag.arc(u.x, u.y, svR, svA - Math.PI/2, svA - Math.PI/2 + Math.PI*Math.min(1, svP*1.6 + 0.25)); ag.stroke(); }
-      ag.restore(); }
     if(u.key==="tesla" && u.atkT > 0 && u.targetRef){ var tzy = (u.targetRef.y != null) ? ((typeof mode !== "undefined" && mode === "guest") ? AH - u.targetRef.y : u.targetRef.y) : u.y; ag.strokeStyle = "rgba(170,235,255,0.95)"; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(u.x, u.y-22); for(var tz = 1; tz < 5; tz++) ag.lineTo(u.x + (u.targetRef.x-u.x)*tz/5 + ((tz%2) ? 7 : -7), u.y-22 + (tzy-u.y+22)*tz/5); ag.lineTo(u.targetRef.x, tzy); ag.stroke(); ag.lineWidth = 1; }
     if(uEnr && !u.charging){ ag.font="12px serif"; ag.textAlign="center"; ag.textBaseline="middle"; ag.fillText("🔥", hpAX + ds + 7, hpAY + 2); /* BV37 flags-C flame rides the anchored bar */ } // PvP's enrage marker: the flame rides beside his HP bar while he's raged (and only then)
   });

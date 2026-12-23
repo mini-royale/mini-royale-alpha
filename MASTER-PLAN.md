@@ -4,7 +4,7 @@ Live game: `index.html` on main (BV40). Card work: branch `claude/new-cards`, in
 Nothing ships without the owner's explicit go for that exact version.
 
 ## Who does what
-- Owner: picks and approves. Muse: vision file (`NEW-CARDS.md` on main) and one art batch at the end.
+- Owner: picks and approves. Muse: card vision, animation directions and art. The shared discussion is `CARD-PLAN.md`; Claude makes no animation or art choices of its own (owner 12-23).
 - Projects chat (this branch): stats, code, effects, sounds, tests. Bot chat: retrains once, after approval.
 
 ## Status (12-23)
@@ -39,10 +39,10 @@ Nothing ships without the owner's explicit go for that exact version.
 | Princess | 3 | 261 HP, 140 dmg per 3s (outranges the Princess tower), range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
-Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg, spin reach 30 -> 36, visible full-circle spin. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
+Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg, spin reach 30 -> 36 (`valk.js`: live misses 30 of 137 foes just out of contact, test 0). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
 
 ## Left before shipping
-Owner locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.
+Muse + Claude settle `CARD-PLAN.md` -> owner approves and locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.
 
 Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
 Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.
