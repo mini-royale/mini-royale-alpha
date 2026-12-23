@@ -1,0 +1,197 @@
+{
+ "id": "rmxyh2yh2e795",
+ "ts": 1797929968646,
+ "type": "Bug",
+ "note": "What the heck did you see giant getting sent into the wrong line when I placed it in the back left also I'm pretty sure Prince got speed boosted in a way that is not intended by Giant finally you can train with this game",
+ "game": {
+  "kind": "mini-royale-game",
+  "build": 39,
+  "seed": 946070094,
+  "deckP": [
+   "minions",
+   "zap",
+   "babydrag",
+   "giant",
+   "prince",
+   "valkyrie",
+   "barbarians",
+   "minipekka"
+  ],
+  "deckE": [
+   "babydrag",
+   "archers",
+   "prince",
+   "skeletons",
+   "knight",
+   "minipekka",
+   "arrows",
+   "valkyrie"
+  ],
+  "difficulty": "chlg",
+  "level": 5,
+  "inputs": [
+   {
+    "tick": 72,
+    "side": "E",
+    "hand": 0,
+    "x": 118,
+    "y": 225
+   },
+   {
+    "tick": 236,
+    "side": "E",
+    "hand": 3,
+    "x": 118,
+    "y": 200
+   },
+   {
+    "tick": 240,
+    "side": "P",
+    "hand": 2,
+    "x": 168,
+    "y": 617
+   },
+   {
+    "tick": 366,
+    "side": "E",
+    "hand": 0,
+    "x": 134,
+    "y": 382
+   },
+   {
+    "tick": 748,
+    "side": "P",
+    "hand": 1,
+    "x": 177,
+    "y": 576
+   },
+   {
+    "tick": 830,
+    "side": "E",
+    "hand": 0,
+    "x": 118,
+    "y": 382
+   },
+   {
+    "tick": 1179,
+    "side": "E",
+    "hand": 0,
+    "x": 111,
+    "y": 229
+   },
+   {
+    "tick": 1290,
+    "side": "P",
+    "hand": 2,
+    "x": 29,
+    "y": 550
+   },
+   {
+    "tick": 1636,
+    "side": "E",
+    "hand": 0,
+    "x": 151,
+    "y": 247
+   },
+   {
+    "tick": 1817,
+    "side": "P",
+    "hand": 1,
+    "x": 158,
+    "y": 599
+   },
+   {
+    "tick": 1983,
+    "side": "E",
+    "hand": 3,
+    "x": 150,
+    "y": 511
+   },
+   {
+    "tick": 2117,
+    "side": "E",
+    "hand": 3,
+    "x": 135,
+    "y": 342
+   },
+   {
+    "tick": 2462,
+    "side": "E",
+    "hand": 0,
+    "x": 125,
+    "y": 192
+   },
+   {
+    "tick": 2741,
+    "side": "P",
+    "hand": 2,
+    "x": 262,
+    "y": 735
+   },
+   {
+    "tick": 2809,
+    "side": "E",
+    "hand": 0,
+    "x": 172,
+    "y": 330
+   },
+   {
+    "tick": 3278,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 3322,
+    "side": "P",
+    "hand": 1,
+    "x": 401,
+    "y": 741
+   },
+   {
+    "tick": 3609,
+    "side": "E",
+    "hand": 2,
+    "x": 404,
+    "y": 442
+   },
+   {
+    "tick": 3659,
+    "side": "P",
+    "hand": 1,
+    "x": 453,
+    "y": 435
+   },
+   {
+    "tick": 3743,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   },
+   {
+    "tick": 3830,
+    "side": "P",
+    "hand": 1,
+    "x": 383,
+    "y": 435
+   },
+   {
+    "tick": 4077,
+    "side": "E",
+    "hand": 2,
+    "x": 118,
+    "y": 200
+   },
+   {
+    "tick": 4440,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   }
+  ]
+ },
+ "_ackNonce": "65wm953iud"
+}

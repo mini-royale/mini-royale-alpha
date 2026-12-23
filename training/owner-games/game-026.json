@@ -1,0 +1,323 @@
+{
+ "id": "rmxyh8bortk6x",
+ "ts": 1797930219051,
+ "type": "Suggestion",
+ "note": "Bot played very well keep that in mind for training good game to see. That being said if there's some Lane inconsistency when you place a card in one lane it runs over to the other without another card being there to distract it also don't you think Giant ways or should weigh more than barbarians so in that interaction with giant was walking to the tower blocked by barbs unless they're all stacked up shouldn't Giant generally be able to muscle through them if there's just a couple side by side remember cards are very interactable I can bump shove push but they also can get stuck behind each other so I can understand the logic there but giant should weigh more",
+ "game": {
+  "kind": "mini-royale-game",
+  "build": 39,
+  "seed": 3776553351,
+  "deckP": [
+   "minions",
+   "zap",
+   "babydrag",
+   "giant",
+   "prince",
+   "valkyrie",
+   "barbarians",
+   "minipekka"
+  ],
+  "deckE": [
+   "babydrag",
+   "archers",
+   "prince",
+   "skeletons",
+   "knight",
+   "minipekka",
+   "arrows",
+   "valkyrie"
+  ],
+  "difficulty": "chlg",
+  "level": 5,
+  "inputs": [
+   {
+    "tick": 72,
+    "side": "E",
+    "hand": 0,
+    "x": 422,
+    "y": 340
+   },
+   {
+    "tick": 352,
+    "side": "E",
+    "hand": 2,
+    "x": 422,
+    "y": 200
+   },
+   {
+    "tick": 493,
+    "side": "P",
+    "hand": 2,
+    "x": 301,
+    "y": 753
+   },
+   {
+    "tick": 532,
+    "side": "E",
+    "hand": 0,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 774,
+    "side": "P",
+    "hand": 1,
+    "x": 405,
+    "y": 669
+   },
+   {
+    "tick": 819,
+    "side": "E",
+    "hand": 3,
+    "x": 397,
+    "y": 618
+   },
+   {
+    "tick": 1081,
+    "side": "P",
+    "hand": 0,
+    "x": 405,
+    "y": 506
+   },
+   {
+    "tick": 1184,
+    "side": "E",
+    "hand": 0,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 1534,
+    "side": "E",
+    "hand": 0,
+    "x": 368,
+    "y": 289
+   },
+   {
+    "tick": 1613,
+    "side": "P",
+    "hand": 0,
+    "x": 381,
+    "y": 274
+   },
+   {
+    "tick": 1995,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   },
+   {
+    "tick": 2111,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   },
+   {
+    "tick": 2311,
+    "side": "P",
+    "hand": 2,
+    "x": 412,
+    "y": 236
+   },
+   {
+    "tick": 2579,
+    "side": "E",
+    "hand": 3,
+    "x": 413,
+    "y": 192
+   },
+   {
+    "tick": 2713,
+    "side": "P",
+    "hand": 1,
+    "x": 416,
+    "y": 475
+   },
+   {
+    "tick": 2915,
+    "side": "P",
+    "hand": 1,
+    "x": 141,
+    "y": 578
+   },
+   {
+    "tick": 2942,
+    "side": "E",
+    "hand": 2,
+    "x": 138,
+    "y": 553
+   },
+   {
+    "tick": 4096,
+    "side": "P",
+    "hand": 0,
+    "x": 267,
+    "y": 742
+   },
+   {
+    "tick": 4101,
+    "side": "E",
+    "hand": 2,
+    "x": 118,
+    "y": 175
+   },
+   {
+    "tick": 4138,
+    "side": "E",
+    "hand": 3,
+    "x": 172,
+    "y": 330
+   },
+   {
+    "tick": 4143,
+    "side": "E",
+    "hand": 2,
+    "x": 172,
+    "y": 330
+   },
+   {
+    "tick": 4233,
+    "side": "E",
+    "hand": 3,
+    "x": 187,
+    "y": 330
+   },
+   {
+    "tick": 4380,
+    "side": "P",
+    "hand": 0,
+    "x": 123,
+    "y": 400
+   },
+   {
+    "tick": 4687,
+    "side": "E",
+    "hand": 2,
+    "x": 118,
+    "y": 225
+   },
+   {
+    "tick": 4792,
+    "side": "P",
+    "hand": 3,
+    "x": 213,
+    "y": 638
+   },
+   {
+    "tick": 5084,
+    "side": "P",
+    "hand": 1,
+    "x": 213,
+    "y": 631
+   },
+   {
+    "tick": 5125,
+    "side": "E",
+    "hand": 2,
+    "x": 210,
+    "y": 382
+   },
+   {
+    "tick": 5397,
+    "side": "E",
+    "hand": 2,
+    "x": 106,
+    "y": 382
+   },
+   {
+    "tick": 5732,
+    "side": "E",
+    "hand": 3,
+    "x": 116,
+    "y": 422
+   },
+   {
+    "tick": 5760,
+    "side": "P",
+    "hand": 2,
+    "x": 276,
+    "y": 225
+   },
+   {
+    "tick": 5862,
+    "side": "E",
+    "hand": 3,
+    "x": 121,
+    "y": 289
+   },
+   {
+    "tick": 6328,
+    "side": "E",
+    "hand": 2,
+    "x": 368,
+    "y": 222
+   },
+   {
+    "tick": 6829,
+    "side": "P",
+    "hand": 1,
+    "x": 394,
+    "y": 486
+   },
+   {
+    "tick": 6866,
+    "side": "E",
+    "hand": 1,
+    "x": 396,
+    "y": 382
+   },
+   {
+    "tick": 7094,
+    "side": "P",
+    "hand": 2,
+    "x": 352,
+    "y": 681
+   },
+   {
+    "tick": 7146,
+    "side": "E",
+    "hand": 1,
+    "x": 368,
+    "y": 330
+   },
+   {
+    "tick": 7354,
+    "side": "E",
+    "hand": 2,
+    "x": 219,
+    "y": 330
+   },
+   {
+    "tick": 7415,
+    "side": "E",
+    "hand": 2,
+    "x": 133,
+    "y": 330
+   },
+   {
+    "tick": 7526,
+    "side": "P",
+    "hand": 0,
+    "x": 321,
+    "y": 714
+   },
+   {
+    "tick": 7644,
+    "side": "E",
+    "hand": 2,
+    "x": 410,
+    "y": 382
+   },
+   {
+    "tick": 7879,
+    "side": "E",
+    "hand": 3,
+    "x": 133,
+    "y": 382
+   }
+  ]
+ },
+ "_ackNonce": "l8m0512g4i"
+}
