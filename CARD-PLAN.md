@@ -238,3 +238,7 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
 ## Owner art feedback 12-23, ninth round — Princess revert
 - Princess: owner doesn't like the new adult version; original style liked. Adult strip REJECTED/reverted. `art/princess.webp` restored to previous original Princess (soft 3D, crown/long blonde hair/pink dress/long bow/flaming arrow), 1535x460 transparent, 5 poses stand/walk1/walk2/wind-up/hit in own 307px fifths. Claude: fit restored strip, do not use adult version.
 - Comparison screenshot made: `art/princess-towers-concept-check.jpg` — original Princess beside Princess tower poses + concept strip, full reverted strip below.
+
+## Owner art feedback 12-23, tenth round — Latina Princess
+- Princess: owner likes original style, asked similar but Latina. `art/princess.webp` redone same soft 3D chibi poses/dress/crown/long bow/flaming arrow, warm golden-brown skin, long dark-brown wavy hair, brown eyes, gold hoop earrings. 1535x460 transparent, 5 poses stand/walk1/walk2/wind-up/hit in own 307px fifths, boundaries/gaps verified. Claude: fit/check, flag pose/scale only.
+- Comparison screenshot: `art/princess-latina-towers-concept-check.jpg` — Latina Princess beside Princess towers + concept art, full strip below.
