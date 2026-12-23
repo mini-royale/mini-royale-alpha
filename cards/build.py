@@ -55,7 +55,7 @@ rep('return builderTab==="mine" || k !== "berserker"; });', 'return builderTab==
 after('CHAR_MAP.golemite = CHAR_MAP.golem;', ''' /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
 [["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"],["darkprince","prince"],["icewizard","wizard"],["princess","archers"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
 var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"saturate(0.4) brightness(1.25)", princess:"hue-rotate(70deg)" };''')
-rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:5,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"} };')
+rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:5,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
 rep('try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)"; }catch(e){}', 'try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)" + (PH_TINT[key] ? " " + PH_TINT[key] : ""); }catch(e){}')
 rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "goblinhut": rect(-0.6,-0.05,1.2,0.9,"#8a5a2b"); g.fillStyle="#57c256"; g.beginPath(); g.moveTo(-0.8*s,0); g.lineTo(0,-0.9*s); g.lineTo(0.8*s,0); g.fill(); rect(-0.2,0.3,0.4,0.55,"#2b1c0e"); break;
     case "barbhut": rect(-0.7,-0.05,1.4,0.9,"#6e4a26"); g.fillStyle="#d9a441"; g.beginPath(); g.moveTo(-0.9*s,0); g.lineTo(0,-0.95*s); g.lineTo(0.9*s,0); g.fill(); rect(-0.25,0.25,0.5,0.6,"#2b1c0e"); break;
@@ -67,6 +67,27 @@ rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "gobli
     case "poison": cir(0,0.2,0.55,"#e07a2a"); rect(-0.15,-0.7,0.3,0.45,"#ffd9b0"); cir(0,0.15,0.24,"#fff4e0"); break;
     case "log": rect(-0.95,-0.25,1.9,0.55,"#7a4a21"); cir(-0.85,0.02,0.27,"#c89b62"); rect(-0.4,-0.42,0.12,0.2,"#c8ccd4"); rect(0.1,-0.42,0.12,0.2,"#c8ccd4"); rect(0.5,-0.42,0.12,0.2,"#c8ccd4"); break;
     default: face(); rect(-0.45,0.05,0.9,0.85,"#888");''')
+
+# ---------------------------------------------------------------- 2b. Muse's art (art/*.webp): trimmed to the picture, recompressed, embedded
+import os, io, base64
+from PIL import Image
+ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1}  # poses; the three troop strips join once they are fixed
+def embed(key, n):
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
+    cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
+    bb = [c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox() for c in cells]
+    x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)
+    x0, y0, x1, y1 = max(0, x0-4), max(0, y0-4), min(cells[0].width, x1+4), min(im.height, y1+4); w, hh = x1-x0, y1-y0
+    out = Image.new("RGBA", (w*n, hh))
+    for i, c in enumerate(cells): out.paste(c.crop((x0, y0, x1, y1)), (i*w, 0))
+    k = min(1, 420/hh, 420/w); out = out.resize((round(w*k)*n, round(hh*k)), Image.LANCZOS)
+    b = io.BytesIO(); out.save(b, "WEBP", quality=80, alpha_quality=90, method=6)
+    return '  %s:["data:image/webp;base64,%s", 0],\n' % (key, base64.b64encode(b.getvalue()).decode())
+rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in ART.items()))
+rep('  if(an.kind==="cannon"){', '  if(an.kind==="hut"){ return (u.spawnPulse||0) > 0 ? 1 : 0; } /* doors open while somebody comes out */\n  if(an.kind==="tesla"){ return (u.burrowed || u.deployT>0) ? 0 : 1; } /* hatch / coil; the arc to the target is drawn in code */\n  if(an.kind==="cannon"){')
+
+rep('  var spr = spriteFor(key);\n', '  var spr = spriteFor(key, key==="tesla" ? 1 : 0);\n')
+rep('  var sprG = spriteFor(key);', '  var sprG = spriteFor(key, key==="tesla" ? 1 : 0);')
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
 rep('var BUILD_VER = 40;', 'var BUILD_VER = 41;')
@@ -233,14 +254,14 @@ before('  if(key === "fireball"){ mrNoise({ f0:1500, f1:200, dur:0.32, vol:0.42 
 ''')
 
 # ---------------------------------------------------------------- 9. drawing
+before('      ag.fillStyle="#8a6a42"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.55', '      if(u.key==="tesla"){ var hsT = spriteFor("tesla", 0); if(hsT){ var hhT = 2.73*ds, hwT = hhT*hsT.im.width/hsT.im.height; if(hwT > 3.6*ds){ hwT = 3.6*ds; hhT = hwT*hsT.im.height/hsT.im.width; } ag.drawImage(hsT.im, u.x-hwT/2, u.y+ds*1.15-hhT + buildingSpriteShift("tesla", ds, hhT), hwT, hhT); return; } }\n')
 before('    if(p.key && p.key!=="fireball"){\n      var qx = p.x', '''    if(p.key==="rocket" || p.key==="gobbarrel" || p.key==="log"){ var nqx = p.x, nqy = p.y - (p.h||0)*(p.key==="log" ? 0 : 1.6);
       ag.save(); ag.fillStyle = "rgba(0,0,0,0.25)";
-      if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); ag.fillStyle = "#7a4a21"; ag.beginPath(); ag.roundRect(nqx-37, nqy-9, 74, 18, 7); ag.fill(); ag.fillStyle = "#c89b62"; ag.beginPath(); ag.ellipse(nqx-35, nqy, 4, 9, 0, 0, 7); ag.ellipse(nqx+35, nqy, 4, 9, 0, 0, 7); ag.fill();
-        ag.fillStyle = "#c8ccd4"; for(var lk = 0; lk < 5; lk++){ var lph = Math.sin(p.t*18 + lk*1.3); if(lph > -0.2) ag.fillRect(nqx-28+lk*13, nqy - 11*lph - 2, 4, 5); } }
+      if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); var lgS = spriteFor("log"); if(lgS){ var lgH = 74*lgS.im.height/lgS.im.width; ag.drawImage(lgS.im, nqx-37, nqy-lgH/2-Math.abs(Math.sin(p.t*12))*4, 74, lgH); } }
       else { ag.beginPath(); ag.ellipse(p.x1, p.y1, p.key==="rocket" ? 18 : 12, 6, 0, 0, 7); ag.fill(); if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
         ag.translate(nqx, nqy);
-        if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0)); ag.fillStyle = "#ffb020"; ag.beginPath(); ag.moveTo(-16,-6); ag.lineTo(-30-6*Math.sin(p.t*50),0); ag.lineTo(-16,6); ag.fill(); ag.fillStyle = "#c8ccd4"; ag.fillRect(-16,-7,28,14); ag.fillStyle = "#d9534f"; ag.beginPath(); ag.moveTo(12,-7); ag.lineTo(24,0); ag.lineTo(12,7); ag.fill(); ag.fillRect(-18,-11,8,22); }
-        else { ag.rotate(p.t*9); ag.fillStyle = "#8a5a2b"; ag.beginPath(); ag.roundRect(-10,-13,20,26,5); ag.fill(); ag.fillStyle = "#c8ccd4"; ag.fillRect(-11,-8,22,3); ag.fillRect(-11,5,22,3); } }
+        var nsS = spriteFor(p.key); if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0) + Math.PI/2); ag.fillStyle = "#ffb020"; ag.beginPath(); ag.moveTo(-6,22); ag.lineTo(0,36+6*Math.sin(p.t*50)); ag.lineTo(6,22); ag.fill(); } else ag.rotate(p.t*9);
+        if(nsS){ var nsH = p.key==="rocket" ? 52 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }
       ag.restore(); return; }
 ''')
 rep('        else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");', '''        else if(p.fromKey==="icewizard"){ ag.fillStyle = "rgba(143,220,255,0.55)"; ag.beginPath(); ag.arc(qx, qy, 10, 0, 7); ag.fill(); ag.fillStyle = "#f2fbff"; ag.beginPath(); ag.arc(qx, qy, 5, 0, 7); ag.fill(); }
