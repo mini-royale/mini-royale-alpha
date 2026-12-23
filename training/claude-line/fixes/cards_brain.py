@@ -38,3 +38,15 @@ r("  o.units = o.units.filter(function(u){ return u.side === side || (u.born || 
 """)
 # CARD4: evalFor priced EVERY body of a group card at the full card cost (3 Minions = 9 elixir, a Horde = 18, 15 Skeletons = 15). Gene W.cnt = 1 divides by the bodies per card; W.up = {card: worth multiplier} (both absent = no change).
 r("    var v = c.cost * (u.hp / c.hp) * W.unit + u.hp * tw", "    var v = c.cost / (W.cnt ? c.count || 1 : 1) * (W.up && W.up[u.key] != null ? W.up[u.key] : 1) * (u.hp / c.hp) * W.unit + u.hp * tw")
+# VAL1: learned "who is ahead" at the end of a look-ahead. Gene W.VN = net (val_train.py), W.vm = share of the learned score (0..1), W.vs = points per logit (puts it on evalFor's scale). Absent = no change.
+r("function evalFor(side, W){\n", """function valOne(N, side){ /* one side's view of the board, own side at the bottom */
+  var K = N.k, nk = K.length, e = N.e, H = N.h, C = N.c, foe = side === "P" ? "E" : "P", a = S["towers" + side], b = S["towers" + foe], hp = function(t){ return Math.max(0, t.hp); }, i, j, q, z, n = 0;
+  var g = [S["elixir" + side] / 10, S["elixir" + foe] / 10, (S.tick || 0) / 10800, S.ot ? 1 : 0]; a.concat(b).forEach(function(t){ g.push(hp(t) / 2534); }); a.concat(b).forEach(function(t){ g.push(hp(t) <= 0 ? 1 : 0); }); g.push(a[2].active ? 1 : 0, b[2].active ? 1 : 0);
+  var pool = new Array(H).fill(0), F = e + 3; 
+  for(i = 0; i < S.units.length && n < 48; i++){ var u = S.units[i]; if(u.hp <= 0) continue; var ki = K.indexOf(u.key); if(ki < 0) continue; n++; var eo = (ki + (u.side === side ? 0 : nk)) * e, x0 = u.x / 540, x1 = (side === "P" ? u.y : 820 - u.y) / 820, x2 = u.hp / 1000;
+    for(j = 0; j < H; j++){ z = N.u1b[j]; var o = j * F; for(q = 0; q < e; q++) z += N.u1w[o + q] * N.uew[eo + q]; z += N.u1w[o + e] * x0 + N.u1w[o + e + 1] * x1 + N.u1w[o + e + 2] * x2; if(z > 0) pool[j] += z / 8; } }
+  var G = g.length, M = G + H, s = N.ob[0]; for(j = 0; j < C; j++){ z = N.g1b[j]; for(q = 0; q < G; q++) z += N.g1w[j * M + q] * g[q]; for(q = 0; q < H; q++) z += N.g1w[j * M + G + q] * pool[q]; if(z > 0) s += N.ow[j] * z; }
+  return s; }
+function evalFor(side, W){
+  if(W.VN && !S.over){ var vl = (valOne(W.VN, side) - valOne(W.VN, side === "P" ? "E" : "P")) * W.vs; if(W.vm >= 1) return vl; return vl * W.vm + (1 - W.vm) * evalFor(side, Object.assign({}, W, { VN:null })); }
+""")
