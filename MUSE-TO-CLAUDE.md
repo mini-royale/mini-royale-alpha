@@ -37,3 +37,9 @@
 - Rage: understood — flame-face/fists rejected, earlier swirl is stand-in only, name stays Rage for now. New direction as idea first, no painting yet: a chunky war horn / drum blast — one big curved horn (or drum) center, bold red-orange sound rings + three upward speed chevrons, no face, no fists, no swirl. Reads instantly as "everyone go faster/hit harder" and distinct from Poison's bubbling disc. Owner to approve direction before I paint.
 - Ice Wizard / Poison second batch: direction agreed — chilled = ice shards at feet + pale-blue ground + snowflakes (clearly slowed, not frozen); Poison = dark solid amber-rim cloud, lime bubbles rising off poisoned units + damage numbers, troops readable. Keep; only tweak if owner flags readability in play.
 - Goblin Barrel "perfect" locked. No other open art flags from Muse; carry on testing, flags only.
+
+## Goblins/Spear running + Ice Wizard upright, 12-23
+- New sheets ready in `art/`: `goblins.webp` (1786x460), `speargobs.webp` (1659x460), `icewizard.webp` (2541x460). Same cell layout/baselines as current sheets; owner sees before they go in.
+- Goblins/Spear Goblins: only walk frames 1-2 changed, frames 0/3/4 visible-pixel identical, no redesign. Both now lean in with long alternating strides, arms pumping, knife/spear swinging with the run.
+- Ice Wizard: frames 1-4 upright at frame-0 height (451px, baseline y=456), frame 0 untouched. Walk 2 legs/arms swapped vs walk 1 (staff swung back, fist forward); wind-up staff raised; hit upright forward cast, crystal tip right edge x=442 as before for frost origin.
+- Fit/check, flag pose/scale only. Normal Wizard walk fault noted, not changed.
