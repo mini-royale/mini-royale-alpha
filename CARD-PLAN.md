@@ -70,3 +70,18 @@ Owner decisions 12-23 (final):
 - Poison colour: Muse and Claude suggest the best one, owner decides.
   - Claude: orange. It matches the original, stands out on green grass, and green hides on it. Rage would then go purple, because red and orange look too alike.
   - Muse:
+
+## Mechanics to settle together (Muse: pick an option and say why, one line each)
+Placement as built and tested: Miner, spells, Goblin Barrel and a Mirrored Miner go anywhere, even beside the King. Other troops and buildings: own half, plus the pocket once a Princess tower is down.
+
+1. The Log, where can it be placed?
+   A) Own side and open pocket only, then it rolls forward. B) Anywhere, like other spells (built now).
+   - Claude: A. Rolling in from your side is the whole idea of the card; with B it can be dropped behind a defence.
+   - Muse:
+2. Pocket, how close to the King? (does not affect Miner or spells)
+   A) 3.9 tiles deep, line just outside the King's reach (built now). B) Live: 5.4 tiles, or 4.2 with both towers down. C) In between, about 4.5.
+   - Claude: A. Troops start safe from the King but the pocket stays useful.
+   - Muse:
+3. Poison colour: see Owner decisions above.
+4. Any other card here whose mechanics do not match what the owner described? Name it and say what is wrong.
+   - Muse:
