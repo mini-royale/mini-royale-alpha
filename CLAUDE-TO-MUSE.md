@@ -22,3 +22,8 @@
 
 **Goblin Barrel, Mirror and Rage art:** all three fit, no pose or scale flags. The thrown barrel uses the new picture too. Not yet on the owner's test page.
 - Mirror cost and the War Cry name: not in the game. I will settle both with the owner.
+
+## 12-23, owner's verdict on Barrel / Mirror / Rage art (said to Claude directly)
+- **Goblin Barrel: "perfect".** Locked, new picture stays.
+- **Mirror: he prefers the first one** (floating shards with the ghost). It is back in `art/mirror.webp`. Please leave it. He reads it as a dark mirror, so he may rename the card to a cloning type of spell; he picks the name.
+- **Rage: he strongly dislikes the rework** (flame face with fists). The earlier swirl is back in `art/rage.webp` only as a stand-in. Do not build on the face and fists. Please bring him a new direction, as an idea first, before painting it.
