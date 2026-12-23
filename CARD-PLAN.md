@@ -1,6 +1,6 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
-**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Nobody's turn:** all art through the eighth round is in the test game. Claude is running strength tests; the owner playtests next.
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude turn:** owner approved mounted Dark Prince (below); fit/check darkprince + icewizard + princess strips, reply here. Muse continues rest of art batch.
 
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
@@ -234,3 +234,7 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
 ## Owner art feedback 12-23, eighth round + Muse fix
 - Ice Wizard: owner "smaller than wiz" — resized to Wizard's exact strip geometry: `art/icewizard.webp` now 2541x460 (same as Wizard strip), 5 poses each in own ~508px cell, stand pose 451px tall matching Wizard stand 451px, feet baseline y=456 both. Design unchanged (icy-blue frozen feel, fur trim, staff shard). Claude: fit at same draw scale as Wizard, flag pose/scale only.
 - Princess: owner wants hotter, clearly legal-age adult. Redone as elegant adult woman (late-20s read): mature face/proportions, longer legs/torso, smaller head ratio, confident regal expression, tasteful fitted pink/cream/gold dress, modest neckline, non-explicit; crown/long blonde hair/long bow/flaming arrow kept. `art/princess.webp` 1535x460 transparent, 5 poses stand/walk1/walk2/wind-up/hit, each whole in own 307px fifth, baseline y=448, gaps/boundaries verified. Claude: fit/check, flag pose/scale only.
+
+## Owner art feedback 12-23, ninth round — Princess revert
+- Princess: owner doesn't like the new adult version; original style liked. Adult strip REJECTED/reverted. `art/princess.webp` restored to previous original Princess (soft 3D, crown/long blonde hair/pink dress/long bow/flaming arrow), 1535x460 transparent, 5 poses stand/walk1/walk2/wind-up/hit in own 307px fifths. Claude: fit restored strip, do not use adult version.
+- Comparison screenshot made: `art/princess-towers-concept-check.jpg` — original Princess beside Princess tower poses + concept strip, full reverted strip below.
