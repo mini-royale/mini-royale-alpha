@@ -23,14 +23,14 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
   goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
-  barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:170, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · decays in 30s"},
+  barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 35% faster inside, and enemies there are 25% slower at both · no damage"},
   mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again, for the same elixir"},
   darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
-  poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
+  poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
   icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:26, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking and attacks by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
   log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:178, ownSide:true, rarity:"legendary", noBot:true, desc:"Play it on your side or an open pocket · rolls forward, pushing ground troops back · weak damage"}
@@ -368,7 +368,7 @@ before('    if(p.key && p.key!=="fireball"){\n      var qx = p.x', '''    if(p.k
         if(nsS){ var nsH = p.key==="rocket" ? 66 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }
       ag.restore(); return; }
 ''')
-rep('        else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");', '''        else if(p.fromKey==="icewizard"){ ag.fillStyle = "rgba(143,220,255,0.55)"; ag.beginPath(); ag.arc(qx, qy, 10, 0, 7); ag.fill(); ag.fillStyle = "#f2fbff"; ag.beginPath(); ag.arc(qx, qy, 5, 0, 7); ag.fill(); }
+rep('        else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");', '''        else if(p.fromKey==="icewizard"){ frostSpray(view, p.srcUid, p.x0, p.y0, qx, qy, 1, p.srcUid||0); }
         else if(p.fromKey==="princess"){ ag.translate(qx, qy); ag.rotate(qAng); for(var pv = -1; pv <= 1; pv++){ ag.strokeStyle = "#ffd34d"; ag.lineWidth = 2; ag.beginPath(); ag.moveTo(-9, pv*7); ag.lineTo(7, pv*7); ag.stroke(); ag.fillStyle = "#ff7a29"; ag.beginPath(); ag.arc(8, pv*7, 3, 0, 7); ag.fill(); } }
         else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");''')
 before('  // towers\n  view.towersE.concat(view.towersP).forEach(function(t){\n    if(!t.alive) {', '''  // NEW CARDS: Poison / Rage ground areas, under everything that stands on them
@@ -381,10 +381,8 @@ before('  // towers\n  view.towersE.concat(view.towersP).forEach(function(t){\n 
 ''')
 after('    hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));', '''
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
-    if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; if(u.rageT > 0 || u.weakT > 0){ ag.fillStyle = u.rageT > 0 ? "rgba(255,70,30,0.38)" : "rgba(70,85,125,0.42)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill(); } ag.strokeStyle = u.rageT > 0 ? "rgba(255,80,40,1)" : u.weakT > 0 ? "rgba(150,170,215,1)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
-    if(u.slowT > 0){ /* chilled: ice shards at the feet and frost flakes, still clearly able to move */ var chA = Math.min(1, u.slowT*3); ag.save(); ag.globalAlpha = chA; ag.fillStyle = "rgba(120,205,255,0.45)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill();
-      for(var ch = 0; ch < 5; ch++){ var chx = u.x + (ch-2)*ds*0.46, chh = ds*(ch % 2 ? 0.75 : 0.5), chy = u.y + ds*(1.28 - Math.abs(ch-2)*0.1); ag.fillStyle = ch % 2 ? "#e9f8ff" : "#8fdcff"; ag.strokeStyle = "#2f7fb8"; ag.lineWidth = 1.2; ag.beginPath(); ag.moveTo(chx - ds*0.16, chy); ag.lineTo(chx + (ch-2)*1.5, chy - chh); ag.lineTo(chx + ds*0.16, chy); ag.closePath(); ag.fill(); ag.stroke(); }
-      ag.strokeStyle = "#ffffff"; ag.lineWidth = 1.8; for(var cf = 0; cf < 3; cf++){ var cfx = u.x + (cf-1)*ds*0.85, cfy = u.y - ds*0.5 + ((u.slowT*16 + cf*9) % 18), cfr = 4.5; for(var ca = 0; ca < 3; ca++){ var cg = ca*Math.PI/3; ag.beginPath(); ag.moveTo(cfx - Math.cos(cg)*cfr, cfy - Math.sin(cg)*cfr); ag.lineTo(cfx + Math.cos(cg)*cfr, cfy + Math.sin(cg)*cfr); ag.stroke(); } } ag.restore(); ag.lineWidth = 1; }''')
+    if(u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; if(u.rageT > 0 || u.weakT > 0){ ag.fillStyle = u.rageT > 0 ? "rgba(255,70,30,0.38)" : "rgba(70,85,125,0.42)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill(); } ag.strokeStyle = u.rageT > 0 ? "rgba(255,80,40,1)" : "rgba(150,170,215,1)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
+    if(u.slowT > 0){ /* slowed, NOT frozen (owner 12-23): a light chill on the body and a little cold mist drifting at the feet; no ice, no snowflakes */ var chA = Math.min(1, u.slowT*2), chN = performance.now()/1000; ag.save(); for(var cf = 0; cf < 4; cf++){ var cft = (chN*0.55 + cf*0.25) % 1, cfx = u.x + ((cf*0.62) % 1 - 0.45)*ds*2 + Math.sin(chN*1.3 + cf*2)*2, cfy = u.y + ds*0.95 - cft*5, cfr = ds*(0.35 + 0.3*cft), cfg = ag.createRadialGradient(cfx, cfy, 0, cfx, cfy, cfr); cfg.addColorStop(0, "rgba(205,238,255," + (0.85*chA*Math.sin(cft*Math.PI)).toFixed(3) + ")"); cfg.addColorStop(1, "rgba(150,215,255,0)"); ag.fillStyle = cfg; ag.beginPath(); ag.ellipse(cfx, cfy, cfr, cfr*0.6, 0, 0, 7); ag.fill(); } ag.restore(); }''')
 rep('  if(c.spell && c.radius){ /* BV26f', '''  if(key==="log"){ ag.fillStyle = "rgba(255,176,32,0.12)"; ag.strokeStyle = "rgba(255,210,63,0.9)"; ag.lineWidth = 3; ag.beginPath(); ag.rect(gx - c.radius, gy - c.roll, c.radius*2, c.roll); ag.fill(); ag.stroke(); ag.lineWidth = 1; }
   else if(c.spell && c.radius){ /* BV26f''')
 
@@ -430,8 +428,10 @@ rep('parts:S.parts.slice(-8), floats:S.floats, zones', 'parts:S.parts.slice(-24)
 before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.parts.forEach(function(p){ if(!p.hit) return; var k = 1 - p.t/(p.dur||0.8), col = SPELL_COL[p.hit] || "#ffffff", b = Math.min(1, k/0.4);
     ag.save(); ag.lineCap = "round"; if(b < 1){ ag.globalAlpha = 1 - b*b; ag.fillStyle = col; ag.beginPath(); ag.arc(p.x, p.y - 6, 8 + 12*b, 0, 7); ag.globalAlpha *= 0.45; ag.fill(); ag.globalAlpha = 1 - b*b; for(var i = 0; i < 8; i++){ var a = i*Math.PI/4 + 0.2, r0 = 9 + 11*b, r1 = r0 + 9*(1-b) + 3; ag.strokeStyle = i % 2 ? "#ffffff" : col; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(p.x + Math.cos(a)*r0, p.y - 6 + Math.sin(a)*r0); ag.lineTo(p.x + Math.cos(a)*r1, p.y - 6 + Math.sin(a)*r1); ag.stroke(); } }
     if(p.dmg){ ag.globalAlpha = Math.min(1, (1-k)*3); ag.font = "bold 16px 'Baloo 2',sans-serif"; ag.textAlign = "center"; ag.lineWidth = 4; ag.strokeStyle = "rgba(20,14,30,0.9)"; ag.fillStyle = col; ag.strokeText("-" + p.dmg, p.x, p.y - 26 - 20*k); ag.fillText("-" + p.dmg, p.x, p.y - 26 - 20*k); } ag.restore(); });
-  // Rage: own side glows red-orange with arrows rushing up; enemies go grey-blue with arrows sinking
-  view.units.forEach(function(u){ var up = u.rageT > 0; if((!up && !(u.weakT > 0)) || u.hp <= 0 || u.burrowed) return; var R = (DRAW_R[u.key]||13)*1.5, now = performance.now()/1000, W = R*0.95;
+  // Rage: own side glows red-orange with arrows rushing up; enemies go grey-blue, with ONE small set of sinking arrows for the whole group (owner: an arrow on every enemy is overkill)
+  (view.zones || []).forEach(function(z){ if(z.key !== "rage") return; var wx = 0, wy = 1e9, wn = 0; view.units.forEach(function(u){ if(!(u.weakT > 0) || u.hp <= 0 || u.burrowed || u.side === z.side || Math.hypot(u.x-z.x, u.y-z.y) > z.r + (u.r||13)) return; wx += u.x; wy = Math.min(wy, u.y - (DRAW_R[u.key]||13)*1.9); wn++; }); if(!wn) return; wx /= wn; var nowW = performance.now()/1000;
+    ag.save(); ag.lineCap = "round"; ag.lineJoin = "round"; for(var s = -1; s <= 1; s++){ var f = (nowW*0.9 + (s+1)*0.33) % 1, cx = wx + s*13, cy = wy - 20 + f*18; ag.globalAlpha = Math.sin(f*Math.PI); ag.strokeStyle = "rgba(25,10,15,0.85)"; ag.lineWidth = 5; ag.beginPath(); ag.moveTo(cx-4, cy-4); ag.lineTo(cx, cy); ag.lineTo(cx+4, cy-4); ag.stroke(); ag.strokeStyle = "#a9bbdd"; ag.lineWidth = 2.5; ag.stroke(); } ag.restore(); });
+  view.units.forEach(function(u){ var up = u.rageT > 0; if(!up || u.hp <= 0 || u.burrowed) return; var R = (DRAW_R[u.key]||13)*1.5, now = performance.now()/1000, W = R*0.95;
     ag.save(); ag.lineCap = "round"; ag.lineJoin = "round"; for(var s = -1; s <= 1; s += 2) for(var n = 0; n < 2; n++){ var f = (now*(up ? 1.7 : 0.9) + n*0.5 + (s > 0 ? 0.25 : 0)) % 1, cx = u.x + s*W, cy = up ? u.y + R*0.8 - f*R*2.1 : u.y - R*1.2 + f*R*2.1, d = up ? -5 : 5; ag.globalAlpha = Math.sin(f*Math.PI);
       ag.strokeStyle = "rgba(25,10,15,0.85)"; ag.lineWidth = 6; ag.beginPath(); ag.moveTo(cx-5, cy-d); ag.lineTo(cx, cy); ag.lineTo(cx+5, cy-d); ag.stroke(); ag.strokeStyle = up ? "#ff6a2a" : "#a9bbdd"; ag.lineWidth = 3; ag.stroke(); } ag.restore(); });
 ''')
@@ -449,7 +449,7 @@ for who, old, new in (("pekka", "21", "17.9"), ("royalgiant", "28", "24.6"), ("g
 before('function drawAimGhost(){', '''var _tintCache = new Map();
 function tintSprite(im, col){ var m = _tintCache.get(im); if(!m){ m = {}; _tintCache.set(im, m); } if(m[col]) return m[col]; var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, 200/h), c = document.createElement("canvas"); c.width = Math.max(2, Math.round(w*k)); c.height = Math.max(2, Math.round(h*k)); var g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = "source-in"; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); m[col] = c; return c; }
 function unitTint(u, view){ var zs = view.zones; if(zs) for(var i = 0; i < zs.length; i++){ var z = zs[i]; if(z.key === "poison" && z.side !== u.side && !u.burrowed && Math.hypot(u.x-z.x, u.y-z.y) <= z.r + (u.r||13)) return ["#58d010", 0.5]; }
-  if(u.slowT > 0) return ["#2f9dff", 0.55]; if(u.rageT > 0) return ["#ff3a10", 0.42 + 0.14*Math.sin(performance.now()/90)]; if(u.weakT > 0) return ["#26345e", 0.55]; return null; }
+  if(u.slowT > 0) return ["#5fb8ff", 0.38*Math.min(1, u.slowT*2)]; if(u.rageT > 0) return ["#ff3a10", 0.42 + 0.14*Math.sin(performance.now()/90)]; if(u.weakT > 0) return ["#26345e", 0.55]; return null; }
 ''')
 rep('ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);\n', 'ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU); var tnU = u.hp > 0 && !(u.frozen > 0) ? unitTint(u, view) : null; if(tnU && sprU.b[1] === 0 && sprU.b[3] === 1){ var gaU = ag.globalAlpha; ag.globalAlpha = gaU*tnU[1]; ag.drawImage(tintSprite(sprU.im, tnU[0]), -wU/2, -hU/2, wU, hU); ag.globalAlpha = gaU; }\n')
 # Backup online mode (state streaming): the other phone also gets slow / Rage / shield / underground / hut door
@@ -495,13 +495,50 @@ rep("prevW = _walkCache[u.uid], moving = prevW !== undefined && prevW !== u.walk
 rep("if(pf >= 0){ try{ _walkCache[u.uid] = u.walk; }catch(e){} return pf; }", "if(pf >= 0) return pf;")
 rep("Math.abs(Math.sin(u.walk))*2)", "Math.abs(Math.sin(strideOf(u).n*Math.PI))*2)")
 
+# ---------------------------------------------------------------- 10c. sound on iPhones (owner 12-23 "where's the music"): Safari only lets sound start when the finger lifts, and calls a paused sound "interrupted" after a call or app switch
+rep('if(mrCtx.state === "suspended"){ try{ mrCtx.resume(); }catch(e){} }', 'if(mrCtx.state !== "running" && mrCtx.state !== "closed"){ try{ var rsP = mrCtx.resume(); if(rsP && rsP.catch) rsP.catch(function(){}); }catch(e){} }')
+before('  document.addEventListener("keydown", function(){ mrAudio(); mrMusicEnsure(); }, false);', '  ["pointerup", "touchend", "click"].forEach(function(ev){ document.addEventListener(ev, function(){ if(!mrSndOn || (mrCtx && mrCtx.state === "running" && mrMusTimer)) return; mrAudio(); mrMusicEnsure(); }, true); });\n')
+
+# ---------------------------------------------------------------- 10d. Ice Wizard casts real frost from his hand (owner 12-23: "actual frost", not a little circle). Looks only: same flight time, damage and slow
+before('function frameForUnit(u){', """function frostSpray(view, uid, x0, y0, bx, by, al, seed){ /* a widening breath of cold mist with ice shards flying in it */
+  var src = null, i; for(i = 0; i < view.units.length; i++) if(view.units[i].uid === uid){ src = view.units[i]; break; }
+  var ux = src ? src.x : x0, uy = src ? src.y : y0, ax = ux + 17, ay = uy - 3; by -= 8; /* the tip of his staff in the hit pose; pictures never turn around */
+  var L = Math.hypot(bx-ax, by-ay) || 1, dx = (bx-ax)/L, dy = (by-ay)/L, now = performance.now()/1000, rr = function(n){ var v = Math.sin((seed+1)*12.99 + n*78.23)*43758.5; return v - Math.floor(v); };
+  ag.save();
+  for(i = 0; i < 16; i++){ var f = (i + 0.5)/16, wd = 3 + Math.min(1, L*f/95)*15, off = (rr(i)*2 - 1)*wd, r = 4 + f*7 + rr(i+40)*3, mx = ax + dx*L*f - dy*off, my = ay + dy*L*f + dx*off;
+    var g = ag.createRadialGradient(mx, my, 0, mx, my, r); g.addColorStop(0, "rgba(240,252,255," + (0.8*al).toFixed(2) + ")"); g.addColorStop(0.5, "rgba(150,222,255," + (0.5*al).toFixed(2) + ")"); g.addColorStop(1, "rgba(110,200,255,0)"); ag.fillStyle = g; ag.beginPath(); ag.arc(mx, my, r, 0, 7); ag.fill(); }
+  for(i = 0; i < 9; i++){ var sf = Math.min(1, 0.15 + 0.9*((i/9 + now*2.4 + rr(i+9)) % 1)), so = (rr(i+20)*2 - 1)*(3 + sf*13), sl = 5 + rr(i+30)*5, sx = ax + dx*L*sf - dy*so, sy = ay + dy*L*sf + dx*so, sa = Math.atan2(dy, dx) + (rr(i+50) - 0.5)*0.5;
+    ag.save(); ag.globalAlpha *= al; ag.translate(sx, sy); ag.rotate(sa); ag.beginPath(); ag.moveTo(sl, 0); ag.lineTo(0, 2.3); ag.lineTo(-sl*0.6, 0); ag.lineTo(0, -2.3); ag.closePath(); ag.fillStyle = "#f4fcff"; ag.fill(); ag.lineWidth = 1; ag.strokeStyle = "#3aa7e8"; ag.stroke(); ag.restore(); }
+  var hg = ag.createRadialGradient(ax, ay, 0, ax, ay, 9); hg.addColorStop(0, "rgba(255,255,255," + (0.95*al).toFixed(2) + ")"); hg.addColorStop(1, "rgba(120,210,255,0)"); ag.fillStyle = hg; ag.beginPath(); ag.arc(ax, ay, 9, 0, 7); ag.fill();
+  ag.restore();
+}
+""")
+before('S.parts.push({x:pr.x1, y:pr.y1, t:0.3, col: pr.fromKey==="bomber"', 'if(pr.fromKey==="icewizard") S.parts.push({x:pr.x1, y:pr.y1, t:0.3, frost:1, src:pr.srcUid, lineFrom:{x:pr.x0, y:pr.y0}, col:"#8fdcff"}); ')
+rep('view.parts.forEach(function(p){ if(p.hit || p.zap) return;', 'view.parts.forEach(function(p){ if(p.hit || p.zap || p.frost) return;')
+before('  view.parts.forEach(function(q){ if(!q.zap || !q.lineFrom) return;', '  view.parts.forEach(function(q){ if(q.frost && q.lineFrom) frostSpray(view, q.src, q.lineFrom.x, q.lineFrom.y, q.x, q.y, Math.min(1, q.t*4), q.src||0); }); /* the cold hangs in the air a moment */\n')
+
+# ---------------------------------------------------------------- 10e. Test Mode deck switch (owner 12-23: "it gave me previous cards"): this button returns to the old match with the old cards, so it now says so
+rep('window.__mrTestDeckSwitch ? "← Pause" : "Done"', 'window.__mrTestDeckSwitch ? "← Keep old match" : "Done"')
+
+# ---------------------------------------------------------------- 10f. Skeleton Army splits (owner 12-23): dropped near the centre behind the Princess Towers, its left half takes the left lane and its right half the right. Other groups keep the one-lane rule
+before('  var hordeU = key === "minionhorde"', '  var splitA = key === "skelarmy" && Math.abs(x - 270) <= 30 && (side === "P" ? y : AH - y) >= 600;\n')
+after('if(split3) nu21._lane = i === 0 ? 0 : 1;', ' if(splitA) nu21._lane = off[0] < 0 ? 0 : off[0] > 0 ? 1 : i % 2;')
+
+# ---------------------------------------------------------------- 10g. Barbarian Hut (owner 12-23): the Barbarians it sends stay together, in the lane of the nearest enemy, else the hut's own lane
+rep('if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ lane27 = x < 270 ? 0 : x > 270 ? 1 : null;', 'var hutB = key === "barbarians" && spawnOriginY != null; if((n > 1 && !c.building && !c.spell && spawnOriginY == null) || hutB){ lane27 = hutB ? null : x < 270 ? 0 : x > 270 ? 1 : null;')
+before('      if(lane27 === null && foeT27 && foeT27[0]', '      if(lane27 === null && hutB && x !== 270) lane27 = x < 270 ? 0 : 1;\n')
+
+# The pair goes for the enemy that set the hut off (nearest ground troop), even one that already got past the hut
+before('deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */', 'var hutU = S.uid; ')
+after('deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */;', ' if(u.key === "barbhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd <= c.spawnSight && hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); }')
+
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:
     # Valkyrie (owner 12-23): spin easier to see and reaches all the way round; slightly less health and damage
     rep('valkyrie: {name:"Valkyrie", cost:4, hp:1571, dmg:221, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spinning splash"}', 'valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"}')
-    # Speeds (owner 12-23): Skeletons quicker (Skeleton Army, Tombstone and Witch raise the same Skeletons), Knight and Musketeer slightly slower
-    for k, sp in (("knight", 31), ("musketeer", 31), ("threemusk", 31), ("skeletons", 40), ("skelarmy", 40)):
+    # Speeds (owner 12-23): Skeletons quicker (Skeleton Army, Tombstone and Witch raise the same Skeletons), Knight slightly slower, Musketeer slower still (his second look, same evening)
+    for k, sp in (("knight", 31), ("musketeer", 27), ("threemusk", 27), ("skeletons", 40), ("skelarmy", 40)):
         row = re.search(r'\n  ' + k + r': *\{name:[^\n]*', h).group(0); rep(row, row.replace("speed:34", "speed:%d" % sp))
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)

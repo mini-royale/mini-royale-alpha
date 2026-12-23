@@ -145,3 +145,17 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 
 ### Flagged for later (owner, 12-23)
 - Rage look: he now thinks a glowing purple might be better than the current orange-red. Other visual ideas also open. Try them later, on his word; nothing changed. When it is tried, change the area, unit tint, arrows and card picture together, and keep Poison clearly different (he wanted Poison not purple).
+
+### Owner playtest round, 12-23 evening (in the test copy)
+- Musketeer and Three Musketeers speed 27 (he found 31 still fast). Knight stays 31.
+- Ice Wizard: frost spray from the staff instead of a dot; slowed units look chilled, not frozen. New walk and upright cast poses: note left for Muse (same leg is in front in both walk frames).
+- Rage: one small set of down arrows for the group, not one per enemy.
+- Poison radius 62 to 75 (same as Rage and Freeze).
+- Barbarian Hut: one Barbarian when it falls, pairs stay in one lane and go for the enemy that set the hut off. 1500 HP kept (he does not find it strong).
+- Skeleton Army: dropped near the centre behind the Princess Towers it splits 7/8. Other groups keep the one-lane rule.
+- Sound: restarts after a phone call or app switch on iPhones. Not tested on a real iPhone.
+- Deck glitch: only found in Test Mode (leaving the deck screen keeps the old match) and after a refresh where the browser blocks saving. The button now says "Keep old match".
+
+### Waiting for his yes (both also in the live game)
+- Musketeer takes 2 tower hits (36%) before her first shot. Range 105 to 125 makes it 1. All other mid-range shooters except the Witch are hit first too.
+- A shooter chasing a troop out of range ignores an enemy already in range (dragon beside him, first shot after 3+ s). Fix would touch all existing shooters and the bots' training.

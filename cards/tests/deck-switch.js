@@ -1,0 +1,21 @@
+// tap real buttons through every way of switching decks; the hand shown must always come from the deck picked. node deck-switch.js <file> [blocked]
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true});const blocked=process.argv[3]==='blocked';
+if(blocked)await c.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})});
+const p=await c.newPage();let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message.slice(0,150))});await p.goto('file://'+process.argv[2]);await p.waitForTimeout(2500);
+const tap=s=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)throw new Error('no '+s);if(!e.offsetParent)throw new Error('hidden '+s);e.click()},s);
+const chk=async(n)=>{const r=await p.evaluate(()=>{renderHand();const names=myDeck.map(k=>CARDS[k].name),shown=[...document.querySelectorAll('#handCards .nm')].map(x=>x.textContent).concat($('nextName').textContent),all=S.handP.concat(S.queueP);return {ok:shown.every(x=>names.includes(x))&&all.slice().sort().join()===myDeck.slice().sort().join(),slot:deckSlots.active+1,same:deckSlots.slots[deckSlots.active].join()===myDeck.join(),shown,deck:myDeck.join()}});if(!r.ok||!r.same)bad++;console.log(r.ok&&r.same?'ok ':'BAD',n,'slot',r.slot,r.ok&&r.same?'':JSON.stringify(r))};
+const slot=async i=>{await p.evaluate(i=>document.querySelectorAll('#deckSlotRow button')[i-1].click(),i)};const roll=()=>p.evaluate(()=>[...document.querySelectorAll('#archRow button')].find(b=>/Shuffle/.test(b.textContent)).click());
+const swap=()=>p.evaluate(()=>{const k=[...document.querySelectorAll('#poolGrid button')].find(b=>![...b.classList].includes('in'));k.click()});
+const step=async(n,f)=>{try{await f();await p.waitForTimeout(150);await chk(n)}catch(e){bad++;console.log('FAIL',n,e.message.slice(0,140))}};
+await tap('#openBuilderBtn');for(let i=1;i<=5;i++){await slot(i);await roll();await swap()}
+await step('slot 2, battle from builder',async()=>{await slot(2);await tap('#builderBattleBtn')});
+await step('mid-match: menu, home, slot 3, battle from home',async()=>{await p.evaluate(()=>$('quitBtn').click());await p.waitForTimeout(300);await tap('#openBuilderBtn');await slot(3);await tap('#builderDoneTopBtn');await tap('#vsAiBtn')});
+await step('match ends, back to lobby, slot 4, battle',async()=>{await p.evaluate(()=>{endMatch('P','x')});await p.waitForTimeout(2500);await tap('#endLobbyBtn');await p.waitForTimeout(300);await tap('#openBuilderBtn');await slot(4);await tap('#builderBattleBtn')});
+await step('rematch keeps slot 4',async()=>{await p.evaluate(()=>{endMatch('P','x')});await p.waitForTimeout(2500);await tap('#rematchBtn')});
+await step('same bot deck rematch',async()=>{await p.evaluate(()=>{aiDeckMode='pool';endMatch('P','x')});await p.waitForTimeout(2500);await tap('#sameBotBtn')});
+await step('bot deck tab edited, then your slot 1',async()=>{await p.evaluate(()=>$('quitBtn').click());await tap('#openBuilderBtn');await tap('#tabAi');await swap();await tap('#tabMine');await slot(1);await swap();await tap('#builderBattleBtn')});
+await step('tap a card on the home deck, swap, battle',async()=>{await p.evaluate(()=>$('quitBtn').click());await p.waitForTimeout(200);await p.evaluate(()=>document.querySelectorAll('#deckPrev button')[2].click());await swap();await tap('#builderDoneTopBtn');await tap('#vsAiBtn')});
+await step('restart from the menu',async()=>{await p.evaluate(()=>mrRestartYes())});
+await step('test mode: switch decks to slot 5 and restart',async()=>{await p.evaluate(()=>{mrTestMode=true;mrTestDeckOpen()});await slot(5);await tap('#builderBattleBtn')});
+await step('test mode: switch to slot 2, then back out to the pause menu (old match goes on)',async()=>{await p.evaluate(()=>{window.__k=S.handP.concat(S.queueP).sort().join();mrTestDeckOpen()});await slot(2);await tap('#builderDoneTopBtn')});
+const d=await p.evaluate(()=>myDeck.join());await p.reload();await p.waitForTimeout(2500);const e=await p.evaluate(()=>[myDeck.join(),deckSlots.active+1]);console.log('after a page reload:',e[0]===d?'same deck kept':'DECK LOST, now '+e[0],'slot',e[1]);console.log('bad',bad);await b.close()})()

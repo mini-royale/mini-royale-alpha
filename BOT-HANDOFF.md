@@ -1,6 +1,6 @@
 # Hand-off to the bot chat, 12-23
 
-**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 606de31ce1e98d306b8e2ce7ad81b742, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
+**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 cf1565e366f8776cd0d8a712f3f450b6, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
 
 **Owner, 12-23:** once it is good enough and mechanically bug free, start with the bot chat and have it "coordinate and comprehensively retrain the bots on all the new cards and continue to upgrade all the models".
 
@@ -52,5 +52,10 @@ Win share when the card replaces an old one: barbhut .85 / .66 / .50, threemusk 
 Numbers may still move after the owner's own playtest. The walking animation was fixed on 12-23 (picture only). 
 
 ## Changed since build f3f78bad (owner, 12-23)
-- Speed only, no new mechanics: Knight 34 to 31, Musketeer and Three Musketeers 34 to 31, Skeletons and Skeleton Army 34 to 40 (Tombstone and Witch raise the same Skeletons). `noBot` unchanged.
+- Speed only, no new mechanics: Knight 34 to 31, Musketeer and Three Musketeers 34 to 27, Skeletons and Skeleton Army 34 to 40 (Tombstone and Witch raise the same Skeletons). `noBot` unchanged.
 - Goblin Barrel use (owner: tank for it, and learn to defend first). `cards/tests/barrel-tank.js`, tower damage: alone 594 with nobody defending and 0 against Knight, Valkyrie, Goblins, Skeletons, Arrows, Zap or Log. Extra damage when it lands while a Giant takes the tower's shots: 930 undefended, 422 vs Knight, 2360 vs Goblins, 2409 vs Skeletons, 0 vs Valkyrie, Zap and Log. So: defend first, throw it when a tank is already at the tower, and hold it while the other side may have a cheap spell.
+
+## Second round, same evening (owner playtest)
+- Poison radius 62 to 75.
+- Small mechanics, new cards only: Barbarian Hut leaves 1 Barbarian when it falls, and its pairs share a lane and target the enemy that set the hut off. Skeleton Army dropped within 30 px of the centre at own-side depth 600+ sends 7 left and 8 right.
+- Skeletons at speed 40 may be stronger: win share .51 to .62 when they replace a card (80 paired matches, +-.12, so not certain). Skeleton Army .54 to .57, Tombstone .57 to .55, no clear change.
