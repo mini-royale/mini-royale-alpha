@@ -527,6 +527,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
       <button type="button" data-filt="spell">Spells</button>
       <button type="button" data-filt="air">Hits air ✈️</button>
       <button type="button" data-filt="cheap">Cheap ≤3</button>
+      <button type="button" data-filt="new">🆕 New</button>
     </div>
     <div class="sortrow" id="mrSortRow">
       <span class="sortlbl">Sort</span>
@@ -607,16 +608,16 @@ var CARDS = {
   skelarmy: {name:"Skeleton Army", cost:3, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:15, sight:130, rarity:"epic", unitKey:"skeletons", desc:"15 Skeletons at once · melts to any splash"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
-  goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:170, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · decays in 30s"},
+  goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
   barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:170, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
-  mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again for 1 less elixir"},
+  mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again, for the same elixir"},
   darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
   poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
-  icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:34, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
+  icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:26, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
   log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:178, ownSide:true, rarity:"legendary", noBot:true, desc:"Play it on your side or an open pocket · rolls forward, pushing ground troops back · weak damage"}
 };
@@ -624,13 +625,13 @@ var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut"
 var POISON_COL = ["245,180,40", "150,255,60"]; /* cloud, bubbles */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
-/* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
+/* MIRROR: the hand card "mirror" stands for the side's last played card at the same elixir. realCard/realKey resolve it; every other key passes straight through. */
 function realKey(key, side){ if(key !== "mirror") return key; var l = S && (side === "E" ? S.lastE : S.lastP); return (l && CARDS[l]) ? l : "mirror"; }
-function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:Math.max(1, CARDS[l].cost - 1)}); }
+function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:CARDS[l].cost}); }
 function paceMul(u){ return (u.rageT > 0 ? RAGE_MUL : 1) * (u.weakT > 0 ? RAGE_FOE : 1); } /* Rage: own side faster, enemies slower */
 function mySide(){ return (typeof mode !== "undefined" && mode === "guest") ? "E" : "P"; }
 NEW_CARDS_2612.forEach(function(k){ CARDS[k].noBot = true; }); /* until the bots are retrained: automatic bot decks never deal a new card */
-function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "–" : c.cost; }
+function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "" : c.cost; }
 var POOL = Object.keys(CARDS).filter(function(k){ return !CARDS[k].internal; }); // batch-6.2: internal spawns (Golemite) are real CARDS rows (stats/art/mass) but never collectible — out of the collection, the deck builder and every deck roll
 function shuffleArr(a, rng){ a = a.slice(); var r = rng || Math.random; for(var i=a.length-1;i>0;i--){ var j = Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 /* ---- Archetype generator (clone parity): every click deals a FRESH
@@ -1320,11 +1321,11 @@ function drawPortrait(cv, key, side){
 "use strict";
 /* ================= Deck UI ================= */
 var $ = function(id){ return document.getElementById(id); };
-function avg(deck){ return (deck.reduce(function(s,k){ return s+CARDS[k].cost; },0)/deck.length).toFixed(1); }
+function avg(deck){ deck = deck.filter(function(k){ return k !== "mirror"; }); if(!deck.length) return "0.0"; return (deck.reduce(function(s,k){ return s+CARDS[k].cost; },0)/deck.length).toFixed(1); }
 function cardEl(key, cls, onTap, opts){
   opts = opts || {};
   var b = document.createElement("button"); b.type="button"; b.className = cls+" r-"+CARDS[key].rarity + (opts.inDeck ? " indeck" : "");
-  b.innerHTML = '<span class="cost">'+CARDS[key].cost+'</span>' + (opts.inDeck ? '<span class="inbadge">IN DECK</span>' : '');
+  b.innerHTML = '<span class="cost">'+(key==="mirror" ? "" : CARDS[key].cost)+'</span>' + (opts.inDeck ? '<span class="inbadge">IN DECK</span>' : '');
   var cv = document.createElement("canvas"); cv.width=256; cv.height=256; b.appendChild(cv);
   var nm = document.createElement("span"); nm.className="nm"; nm.textContent = CARDS[key].name; b.appendChild(nm);
   if(opts.desc){ var ds = document.createElement("span"); ds.className="ds"; ds.textContent = CARDS[key].desc || ""; b.appendChild(ds); }
@@ -1412,10 +1413,11 @@ function renderBuilder(){
   var pg = $("poolGrid"); pg.innerHTML="";
   mrPoolOrder().forEach(function(key){ // sound-build item 5: pool order/search now live in mrPoolOrder (elixir default = the order this inline sort used to produce) // v37fix (owner): the collection sorts BY ELIXIR (cost ascending, name breaks ties)
     var c = CARDS[key];
+    if(builderFilt==="new" && NEW_CARDS_2612.indexOf(key) < 0) return;
     if(builderFilt==="troop" && c.spell) return;
     if(builderFilt==="spell" && !c.spell) return;
     if(builderFilt==="air" && !(c.canAir || c.flying)) return;
-    if(builderFilt==="cheap" && c.cost > 3) return;
+    if(builderFilt==="cheap" && (c.cost > 3 || key==="mirror")) return;
     // Bot pool INCLUDES Berserker OP: he is allowed when the player
     // places him by hand (manual pick), never by an auto roll.
     pg.appendChild(cardEl(key,"poolcard",function(){
@@ -2402,10 +2404,10 @@ function castSpell(side, key, x, y){
     S.projs.push({ key:"arrows", side:side, x0:asx, y0:asy, x1:x, y1:y, x:asx, y:asy, h:0, t:0, dur:aDur });
     return;
   }
-  if(key === "rocket" || key === "gobbarrel"){ /* thrown from the King like the Fireball; the Rocket is the slowest spell in the game */
+  if(key === "rocket" || key === "gobbarrel"){ /* thrown from the King like the Fireball; the Goblin Barrel is the slowest, then the Rocket */
     if(!S.projs) S.projs = [];
     var ktN = (side==="P" ? S.towersP : S.towersE)[2], nx0 = ktN ? ktN.x : 270, ny0 = ktN ? ktN.y : (side==="P" ? 712 : 108), nD = Math.hypot(x-nx0, y-ny0);
-    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? Math.max(0.9, Math.min(2.0, nD/330)) : Math.max(0.7, Math.min(1.5, nD/440))) });
+    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? Math.max(0.9, Math.min(2.0, nD/330)) : Math.max(1.2, Math.min(3.0, nD/200)) /* owner 12-23: slow enough to react to, was 440 */) });
     return;
   }
   if(key === "log"){ /* rolls away from its own side; "hit" is a string so snapshots copy it by value */
@@ -4204,6 +4206,7 @@ function step(dt){
         u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);
         u.atkDur = (u.key==="berserker") ? u.cd : (u.key==="pekka") ? 0.6 : (u.key==="mortar") ? c.atkSpd : Math.min(0.3, c.atkSpd*0.6); // P.E.K.K.A's swing runs 0.6s: wind-up, strike at 0.3s (her scheduled hit), recover. batch-4: the Mortar's atkDur spans her FULL shot cycle (3.0s) so her 4-frame aim/fire/reload animation tracks the real cadence instead of a 0.3s blip; atkDur is presentation-only (not in stateHash) — her damage timing (cd/atkSpd/firstShot) is untouched.
         u.atkT = u.atkDur;
+        if(u.key==="tesla") S.parts.push({x:tgt.x, y:tgt.y, t:0.3, zap:1, air:(!tgt.isTower && CARDS[tgt.key].flying) ? 1 : 0, lineFrom:{x:u.x, y:u.y}, col:"#aaebff"});
         if(u.key==="berserker") u.swingFlip = !u.swingFlip;
       }
       return;
@@ -4705,7 +4708,7 @@ var towerImgs = {};
 var _opaqueFracCache = {};
 function opaqueFrac(key){ /* BV37 flags-C: opaque top/bottom fractions of the frame-0 sprite, measured once from the graded canvas; HP bar and building base anchor to the MODEL, not the transparent box (gaps were 6-29u, xbow 12.9) */
   if(_opaqueFracCache[key]) return _opaqueFracCache[key];
-  var spr = spriteFor(key, 0); if(!spr) return {top:0, bot:1};
+  var spr = spriteFor(key, key==="tesla" ? 1 : 0); if(!spr) return {top:0, bot:1};
   var im = spr.im, b = spr.b, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
   var sx = b[1]*iw, sy = b[2]*ih, sw = (b[3]-b[1])*iw, sh = (b[4]-b[2])*ih;
   if(!(sw > 2 && sh > 2)) return {top:0, bot:1};
@@ -4727,7 +4730,7 @@ function hpBar(x,y,w,frac,col){ x=Math.max(w/2+2,Math.min(AW-w/2-2,x)); ag.fillS
 /* Per-card DRAW radii — PvP/clone's UNIT_R verbatim (presentation only) */
 var DRAW_R = { knight:14, archers:11, musketeer:14, giant:19, hog:14, minipekka:14, babydrag:14,
   skeletons:11, goblins:11, speargobs:11, valkyrie:14, bomber:14, wizard:14, prince:19, // batch-2 (owner): the Prince renders BIGGER — a mounted knight must read big; draw scale only, his sim body (r 13) and every stat are untouched
-  pekka:21, berserker:9, cannon:16, mortar:18, xbow:18 /* BV28 reconciled: BV26 upright sprite/size restored, BV27 aim rotation removed, beam tracks */, pump:16, miner:14, bombtower:17, balloon:26, royalgiant:28, barbarians:14, tombstone:17, giantskel:30, witch:14, infernotower:22 /* BV34: original size restored, BV28 +36% undone */, golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:16 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
+  pekka:21, berserker:9, cannon:16, mortar:18, xbow:18 /* BV28 reconciled: BV26 upright sprite/size restored, BV27 aim rotation removed, beam tracks */, pump:16, miner:14, bombtower:17, balloon:26, royalgiant:28, barbarians:14, tombstone:17, giantskel:30, witch:14, infernotower:22 /* BV34: original size restored, BV28 +36% undone */, golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:18 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
 var __flareSeen = {}; // v37fix4 (owner): erupt-flare start times keyed by unit uid — RENDER state only (wall clock), lives outside the sim entirely
 function draw(){
   if(!S){ return; }
@@ -4846,8 +4849,10 @@ function draw(){
   }
   // NEW CARDS: Poison / Rage ground areas, under everything that stands on them
   (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : POISON_COL[0];
-    ag.save(); ag.fillStyle = "rgba(" + zcl + "," + (0.24*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); ag.fill(); ag.lineWidth = 2.5; ag.strokeStyle = "rgba(" + zcl + "," + (0.8*Math.max(0,zf)).toFixed(3) + ")"; ag.stroke();
-    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? POISON_COL[1] : POISON_COL[0]; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), z.key==="poison" && zb % 2 ? 6 : 4, 0, 7); ag.fill(); }
+    ag.save(); var zP = z.key==="poison"; ag.fillStyle = zP ? "rgba(92,58,8," + (0.62*Math.max(0,zf)).toFixed(3) + ")" : "rgba(190,30,24," + (0.42*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); ag.fill();
+    if(zP){ for(var zc2 = 0; zc2 < 6; zc2++){ var zw = zc2*1.047 + z.t*0.35; ag.fillStyle = "rgba(" + (zc2 % 2 ? "176,112,12" : "58,40,8") + "," + (0.4*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(zw)*z.r*0.55, z.y + Math.sin(zw)*z.r*0.55, z.r*0.36, 0, 7); ag.fill(); } ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); } /* owner 12-23: darker, solid cloud */
+    ag.lineWidth = 4; ag.strokeStyle = "rgba(" + zcl + "," + (Math.max(0,zf)).toFixed(3) + ")"; ag.stroke();
+    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? POISON_COL[1] : POISON_COL[0]; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + ((z.key==="poison" ? 0.9 : 0.5)*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), z.key==="poison" && zb % 2 ? 6 : 4, 0, 7); ag.fill(); }
     ag.restore(); });
   // towers
   view.towersE.concat(view.towersP).forEach(function(t){
@@ -5159,7 +5164,9 @@ function draw(){
     hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
     if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(230,60,50,0.9)" : u.weakT > 0 ? "rgba(110,125,150,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
-    if(u.key==="tesla" && u.atkT > 0 && u.targetRef){ var tzy = (u.targetRef.y != null) ? ((typeof mode !== "undefined" && mode === "guest") ? AH - u.targetRef.y : u.targetRef.y) : u.y; ag.strokeStyle = "rgba(170,235,255,0.95)"; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(u.x, u.y-22); for(var tz = 1; tz < 5; tz++) ag.lineTo(u.x + (u.targetRef.x-u.x)*tz/5 + ((tz%2) ? 7 : -7), u.y-22 + (tzy-u.y+22)*tz/5); ag.lineTo(u.targetRef.x, tzy); ag.stroke(); ag.lineWidth = 1; }
+    if(u.slowT > 0){ /* chilled: ice shards at the feet and frost flakes, still clearly able to move */ var chA = Math.min(1, u.slowT*3); ag.save(); ag.globalAlpha = chA; ag.fillStyle = "rgba(120,205,255,0.45)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill();
+      for(var ch = 0; ch < 5; ch++){ var chx = u.x + (ch-2)*ds*0.46, chh = ds*(ch % 2 ? 0.75 : 0.5), chy = u.y + ds*(1.28 - Math.abs(ch-2)*0.1); ag.fillStyle = ch % 2 ? "#e9f8ff" : "#8fdcff"; ag.strokeStyle = "#2f7fb8"; ag.lineWidth = 1.2; ag.beginPath(); ag.moveTo(chx - ds*0.16, chy); ag.lineTo(chx + (ch-2)*1.5, chy - chh); ag.lineTo(chx + ds*0.16, chy); ag.closePath(); ag.fill(); ag.stroke(); }
+      ag.strokeStyle = "#ffffff"; ag.lineWidth = 1.8; for(var cf = 0; cf < 3; cf++){ var cfx = u.x + (cf-1)*ds*0.85, cfy = u.y - ds*0.5 + ((u.slowT*16 + cf*9) % 18), cfr = 4.5; for(var ca = 0; ca < 3; ca++){ var cg = ca*Math.PI/3; ag.beginPath(); ag.moveTo(cfx - Math.cos(cg)*cfr, cfy - Math.sin(cg)*cfr); ag.lineTo(cfx + Math.cos(cg)*cfr, cfy + Math.sin(cg)*cfr); ag.stroke(); } } ag.restore(); ag.lineWidth = 1; }
     if(uEnr && !u.charging){ ag.font="12px serif"; ag.textAlign="center"; ag.textBaseline="middle"; ag.fillText("🔥", hpAX + ds + 7, hpAY + 2); /* BV37 flags-C flame rides the anchored bar */ } // PvP's enrage marker: the flame rides beside his HP bar while he's raged (and only then)
   });
   try{
@@ -5245,7 +5252,16 @@ function draw(){
         ag.strokeStyle = "#d9534f"; ag.lineWidth = 1.5; ag.beginPath(); ag.moveTo(ox-11, oy-2.5); ag.lineTo(ox-8, oy); ag.lineTo(ox-11, oy+2.5); ag.stroke(); }
       ag.restore(); ag.lineWidth = 1; return;
     }
-    if(p.key==="rocket" || p.key==="gobbarrel" || p.key==="log"){ var nqx = p.x, nqy = p.y - (p.h||0)*(p.key==="log" ? 0 : 1.6);
+    if(p.key==="rocket"){ /* owner 12-23: a real take-off. Straight up off the King's tower on a flame, over the top, then nose-down onto the target. Picture only: flight time and hit are the game's own */
+      var rkP = Math.max(0, Math.min(1, p.t/p.dur)), rkAt = function(q){ var e = q*q*(3-2*q); return [p.x0 + (p.x1-p.x0)*e, p.y0 - 34*(1-e) + (p.y1-p.y0)*e - 300*Math.sin(Math.PI*Math.pow(q, 1.3))]; };
+      var rkC = rkAt(rkP), rkA = rkAt(Math.max(0, rkP-0.01)), rkB = rkAt(Math.min(1, rkP+0.01)), rkR = Math.atan2(rkB[1]-rkA[1], rkB[0]-rkA[0]) + Math.PI/2, rkE = rkP*rkP*(3-2*rkP);
+      ag.save(); ag.fillStyle = "rgba(0,0,0,0.25)"; ag.beginPath(); ag.ellipse(p.x0 + (p.x1-p.x0)*rkE, p.y0 + (p.y1-p.y0)*rkE, 16, 6, 0, 0, 7); ag.fill();
+      ag.strokeStyle = "rgba(255,90,46," + (0.45 + 0.5*rkP) + ")"; ag.lineWidth = 2.5; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke();
+      for(var rs = 0; rs < 9; rs++){ var rsa = rs*0.7, rsg = Math.min(1, p.t*2.2); ag.fillStyle = "rgba(235,235,235," + (0.75*Math.max(0, 1 - p.t*1.1)).toFixed(3) + ")"; ag.beginPath(); ag.arc(p.x0 + Math.cos(rsa)*rsg*34, p.y0 - 14 + Math.sin(rsa)*rsg*13, 7 + rsg*9, 0, 7); ag.fill(); }
+      for(var rt = 32; rt > 0; rt--){ var rq = rkP - rt*0.011; if(rq <= 0) continue; var rT = rkAt(rq); ag.fillStyle = "rgba(" + (rt < 8 ? "255,190,90," : "225,225,225,") + (0.5*(1 - rt/33)).toFixed(3) + ")"; ag.beginPath(); ag.arc(rT[0], rT[1], 5 + rt*0.35, 0, 7); ag.fill(); }
+      ag.translate(rkC[0], rkC[1]); ag.rotate(rkR); var rkF = 20 + 9*Math.abs(Math.sin(p.t*48)); [["#ff5a1f",9,1],["#ffc23d",6,0.7],["#fffbe0",3,0.42]].forEach(function(f){ ag.fillStyle = f[0]; ag.beginPath(); ag.moveTo(-f[1], 30); ag.quadraticCurveTo(0, 30 + rkF*f[2]*2, f[1], 30); ag.fill(); });
+      var rkS = spriteFor("rocket"); if(rkS){ var rkH = 74, rkW = rkH*rkS.im.width/rkS.im.height; ag.drawImage(rkS.im, -rkW/2, -rkH/2, rkW, rkH); } ag.restore(); return; }
+    if(p.key==="gobbarrel" || p.key==="log"){ var nqx = p.x, nqy = p.y - (p.h||0)*(p.key==="log" ? 0 : 1.6);
       ag.save(); ag.fillStyle = "rgba(0,0,0,0.25)";
       if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); var lgS = spriteFor("log"); if(lgS){ var lgH = 74*lgS.im.height/lgS.im.width; ag.drawImage(lgS.im, nqx-37, nqy-lgH/2-Math.abs(Math.sin(p.t*12))*4, 74, lgH); } }
       else { ag.beginPath(); ag.ellipse(p.x1, p.y1, p.key==="rocket" ? 18 : 12, 6, 0, 0, 7); ag.fill(); if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
@@ -5348,6 +5364,16 @@ function draw(){
     ag.strokeStyle = "rgba(255,240,200,0.95)"; ag.lineWidth = Math.max(1.2, iwB*0.34); ag.beginPath(); ag.moveTo(IB[0], IB[1]); ag.lineTo(IB[2], IB[3]); ag.stroke();
     ag.fillStyle = "rgba(255,190,90,0.9)"; ag.beginPath(); ag.arc(IB[2], IB[3], 3.5 + istgB*1.8 + Math.sin(performance.now()/47 + IB[5])*1.0, 0, 7); ag.fill();
     ag.restore(); }
+  // Poison victims: lime bubbles rising off each one, and the damage number at every bite (picture only, read from the zone)
+  (view.zones || []).forEach(function(z){ if(z.key !== "poison") return; var zc = CARDS.poison, ph = z.t - Math.floor(z.t + 1e-6);
+    function mark(x, y, hd, dm){ ag.save(); for(var b = 0; b < 4; b++){ var bp = (z.t*0.9 + b*0.27) % 1; ag.globalAlpha = 1 - bp*0.8; ag.fillStyle = "rgb(" + POISON_COL[1] + ")"; ag.strokeStyle = "#2c4a08"; ag.lineWidth = 1.2; ag.beginPath(); ag.arc(x + (b-1.5)*9 + Math.sin(z.t*5 + b)*2, y + 10 - bp*(hd + 6), 4.2 - bp*1.6, 0, 7); ag.fill(); ag.stroke(); }
+      if(z.n > 0 && ph < 0.75){ ag.globalAlpha = Math.min(1, (0.75 - ph)*4); ag.font = "bold 17px 'Baloo 2',sans-serif"; ag.textAlign = "center"; ag.lineWidth = 4; ag.strokeStyle = "#1d2b06"; ag.fillStyle = "#c8ff3d"; ag.strokeText("-" + dm, x, y - hd - ph*16); ag.fillText("-" + dm, x, y - hd - ph*16); } ag.restore(); }
+    view.units.forEach(function(o){ if(o.side !== z.side && o.hp > 0 && !o.burrowed && Math.hypot(o.x-z.x, o.y-z.y) <= z.r + (o.r||13)) mark(o.x, o.y - (CARDS[o.key].flying ? 14 : 0), (DRAW_R[o.key]||13)*2.4 + 8, zc.zoneDmg); });
+    (z.side === "P" ? view.towersE : view.towersP).forEach(function(t){ if(t.alive && Math.hypot(t.x-z.x, t.y-z.y) <= z.r + t.r) mark(t.x + 30, t.y, 34, zc.zoneTower); }); });
+  view.parts.forEach(function(q){ if(!q.zap || !q.lineFrom) return; var ax = q.lineFrom.x, ay = q.lineFrom.y - 30, bx = q.x, by = q.y - (q.air ? 14 : 4), L = Math.hypot(bx-ax, by-ay) || 1, nx = -(by-ay)/L, ny = (bx-ax)/L, fl = Math.floor(q.t*30), al = Math.min(1, q.t*7);
+    function jag(sd, amp){ ag.beginPath(); ag.moveTo(ax, ay); var N = Math.max(4, Math.round(L/16)); for(var i = 1; i < N; i++){ var o = Math.sin((i*12.9 + sd*78.2 + fl*37.7))*43758.5; o = (o - Math.floor(o) - 0.5)*2*amp; ag.lineTo(ax + (bx-ax)*i/N + nx*o, ay + (by-ay)*i/N + ny*o); } ag.lineTo(bx, by); ag.stroke(); }
+    ag.save(); ag.globalAlpha = al; ag.lineJoin = "round"; ag.lineCap = "round"; ag.strokeStyle = "rgba(60,150,255,0.45)"; ag.lineWidth = 9; jag(1, 9); ag.strokeStyle = "#8fe3ff"; ag.lineWidth = 4; jag(1, 9); ag.strokeStyle = "#ffffff"; ag.lineWidth = 1.8; jag(1, 9); ag.strokeStyle = "rgba(170,235,255,0.8)"; ag.lineWidth = 1.5; jag(2, 14);
+    [[ax,ay,9],[bx,by,14]].forEach(function(e){ var gz = ag.createRadialGradient(e[0], e[1], 1, e[0], e[1], e[2]); gz.addColorStop(0, "rgba(255,255,255,0.95)"); gz.addColorStop(1, "rgba(90,190,255,0)"); ag.fillStyle = gz; ag.beginPath(); ag.arc(e[0], e[1], e[2], 0, 7); ag.fill(); }); ag.restore(); });
   view.floats.forEach(function(f){ ag.fillStyle="#fff"; ag.font="bold 14px 'Baloo 2',sans-serif"; ag.textAlign="center"; ag.strokeStyle="rgba(0,0,0,.5)"; ag.strokeText(f.txt,f.x,f.y); ag.fillText(f.txt,f.x,f.y); });
   if(pendingPlay && !S.over){ // batch-2 (owner): CR PENDING DEPLOY — no badge, no diamond outline: the card's own MODEL waits ghosted on the field at the placed spot and spawns there the tick elixir covers the cost
     var ppK = realKey(pendingPlay.key, "P"), ppC = CARDS[ppK];

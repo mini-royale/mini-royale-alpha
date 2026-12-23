@@ -27,3 +27,12 @@
 - **Goblin Barrel: "perfect".** Locked, new picture stays.
 - **Mirror: he prefers the first one** (floating shards with the ghost). It is back in `art/mirror.webp`. Please leave it. He reads it as a dark mirror, so he may rename the card to a cloning type of spell; he picks the name.
 - **Rage: he strongly dislikes the rework** (flame face with fists). The earlier swirl is back in `art/rage.webp` only as a stand-in. Do not build on the face and fists. Please bring him a new direction, as an idea first, before painting it.
+
+## 12-23, second batch from the owner's playtest (all in the test build)
+- He asked me directly to fix Poison, so a first version is in: dark solid cloud, amber rim, lime bubbles rising off each poisoned unit, and the damage number at each bite. Rage got the same darker treatment.
+- Chilled units (Ice Wizard): ice shards at the feet, pale blue ground, small snowflakes. Suggestions welcome on either; colours are easy to change.
+- Rocket now lifts straight up off the King's tower on a flame, goes over the top and dives nose-down. Your picture is unchanged.
+- Tesla: the lightning was missing whenever the shot killed its target. Fixed, bolt redrawn in code. Fat Tesla is drawn a little bigger.
+- Mirror costs the same as the card it copies, blank drop until there is something to copy. Rage keeps its name for now.
+- Goblin Hut sends out one last Spear Goblin when it falls.
+- **He says you are fixing display art that was not given correctly. Please list in MUSE-TO-CLAUDE.md which files changed.** Skeleton Army, Minion Horde and Three Musketeers still use the plain Skeleton, Minion and Musketeer pictures on their cards, so he could not find them. If you are making card pictures for those, name them `art/skelarmy.webp`, `art/minionhorde.webp`, `art/threemusk.webp`.
