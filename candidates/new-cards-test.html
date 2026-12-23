@@ -614,13 +614,14 @@ var CARDS = {
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
   mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again for 1 less elixir"},
-  darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits 2.2× harder"},
+  darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
   poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
   icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:34, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
-  log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:200, rarity:"legendary", noBot:true, desc:"Rolls forward, hitting ground troops and pushing them back · weak damage"}
+  log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:178, ownSide:true, rarity:"legendary", noBot:true, desc:"Play it on your side or an open pocket · rolls forward, pushing ground troops back · weak damage"}
 };
 var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
+var POISON_COL = ["235,130,30", "110,210,60"]; /* cloud, bubbles */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
@@ -2709,7 +2710,7 @@ function playCard(side, handIdx, x, y){
       var pocket20 = !!pocketCanonB || (foeT20 && foeT20[lane20] && !foeT20[lane20].alive && ((side === "E" && y > RIVER && y <= (bothDn20 ? 550 : 550)) || (side === "P" && y < RIVER && y >= (bothDn20 ? 270 : 270))));
       if(!pocket20){ if(side === "E" && y > RIVER - 24) y = RIVER - 28; else if(side === "P" && y < RIVER + 24) y = RIVER + 28; }
     }
-  if(!c.spell){ // deploy zone enforced INSIDE playCard (PvP deploy() parity): an out-of-zone attempt fails cleanly for AI and humans alike. The zone itself comes from the single source of truth — deployLegalFor (DEPLOY ZONE block near clampDeploy).
+  if(!c.spell || c.ownSide){ // deploy zone enforced INSIDE playCard (PvP deploy() parity): an out-of-zone attempt fails cleanly for AI and humans alike. The zone itself comes from the single source of truth — deployLegalFor (DEPLOY ZONE block near clampDeploy).
     if(c.building){ var bs37 = resolveBuildingSpot(side, key, x, y); if(!bs37) return false; x = bs37.x; y = bs37.y; } // v37 (steer G): a building play resolves to a free TILE before anything is spent — an occupied aim with no free tile nearby fails the play; the input log records the resolved point, so re-simulation resolves to itself
     else if(!deployLegalFor(side, key, x, y)) return false;
   }
@@ -4102,7 +4103,7 @@ function step(dt){
           // batch-6 (owner ruling, 2026-12-04): PRINCE-VS-PRINCE CHARGE CLASH — "like Clash Royale they both charge — if they're both charging doesn't it cancel out?" When a charging Prince's hit lands on a Prince whose own charge is ready, the charges CANCEL: this hit pays NO 2.2x bonus, and the defender's run-up is wiped in the same beat — his charge is spent without landing. Both then fight on as normal units. Any other target — a tower, another troop, or a NON-charging Prince — takes the full charge hit exactly as before.
           var clash8 = !!(u.chargeReady && tgt && !tgt.isTower && (tgt.key === "prince" || tgt.key === "darkprince") && tgt.chargeReady);
           if(clash8){ tgt.chargeDist = 0; S.floats.push({x:(u.x + tgt.x) / 2, y:(u.y + tgt.y) / 2 - 24, t:1, txt:"CLASH!"}); }
-          if(u.chargeReady && !clash8){ dmg *= 2.2; S.floats.push({x:u.x,y:u.y-24,t:1,txt:"CHARGE!"}); /* v37 (steer M): the earned charge pays 2.2x (325 -> 715) — a small ramp to CR feel */ S.shake=Math.max(S.shake,3); }
+          if(u.chargeReady && !clash8){ dmg *= (c.chargeMul || 2.2); S.floats.push({x:u.x,y:u.y-24,t:1,txt:"CHARGE!"}); /* v37 (steer M): the earned charge pays 2.2x (325 -> 715) — a small ramp to CR feel */ S.shake=Math.max(S.shake,3); }
           u.chargeDist = 0; u.chargeUsed = false;
         }
         if(u.key==="berserker"){
@@ -4741,7 +4742,7 @@ function draw(){
   // lit-but-illegal or legal-but-unlit spots. Spells get no overlay
   // (the aim ghost previews the radius while placing).
   var selKey = S.sel>=0 ? ((mode==="guest" && guestHand) ? guestHand.hand[S.sel] : S.handP[S.sel]) : null;
-  if(selKey && !S.over && !CARDS[selKey].spell && !CARDS[selKey].miner){ // spells AND the Miner get no zone overlay — both play anywhere
+  if(selKey) selKey = realKey(selKey, mySide()); if(selKey && !S.over && (!CARDS[selKey].spell || CARDS[selKey].ownSide) && !CARDS[selKey].miner){ // spells AND the Miner get no zone overlay — both play anywhere
     // The rects now come from the single source of truth —
     // deployRectsFor for the LOCAL player's side, mapped into view
     // coords (the guest view is Y-flipped; x is not). The rendering
@@ -4804,9 +4805,9 @@ function draw(){
     }
   }
   // NEW CARDS: Poison / Rage ground areas, under everything that stands on them
-  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : "150,70,190";
+  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : POISON_COL[0];
     ag.save(); ag.fillStyle = "rgba(" + zcl + "," + (0.24*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); ag.fill(); ag.lineWidth = 2.5; ag.strokeStyle = "rgba(" + zcl + "," + (0.8*Math.max(0,zf)).toFixed(3) + ")"; ag.stroke();
-    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? "120,200,70" : "150,70,190"; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
+    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? POISON_COL[1] : POISON_COL[0]; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
     ag.restore(); });
   // towers
   view.towersE.concat(view.towersP).forEach(function(t){
@@ -5449,7 +5450,7 @@ function tryFirePendingPlay(){
   var pkey = realKey(pendingPlay.key, "P"), c = realCard(pendingPlay.key, "P"); if(!c || S.elixirP < c.cost) return;
   var qx = pendingPlay.x, qy = pendingPlay.y;
   if(c.building){ var rs = resolveBuildingSpot("P", pkey, qx, qy); if(!rs){ clearPendingPlay(); return; } qx = rs.x; qy = rs.y; }
-  else if(!c.spell && !deployLegalFor("P", pkey, qx, qy)){ clearPendingPlay(); return; }
+  else if((!c.spell || c.ownSide) && !deployLegalFor("P", pkey, qx, qy)){ clearPendingPlay(); return; }
   var q = pendingPlay; clearPendingPlay(); buzz65(8); playCard("P", q.hand, qx, qy); // batch-6.5 haptics: the pending ghost firing gets the tiny tick (this path runs only from the live loop, never inside a rollout) // batch-6.1 (#19): the pending deploy is consumed by its own firing — playCard no longer clears it for sim-applied plays, so the fire path clears first (a failed fire consumes it too, exactly as the old success/failure pair of clears did)
 }
 function pressHandCard(i, b, via){
@@ -5578,7 +5579,7 @@ function deployRectsFor(side){
   return rs;
 }
 function deployLegalFor(side, key, x, y){
-  var c = CARDS[key]; if(!c || c.spell) return true;
+  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide)) return true;
   if(c.miner) return true; // MINER (v35): exempt from the deploy zone entirely — anywhere on the arena, like Clash Royale
   if(side==="P"){
     if(y >= RIVER+DEPLOY_BANK) return true;
@@ -5590,7 +5591,7 @@ function deployLegalFor(side, key, x, y){
   return false;
 }
 function pocketCanonFor(side, key, x, y){ /* BV37 flags B: the pocket point a human drag would land on, for raw playCard aims (bot brain / online input / replay). clampDeploy already canonicalises the human aim into the open pocket (centre-seam x=270 -> 264 into a west pocket, river-band aim -> pocket bank, deep aim -> pocket far edge); playCard used to reject those same aims outright (online) or pull them home to the own bank (bot), because deployLegalFor keys the lane off x<270 and the pocket rect starts at the bank. This returns that same pocket point — and ONLY when the pocket candidate is the nearest legal point, exactly clampDeploy's contest against the own-bank point — so a closed-lane or no-pocket deep aim is untouched here and keeps its existing reject/pullback behaviour. Already-legal aims return null (untouched). Deterministic: towers + aim only, so both rollback peers canonicalise identically at apply tick, and inputLog records the canonical point, which replays to itself. */
-  var c = CARDS[key]; if(!c || c.spell || c.miner) return null;
+  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide) || c.miner) return null;
   if(deployLegalFor(side, key, x, y)) return null;
   var foe = (side==="P" ? S.towersE : S.towersP); if(!foe) return null;
   var bothDn = foe[0] && foe[1] && !foe[0].alive && !foe[1].alive;
@@ -5615,7 +5616,7 @@ function pocketCanonFor(side, key, x, y){ /* BV37 flags B: the pocket point a hu
    zone on a lane whose Princess has fallen. The aim ghost shows the
    clamped point, so what you see is exactly where it lands. */
 function clampDeploy(x, y, key){
-  var c = CARDS[key]; if(!c || c.spell) return {x:x, y:y};
+  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide)) return {x:x, y:y};
   if(c.miner) return {x:Math.max(8, Math.min(AW-8, x)), y:Math.max(8, Math.min(AH-8, y))}; // MINER: no zone clamp — only the arena walls
   if(legalDeploy(x, y, key)){ if(c.building){ var rsE = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, x, (mode==="guest") ? AH - y : y); if(rsE) return (mode==="guest") ? {x:rsE.x, y:AH - rsE.y} : rsE; return { x:tileCenter(x, 17), y:tileRowCenter(y) }; } return {x:Math.max(10, Math.min(AW-10, x)), y:Math.max(10, Math.min(AH-10, y))}; } // BV23: arena margin clamp // v37fix (owner): no free tile — the ghost shows the SNAPPED aim (mirrors the fallback below), never the raw aim; the play itself fails cleanly, no spend // v37 (steer G): the ghost previews the tile-snapped spot the building will actually occupy — playCard resolves identically
   var et = (mode==="guest") ? S.towersP : S.towersE;

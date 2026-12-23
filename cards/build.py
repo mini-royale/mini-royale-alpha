@@ -29,13 +29,14 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
   mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again for 1 less elixir"},
-  darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits 2.2× harder"},
+  darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
   poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
   icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:34, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
-  log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:200, rarity:"legendary", noBot:true, desc:"Rolls forward, hitting ground troops and pushing them back · weak damage"}
+  log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:178, ownSide:true, rarity:"legendary", noBot:true, desc:"Play it on your side or an open pocket · rolls forward, pushing ground troops back · weak damage"}
 };
 var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
+var POISON_COL = ["235,130,30", "110,210,60"]; /* cloud, bubbles */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
@@ -203,6 +204,15 @@ after('* ((c.charge && u.chargeReady) ? 2.1 : 1);', ' if(u.slowT > 0) sp *= SLOW
 rep('      else if(c.range <= 40 && ((uBand26 && Math.abs(u.x-118) > 23', '      else if(c.range <= 40 && tgt.key !== "princess" && ((uBand26 && Math.abs(u.x-118) > 23')
 rep('    if(inBand26){\n      /* In the water', '    if(inBand26 && inCorr26 && tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){ /* straight along the bridge to her */ }\n    else if(inBand26){\n      /* In the water')
 
+# THE LOG is the one spell that starts on your own side or in an open pocket
+rep('  if(!c.spell){ // deploy zone enforced', '  if(!c.spell || c.ownSide){ // deploy zone enforced')
+rep('  var c = CARDS[key]; if(!c || c.spell) return true;', '  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide)) return true;')
+rep('  var c = CARDS[key]; if(!c || c.spell || c.miner) return null;', '  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide) || c.miner) return null;')
+rep('  var c = CARDS[key]; if(!c || c.spell) return {x:x, y:y};', '  var c = CARDS[key]; if(!c || (c.spell && !c.ownSide)) return {x:x, y:y};')
+rep('  else if(!c.spell && !deployLegalFor("P", pkey', '  else if((!c.spell || c.ownSide) && !deployLegalFor("P", pkey')
+rep('if(selKey && !S.over && !CARDS[selKey].spell && !CARDS[selKey].miner){', 'if(selKey) selKey = realKey(selKey, mySide()); if(selKey && !S.over && (!CARDS[selKey].spell || CARDS[selKey].ownSide) && !CARDS[selKey].miner){')
+rep('if(u.chargeReady && !clash8){ dmg *= 2.2;', 'if(u.chargeReady && !clash8){ dmg *= (c.chargeMul || 2.2);')
+
 # ---------------------------------------------------------------- 8. mass, sizes, footprints, sounds
 rep('golem:18, golemite:6, minions:2 };', 'golem:18, golemite:6, minions:2, darkprince:6, icewizard:5, princess:3 };')
 rep('golem:26, golemite:17, minions:13 };', 'golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:20, tesla:16 };')
@@ -237,9 +247,9 @@ rep('        else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg
         else if(p.fromKey==="princess"){ ag.translate(qx, qy); ag.rotate(qAng); for(var pv = -1; pv <= 1; pv++){ ag.strokeStyle = "#ffd34d"; ag.lineWidth = 2; ag.beginPath(); ag.moveTo(-9, pv*7); ag.lineTo(7, pv*7); ag.stroke(); ag.fillStyle = "#ff7a29"; ag.beginPath(); ag.arc(8, pv*7, 3, 0, 7); ag.fill(); } }
         else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");''')
 before('  // towers\n  view.towersE.concat(view.towersP).forEach(function(t){\n    if(!t.alive) {', '''  // NEW CARDS: Poison / Rage ground areas, under everything that stands on them
-  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : "150,70,190";
+  (view.zones || []).forEach(function(z){ var zf = Math.min(1, z.t*4, (z.dur - z.t)*2), zcl = z.key==="rage" ? "230,60,50" : POISON_COL[0];
     ag.save(); ag.fillStyle = "rgba(" + zcl + "," + (0.24*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x, z.y, z.r, 0, 7); ag.fill(); ag.lineWidth = 2.5; ag.strokeStyle = "rgba(" + zcl + "," + (0.8*Math.max(0,zf)).toFixed(3) + ")"; ag.stroke();
-    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? "120,200,70" : "150,70,190"; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
+    for(var zb = 0; zb < 7; zb++){ if(z.key==="poison") zcl = zb % 2 ? POISON_COL[1] : POISON_COL[0]; var za = zb*2.4 + z.t*0.7, zr = z.r*(0.25 + 0.1*zb); ag.fillStyle = "rgba(" + zcl + "," + (0.5*Math.max(0,zf)).toFixed(3) + ")"; ag.beginPath(); ag.arc(z.x + Math.cos(za)*zr, z.y + Math.sin(za)*zr - ((z.t*14 + zb*5) % 12), 4, 0, 7); ag.fill(); }
     ag.restore(); });
 ''')
 after('    hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));', '''

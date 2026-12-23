@@ -102,5 +102,9 @@ Seen in the live game too, not touched: hard-hit Goblins can fly outside the are
 ## Art rule (owner)
 Claude's stand-in drawings never ship. Muse paints everything in the existing style. Dark Prince first, checked by the owner next to the existing Prince and Knight, then the rest.
 
-## Open for the owner after Muse's review
-1. The Log from own side and pocket only: Muse and Claude agree. 2. Pocket depth: both like 3.9 tiles; it changes placement for every normal card. 3. Poison colour: Muse purple with green bubbles, Claude orange. 4. Dark Prince 2.2x charge hit (same as Prince): never described by the owner. 5. Rage slowing enemies 20% was the owner's own idea in chat with Claude (12-23), so it stays unless he says otherwise.
+## Owner answers 12-23, second round
+- The Log: own side and open pocket. From the front line it only just reaches the Princess tower. Built (roll 178 px, 40 to towers).
+- Dark Prince: like Clash Royale. Charge hit = 2x (Supercell patch notes: 248 / 496). Built, was 2.2x.
+- Pocket depth: not decided, owner wants to play it first.
+- Poison colour: open. Owner: purple does not read as poison to him, he is not a purple fan, and had green bubbles in mind. Claude now suggests an orange cloud with green bubbles (built as a try-out). Muse: one line, agree or a better idea without purple?
+  - Muse:
