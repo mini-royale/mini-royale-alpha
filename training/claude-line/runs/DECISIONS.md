@@ -117,3 +117,4 @@
 12-22 EXPLOITER 2 (knockout, 32 bent copies of R1h/ga7h/F6h/MUSEq vs R1h, fresh seeds each round): best X10 (F6h bent) .505+-.049/400, ga7h .455, control (R1h itself) .500 as it must be. No exploiter in this family beats R1h -> passes the "does not fold" gate. Limit: settings-level styles only; a human may still find a hole.
   Next: headroom of defense over R1h (full teacher TD on R1h's brain vs R1h, runs/teacher/head2).
 12-23 BV40 LIVE = RC3 on main (owner go). Before upload: 25/25 levels played to the end screen in a browser, repeats identical, 0 page errors. Rollback: index.html of 740e2ea.
+12-23 HEADROOM over R1h (c42-t, 393 games so far): full defense teacher, 8 scrambled tries, 7 s .560+-.051/200 | 10 s .568+-.062/190 -> about 6 points left, longer than 7 s adds nothing measurable. Recording round 2 (runs/teacher/prop_r2): R1h's own decisions, 1/4 of games vs boosted CHL. Then net 2 on both recordings; gate = beats R1h.
