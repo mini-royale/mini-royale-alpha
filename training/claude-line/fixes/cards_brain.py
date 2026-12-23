@@ -50,3 +50,9 @@ r("function evalFor(side, W){\n", """function valOne(N, side){ /* one side's vie
 function evalFor(side, W){
   if(W.VN && !S.over){ var vl = (valOne(W.VN, side) - valOne(W.VN, side === "P" ? "E" : "P")) * W.vs; if(W.vm >= 1) return vl; return vl * W.vm + (1 - W.vm) * evalFor(side, Object.assign({}, W, { VN:null })); }
 """)
+# BIG1 (owner ideas 12-23): gene D.BIG = {min, dg, st}. Three Musketeers: while both lanes are quiet and elixir >= min, stop spending and wait for 9, then the back play is offered (SPX) and supported. Rocket: when a visible stack is worth >= st elixir, wait for 6; a stack next to a tower counts extra. Absent = no change.
+r("  var bankEl = D.bank ? D.bank.el : 0; if(D.saveBig)", """  if(D.BIG && !emergency){ var calm = hot.danger < D.BIG.dg && cold.danger < D.BIG.dg, hasB = function(k){ return HAND.indexOf(k) >= 0; };
+    if(hasB("threemusk") && ELIX() < 9 && ELIX() >= D.BIG.min && calm) return;
+    if(hasB("rocket") && ELIX() < 6 && ELIX() >= 3 && hot.danger < 110){ var stB = 0; foesNR.forEach(function(o){ var v = 0; foesNR.forEach(function(q){ var c = CARDS[q.key]; if(Math.hypot(q.x - o.x, q.y - o.y) <= 40) v += c.cost / (c.count || 1) * Math.min(1, 1484 / q.hp) * Math.max(.3, q.hp / q.max); }); if(v > stB) stB = v; }); if(stB >= D.BIG.st) return; } }
+  var bankEl = D.bank ? D.bank.el : 0; if(D.saveBig)""")
+r("addX(i, p[0], p[1], b.v); } if(prT.length && el0 >= 8.5", "addX(i, p[0], p[1], b.v); if(D.BIG) prT.forEach(function(t){ if(Math.hypot(t.x - b.o.x, t.y - b.o.y) < 75){ var mx = (t.x + b.o.x) / 2, my = (t.y + b.o.y) / 2; if(kingSafe(mx, my, 38)) addX(i, mx, my, b.v + 1); } }); } if(prT.length && el0 >= 8.5")
