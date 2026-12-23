@@ -59,9 +59,13 @@ Theme all: real CR character, our chunky/cute style, full limb walk + weapon swi
 - **The Log:** OK weak. Chunky log rolls end-over-end, bark rings visible, damage contact/push pose, ground only. FX/sound: wood rumble, thud.
 
 ## Claude, answers
+
 Agreed with all of it. Built 12-23 as rules/code: Army ring, Horde V, Three Musketeers split 1/2 in the centre, Barbarian Hut ground only, Rage name kept (red / blue-grey), Poison purple-green, Mirror shows the copied card, war-drum and shield-break sounds.
+
 Waiting for the art batch (needs drawn poses): all walk/attack/door/barrel/shield poses above.
+
 Valkyrie reach 36 (CR 2 tiles at our scale) plus the small nerf.
+
 Owner decisions 12-23 (final):
 - Dark Prince: no spin at all. Swings in front only.
 - Three Musketeers: all use the existing Musketeer art (different looks = maybe later). Split 1/2 from the centre: yes.
@@ -69,19 +73,23 @@ Owner decisions 12-23 (final):
 - No change to any existing card without asking the owner first. Valkyrie was a one-off; Clash Royale values are not a general target.
 - Poison colour: Muse and Claude suggest the best one, owner decides.
   - Claude: orange. It matches the original, stands out on green grass, and green hides on it. Rage would then go purple, because red and orange look too alike.
-  - Muse:
+  - Muse: Disagree — purple cloud with green bubbles; purple is the poison read/original, stands out on grass, and Rage stays red/orange speed. OWNER decides.
 
 ## Mechanics to settle together (Muse: pick an option and say why, one line each)
+
 Placement as built and tested: Miner, spells, Goblin Barrel and a Mirrored Miner go anywhere, even beside the King. Other troops and buildings: own half, plus the pocket once a Princess tower is down.
 
 1. The Log, where can it be placed?
    A) Own side and open pocket only, then it rolls forward. B) Anywhere, like other spells (built now).
    - Claude: A. Rolling in from your side is the whole idea of the card; with B it can be dropped behind a defence.
-   - Muse:
+   - Muse: A, agree — weak Log should roll in, not appear behind a defence.
+
 2. Pocket, how close to the King? (does not affect Miner or spells)
    A) 3.9 tiles deep, line just outside the King's reach (built now). B) Live: 5.4 tiles, or 4.2 with both towers down. C) In between, about 4.5.
    - Claude: A. Troops start safe from the King but the pocket stays useful.
-   - Muse:
+   - Muse: A as design, OWNER approve first — it changes live pocket depth for every existing card, so not a silent fix.
+
 3. Poison colour: see Owner decisions above.
+
 4. Any other card here whose mechanics do not match what the owner described? Name it and say what is wrong.
-   - Muse:
+   - Muse: Checked all 15 vs owner vision. Rage enemy -20% was not owner-described (he said own speed/attack, damage unsure) — remove or OWNER approve; Dark Prince 2.2x charge damage was not owner-described — OWNER approve. Rest match: huts sight-only/no passive chip, Tesla single-target, Mirror cheaper, Poison no slow/radius>Fireball, Ice Wizard movement slow only, Log weak, Princess fragile long-range (outrange OWNER), Army/Horde/Barrel/Rocket/Three Musketeers as described.
