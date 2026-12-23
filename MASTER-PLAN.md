@@ -124,7 +124,13 @@ Rules for tonight: no upload of the test page and no ship. Walking and walking s
 ### Open for the owner
 - Walking (owner approved 12-23, in the test copy): steps follow the distance covered, bigger bodies take longer strides, at most 9 steps a second, slow and Rage change the step rate, and the standing pose no longer flashes. Looks only. Clip: `cards/concepts/walk-now-vs-fixed.mp4`. Test: `cards/tests/walk-steps.js`.
 - Laser Bow and all buildings: sideways limits never changed (BV22 to now). The front row moved one tile toward the river between BV30 and BV34, so it is in the live game.
-- Princess is weak with the stock bot (.30, splash 46 gives .33, inside the noise). Mirror's new name. Rage picture idea (horn).
+- Princess is weak with the stock bot (.30, splash 46 gives .33, inside the noise).
+
+### Owner answers (12-23)
+- Placement stays exactly as it is, Laser Bow and front row included. Do not touch.
+- Mirror's name: likes Shadow Copy / Echo, wants to refine it later. Rage picture: horn/drum is not it, he will think of something. Do not ask again.
+- No card is called too strong or too weak without data from bots that really play it. Three Musketeers: my .56 to .80 came from one deck with scripted saving (280 matches); the bot chat has 50% but hardly any plays (stock bot 0.1 plays a match). So strength is unknown. No number changes until trained bots use it.
+- Goblins: 1.5x Knight speed here, 2x in Clash Royale; their walk pictures are nearly the standing pose. Running poses offered, not decided. Speed unchanged.
 
 ### Before the bot chat starts
 Balance run on this build finished and read, new-card numbers settled, then send: commit, card keys and numbers, which cards bots may use.
