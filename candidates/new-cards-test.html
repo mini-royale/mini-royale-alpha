@@ -446,6 +446,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 12px 20px;color:var(--muted);fon
             <p id="endSub"></p>
             <div id="mrEndBlock" style="display:none"></div>
             <button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>
+            <button class="btn ghost" id="sameBotBtn" type="button" style="display:none;margin-top:8px">🔒 Rematch, same bot deck</button>
             <button class="btn ghost" id="rematchNoBtn" type="button" style="display:none">✖ Decline rematch</button>
             <div class="row">
               <button class="btn ghost" id="endLobbyBtn" type="button">Back to Lobby</button>
@@ -1337,7 +1338,7 @@ function cardEl(key, cls, onTap, opts){
 function renderDeckPrev(){
   var host = $("deckPrev"); host.innerHTML="";
   myDeck.forEach(function(key,i){ host.appendChild(cardEl(key,"slot",function(){ openBuilder("mine", i); })); });
-  $("deckMeta").textContent = "Avg elixir " + avg(myDeck) + " · Tap a card to swap it · Bot: " + (aiDeckMode==="pool" ? "AI Pool (random pro deck)" : "your custom deck") + " · " + difficultyLabel() + (challengeCode ? " · 🎯 Code " + challengeCode : "");
+  $("deckMeta").textContent = "Avg elixir " + avg(myDeck) + " · Tap a card to swap it · Bot: " + (aiDeckMode==="pool" ? "🎲 random deck" : "🔒 locked deck") + " · " + difficultyLabel() + (challengeCode ? " · 🎯 Code " + challengeCode : "");
 }
 var builderTab = "mine", builderSlot = 0, builderFilt = "all";
 function openBuilder(tab, slot){
@@ -1349,13 +1350,14 @@ function closeBuilder(){ $("builder").classList.remove("on"); renderDeckPrev(); 
 function setPick(tab, pick){ builderPick[tab] = pick; persistDecks(); }
 function renderBuilder(){
   var bldScrollEl = $("builder"); var bldScrollKeep = bldScrollEl ? bldScrollEl.scrollTop : 0; // batch-2 (owner item 13): a re-render must NEVER move his place in the collection — the offset is saved here and restored at the end of this function (openBuilder still zeroes it explicitly on open)
+  if(builderTab==="ai") aiShowNext();
   var deck = builderTab==="mine" ? myDeck : aiDeck;
   var pick = builderPick[builderTab];
   $("tabMine").classList.toggle("on", builderTab==="mine");
   $("tabAi").classList.toggle("on", builderTab!=="mine");
   renderDeckSlotRow();
-  var pickLabel = pick==="shuffle" ? "🔀 Shuffle" : pick==="pool" ? "🎲 AI Pool" : pick==="custom" ? "✏️ Custom (hand-built)" : (ARCHETYPES[pick] ? ARCHETYPES[pick].label : pick);
-  $("builderMsg").textContent = (builderTab==="mine" ? "Your deck" : "Bot deck — " + (aiDeckMode==="pool" && pick==="pool" ? "AI Pool mode: a random pro deck each match" : "plays exactly this deck")) + " · Mode: " + pickLabel + " · Changing slot " + (builderSlot+1) + ": " + CARDS[deck[builderSlot]].name + " — tap a card below to swap it in.";
+  var pickLabel = pick==="shuffle" ? "🔀 Shuffle" : pick==="pool" ? "🎲 Random" : pick==="custom" ? "✏️ Custom (hand-built)" : (ARCHETYPES[pick] ? ARCHETYPES[pick].label : pick);
+  $("builderMsg").textContent = (builderTab==="mine" ? "Your deck" : "Bot deck — " + (aiDeckMode==="pool" ? "random, a new one each match" : "locked, plays exactly this deck")) + " · Mode: " + pickLabel + " · Changing slot " + (builderSlot+1) + ": " + CARDS[deck[builderSlot]].name + " — tap a card below to swap it in.";
   /* Category row: the active category / Shuffle / AI Pool LIGHTS UP and
      STAYS lit (and is remembered) until another mode is chosen. Every
      click on a category deals a FRESH roll of that archetype. */
@@ -1386,11 +1388,11 @@ function renderBuilder(){
   });
   ar.appendChild(sh);
   if(builderTab==="ai"){
-    var pb = document.createElement("button"); pb.type="button"; pb.textContent="🎲 AI Pool";
+    var pb = document.createElement("button"); pb.type="button"; pb.textContent="🎲 Random";
     if(pick === "pool") pb.classList.add("on");
     pb.setAttribute("aria-pressed", pick === "pool" ? "true" : "false");
     pb.addEventListener("click", function(){
-      aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); renderBuilder();
+      if(aiDeckMode !== "pool") aiRememberDeck(aiDeck); aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); renderBuilder();
     });
     ar.appendChild(pb);
   }
@@ -1404,8 +1406,15 @@ function renderBuilder(){
     if(i===builderSlot) el.classList.add("sel");
     slots.appendChild(el);
   });
-  var poolOn = builderTab==="ai" && aiDeckMode==="pool", ubW = $("useAiDeckWrap"); slots.style.opacity = poolOn ? "0.35" : ""; if(ubW) ubW.remove();
-  if(poolOn){ ubW = document.createElement("div"); ubW.id = "useAiDeckWrap"; ubW.style.cssText = "margin:8px 0;text-align:center"; var ubT = document.createElement("p"); ubT.className = "sub"; ubT.style.margin = "0 0 8px"; ubT.textContent = "🎲 The bot gets a random pro deck each match, not these cards."; var ub = document.createElement("button"); ub.type = "button"; ub.id = "useAiDeck"; ub.className = "btn gold"; ub.textContent = "✅ Use this deck instead"; ub.addEventListener("click", function(){ aiDeckMode = "custom"; setPick("ai", "custom"); renderBuilder(); }); ubW.appendChild(ubT); ubW.appendChild(ub); slots.parentNode.insertBefore(ubW, slots.nextSibling); }
+  var bw = $("botDeckBox"); if(bw) bw.remove();
+  if(builderTab==="ai"){ var rnd = aiDeckMode==="pool", nm = function(d){ return d.map(function(k){ return CARDS[k].name; }).join(", "); }; bw = document.createElement("div"); bw.id = "botDeckBox"; bw.style.cssText = "margin:0 0 10px;padding:10px;border-radius:14px;text-align:center;border:2px solid " + (rnd ? "#7f8bb0" : "#ffb020");
+    var bt = document.createElement("div"); bt.style.cssText = "font-weight:900;font-size:1.05rem"; bt.textContent = challengeCode ? "🎯 Challenge code is on: the code picks the bot's deck" : rnd ? "🎲 RANDOM: the bot's next deck" : "🔒 LOCKED: the bot plays this deck every match"; bw.appendChild(bt);
+    var bs = document.createElement("div"); bs.className = "sub"; bs.style.margin = "4px 0 8px"; bs.textContent = challengeCode ? "Clear the code to choose the deck yourself." : rnd ? "It changes after every match. Lock it to keep it." : "Tap a card to change it."; bw.appendChild(bs);
+    var add = function(id, txt, gold, fn){ var b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "btn " + (gold ? "gold" : "ghost"); b.style.cssText = "width:auto;padding:8px 14px;margin:3px;font-size:.92rem"; b.textContent = txt; b.addEventListener("click", function(){ fn(); renderBuilder(); }); bw.appendChild(b); };
+    if(!challengeCode){ if(rnd){ add("botLock", "🔒 Lock this deck", true, function(){ aiLock(aiDeck); }); add("botRoll", "🎲 Another random", false, function(){ aiNextSeed = (Math.random() * 4294967296) >>> 0; }); }
+      else add("botRandom", "🎲 Back to random", false, function(){ aiRememberDeck(aiDeck); aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); });
+      if(aiLastDeck && aiLastDeck.slice().sort().join() !== aiDeck.slice().sort().join()){ add("botLast", "↩️ Lock the last bot deck", false, function(){ aiLock(aiLastDeck); }); var bl = document.createElement("div"); bl.className = "sub"; bl.style.cssText = "margin:2px 0 0;font-size:.78rem"; bl.textContent = "Last: " + nm(aiLastDeck); bw.appendChild(bl); } }
+    slots.parentNode.insertBefore(bw, slots); }
   var spells = deck.filter(function(k){ return CARDS[k].spell; }).length;
   var airAns = deck.filter(function(k){ return CARDS[k].canAir || CARDS[k].flying; }).length;
   var tanks = deck.filter(function(k){ return !CARDS[k].spell && CARDS[k].hp >= 1300; }).length;
@@ -1665,6 +1674,12 @@ function shuffledDeck(deck, rng){
   var q = shuffleArr(deck, rng || null), hand = q.splice(0,4);
   return { hand:hand, queue:q };
 }
+var aiNextSeed = (Math.random() * 4294967296) >>> 0, aiLastDeck = null; /* the next match's seed, drawn early; the match itself is as deterministic as before */
+try{ var ald = JSON.parse(localStorage.getItem("mrl-lastbot") || "null"); if(validDeck(ald)) aiLastDeck = ald; }catch(e){}
+function aiRememberDeck(d){ aiLastDeck = d.slice(); try{ localStorage.setItem("mrl-lastbot", JSON.stringify(aiLastDeck)); }catch(e){} }
+function aiShowNext(){ if(aiDeckMode !== "pool" && !challengeCode) return; var e = effectiveAiDeck(aiNextSeed); if(challengeCode && aiDeckMode !== "pool") return; aiDeck = e.manual ? e.deck : e.deck.map(function(k){ return k === "berserker" ? "knight" : k; }); }
+function aiLock(d){ aiDeck = d.slice(); aiDeckMode = "custom"; builderPick.ai = "custom"; persistDecks(); }
+function trioHolds(u){ var t = u.targetRef; return !!t && (t.isTower ? t.alive : t.hp > 0) && Math.hypot(t.x-u.x, t.y-u.y) <= CARDS.musketeer.range + (t.r||13); }
 function effectiveAiDeck(seed){
   // Returns {deck, manual}: manual=true only for a hand-built custom bot
   // deck — the ONLY way Berserker OP reaches the bot (auto-pick rule).
@@ -1688,10 +1703,11 @@ function newMatch(enemyDeck){
   var edeck = enemyDeck || aiDeck, botManual = true;
   var seed = (typeof window !== "undefined" && window.__FORCE_SEED != null) ? (window.__FORCE_SEED >>> 0)
     : challengeCode && mode === "ai" ? hashCode(challengeCode)
-    : (Math.random() * 4294967296) >>> 0;
+    : mode === "ai" && !TRAINING ? aiNextSeed : (Math.random() * 4294967296) >>> 0;
   if(mode === "ai"){
     var eff = effectiveAiDeck(seed); edeck = eff.deck; botManual = eff.manual;
     if(!botManual && !TRAINING) edeck = edeck.map(function(k){ return k === "berserker" ? "knight" : k; });
+    if(!TRAINING && !(typeof window !== "undefined" && (window.__HEADLESS || window.__FORCE_SEED != null))){ aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck); }
   }
   var rng = mulberry(seed);
   var p = shuffledDeck(myDeck, rng), e = shuffledDeck(edeck, rng);
@@ -2641,7 +2657,7 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp, spawnOriginY){ /* BV3
      as a group shift. */
   var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;
   var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */
-  var hordeU = key === "minionhorde"; if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */
+  var hordeU = key === "minionhorde", trioU = key === "threemusk"; if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */
   var lane27 = null; /* BV39 flags-E formation lane coherence: members of one CARD share (spawner formations exempt — Tombstone/Witch skeletons keep their old split, centre-Tombstone pull unchanged) a lane objective instead of splitting by their own x across the centre line (centre Barbarians went 3 west / 2 east). Aim lane wins; exact centre (x=270) reads the nearest enemy threat lane, else the live-Princess lane, else west (the centre single-troop tie, guest-view mirror). Positions and ghost are untouched — only the tower fallback in pickTarget reads this. */
   if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ lane27 = x < 270 ? 0 : x > 270 ? 1 : null;
     if(lane27 === null){ var foeT27 = (side==="P" ? S.towersE : S.towersP), bestThreat27 = 241;
@@ -2655,7 +2671,7 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp, spawnOriginY){ /* BV3
       cd:(key==="pekka"?0:0.4), firstT:(c.firstShot||0), /* BV30 owner: PEKKA first hit no slower than normal hit */ frozen:0, stun:0, flying:!!c.flying, r:(c.bodyR||13), chargeReady:false, chargeDist:0, chargeUsed:false, deployT:c.deploy||0, walk:sRand()*6, lifeT:c.lifetime||0, pumpT:0, dashT:0, dashCd:0, // batch-3: enraged hunt dash state (berserker only — every other card's fields simply never move)
       atkT:0, atkDur:0.22, swingFlip:false, faceA:(side==="P"?-Math.PI/2:Math.PI/2), enraged:false, charging:false, chargeT:0, dmgMul:1,
       spawnT:(c.spawnFirst||0), spawnPulse:0, rampT:0, rampKey:null, targetRef:null, pushedT:0, _spawnY:(spawnOriginY == null ? null : spawnOriginY), _lane:lane27, /* BV39 flags-E stamps */ hitFlash:0, burrowed:false, bx:0, by:0, // batch-6.2: spawner clock/pulse + Inferno ramp state ride the unit literal (snapshot/restore copies fields generically, so rollback carries them)
-      kbx:0, kby:0, spinT:0 }; if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
+      kbx:0, kby:0, spinT:0 }; if(trioU) nu21.trio = 1; /* Three Musketeers: normal Musketeers in every way, they just make room for each other */ if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
     if(!c.miner) S.parts.push({x:sx2, y:sy2, t:0.3, col:"#d8cfb8", ring:14}); // deploy poof (v35 animation pass)
     if(!c.miner && !c.building){ // batch-2 (owner, weight law): SPAWN IMPACT — a unit placed directly onto or directly in front of an enemy physically SHOVES it. Universal, no exceptions by card: every unit pushes and is pushed strictly per its MASS — shove depth = footprint overlap (plus a 14px shoulder) times mSpawn/(mSpawn+mVictim), capped at 30px. Heavies move less but ARE movable by sufficient force; a light unit dropped on a heavy one barely budges it. No randomness. The shove is a real displacement, so it sets the victim's dispT — the settled model's displacement signal (interact first, distract second): the shoved enemy re-reads the fight from where it lands, and the placed body in contact can then pull its target. Buildings never shove and are never victims (planted); altitude classes never touch; the Miner burrows in untouched.
       var mS = MASS[key] || 3;
@@ -4249,6 +4265,7 @@ function step(dt){
       var sac = CARDS[sa.key], sbc = CARDS[sb.key];
       if(sac.building || sbc.building) continue;
       if(!!sac.flying !== !!sbc.flying) continue;
+      if(sa.trio && sb.trio && sa.side === sb.side && (trioHolds(sa) || trioHolds(sb))) continue; /* a Musketeer standing to shoot lets her two sisters step up beside her */
       var sdx = sb.x-sa.x, sdy = sb.y-sa.y, sdd = Math.hypot(sdx, sdy);
       if(sdd <= 0.01){ sdx = 1; sdy = 0; sdd = 1; }
       var sMin = Math.max(8, Math.min((sa.r||13) + (sb.r||13) - 3, Math.min((sac.range||15) + (sb.r||13), (sbc.range||15) + (sa.r||13)) - 1));
@@ -4520,7 +4537,7 @@ function finalizeEnd(){
   if(eo && et && es){
     et.textContent = isDraw ? "🤝 DRAW" : (iWon ? "🏆 VICTORY!" : "💀 Defeat");
     es.textContent = "Crowns " + myCrowns + " – " + opCrowns + (S.endReason ? " · " + S.endReason : "") + (trophyNote ? " ·" + trophyNote : "");
-    var rb = $("rematchBtn"); if(rb) rb.textContent = mode==="ai" ? "↻ Rematch vs AI" : "↻ Rematch (same room)";
+    var rb = $("rematchBtn"); if(rb) rb.textContent = mode==="ai" ? "↻ Rematch vs AI" : "↻ Rematch (same room)"; var sbB = $("sameBotBtn"); if(sbB) sbB.style.display = mode==="ai" && aiDeckMode==="pool" && !challengeCode ? "" : "none"; if(rb && mode==="ai" && aiDeckMode==="pool" && !challengeCode) rb.textContent = "↻ Rematch, new random deck";
     /* batch-3 (owner): end-of-match replay packaging removed with the feature */
     /* RELEASE (owner spec): capture the ONE report slot — this match's seed + recorded inputs — for the end screen's "Bug or suggestion." action. One slot, memory only: every match end overwrites it, a successful report clears it, and nothing is ever stored anywhere else. Read-only on S: this writes no sim state. The button resets for the new match. */
     window.__reportSlot = { seed: (S.seed != null ? S.seed : null), inputs: (S.inputLog || []).slice(), deckP: (typeof myDeck !== "undefined" && myDeck) ? myDeck.slice() : null, deckE: (S.enemyDeck || []).slice(), difficulty: (mode === "ai" ? difficulty : null) }; // batch-5: the slot also carries BOTH decks + the difficulty — batch-4's replay audit proved a payload without them cannot be replayed at full fidelity (28/36 inputs landed); with them an emailed report replays exactly
@@ -4734,9 +4751,9 @@ function buildingSpriteShift(key, ds, hU){ /* BV37 flags-C: building opaque base
 }
 function hpBar(x,y,w,frac,col){ x=Math.max(w/2+2,Math.min(AW-w/2-2,x)); ag.fillStyle="rgba(0,0,0,.55)"; ag.fillRect(x-w/2,y,w,6); ag.fillStyle=col; ag.fillRect(x-w/2,y,w*Math.max(0,frac),6); } // BV26: bar never clips arena edge
 /* Per-card DRAW radii — PvP/clone's UNIT_R verbatim (presentation only) */
-var DRAW_R = { knight:14, archers:11, musketeer:14, giant:19, hog:14, minipekka:14, babydrag:14,
+var DRAW_R = { knight:14, archers:11, musketeer:14, giant:20.4, hog:14, minipekka:14, babydrag:14,
   skeletons:11, goblins:11, speargobs:11, valkyrie:14, bomber:14, wizard:14, prince:19, // batch-2 (owner): the Prince renders BIGGER — a mounted knight must read big; draw scale only, his sim body (r 13) and every stat are untouched
-  pekka:21, berserker:9, cannon:16, mortar:18, xbow:18 /* BV28 reconciled: BV26 upright sprite/size restored, BV27 aim rotation removed, beam tracks */, pump:16, miner:14, bombtower:17, balloon:26, royalgiant:28, barbarians:14, tombstone:17, giantskel:30, witch:14, infernotower:22 /* BV34: original size restored, BV28 +36% undone */, golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:18 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
+  pekka:17.9, berserker:9, cannon:16, mortar:18, xbow:18 /* BV28 reconciled: BV26 upright sprite/size restored, BV27 aim rotation removed, beam tracks */, pump:16, miner:14, bombtower:17, balloon:22.9, royalgiant:24.6, barbarians:14, tombstone:17, giantskel:26.4, witch:14, infernotower:22 /* BV34: original size restored, BV28 +36% undone */, golem:27.8, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:18 }; // batch-6.2 draw radii (sized against the roster in a line-up: the big three — Golem/Giant Skeleton/Royal Giant — must read at Giant-to-P.E.K.K.A presence; draw-only, sim body radii are the CARDS bodyR fields)
 var __flareSeen = {}; // v37fix4 (owner): erupt-flare start times keyed by unit uid — RENDER state only (wall clock), lives outside the sim entirely
 function draw(){
   if(!S){ return; }
@@ -5061,7 +5078,7 @@ function draw(){
       }
       var scU = 1; // LASERBOW2 item I: no deploy settle-scale — units drop at full size, ghosted, with the timer ring // BATCH-5.2: the X-Bow also skips the deploy settle-scale — fully formed from the first frame
       ag.scale(scU*sqU, scU/sqU); /* BV28 xbow: NO aim rotation — sprite restored upright exactly as BV26 (owner-approved); the BV27 faceA-135deg rotation turned the wide 3/4-view bow vertical/huge. Beam below still tracks the target at any range. */
-      /* BV33: detailed futuristic X-Bow model restored in arena (BV26/BV31 sprite, upright, owner-approved size); BV32 thin procedural arc removed. Frame 0<->1 + recoil + bold beam kept. */ ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);
+      /* BV33: detailed futuristic X-Bow model restored in arena (BV26/BV31 sprite, upright, owner-approved size); BV32 thin procedural arc removed. Frame 0<->1 + recoil + bold beam kept. */ ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU); var tnU = u.hp > 0 && !(u.frozen > 0) ? unitTint(u, view) : null; if(tnU && sprU.b[1] === 0 && sprU.b[3] === 1){ var gaU = ag.globalAlpha; ag.globalAlpha = gaU*tnU[1]; ag.drawImage(tintSprite(sprU.im, tnU[0]), -wU/2, -hU/2, wU, hU); ag.globalAlpha = gaU; }
       ag.restore();
       if(u.deployT>0 && depTotU>0){ // LASERBOW2 item I: the deploy timer — a small team-colored ring over the unit's base, sweeping with deploy progress and completing on the exact tick the unit activates (deployT hits 0, the ring is gone, the unit is fully opaque). Render only: deploy durations and activation ticks are the sim's, untouched.
         ag.save(); ag.globalAlpha = 1;
@@ -5731,6 +5748,10 @@ function legalDeploy(x, y, key){
   if(mode==="guest") return deployLegalFor("E", key, x, AH - y);
   return deployLegalFor("P", key, x, y);
 }
+var _tintCache = new Map();
+function tintSprite(im, col){ var m = _tintCache.get(im); if(!m){ m = {}; _tintCache.set(im, m); } if(m[col]) return m[col]; var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, 200/h), c = document.createElement("canvas"); c.width = Math.max(2, Math.round(w*k)); c.height = Math.max(2, Math.round(h*k)); var g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = "source-in"; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); m[col] = c; return c; }
+function unitTint(u, view){ var zs = view.zones; if(zs) for(var i = 0; i < zs.length; i++){ var z = zs[i]; if(z.key === "poison" && z.side !== u.side && !u.burrowed && Math.hypot(u.x-z.x, u.y-z.y) <= z.r + (u.r||13)) return ["#58d010", 0.5]; }
+  if(u.slowT > 0) return ["#2f9dff", 0.55]; if(u.rageT > 0) return ["#ff3a10", 0.42 + 0.14*Math.sin(performance.now()/90)]; if(u.weakT > 0) return ["#26345e", 0.55]; return null; }
 function drawAimGhost(){
   if(!aim || !S || S.over || S.sel < 0) return;
   var key = (mode==="guest" && guestHand) ? guestHand.hand[S.sel] : S.handP[S.sel]; if(!key) return;
@@ -6176,6 +6197,7 @@ $("quitBtn").addEventListener("click", function(){
   $("hostBox").style.display="none"; $("joinStatus").textContent="";
 });
 $("vsAiBtn").addEventListener("click", function(){ if(window.__mrNavLock && window.__mrNavLock(function(){ $("vsAiBtn").click(); })) return; mode="ai"; isHost=false; newMatch(null); });
+$("sameBotBtn").addEventListener("click", function(){ if(mode !== "ai" || !S || !S.enemyDeck) return; aiLock(S.enemyDeck); mrRematchClick(); });
 $("rematchBtn").addEventListener("click", function(){ mrRematchClick(); }); // sound-build item 8: mutual-consent rematch (the old host-only instant restart is replaced)
 $("endLobbyBtn").addEventListener("click", function(){ try{ mrRematchLeave(); }catch(e){} $("quitBtn").click(); }); // sound-build item 8: leaving with a rematch pending tells the opponent (decline)
 /* RELEASE (owner spec) + batch-5 (owner, 2026-11-21): BUG-OR-SUGGESTION wiring — end screen only, nothing on the battle screen, no viewer. Tap "Bug or suggestion." -> pick Bug or Suggestion -> optional one-line note -> Send opens the player's own mail app with a PREFILLED email to nelsonassistant@muse.ai carrying the whole report (type + note + build id + seed + recorded inputs + both decks + difficulty); the player's only step is tapping Send in their mail app. The batch-4 download flow is gone — downloaded files stranded on friends' devices where Muse could never see them. The button flips to "Reported" (disabled) and the slot clears. */

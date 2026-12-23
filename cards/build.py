@@ -70,7 +70,7 @@ rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "gobli
     default: face(); rect(-0.45,0.05,0.9,0.85,"#888");''')
 
 # ---------------------------------------------------------------- 2b. Muse's art (art/*.webp): trimmed to the picture, recompressed, embedded
-import os, io, base64
+import os, io, base64, re
 from PIL import Image
 ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1, "darkprince":6, "icewizard":5, "princess":5}  # poses
 POSE_SCALE = {("darkprince", 5): 1.28}  # the gallop is drawn smaller than his other poses
@@ -209,10 +209,35 @@ rep('<button type="button" data-filt="cheap">Cheap ≤3</button>', '<button type
 before('    if(builderFilt==="troop" && c.spell) return;', '    if(builderFilt==="new" && NEW_CARDS_2612.indexOf(key) < 0) return;\n')
 # health bar sits above the raised Tesla, not above its closed hatch
 rep('var spr = spriteFor(key, 0); if(!spr) return {top:0, bot:1};', 'var spr = spriteFor(key, key==="tesla" ? 1 : 0); if(!spr) return {top:0, bot:1};')
-# AI Deck tab: in AI Pool mode the 8 cards on screen are NOT what the bot plays, so say it, dim them, and offer to use them (owner 12-23)
-before('  var spells = deck.filter(function(k){ return CARDS[k].spell; }).length;', '''  var poolOn = builderTab==="ai" && aiDeckMode==="pool", ubW = $("useAiDeckWrap"); slots.style.opacity = poolOn ? "0.35" : ""; if(ubW) ubW.remove();
-  if(poolOn){ ubW = document.createElement("div"); ubW.id = "useAiDeckWrap"; ubW.style.cssText = "margin:8px 0;text-align:center"; var ubT = document.createElement("p"); ubT.className = "sub"; ubT.style.margin = "0 0 8px"; ubT.textContent = "🎲 The bot gets a random pro deck each match, not these cards."; var ub = document.createElement("button"); ub.type = "button"; ub.id = "useAiDeck"; ub.className = "btn gold"; ub.textContent = "✅ Use this deck instead"; ub.addEventListener("click", function(){ aiDeckMode = "custom"; setPick("ai", "custom"); renderBuilder(); }); ubW.appendChild(ubT); ubW.appendChild(ub); slots.parentNode.insertBefore(ubW, slots.nextSibling); }
+# BOT DECK, random or locked (owner 12-23). Random: the seed of the next match is drawn ahead, so the tab shows the very deck the bot plays next. Lock keeps it.
+before('function effectiveAiDeck(seed){', '''var aiNextSeed = (Math.random() * 4294967296) >>> 0, aiLastDeck = null; /* the next match's seed, drawn early; the match itself is as deterministic as before */
+try{ var ald = JSON.parse(localStorage.getItem("mrl-lastbot") || "null"); if(validDeck(ald)) aiLastDeck = ald; }catch(e){}
+function aiRememberDeck(d){ aiLastDeck = d.slice(); try{ localStorage.setItem("mrl-lastbot", JSON.stringify(aiLastDeck)); }catch(e){} }
+function aiShowNext(){ if(aiDeckMode !== "pool" && !challengeCode) return; var e = effectiveAiDeck(aiNextSeed); if(challengeCode && aiDeckMode !== "pool") return; aiDeck = e.manual ? e.deck : e.deck.map(function(k){ return k === "berserker" ? "knight" : k; }); }
+function aiLock(d){ aiDeck = d.slice(); aiDeckMode = "custom"; builderPick.ai = "custom"; persistDecks(); }
 ''')
+rep('    : (Math.random() * 4294967296) >>> 0;\n  if(mode === "ai"){', '    : mode === "ai" && !TRAINING ? aiNextSeed : (Math.random() * 4294967296) >>> 0;\n  if(mode === "ai"){')
+after('if(!botManual && !TRAINING) edeck = edeck.map(function(k){ return k === "berserker" ? "knight" : k; });', '\n    if(!TRAINING && !(typeof window !== "undefined" && (window.__HEADLESS || window.__FORCE_SEED != null))){ aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck); }')
+before('  var deck = builderTab==="mine" ? myDeck : aiDeck;\n  var pick = builderPick[builderTab];', '  if(builderTab==="ai") aiShowNext();\n')
+before('  var spells = deck.filter(function(k){ return CARDS[k].spell; }).length;', '''  var bw = $("botDeckBox"); if(bw) bw.remove();
+  if(builderTab==="ai"){ var rnd = aiDeckMode==="pool", nm = function(d){ return d.map(function(k){ return CARDS[k].name; }).join(", "); }; bw = document.createElement("div"); bw.id = "botDeckBox"; bw.style.cssText = "margin:0 0 10px;padding:10px;border-radius:14px;text-align:center;border:2px solid " + (rnd ? "#7f8bb0" : "#ffb020");
+    var bt = document.createElement("div"); bt.style.cssText = "font-weight:900;font-size:1.05rem"; bt.textContent = challengeCode ? "🎯 Challenge code is on: the code picks the bot's deck" : rnd ? "🎲 RANDOM: the bot's next deck" : "🔒 LOCKED: the bot plays this deck every match"; bw.appendChild(bt);
+    var bs = document.createElement("div"); bs.className = "sub"; bs.style.margin = "4px 0 8px"; bs.textContent = challengeCode ? "Clear the code to choose the deck yourself." : rnd ? "It changes after every match. Lock it to keep it." : "Tap a card to change it."; bw.appendChild(bs);
+    var add = function(id, txt, gold, fn){ var b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "btn " + (gold ? "gold" : "ghost"); b.style.cssText = "width:auto;padding:8px 14px;margin:3px;font-size:.92rem"; b.textContent = txt; b.addEventListener("click", function(){ fn(); renderBuilder(); }); bw.appendChild(b); };
+    if(!challengeCode){ if(rnd){ add("botLock", "🔒 Lock this deck", true, function(){ aiLock(aiDeck); }); add("botRoll", "🎲 Another random", false, function(){ aiNextSeed = (Math.random() * 4294967296) >>> 0; }); }
+      else add("botRandom", "🎲 Back to random", false, function(){ aiRememberDeck(aiDeck); aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); });
+      if(aiLastDeck && aiLastDeck.slice().sort().join() !== aiDeck.slice().sort().join()){ add("botLast", "↩️ Lock the last bot deck", false, function(){ aiLock(aiLastDeck); }); var bl = document.createElement("div"); bl.className = "sub"; bl.style.cssText = "margin:2px 0 0;font-size:.78rem"; bl.textContent = "Last: " + nm(aiLastDeck); bw.appendChild(bl); } }
+    slots.parentNode.insertBefore(bw, slots); }
+''')
+rep('(aiDeckMode==="pool" && pick==="pool" ? "AI Pool mode: a random pro deck each match" : "plays exactly this deck")', '(aiDeckMode==="pool" ? "random, a new one each match" : "locked, plays exactly this deck")')
+rep('pick==="pool" ? "🎲 AI Pool"', 'pick==="pool" ? "🎲 Random"')
+rep('pb.textContent="🎲 AI Pool";', 'pb.textContent="🎲 Random";')
+rep('      aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); renderBuilder();', '      if(aiDeckMode !== "pool") aiRememberDeck(aiDeck); aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); renderBuilder();')
+rep('(aiDeckMode==="pool" ? "AI Pool (random pro deck)" : "your custom deck")', '(aiDeckMode==="pool" ? "🎲 random deck" : "🔒 locked deck")')
+# end screen: play the same bot deck again
+rep('<button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>', '<button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>\n            <button class="btn ghost" id="sameBotBtn" type="button" style="display:none;margin-top:8px">🔒 Rematch, same bot deck</button>')
+after('if(rb) rb.textContent = mode==="ai" ? "↻ Rematch vs AI" : "↻ Rematch (same room)";', ' var sbB = $("sameBotBtn"); if(sbB) sbB.style.display = mode==="ai" && aiDeckMode==="pool" && !challengeCode ? "" : "none"; if(rb && mode==="ai" && aiDeckMode==="pool" && !challengeCode) rb.textContent = "↻ Rematch, new random deck";')
+before('$("rematchBtn").addEventListener("click", function(){ mrRematchClick(); });', '$("sameBotBtn").addEventListener("click", function(){ if(mode !== "ai" || !S || !S.enemyDeck) return; aiLock(S.enemyDeck); mrRematchClick(); });\n')
 rep('if(builderTab==="ai") aiDeckMode = "custom";', 'if(builderTab==="ai"){ aiDeckMode = "custom"; if(builderPick.ai === "pool") builderPick.ai = "custom"; }')
 # the waiting ghost shows the card Mirror copies
 i0 = h.index("    var ppC = CARDS[pendingPlay.key];"); i1 = h.index("((DRAW_R[pendingPlay.k", i0) + 400
@@ -223,8 +248,8 @@ before('  for(var oi=0; oi<n; oi++){ var fo = n===1 ? [0,0]', '''  if(n > 6){ fo
   if(n === 6) return [[-15,-24],[15,-24],[-40,0],[40,0],[-65,24],[65,24]].map(function(o){ return [o[0], ysgn*o[1]]; }); /* Minion Horde: wide V, tip forward */
   if(key === "threemusk") return [[-32,0],[32,0],[0,ysgn*28]].slice(0, n);
 ''')
-after('var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;', '\n  var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */\n  var hordeU = key === "minionhorde"; if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */')
-after('kbx:0, kby:0, spinT:0 };', ' if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0;')
+after('var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;', '\n  var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */\n  var hordeU = key === "minionhorde", trioU = key === "threemusk"; if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */')
+after('kbx:0, kby:0, spinT:0 };', ' if(trioU) nu21.trio = 1; /* Three Musketeers: normal Musketeers in every way, they just make room for each other */ if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0;')
 
 # ---------------------------------------------------------------- 6. shield, spells, zones, log
 rep('''function damage(u, dmg, bySide){
@@ -386,6 +411,8 @@ before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.unit
     var ix = Math.cos(A)*R*0.72, iy = Math.sin(A)*R*0.72 - 6, ir = (big ? 24 : 17)*(0.6 + 0.6*q); ag.strokeStyle = "#fff6cf"; ag.lineWidth = big ? 4 : 3; ag.lineCap = "round"; for(var k = 0; k < 8; k++){ var ka = k*Math.PI/4 + 0.3; ag.beginPath(); ag.moveTo(ix + Math.cos(ka)*ir*0.35, iy + Math.sin(ka)*ir*0.35); ag.lineTo(ix + Math.cos(ka)*ir, iy + Math.sin(ka)*ir); ag.stroke(); } ag.restore(); });
 ''')
 
+rep('      if(!!sac.flying !== !!sbc.flying) continue;\n', '      if(!!sac.flying !== !!sbc.flying) continue;\n      if(sa.trio && sb.trio && sa.side === sb.side && (trioHolds(sa) || trioHolds(sb))) continue; /* a Musketeer standing to shoot lets her two sisters step up beside her */\n')
+before('function effectiveAiDeck(seed){', 'function trioHolds(u){ var t = u.targetRef; return !!t && (t.isTower ? t.alive : t.hp > 0) && Math.hypot(t.x-u.x, t.y-u.y) <= CARDS.musketeer.range + (t.r||13); }\n')
 # Minion Horde: circle first, then bite. Plain Minions are untouched.
 before('      if(u.cd<=0 && !(u.firstT>0)){ /* v37: no shot', '      if(u.horde){ var hkN = tgt.isTower ? "T" + tgt.id : "U" + tgt.uid; if(u.hordeKey !== hkN){ u.hordeKey = hkN; u.firstT = HORDE_CIRCLE; } }\n')
 before('      if(u.key==="darkprince"){ var dpA', '      if(u.horde && u.firstT>0){ var hcA = u.firstT*13 + (u.uid||0)*1.05, hcR = 13*Math.sin(Math.PI*Math.max(0, Math.min(1, u.firstT/HORDE_CIRCLE))); jx += Math.cos(hcA)*hcR; jy += Math.sin(hcA)*hcR*0.6; }\n')
@@ -412,6 +439,18 @@ before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.part
 rep('((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); }', '((u.key==="golem"||u.key==="golemite") ? 0.82 : 0.45); if(depTotU>0) ag.globalAlpha = 0.25 + 0.75*Math.max(0, Math.min(1, depKU)); }')
 rep('var drR = ds*0.8, drY = u.y + ds*0.7;\n        ag.lineWidth = 3; ag.strokeStyle = "rgba(10,14,28,0.35)";', 'var drR = 6, drY = u.y + ds*1.15 + 9;\n        ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.14)";')
 rep('ag.lineWidth = 3.5; ag.strokeStyle = (u.side === "P") ? "#37b6ff" : "#ff5347";\n        ag.beginPath(); ag.arc(u.x, drY, drR, -Math.PI/2,', 'ag.lineWidth = 1.5; ag.strokeStyle = "rgba(255,255,255,0.38)";\n        ag.beginPath(); ag.arc(u.x, drY, drR, -Math.PI/2,')
+# Unit drawing sizes approved by the owner 12-23 (picture only; bodies, reach and stats untouched)
+for who, old, new in (("pekka", "21", "17.9"), ("royalgiant", "28", "24.6"), ("giantskel", "30", "26.4"), ("balloon", "26", "22.9"), ("giant", "19", "20.4"), ("golem", "26", "27.8")):
+    d0 = h.index("var DRAW_R = {"); d1 = h.index("};", d0); blk = h[d0:d1]; m = re.subn(r"\b%s:%s\b" % (who, old), "%s:%s" % (who, new), blk); assert m[1] == 1, who
+    h = h[:d0] + m[0] + h[d1:]; n_edits += 1
+
+# Whole-unit colour while something affects it (owner 12-23, like Clash Royale): Rage orange-red, weakened by enemy Rage dark slate, chilled ice blue, poisoned green. Picture only.
+before('function drawAimGhost(){', '''var _tintCache = new Map();
+function tintSprite(im, col){ var m = _tintCache.get(im); if(!m){ m = {}; _tintCache.set(im, m); } if(m[col]) return m[col]; var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, 200/h), c = document.createElement("canvas"); c.width = Math.max(2, Math.round(w*k)); c.height = Math.max(2, Math.round(h*k)); var g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = "source-in"; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); m[col] = c; return c; }
+function unitTint(u, view){ var zs = view.zones; if(zs) for(var i = 0; i < zs.length; i++){ var z = zs[i]; if(z.key === "poison" && z.side !== u.side && !u.burrowed && Math.hypot(u.x-z.x, u.y-z.y) <= z.r + (u.r||13)) return ["#58d010", 0.5]; }
+  if(u.slowT > 0) return ["#2f9dff", 0.55]; if(u.rageT > 0) return ["#ff3a10", 0.42 + 0.14*Math.sin(performance.now()/90)]; if(u.weakT > 0) return ["#26345e", 0.55]; return null; }
+''')
+rep('ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU);\n', 'ag.drawImage(sprU.im, sxU, syU, swU, shU, -wU/2, -hU/2, wU, hU); var tnU = u.hp > 0 && !(u.frozen > 0) ? unitTint(u, view) : null; if(tnU && sprU.b[1] === 0 && sprU.b[3] === 1){ var gaU = ag.globalAlpha; ag.globalAlpha = gaU*tnU[1]; ag.drawImage(tintSprite(sprU.im, tnU[0]), -wU/2, -hU/2, wU, hU); ag.globalAlpha = gaU; }\n')
 # ---------------------------------------------------------------- 10. sound cues (audio only: read-only observers, never in rollouts)
 CUE = 'if(!ROLLING && typeof mrSfxCue === "function") mrSfxCue(%s);'
 before('function mrSfxImpact(key, hit26, knocked26){', """function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */
