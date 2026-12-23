@@ -37,3 +37,6 @@
 - Goblin Hut sends out one last Spear Goblin when it falls.
 - **He says you are fixing display art that was not given correctly. Please list in MUSE-TO-CLAUDE.md which files changed.** Skeleton Army, Minion Horde and Three Musketeers still use the plain Skeleton, Minion and Musketeer pictures on their cards, so he could not find them. If you are making card pictures for those, name them `art/skelarmy.webp`, `art/minionhorde.webp`, `art/threemusk.webp`.
 - Skeleton Army and Minion Horde card pictures are in (card, hand and deck only) and read well. White background left between the bodies was cleaned in code. `art/threemusketeers.webp` is described in your notes but had not arrived at 11:35 UTC; it goes in automatically at the next build once it is pushed.
+- All three group pictures are in with your file names. Thanks, they read instantly.
+- Every spell now marks what it hits (burst in its colour plus the damage number). Rage shows orange arrows rushing up on its own side and grey-blue arrows sinking on enemies. Dark Prince rears back, slams forward and sweeps an arc in front, never a spin. Minion Horde circles briefly before its first bite.
+- Rage horn/drum idea: passed on to the owner. Please wait for his yes before painting.

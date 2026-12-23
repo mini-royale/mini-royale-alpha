@@ -37,6 +37,7 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
 };
 var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
 var POISON_COL = ["245,180,40", "150,255,60"]; /* cloud, bubbles */
+var HORDE_CIRCLE = 0.6; /* Minion Horde: each Minion circles this long before its first bite on a new target (owner 12-23) */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at the same elixir. realCard/realKey resolve it; every other key passes straight through. */
@@ -208,6 +209,11 @@ rep('<button type="button" data-filt="cheap">Cheap ≤3</button>', '<button type
 before('    if(builderFilt==="troop" && c.spell) return;', '    if(builderFilt==="new" && NEW_CARDS_2612.indexOf(key) < 0) return;\n')
 # health bar sits above the raised Tesla, not above its closed hatch
 rep('var spr = spriteFor(key, 0); if(!spr) return {top:0, bot:1};', 'var spr = spriteFor(key, key==="tesla" ? 1 : 0); if(!spr) return {top:0, bot:1};')
+# AI Deck tab: in AI Pool mode the 8 cards on screen are NOT what the bot plays, so say it, dim them, and offer to use them (owner 12-23)
+before('  var spells = deck.filter(function(k){ return CARDS[k].spell; }).length;', '''  var poolOn = builderTab==="ai" && aiDeckMode==="pool", ubW = $("useAiDeckWrap"); slots.style.opacity = poolOn ? "0.35" : ""; if(ubW) ubW.remove();
+  if(poolOn){ ubW = document.createElement("div"); ubW.id = "useAiDeckWrap"; ubW.style.cssText = "margin:8px 0;text-align:center"; var ubT = document.createElement("p"); ubT.className = "sub"; ubT.style.margin = "0 0 8px"; ubT.textContent = "🎲 The bot gets a random pro deck each match, not these cards."; var ub = document.createElement("button"); ub.type = "button"; ub.id = "useAiDeck"; ub.className = "btn gold"; ub.textContent = "✅ Use this deck instead"; ub.addEventListener("click", function(){ aiDeckMode = "custom"; setPick("ai", "custom"); renderBuilder(); }); ubW.appendChild(ubT); ubW.appendChild(ub); slots.parentNode.insertBefore(ubW, slots.nextSibling); }
+''')
+rep('if(builderTab==="ai") aiDeckMode = "custom";', 'if(builderTab==="ai"){ aiDeckMode = "custom"; if(builderPick.ai === "pool") builderPick.ai = "custom"; }')
 # the waiting ghost shows the card Mirror copies
 i0 = h.index("    var ppC = CARDS[pendingPlay.key];"); i1 = h.index("((DRAW_R[pendingPlay.k", i0) + 400
 blk = h[i0:i1]; h = h[:i0] + blk.replace("CARDS[pendingPlay.key]", 'CARDS[ppK]').replace("pendingPlay.key", "ppK").replace("    var ppC =", '    var ppK = realKey(pendingPlay.key, "P"), ppC =', 1) + h[i1:]; n_edits += 1
@@ -217,8 +223,8 @@ before('  for(var oi=0; oi<n; oi++){ var fo = n===1 ? [0,0]', '''  if(n > 6){ fo
   if(n === 6) return [[-15,-24],[15,-24],[-40,0],[40,0],[-65,24],[65,24]].map(function(o){ return [o[0], ysgn*o[1]]; }); /* Minion Horde: wide V, tip forward */
   if(key === "threemusk") return [[-32,0],[32,0],[0,ysgn*28]].slice(0, n);
 ''')
-after('var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;', '\n  var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */\n  if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */')
-after('kbx:0, kby:0, spinT:0 };', ' if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0;')
+after('var fsh30 = formationShift(side, key, x, y, n, noPlaceClamp), offsAll = fsh30.offs, gy = fsh30.y, gx26 = fsh30.x;', '\n  var split3 = key === "threemusk" && Math.abs(x - 270) <= 30; /* Three Musketeers in the centre split 1 / 2 */\n  var hordeU = key === "minionhorde"; if(c.unitKey){ key = c.unitKey; c = CARDS[key]; } /* NEW CARDS: Army / Horde / Three Musketeers field the existing unit */')
+after('kbx:0, kby:0, spinT:0 };', ' if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0;')
 
 # ---------------------------------------------------------------- 6. shield, spells, zones, log
 rep('''function damage(u, dmg, bySide){
@@ -241,9 +247,9 @@ before('  if(key === "lightning"){ applyLightning(side, x, y); return; }', '''  
 before('      if(pr.t >= pr.dur){ S.projs.splice(pj, 1);\n', '''      if(pr.key === "log"){ pr.h = 0; var lc = CARDS.log, lf = pr.side === "P" ? -1 : 1;
         S.units.forEach(function(o){ if(o.side === pr.side || o.hp <= 0 || o.burrowed || o.flying || pr.hit.indexOf("," + o.uid + ",") >= 0) return;
           if(Math.abs(o.x - pr.x) > lc.radius + (o.r||13) || Math.abs(o.y - pr.y) > 8 + (o.r||13)) return;
-          pr.hit += o.uid + ","; damage(o, lc.dmg, pr.side);
+          pr.hit += o.uid + ","; damage(o, lc.dmg, pr.side); spellMark("log", o.x, o.y, lc.dmg);
           if(o.hp > 0 && !CARDS[o.key].building){ o.kby = (o.kby||0) + lf * 420 * Math.min(1.6, Math.max(0.3, 2.6 / (MASS[o.key] || 3))); o.pushedT = S.tick ? 0.3 : 0; if(CARDS[o.key].charge){ o.chargeReady = false; o.chargeDist = 0; } } });
-        (pr.side === "P" ? S.towersE : S.towersP).forEach(function(t){ if(!t.alive || pr.hit.indexOf("," + t.id + ",") >= 0 || Math.abs(t.x - pr.x) > lc.radius + t.r || Math.abs(t.y - pr.y) > 8 + t.r) return; pr.hit += t.id + ","; damageTower(t, lc.towerDmg, pr.side); });
+        (pr.side === "P" ? S.towersE : S.towersP).forEach(function(t){ if(!t.alive || pr.hit.indexOf("," + t.id + ",") >= 0 || Math.abs(t.x - pr.x) > lc.radius + t.r || Math.abs(t.y - pr.y) > 8 + t.r) return; pr.hit += t.id + ","; damageTower(t, lc.towerDmg, pr.side); spellMark("log", t.x, t.y - 10, lc.towerDmg); });
         if(pr.t >= pr.dur || pr.y < 0 || pr.y > AH) S.projs.splice(pj, 1);
         continue; }
 ''')
@@ -349,7 +355,7 @@ before('  // towers\n  view.towersE.concat(view.towersP).forEach(function(t){\n 
 ''')
 after('    hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));', '''
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
-    if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(230,60,50,0.9)" : u.weakT > 0 ? "rgba(110,125,150,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
+    if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; if(u.rageT > 0 || u.weakT > 0){ ag.fillStyle = u.rageT > 0 ? "rgba(255,70,30,0.38)" : "rgba(70,85,125,0.42)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill(); } ag.strokeStyle = u.rageT > 0 ? "rgba(255,80,40,1)" : u.weakT > 0 ? "rgba(150,170,215,1)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
     if(u.slowT > 0){ /* chilled: ice shards at the feet and frost flakes, still clearly able to move */ var chA = Math.min(1, u.slowT*3); ag.save(); ag.globalAlpha = chA; ag.fillStyle = "rgba(120,205,255,0.45)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.fill();
       for(var ch = 0; ch < 5; ch++){ var chx = u.x + (ch-2)*ds*0.46, chh = ds*(ch % 2 ? 0.75 : 0.5), chy = u.y + ds*(1.28 - Math.abs(ch-2)*0.1); ag.fillStyle = ch % 2 ? "#e9f8ff" : "#8fdcff"; ag.strokeStyle = "#2f7fb8"; ag.lineWidth = 1.2; ag.beginPath(); ag.moveTo(chx - ds*0.16, chy); ag.lineTo(chx + (ch-2)*1.5, chy - chh); ag.lineTo(chx + ds*0.16, chy); ag.closePath(); ag.fill(); ag.stroke(); }
       ag.strokeStyle = "#ffffff"; ag.lineWidth = 1.8; for(var cf = 0; cf < 3; cf++){ var cfx = u.x + (cf-1)*ds*0.85, cfy = u.y - ds*0.5 + ((u.slowT*16 + cf*9) % 18), cfr = 4.5; for(var ca = 0; ca < 3; ca++){ var cg = ca*Math.PI/3; ag.beginPath(); ag.moveTo(cfx - Math.cos(cg)*cfr, cfy - Math.sin(cg)*cfr); ag.lineTo(cfx + Math.cos(cg)*cfr, cfy + Math.sin(cg)*cfr); ag.stroke(); } } ag.restore(); ag.lineWidth = 1; }''')
@@ -378,6 +384,28 @@ before('      if(CARDS[u.key].building && u.atkT>0 && u.atkDur>0){ var recPh', '
 before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.units.forEach(function(u){ if(u.key!=="darkprince" || !(u.atkT>0) || !(u.atkDur>0) || u.hp<=0) return; var q = 1 - u.atkT/u.atkDur, big = !!u.bigSwing, R = big ? CARDS.darkprince.chargeR : CARDS.darkprince.sweepR, A = u.faceA||0, sw = Math.min(1, q/0.45), fd = q<0.45 ? 1 : 1 - (q-0.45)/0.55, a0 = A - 1.35, a1 = a0 + 2.7*sw;
     ag.save(); ag.translate(u.x, u.y - 8); ag.globalAlpha = Math.max(0, fd); for(var l = 0; l < 3; l++){ ag.fillStyle = [big ? "rgba(255,190,70,0.45)" : "rgba(150,120,235,0.42)", big ? "rgba(255,228,150,0.75)" : "rgba(214,205,255,0.72)", "rgba(255,255,255,0.95)"][l]; var ro = R*[1.06,1,0.95][l], ri = R*[0.55,0.72,0.86][l]; ag.beginPath(); ag.arc(0, 0, ro, a0 + 0.25*l*sw, a1); ag.arc(Math.cos(A)*(ro-ri)*-0.25, Math.sin(A)*(ro-ri)*-0.25, ri, a1, a0 + 0.25*l*sw, true); ag.closePath(); ag.fill(); }
     var ix = Math.cos(A)*R*0.72, iy = Math.sin(A)*R*0.72 - 6, ir = (big ? 24 : 17)*(0.6 + 0.6*q); ag.strokeStyle = "#fff6cf"; ag.lineWidth = big ? 4 : 3; ag.lineCap = "round"; for(var k = 0; k < 8; k++){ var ka = k*Math.PI/4 + 0.3; ag.beginPath(); ag.moveTo(ix + Math.cos(ka)*ir*0.35, iy + Math.sin(ka)*ir*0.35); ag.lineTo(ix + Math.cos(ka)*ir, iy + Math.sin(ka)*ir); ag.stroke(); } ag.restore(); });
+''')
+
+# Minion Horde: circle first, then bite. Plain Minions are untouched.
+before('      if(u.cd<=0 && !(u.firstT>0)){ /* v37: no shot', '      if(u.horde){ var hkN = tgt.isTower ? "T" + tgt.id : "U" + tgt.uid; if(u.hordeKey !== hkN){ u.hordeKey = hkN; u.firstT = HORDE_CIRCLE; } }\n')
+before('      if(u.key==="darkprince"){ var dpA', '      if(u.horde && u.firstT>0){ var hcA = u.firstT*13 + (u.uid||0)*1.05, hcR = 13*Math.sin(Math.PI*Math.max(0, Math.min(1, u.firstT/HORDE_CIRCLE))); jx += Math.cos(hcA)*hcR; jy += Math.sin(hcA)*hcR*0.6; }\n')
+# Spell hits: one look for all spells, on every unit and tower they really hit: burst in the spell's colour plus the damage number
+rep('damage(o, c.dmg, side); o.stun = Math.max(o.stun||0, c.stun); applyReset(o);', 'damage(o, c.dmg, side); spellMark("lightning", o.x, o.y, c.dmg); o.stun = Math.max(o.stun||0, c.stun); applyReset(o);')
+rep('t.targetRef = null; damageTower(t, c.towerDmg, side); S.parts.push', 't.targetRef = null; damageTower(t, c.towerDmg, side); spellMark("lightning", t.x, t.y - 10, c.towerDmg); S.parts.push')
+rep('      if(c.dmg) damage(o, c.dmg, side);\n', '      if(c.dmg) damage(o, c.dmg, side); spellMark(key, o.x, o.y, c.dmg);\n')
+rep('if(c.dmg && c.towerDmg) damageTower(t, c.towerDmg, side, key==="freeze");', 'if(c.dmg && c.towerDmg) damageTower(t, c.towerDmg, side, key==="freeze"); spellMark(key, t.x, t.y - 10, c.towerDmg);')
+before('function applyLightning(side, x, y){', '''function spellMark(key, x, y, dmg){ S.parts.push({x:x, y:y, t:0.8, dur:0.8, hit:key, dmg:dmg||0}); } /* picture only */
+var SPELL_COL = { fireball:"#ff9a2e", rocket:"#ff5a2e", arrows:"#ffe08a", zap:"#6fd0ff", lightning:"#8fd8ff", freeze:"#bdeeff", log:"#e0a86a" };
+''')
+rep('  view.parts.forEach(function(p){\n    if(p.frz){', '  view.parts.forEach(function(p){ if(p.hit || p.zap) return; /* drawn on top, below */\n    if(p.frz){')
+rep('parts:S.parts.slice(-8), floats:S.floats, zones', 'parts:S.parts.slice(-24), floats:S.floats, zones')
+before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.parts.forEach(function(p){ if(!p.hit) return; var k = 1 - p.t/(p.dur||0.8), col = SPELL_COL[p.hit] || "#ffffff", b = Math.min(1, k/0.4);
+    ag.save(); ag.lineCap = "round"; if(b < 1){ ag.globalAlpha = 1 - b*b; ag.fillStyle = col; ag.beginPath(); ag.arc(p.x, p.y - 6, 8 + 12*b, 0, 7); ag.globalAlpha *= 0.45; ag.fill(); ag.globalAlpha = 1 - b*b; for(var i = 0; i < 8; i++){ var a = i*Math.PI/4 + 0.2, r0 = 9 + 11*b, r1 = r0 + 9*(1-b) + 3; ag.strokeStyle = i % 2 ? "#ffffff" : col; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(p.x + Math.cos(a)*r0, p.y - 6 + Math.sin(a)*r0); ag.lineTo(p.x + Math.cos(a)*r1, p.y - 6 + Math.sin(a)*r1); ag.stroke(); } }
+    if(p.dmg){ ag.globalAlpha = Math.min(1, (1-k)*3); ag.font = "bold 16px 'Baloo 2',sans-serif"; ag.textAlign = "center"; ag.lineWidth = 4; ag.strokeStyle = "rgba(20,14,30,0.9)"; ag.fillStyle = col; ag.strokeText("-" + p.dmg, p.x, p.y - 26 - 20*k); ag.fillText("-" + p.dmg, p.x, p.y - 26 - 20*k); } ag.restore(); });
+  // Rage: own side glows red-orange with arrows rushing up; enemies go grey-blue with arrows sinking
+  view.units.forEach(function(u){ var up = u.rageT > 0; if((!up && !(u.weakT > 0)) || u.hp <= 0 || u.burrowed) return; var R = (DRAW_R[u.key]||13)*1.5, now = performance.now()/1000, W = R*0.95;
+    ag.save(); ag.lineCap = "round"; ag.lineJoin = "round"; for(var s = -1; s <= 1; s += 2) for(var n = 0; n < 2; n++){ var f = (now*(up ? 1.7 : 0.9) + n*0.5 + (s > 0 ? 0.25 : 0)) % 1, cx = u.x + s*W, cy = up ? u.y + R*0.8 - f*R*2.1 : u.y - R*1.2 + f*R*2.1, d = up ? -5 : 5; ag.globalAlpha = Math.sin(f*Math.PI);
+      ag.strokeStyle = "rgba(25,10,15,0.85)"; ag.lineWidth = 6; ag.beginPath(); ag.moveTo(cx-5, cy-d); ag.lineTo(cx, cy); ag.lineTo(cx+5, cy-d); ag.stroke(); ag.strokeStyle = up ? "#ff6a2a" : "#a9bbdd"; ag.lineWidth = 3; ag.stroke(); } ag.restore(); });
 ''')
 
 # ---------------------------------------------------------------- 10. sound cues (audio only: read-only observers, never in rollouts)
