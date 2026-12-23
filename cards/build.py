@@ -27,11 +27,11 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
-  rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
+  rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 35% faster inside, and enemies there are 25% slower at both · no damage"},
   mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again, for the same elixir"},
   darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
-  poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
-  icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:26, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
+  poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:90, zoneTower:30, rarity:"epic", desc:"90 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
+  icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:26, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking and attacks by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
   log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:178, ownSide:true, rarity:"legendary", noBot:true, desc:"Play it on your side or an open pocket · rolls forward, pushing ground troops back · weak damage"}
 };
@@ -39,11 +39,12 @@ var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut"
 var POISON_COL = ["245,180,40", "150,255,60"]; /* cloud, bubbles */
 var HORDE_CIRCLE = 0.6; /* Minion Horde: each Minion circles this long before its first bite on a new target (owner 12-23) */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
-var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
+var RAGE_MUL = 1.35, RAGE_FOE = 0.75, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at the same elixir. realCard/realKey resolve it; every other key passes straight through. */
 function realKey(key, side){ if(key !== "mirror") return key; var l = S && (side === "E" ? S.lastE : S.lastP); return (l && CARDS[l]) ? l : "mirror"; }
 function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:CARDS[l].cost}); }
-function paceMul(u){ return (u.rageT > 0 ? RAGE_MUL : 1) * (u.weakT > 0 ? RAGE_FOE : 1); } /* Rage: own side faster, enemies slower */
+function paceMul(u){ return (u.rageT > 0 ? RAGE_MUL : 1) * (u.weakT > 0 ? RAGE_FOE : 1); }
+function atkPace(u){ return paceMul(u) * (u.slowT > 0 ? SLOW_MUL : 1); } /* a chilled unit also attacks slower */ /* Rage: own side faster, enemies slower */
 function mySide(){ return (typeof mode !== "undefined" && mode === "guest") ? "E" : "P"; }
 NEW_CARDS_2612.forEach(function(k){ CARDS[k].noBot = true; }); /* until the bots are retrained: automatic bot decks never deal a new card */
 function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "" : c.cost; }'''
@@ -302,11 +303,11 @@ before('    if(u.burrowed){ /* MINER TUNNEL (v35)', '''    if(CARDS[u.key].hides
       if(u.burrowed){ u.frozen = Math.max(0,(u.frozen||0)-dt); u.stun = Math.max(0,(u.stun||0)-dt); u.lifeT -= dt; u.hp -= (u.max/CARDS[u.key].lifetime)*dt; if(u.hp<=0 || u.lifeT<=0) u.hp = 0; return; }
     }
 ''')
-rep('    u.cd -= dt;\n    if(u.firstT>0)', '    u.cd -= dt * paceMul(u);\n    if(u.firstT>0)')
+rep('    u.cd -= dt;\n    if(u.firstT>0)', '    u.cd -= dt * atkPace(u);\n    if(u.firstT>0)')
 rep('''      u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt;''', '''      var sFoe = true; if(c.spawnSight){ sFoe = false; for(var sq = 0; sq < S.units.length; sq++){ var sv9 = S.units[sq]; if(sv9.side !== u.side && sv9.hp > 0 && !CARDS[sv9.key].building && canTarget({key:c.spawnKey}, sv9) && Math.hypot(sv9.x-u.x, sv9.y-u.y) <= c.spawnSight + (sv9.r||13)){ sFoe = true; break; } } } /* HUTS: only spawn while a troop their own troops can hit is near */
       u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt; if(!sFoe && u.spawnT < 0.05) u.spawnT = 0.05;''')
-rep('var xd52 = c.dmg / c.atkSpd * dt;', 'var xd52 = c.dmg / c.atkSpd * dt * paceMul(u);')
-rep('var idmg62 = istage62 / c.atkSpd * dt;', 'var idmg62 = istage62 / c.atkSpd * dt * paceMul(u);')
+rep('var xd52 = c.dmg / c.atkSpd * dt;', 'var xd52 = c.dmg / c.atkSpd * dt * atkPace(u);')
+rep('var idmg62 = istage62 / c.atkSpd * dt;', 'var idmg62 = istage62 / c.atkSpd * dt * atkPace(u);')
 rep('tgt.key === "prince" && tgt.chargeReady);', '(tgt.key === "prince" || tgt.key === "darkprince") && tgt.chargeReady);')
 rep('var foes2 = S.units.filter(function(o){ return o.side!==u.side && o.hp>0 && (u.key==="berserker" ?', 'var swR = c.sweepR ? (u.chargeReady ? c.chargeR : c.sweepR) : 0; if(swR) u.bigSwing = !!u.chargeReady; /* DARK PRINCE: half-circle in front of him (dot product with the direction he strikes) */\n          var foes2 = S.units.filter(function(o){ return o.side!==u.side && o.hp>0 && (swR ? (o === tgt || (!o.burrowed && Math.hypot(o.x-u.x,o.y-u.y) <= swR+(o.r||13) && (o.x-u.x)*dx + (o.y-u.y)*dy > 0)) : u.key==="berserker" ?')
 rep('u.key==="bomber" || u.key==="witch"){ if(!S.projs)', 'u.key==="bomber" || u.key==="witch" || c.lob){ if(!S.projs)')
