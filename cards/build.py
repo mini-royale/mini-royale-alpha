@@ -89,7 +89,8 @@ def line_up(key, cells):
     return out
 EXTRA = {"princess": ("princess-expressions", 8)}  # more poses, appended after the main strip
 def embed(key, n):
-    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
+    here = os.path.dirname(os.path.abspath(__file__)); keep = os.path.join(here, "art-in-use", key + ".webp")  # the old sheet, used until the owner approves the new one in art/; then delete it
+    im = Image.open(keep if os.path.exists(keep) else os.path.join(here, "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
     if key in EXTRA:
         f, m = EXTRA[key]; im2 = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", f + ".webp")).convert("RGBA"); cells += [im2.crop((round(i*im2.width/m), 0, round((i+1)*im2.width/m), im2.height)) for i in range(m)]; n += m
