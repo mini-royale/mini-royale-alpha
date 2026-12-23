@@ -4,26 +4,38 @@ Live game: `index.html` on main (BV40). Card work: branch `claude/new-cards`, in
 Nothing ships without the owner's explicit go for that exact version.
 
 ## Who does what
-- Owner: picks cards, approves stats, gives the go to ship.
-- Projects chat (this branch): stats, abilities, targeting, effects, sounds, menus, tests.
-- Bot chat: bot brains, bot decks, tier rankings, retraining after the cards are settled.
-- Muse: artwork only, as separate image files. Kept to a minimum.
+- Owner: picks and approves. Muse: vision file (`NEW-CARDS.md` on main) and one art batch at the end.
+- Projects chat (this branch): stats, code, effects, sounds, tests. Bot chat: retrains once, after approval.
 
-## Projects
-| # | Project | Status |
+## Status (12-23)
+- [x] All 15 cards built with placeholder art: `cards/build.py` applies them to a base file; output `candidates/new-cards-test.html` (based on BV40 a471e68, BUILD_VER 41). NOT live.
+- [x] Muse's candidate fixes: already in BV40, nothing left to merge. Bots at normal elixir: already in BV40.
+- [x] Pocket far edge moved to y 270 (was 225, or 260 with both towers down). King reach ends at 261.
+- [x] Draft sound cues: Miner dig/pop-out, Berserker enrage, Prince charge, Pump elixir, King waking, Inferno ramp. Need the owner's ear.
+- [ ] Owner approves or changes the numbers below. [ ] Muse art batch. [ ] Bot retrain. [ ] Owner go, ship.
+- Held for the owner: Laser Bow numbers. Not built: three-target Inferno, Survival/Gauntlet, Test Mode extras. Never: Draft Mode.
+
+## Proposed answers to the open card questions (owner approves)
+| Card | Elixir | Proposal |
 |---|---|---|
-| 1 | About 10 new cards | Waiting for the owner to pick cards |
-| - | Other projects | To be added by the owner |
+| Skeleton Army | 3 | 15 normal Skeletons |
+| Minion Horde | 5 | 6 normal Minions |
+| Three Musketeers | 9 | 3 normal Musketeers, all in one lane |
+| Goblin Hut | 4 | 1000 HP, 30s, 1 Spear Goblin per 2.5s only while an enemy troop is within 170; none on death |
+| Barbarian Hut | 6 | 1500 HP, 30s, 2 Barbarians per 8s, same rule, ground enemies only |
+| Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
+| Rocket | 6 | 1484, 495 to towers, radius 38, slow flight |
+| Goblin Barrel | 3 | 3 Goblins anywhere, 0.7-1.5s flight |
+| Rage | 2 | +35% move and attack speed, radius 75, 6s, no damage |
+| Mirror | last card -1 | replays your last card, minimum 1 |
+| Dark Prince | 4 | 1100 HP + 240 shield, 200 dmg; charged hit is a full spin at 2.2x |
+| Poison | 4 | 75/s for 8s, 30/s to towers, radius 62 (Fireball 46), no slow |
+| Ice Wizard | 3 | 688 HP, 90 dmg per 1.7s, slows walking 30% for 2s |
+| Princess | 3 | 261 HP, 169 dmg per 3s, range 175, small splash |
+| The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
-## Project 1 steps
-1. [x] Map how cards are wired (checklist below, re-checked on BV40).
-2. [ ] Owner picks cards; stats confirmed one batch at a time.
-3. [ ] Build batch 1 (2-3 cards that reuse existing abilities) with placeholder art. Test.
-4. [ ] Owner looks at screenshots or a test version. Repeat for the next batches.
-5. [ ] One single art request to Muse for all approved cards.
-6. [x] Branch is on BV40 (a471e68). [ ] Agree the next build number with the bot chat.
-7. [ ] Send the bot chat the final stats, abilities and commit so it retrains once.
-8. [ ] Owner go, then ship.
+Known limits: bots cannot use Rage, Mirror, Goblin Barrel or Log yet (`noBot` keeps them out of automatic bot decks).
+Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.
 
 ## Tests every batch must pass
 - Matches without new cards: identical to BV40 on the same seeds.
