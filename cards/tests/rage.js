@@ -1,0 +1,5 @@
+// same push and same defence, spending the same 2 elixir four ways
+const run=require("./lib.js")(process.argv[2]);
+const push=[["giant","musketeer"],["prince","knight"],["barbarians"],["pekka","archers"],["hog","goblins"],["golem","babydrag"]],def=[["knight","archers"],["minipekka"],["valkyrie"],["barbarians"],["cannon","musketeer"]];
+const f=(mode)=>{let tot=0,det=[];for(const p of push){let s=0;for(const d of def)s+=run(`(function(){fresh(21);var a=${JSON.stringify(p)},d=${JSON.stringify(d)};RAGE_MUL=${mode==="buff35"?1.35:1.3};RAGE_FOE=${mode==="mix"?0.8:1};put("P",a[0],118,440);if(a[1])put("P",a[1],118,490);if("${mode}"==="goblins")put("P","goblins",118,470);ticks(100);d.forEach(function(k,i){put("E",k,140+i*30,250)});ticks(110);if("${mode}"==="buff35"||"${mode}"==="buff30"||"${mode}"==="mix")put("P","rage",125,300);ticks(1500);return S.towersE.reduce(function(a,t){return a+t.max-t.hp},0)})()`);det.push(p.join("+")+":"+Math.round(s/def.length));tot+=s/def.length}console.log(mode.padEnd(8),"avg tower damage",Math.round(tot/push.length),det.join(" "))};
+["nothing","goblins","buff30","buff35","mix"].forEach(f);

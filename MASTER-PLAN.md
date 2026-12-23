@@ -15,6 +15,11 @@ Nothing ships without the owner's explicit go for that exact version.
 - [ ] Owner approves or changes the numbers below. [ ] Muse art batch. [ ] Bot retrain. [ ] Owner go, ship.
 - Held for the owner: Laser Bow numbers. Not built: three-target Inferno, Survival/Gauntlet, Test Mode extras. Never: Draft Mode.
 
+## Measured 12-23 (test copy)
+- Goblin Barrel alone on a tower: 693 (7 hits). Pocket depth: 116 px = 3.9 tiles (was 5.4).
+- Rage, 5 big pushes x 4 defences, avg tower damage: none 1883, +2 elixir of Goblins 2781, +35% buff only 2774, +30/-20 3147. Raising it further adds little on attack but a lot on defence.
+- `value.js` compares every card alone (attack and defence), `rage.js` the Rage options. Bots were not used: they do not know the cards.
+
 ## Proposed answers to the open card questions (owner approves)
 | Card | Elixir | Proposal |
 |---|---|---|
@@ -26,12 +31,12 @@ Nothing ships without the owner's explicit go for that exact version.
 | Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
 | Rocket | 6 | 1484, 495 to towers, radius 38, slow flight |
 | Goblin Barrel | 3 | 3 Goblins anywhere, 0.7-1.5s flight |
-| Rage | 2 | +35% move and attack speed, radius 75, 6s, no damage |
+| Rage (rename open) | 2 | owner idea 12-23: own side +30%, enemies inside -20%, move and attack, radius 75, 6s, no damage |
 | Mirror | last card -1 | replays your last card, minimum 1 |
 | Dark Prince | 4 | 1100 HP + 240 shield, 200 dmg; charged hit is a full spin at 2.2x |
 | Poison | 4 | 75/s for 8s, 30/s to towers, radius 62 (Fireball 46), no slow |
 | Ice Wizard | 3 | 688 HP, 90 dmg per 1.7s, slows walking 30% for 2s |
-| Princess | 3 | 261 HP, 169 dmg per 3s, range 175, small splash |
+| Princess | 3 | 261 HP, 140 dmg per 3s (outranges the Princess tower), range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
 Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
