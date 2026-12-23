@@ -9,5 +9,5 @@ const P=[["T_R1hx","T_R1hx"],["T_R1hx","CHLb"],["T_R1hx","T_ga9hx"],["T_R1hx","T
 for(let i=0;i<6000;i++){const s=300000000+(+K)*1000000+(+RD)*100000+i,p=P[i%6],w=((i/6)|0)&1;J.push({pair:p.join(">"),seed:s,a:p[w],b:p[1-w],deckP:X[H(s)%X.length],deckE:X[H(s+7e6)%X.length]})}fs.writeFileSync(D+"/jobs.json",JSON.stringify(J));' $K $RD $D
 export ENGINE=$D/e.html BUILD_VER=41
 for s in 0 1 2 3; do timeout $((MIN*60)) node tools/rec_def.js $D/jobs.json $D/g.$s $s 4 $D/v.json & done
-save(){ for s in 0 1 2 3; do gzip -9 -c $D/g.$s > $OUT/w$K-r$RD.g$s.gz 2>/dev/null; done; git add -f $OUT; git commit -qm "swarm worker $K round $RD: $(cat $D/g.? | wc -l) games" && git push -q -f -u origin $BR; echo "$(date -u +%H:%M) $(cat $D/g.? 2>/dev/null | wc -l) games saved"; }
-for t in $(seq $((MIN/36+1))); do for q in $(seq 216); do pgrep -f "$D/jobs.json" >/dev/null || break; sleep 10; done; save; pgrep -f "$D/jobs.json" >/dev/null || break; done; wait; save
+save(){ for s in 0 1 2 3; do gzip -9 -c $D/g.$s > $OUT/w$K-r$RD.g$s.gz 2>/dev/null; done; git add -f $OUT; A=; [ -e $D/first ] && A=--amend; git commit -q $A -m "swarm worker $K round $RD: $(cat $D/g.? | wc -l) games" && touch $D/first; git push -q -f -u origin $BR && echo pushed; echo "$(date -u +%H:%M) $(cat $D/g.? 2>/dev/null | wc -l) games saved"; }
+for t in $(seq $((MIN/15+1))); do for q in $(seq 90); do pgrep -f "$D/jobs.json" >/dev/null || break; sleep 10; done; save; pgrep -f "$D/jobs.json" >/dev/null || break; done; wait; save
