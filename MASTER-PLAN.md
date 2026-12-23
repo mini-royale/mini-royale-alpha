@@ -39,7 +39,7 @@ Nothing ships without the owner's explicit go for that exact version.
 | Princess | 3 | 261 HP, 140 dmg per 3s (outranges the Princess tower), range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
 
-Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (reach stays 30). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
+Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (reach 30 -> 36 = CR 2 tiles at ~18 px per tile). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
 
 ## Left before shipping
 Muse + Claude settle `CARD-PLAN.md` -> owner approves and locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.

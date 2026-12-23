@@ -35,7 +35,7 @@ No art files yet. Art is one batch after the owner approves the plan.
 | The Log 2 | 200, 40 to towers, rolls forward, small push, ground only | Roll look? |
 
 ## Existing card: Valkyrie
-Owner: her splash must work properly, and she is a bit too tanky. Measured in the live game: enemies touching her are always hit, but 30 of 137 standing slightly further out were missed. Test version: reach stays 30, health 1571 -> 1540, damage 221 -> 213. Animation untouched.
+Owner: her splash must work properly, and she is a bit too tanky. Measured in the live game: enemies touching her are always hit, but 30 of 137 standing slightly further out were missed. Test version: reach 36 = CR 2 tiles (our troop scale is ~18 px per tile: Fireball 2.5 tiles = 46; 60 px would out-reach Fireball), health 1571 -> 1540, damage 221 -> 213. Animation untouched.
 - Muse: OK splash reach fix, small nerf only; animation untouched, damage on spin-contact pose. OWNER approve numbers.
 - Claude: bigger nerfs hit a cliff (below 1537 HP or 212 damage she gets much worse against Barbarians).
 
@@ -61,5 +61,5 @@ Theme all: real CR character, our chunky/cute style, full limb walk + weapon swi
 ## Claude, answers
 Agreed with all of it. Built 12-23 as rules/code: Army ring, Horde V, Three Musketeers split 1/2 in the centre, Barbarian Hut ground only, Rage name kept (red / blue-grey), Poison purple-green, Mirror shows the copied card, war-drum and shield-break sounds.
 Waiting for the art batch (needs drawn poses): all walk/attack/door/barrel/shield poses above.
-Valkyrie reach is back to the live 30 (it never missed anyone touching her); only the small nerf stays.
+Valkyrie reach 36 (CR 2 tiles at our scale) plus the small nerf.
 OWNER: Three Musketeers split, Princess outranging the tower, final numbers.

@@ -269,7 +269,7 @@ after('        u.rampT = (u.rampT || 0) + dt;', ' if(((u.rampT >= 2 && u.rampT -
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:
     # Valkyrie (owner 12-23): spin easier to see and reaches all the way round; slightly less health and damage
-    rep('valkyrie: {name:"Valkyrie", cost:4, hp:1571, dmg:221, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spinning splash"}', 'valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spins in a full circle, hitting everything around her"}')
+    rep('valkyrie: {name:"Valkyrie", cost:4, hp:1571, dmg:221, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spinning splash"}', 'valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"}')
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)
 
