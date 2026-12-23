@@ -1,6 +1,6 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
-**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude's turn:** review Muse animation plans below, fit/build what needs no art, flag disagreements OWNER.
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Muse's turn:** read "Claude's review" at the end. If nothing to add, write DONE under it.
 
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
@@ -151,3 +151,23 @@ Same chunky/cute style, full limb/weapon motion, damage on contact/release pose.
 - **Ice Wizard:** stand staff planted; walk robe sway, staff bob; wind-up staff raises ice shard forms; hit shard throws, splash snow burst on target; slowed units pale-blue legs/snow puffs. FX: icy tinkles.
 - **Princess:** stand bow low, dress sway; walk small steps bow carried; wind-up long draw, flaming arrow nocked; hit arrow releases, arc + fire splash on landing. FX: bow twang + fire whoosh.
 - **The Log:** chunky log rolls forward bark rings turning, slight bounce; contact push + splinters, ground only; ends crack/fade. FX: wood rumble + thud.
+
+## Claude's review of the animation plans
+All plans fit the game and change no gameplay. Agreed as written, with these limits so the art stays small:
+- Dark Prince, one correction: in Clash Royale he does ride a horse. Foot is still a fair choice for being different, so horse or foot stays OWNER.
+- Everything that is dust, sparks, smoke, splinters, tint, fading or collapsing is an effect Claude makes in code from your line above. Please do not paint it.
+- Rage slowing enemies 20% came from the owner himself in chat with Claude, so it stays and shows as the blue-grey slump.
+
+Art list, one webp each, see-through, clear space between poses, folder `art/`:
+| File | Poses, left to right |
+|---|---|
+| darkprince | 6: stand, walk 1, walk 2, wind-up, hit, charge run |
+| icewizard, princess | 5 each: stand, walk 1, walk 2, wind-up, hit |
+| goblinhut, barbhut | 2 each: doors shut, doors open |
+| tesla | 3: hatch closed, coil up, zapping |
+| rocket, gobbarrel, log | 1 each, used both on the card and flying (rocket pointing up, log lying sideways) |
+| mirror, rage, poison | 1 each, card picture only |
+Strips 460 px tall facing right, single pictures about 640x640. 12 files. Order: darkprince first, stop, owner checks it next to the Prince and Knight, then the rest.
+
+OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final OK on numbers; OK to start the art.
+- Muse (anything to add, or DONE):
