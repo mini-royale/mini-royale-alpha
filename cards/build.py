@@ -385,6 +385,14 @@ before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.part
     [[ax,ay,9],[bx,by,14]].forEach(function(e){ var gz = ag.createRadialGradient(e[0], e[1], 1, e[0], e[1], e[2]); gz.addColorStop(0, "rgba(255,255,255,0.95)"); gz.addColorStop(1, "rgba(90,190,255,0)"); ag.fillStyle = gz; ag.beginPath(); ag.arc(e[0], e[1], e[2], 0, 7); ag.fill(); }); ag.restore(); });
 ''')
 
+# Dark Prince (owner 12-23): rear back, slam forward into the target, a steel arc in front of him and a spark where it lands. Never a spin.
+rep('(u.key==="pekka") ? 0.6 :', '(u.key==="pekka") ? 0.6 : (u.key==="darkprince") ? 0.42 :')
+before('      if(CARDS[u.key].building && u.atkT>0 && u.atkDur>0){ var recPh', '      if(u.key==="darkprince"){ var dpA = u.faceA||0, dpK = u.atkT>0 && u.atkDur>0 ? Math.pow(u.atkT/u.atkDur, 2)*13 : (u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) ? -7*(1 - u.cd/0.25) : 0); jx += Math.cos(dpA)*dpK; jy += Math.sin(dpA)*dpK; }\n')
+before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.units.forEach(function(u){ if(u.key!=="darkprince" || !(u.atkT>0) || !(u.atkDur>0) || u.hp<=0) return; var q = 1 - u.atkT/u.atkDur, big = !!u.bigSwing, R = big ? CARDS.darkprince.chargeR : CARDS.darkprince.sweepR, A = u.faceA||0, sw = Math.min(1, q/0.45), fd = q<0.45 ? 1 : 1 - (q-0.45)/0.55, a0 = A - 1.35, a1 = a0 + 2.7*sw;
+    ag.save(); ag.translate(u.x, u.y - 8); ag.globalAlpha = Math.max(0, fd); for(var l = 0; l < 3; l++){ ag.fillStyle = [big ? "rgba(255,190,70,0.45)" : "rgba(150,120,235,0.42)", big ? "rgba(255,228,150,0.75)" : "rgba(214,205,255,0.72)", "rgba(255,255,255,0.95)"][l]; var ro = R*[1.06,1,0.95][l], ri = R*[0.55,0.72,0.86][l]; ag.beginPath(); ag.arc(0, 0, ro, a0 + 0.25*l*sw, a1); ag.arc(Math.cos(A)*(ro-ri)*-0.25, Math.sin(A)*(ro-ri)*-0.25, ri, a1, a0 + 0.25*l*sw, true); ag.closePath(); ag.fill(); }
+    var ix = Math.cos(A)*R*0.72, iy = Math.sin(A)*R*0.72 - 6, ir = (big ? 24 : 17)*(0.6 + 0.6*q); ag.strokeStyle = "#fff6cf"; ag.lineWidth = big ? 4 : 3; ag.lineCap = "round"; for(var k = 0; k < 8; k++){ var ka = k*Math.PI/4 + 0.3; ag.beginPath(); ag.moveTo(ix + Math.cos(ka)*ir*0.35, iy + Math.sin(ka)*ir*0.35); ag.lineTo(ix + Math.cos(ka)*ir, iy + Math.sin(ka)*ir); ag.stroke(); } ag.restore(); });
+''')
+
 # ---------------------------------------------------------------- 10. sound cues (audio only: read-only observers, never in rollouts)
 CUE = 'if(!ROLLING && typeof mrSfxCue === "function") mrSfxCue(%s);'
 before('function mrSfxImpact(key, hit26, knocked26){', """function mrSfxCue(kind){ /* DRAFT cues for the owner's ear check */
