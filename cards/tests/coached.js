@@ -24,5 +24,6 @@ function coach(s,X){ if(!(S.tick%12))S["__hold"+s]=false; if(ROLLING>0||S.over||
  else if(X==="icewizard"){if(tv>=2)play(thr[0].x<270?190:350,600)}
 }
 function duelC(seed,p,dP,dE,cs,X){var pt=TRAINING;TRAINING=true;var r=setupDuel(seed,p,p,dP,dE),q=asProf(p),N=0;while(N<11400&&S&&!S.over){coach(cs,X);if(!S.__holdP)aiBrain(SIM_H,"P",q);if(!S.__holdE)aiBrain(SIM_H,"E",q);step(SIM_H);N++}var w=S.winner;r();TRAINING=pt;return [w,N]}`);
-let q=0;for(let s=0;s<N;s++)for(const c in T){if(only.length&&!only.includes(c))continue;for(const seat of ["P","E"]){if(q++%n!==i)continue;const core=T[c][0].split(" "),a=[...core,c],b=[...core,T[c][1]];
- const r=JSON.parse(run(`(function(){__u={};var r=duelC(${9000+s*17},champProf(3),${JSON.stringify(seat==="P"?a:b)},${JSON.stringify(seat==="P"?b:a)},"${seat}","${c}");return JSON.stringify({w:r[0]==="${seat}"?1:r[0]==="D"?0.5:0,u:__u["${seat}${c}"]||0,t:r[1]})})()`));fs.appendFileSync(out,JSON.stringify({c,vs:T[c][1],s,seat,...r})+"\n")}}
+// "card" = its usual comparison, "card:other" = against another old card in the same slot
+const J=(only.length?only:Object.keys(T)).map(x=>x.split(":"));let q=0;for(let s=0;s<N;s++)for(const [c,alt] of J){const vs=alt||T[c][1];for(const seat of ["P","E"]){if(q++%n!==i)continue;const core=T[c][0].split(" "),a=[...core,c],b=[...core,vs];
+ const r=JSON.parse(run(`(function(){__u={};var r=duelC(${9000+s*17},champProf(3),${JSON.stringify(seat==="P"?a:b)},${JSON.stringify(seat==="P"?b:a)},"${seat}","${c}");return JSON.stringify({w:r[0]==="${seat}"?1:r[0]==="D"?0.5:0,u:__u["${seat}${c}"]||0,t:r[1]})})()`));fs.appendFileSync(out,JSON.stringify({c,vs,s,seat,...r})+"\n")}}
