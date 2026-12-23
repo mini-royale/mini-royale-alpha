@@ -36,3 +36,5 @@ r("  o.units = o.units.filter(function(u){ return u.side === side || (u.born || 
   o["last" + foe] = plays.length ? plays.map(function(p){ return p.key; }).filter(function(k){ return k !== "mirror"; }).pop() || null : null;
   return o;
 """)
+# CARD4: evalFor priced EVERY body of a group card at the full card cost (3 Minions = 9 elixir, a Horde = 18, 15 Skeletons = 15). Gene W.cnt = 1 divides by the bodies per card; W.up = {card: worth multiplier} (both absent = no change).
+r("    var v = c.cost * (u.hp / c.hp) * W.unit + u.hp * tw", "    var v = c.cost / (W.cnt ? c.count || 1 : 1) * (W.up && W.up[u.key] != null ? W.up[u.key] : 1) * (u.hp / c.hp) * W.unit + u.hp * tw")
