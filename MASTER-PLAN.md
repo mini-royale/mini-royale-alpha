@@ -45,6 +45,10 @@ Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (re
 ## Left before shipping
 Done: cards, plan, all 12 pictures fitted. Left: owner playtests and locks the numbers -> bot chat retrains -> two-phone online test -> owner go.
 
+## Win-rate test 12-23 (3520 matches, champion bot on both sides, one card swapped in, +-0.075)
+New: Dark Prince .61, Minion Horde .60, Skeleton Army .51, Fat Tesla .50, Barbarian Hut .48 (rarely played), Ice Wizard .41, Goblin Hut .35, Princess .32. Old for scale: Mini P.E.K.K.A .71, Barbarians .65, Knight .59, Valkyrie .56, Tombstone .52, Prince .51, Wizard .39.
+Not measured: Rocket, Poison and Three Musketeers (this bot almost never played them), Rage, Mirror, Goblin Barrel, Log (no bot logic). No number changes proposed; re-check Princess, Goblin Hut and Ice Wizard after the bots are trained. Data: `cards/results/`.
+
 ## Found in the live game, owner decides
 - Walking units flash their standing pose on every drawn frame that has no game step in between (`flicker.js`: live 7 of 175 frames on a 60 Hz test screen, always exactly those frames). On 120 Hz phones that should be about every second frame. Fix is display only: keep the walking pose for about 0.1 s.
 
