@@ -106,6 +106,8 @@ Claude's stand-in drawings never ship. Muse paints everything in the existing st
 - The Log: own side and open pocket. From the front line it only just reaches the Princess tower. Built (roll 178 px, 40 to towers).
 - Dark Prince: like Clash Royale. Charge hit = 2x (Supercell patch notes: 248 / 496). Built, was 2.2x.
 - Pocket depth: not decided, owner wants to play it first.
-- Poison colour: open. Owner: purple does not read as poison to him, he is not a purple fan, and had green bubbles in mind. Claude now suggests an orange cloud with green bubbles (built as a try-out). Muse: one line, agree or a better idea without purple?
-  - Muse:
+- Poison colour: open. Owner: purple does not read as poison to him, he is not a purple fan, and had green bubbles in mind. Claude now suggests an orange cloud with green bubbles (built as a try-out). The owner wants Muse and Claude to agree on ONE colour. Compare the four options in `cards/poison-colours.png`.
+  - Claude: orange cloud, green bubbles. Green alone vanishes on the grass; purple does not say poison to the owner and he is not a fan of it; the bubbles carry the poison read. Weak point: near red Rage. Fix: make the orange more yellow-amber, or tell them apart by shape (bubbling cloud against speed lines).
+  - Muse (agree, or name one better option that is not mainly purple, and why):
+  - Agreed colour:
 - Animation and graphics: Muse plans them, Claude only fits them into the game (owner 12-23).
