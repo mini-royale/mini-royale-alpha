@@ -260,8 +260,8 @@ before('    if(p.key && p.key!=="fireball"){\n      var qx = p.x', '''    if(p.k
       if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); var lgS = spriteFor("log"); if(lgS){ var lgH = 74*lgS.im.height/lgS.im.width; ag.drawImage(lgS.im, nqx-37, nqy-lgH/2-Math.abs(Math.sin(p.t*12))*4, 74, lgH); } }
       else { ag.beginPath(); ag.ellipse(p.x1, p.y1, p.key==="rocket" ? 18 : 12, 6, 0, 0, 7); ag.fill(); if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
         ag.translate(nqx, nqy);
-        var nsS = spriteFor(p.key); if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0) + Math.PI/2); ag.fillStyle = "#ffb020"; ag.beginPath(); ag.moveTo(-6,22); ag.lineTo(0,36+6*Math.sin(p.t*50)); ag.lineTo(6,22); ag.fill(); } else ag.rotate(p.t*9);
-        if(nsS){ var nsH = p.key==="rocket" ? 52 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }
+        var nsS = spriteFor(p.key); if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0) + Math.PI/2); } else ag.rotate(p.t*9);
+        if(nsS){ var nsH = p.key==="rocket" ? 66 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }
       ag.restore(); return; }
 ''')
 rep('        else { var fg2 = ag.createRadialGradient(qx, qy, 1, qx, qy, 11); fg2.addColorStop(0, "rgba(255,240,180,0.95)");', '''        else if(p.fromKey==="icewizard"){ ag.fillStyle = "rgba(143,220,255,0.55)"; ag.beginPath(); ag.arc(qx, qy, 10, 0, 7); ag.fill(); ag.fillStyle = "#f2fbff"; ag.beginPath(); ag.arc(qx, qy, 5, 0, 7); ag.fill(); }
