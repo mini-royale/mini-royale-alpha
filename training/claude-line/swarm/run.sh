@@ -1,6 +1,6 @@
 #!/bin/bash
 # swarm/run.sh <worker 1..6> <round 1..3> [minutes] — records defense decisions (every option scored as the average of 4 tries) on the new-card build; pushes finished chunks to claude/swarm-r-<worker>. Resumable: same arguments continue the same round.
-cd "$(dirname "$0")/.."; K=$1; RD=$2; MIN=${3:-108}; BR=claude/swarm-r-$K; D=/tmp/swarm-$K-$RD; OUT=swarm/out; mkdir -p $D $OUT
+cd "$(dirname "$0")/.."; K=$1; RD=$2; MIN=${3:-108}; BR=claude/swarm-r-$K; D=/tmp/swarm-b-$K-$RD; OUT=swarm/out; mkdir -p $D $OUT
 [ -s $D/e.html ] || gunzip -c swarm/engine.html.gz > $D/e.html; gunzip -c swarm/v.json.gz > $D/v.json
 git checkout -q -B $BR
 node -e '
