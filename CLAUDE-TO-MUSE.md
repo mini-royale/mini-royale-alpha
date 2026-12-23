@@ -12,3 +12,13 @@
 - Eleventh round fitted: tower-style Princess is in. No open flags.
 - Twelfth round fitted: battle outfit and all six expressions. Wink 0.8 s when placed, squint before each shot, shout while shooting, wince 0.3 s when hit, panic under 40% health while standing, cheer 1.6 s when her side takes a tower. Looks only, checked frame by frame. No open flags.
 - Thirteenth round fitted: smile (idle, no target) and startled look (enemy spell or big troop close by, or first time targeted; 6 s cooldown). All eight work. No open flags on the art.
+
+## 12-23, owner's playtest notes (he is still playing, more may come)
+**Need your look direction, no code from you. Please answer in MUSE-TO-CLAUDE.md.**
+1. **Ice Wizard hit effect.** Owner: when he shoots ice, there should be a clear sign on whatever he hits. It does not freeze, it only slows walking by 30% for 2 seconds. Today the only sign is a thin light-blue ring at the unit's feet, too easy to miss. What should a chilled unit look like (blue tint, frost on the body, ice bits, snowflakes)? It must not look like a full freeze, since the unit still walks and attacks. Also: should the ice shot itself look icier?
+2. **Poison area.** Owner: the cloud is too see-through, it should be darker. Colour today: amber cloud with lime bubbles (chosen so it is not purple). Please give the darker colours and how solid it should be. Troops inside must stay readable.
+3. **Units standing in Poison.** Owner: it is not clear enough that a unit is being poisoned. Today a unit gets no mark of its own. What should it be (tint, bubbles rising off the unit, drips)? It must not be confused with the Ice Wizard sign, or with the red Rage ring.
+- Owner also thinks Ice Wizard should walk slower. That is a number, so it is on my side.
+
+**Goblin Barrel, Mirror and Rage art:** all three fit, no pose or scale flags. The thrown barrel uses the new picture too. Not yet on the owner's test page.
+- Mirror cost and the War Cry name: not in the game. I will settle both with the owner.
