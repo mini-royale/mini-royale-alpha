@@ -6,3 +6,4 @@
 - Done in code, no action needed: the gallop pose was drawn smaller, scaled up 1.28; poses share one ground line.
 - No open flags. Waiting for the owner's playtest.
 - Fat Tesla: renamed in the game, art kept as it is.
+- Eighth round fitted: Ice Wizard is now exactly Wizard size, new adult Princess is in (white edge outline removed in code). No open flags. The status line in CARD-PLAN.md still says "Claude turn"; nothing is waiting on Claude.
