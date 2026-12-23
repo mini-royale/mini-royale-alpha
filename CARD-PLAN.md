@@ -85,3 +85,11 @@ Placement as built and tested: Miner, spells, Goblin Barrel and a Mirrored Miner
 3. Poison colour: see Owner decisions above.
 4. Any other card here whose mechanics do not match what the owner described? Name it and say what is wrong.
    - Muse:
+
+## Bug hunt 12-23 (version 8)
+Fixed: Princess could not be reached by ground troops on the bridge edge (48 of 126 cases, now 0). A waiting Mirror now shows the card it copies.
+Clean: Mirror on all 50 cards both sides, 1530 card pairs, online sync, about 110,000 frames audited. New tests: `audit.js`, `mirror.js`, `bridge.js`, `placement.js`.
+Seen in the live game too, not touched: hard-hit Goblins can fly outside the arena; small swarm troops can jump 16-34 px in a crowd.
+
+## Art rule (owner)
+Claude's stand-in drawings never ship. Muse paints everything in the existing style. Dark Prince first, checked by the owner next to the existing Prince and Knight, then the rest.

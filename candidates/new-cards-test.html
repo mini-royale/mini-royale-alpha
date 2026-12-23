@@ -3694,7 +3694,8 @@ function moveToward(u, tx, ty, dt){
     var tgtBand26 = ty > RIVER-24 && ty < RIVER+24;
     var bx26 = (Math.abs(u.x-118) <= Math.abs(u.x-422)) ? 118 : 422;
     var tgtCorr26 = (tx>=82 && tx<=154) || (tx>=386 && tx<=458);
-    if(inBand26){
+    if(inBand26 && inCorr26 && tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){ /* straight along the bridge to her */ }
+    else if(inBand26){
       /* In the water: WALK via the bridge. Off-corridor (Miner emerge,
          Golemite split, knockback) head for bridge centre, then the far
          entrance once in corridor — never teleport (the old separation
@@ -4013,7 +4014,7 @@ function step(dt){
     if(!u.flying && !c.jump && !c.building && !(u.key==="berserker" && u.enraged)){
       if(uBand26 && !uCorr26 && !(tBand26 && !tCorr26)) riverBlock = true; /* in the water off-bridge: exit via bridge, do not park and fight/shoot from the river (centre Miner/Golemite/ranged knockback) */
       else if(c.range <= 40 && tBand26 && !tCorr26 && !(uBand26 && uCorr26)) riverBlock = true; /* melee cannot swing into off-bridge water from the bank; meet at bridge */
-      else if(c.range <= 40 && ((uBand26 && Math.abs(u.x-118) > 23 && Math.abs(u.x-422) > 23 && (!tBand26 || Math.abs(u.y-RIVER) > 12 || Math.abs(tgt.y-RIVER) > 12)) || (tBand26 && Math.abs(tgt.x-118) > 23 && Math.abs(tgt.x-422) > 23 && (!uBand26 || Math.abs(u.y-RIVER) > 12 || Math.abs(tgt.y-RIVER) > 12)))) riverBlock = true; /* BV38 flags-D: corridor-EDGE freeze — melee in the bridge edge strip (centre >23 from bridge centre, body hanging over water at x154) vs a bank/near-bank foe: neither swings from the edge, both step in to bridge centre/bank and fight there; bridge-centre fighting (both near centreline) and ranged untouched, no water-walking added */
+      else if(c.range <= 40 && tgt.key !== "princess" && ((uBand26 && Math.abs(u.x-118) > 23 && Math.abs(u.x-422) > 23 && (!tBand26 || Math.abs(u.y-RIVER) > 12 || Math.abs(tgt.y-RIVER) > 12)) || (tBand26 && Math.abs(tgt.x-118) > 23 && Math.abs(tgt.x-422) > 23 && (!uBand26 || Math.abs(u.y-RIVER) > 12 || Math.abs(tgt.y-RIVER) > 12)))) riverBlock = true; /* BV38 flags-D: corridor-EDGE freeze — melee in the bridge edge strip (centre >23 from bridge centre, body hanging over water at x154) vs a bank/near-bank foe: neither swings from the edge, both step in to bridge centre/bank and fight there; bridge-centre fighting (both near centreline) and ranged untouched, no water-walking added */
     }
     /* STUCK WATCH — the clone's anchor model, verbatim. A unit that
        means to move but hasn't displaced more than 7px (x1.5 arena
@@ -5308,23 +5309,23 @@ function draw(){
     ag.restore(); }
   view.floats.forEach(function(f){ ag.fillStyle="#fff"; ag.font="bold 14px 'Baloo 2',sans-serif"; ag.textAlign="center"; ag.strokeStyle="rgba(0,0,0,.5)"; ag.strokeText(f.txt,f.x,f.y); ag.fillText(f.txt,f.x,f.y); });
   if(pendingPlay && !S.over){ // batch-2 (owner): CR PENDING DEPLOY — no badge, no diamond outline: the card's own MODEL waits ghosted on the field at the placed spot and spawns there the tick elixir covers the cost
-    var ppC = CARDS[pendingPlay.key];
+    var ppK = realKey(pendingPlay.key, "P"), ppC = CARDS[ppK];
     if(ppC){
-      var ppMembers = ghostMembers(pendingPlay.key, pendingPlay.x, pendingPlay.y); // BV30: pending ghost == landing (true offsets incl. Spear Goblins +-24 / Barbarians center, edge+legality shift)
+      var ppMembers = ghostMembers(ppK, pendingPlay.x, pendingPlay.y); // BV30: pending ghost == landing (true offsets incl. Spear Goblins +-24 / Barbarians center, edge+legality shift)
       var ppN = ppMembers.length;
       var ppPulse = 0.58 + 0.10 * Math.sin(performance.now() / 260);
       for(var ppI = 0; ppI < ppN; ppI++){
         var ppX = ppMembers[ppI][0], ppY = ppMembers[ppI][1];
         ag.save();
-        if(ppC.building){ var frP = buildingFootR(pendingPlay.key); ag.fillStyle = "rgba(0,0,0,.22)"; ag.beginPath(); ag.ellipse(ppX, ppY, frP, frP*0.45, 0, 0, 7); ag.fill(); ag.strokeStyle = "rgba(233,63,216,.8)"; ag.lineWidth = 2; ag.beginPath(); ag.ellipse(ppX, ppY, frP, frP*0.45, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; } /* BV37 flags-C pending footprint */
+        if(ppC.building){ var frP = buildingFootR(ppK); ag.fillStyle = "rgba(0,0,0,.22)"; ag.beginPath(); ag.ellipse(ppX, ppY, frP, frP*0.45, 0, 0, 7); ag.fill(); ag.strokeStyle = "rgba(233,63,216,.8)"; ag.lineWidth = 2; ag.beginPath(); ag.ellipse(ppX, ppY, frP, frP*0.45, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; } /* BV37 flags-C pending footprint */
         else { ag.fillStyle = "rgba(0,0,0,.22)"; ag.beginPath(); ag.ellipse(ppX, ppY + 9, 15, 5.5, 0, 0, 7); ag.fill(); }
         ag.globalAlpha = ppPulse;
-        var ppSpr = ppC.spell ? null : spriteFor(pendingPlay.key);
-        if(ppSpr){ var ppDs = (DRAW_R[pendingPlay.key] || 13) * 1.5 * (ppC.scale || 1); var ppB = ppSpr.b, ppIw = ppSpr.im.naturalWidth || ppSpr.im.width, ppIh = ppSpr.im.naturalHeight || ppSpr.im.height; var ppSx = ppB[1] * ppIw, ppSy = ppB[2] * ppIh, ppSw = (ppB[3] - ppB[1]) * ppIw, ppSh = (ppB[4] - ppB[2]) * ppIh; var ppH = 2.73 * ppDs, ppW = ppH * (ppSw / ppSh); if(ppW > 3.6 * ppDs){ ppW = 3.6 * ppDs; ppH = ppW / (ppSw / ppSh); } ag.drawImage(ppSpr.im, ppSx, ppSy, ppSw, ppSh, Math.max(ppW/2 + 1, Math.min(AW - ppW/2 - 1, ppX)) - ppW / 2, ppY + ppDs * 1.15 - ppH + (ppC.building ? buildingSpriteShift(pendingPlay.key, ppDs, ppH) : 0), ppW, ppH); /* BV37 flags-C pending model == landed, edge-clamped like aim ghost */ }
-        else { var ppCv = drawCache(pendingPlay.key, "P"); ag.drawImage(ppCv, ppX - 24, ppY - 24, 48, 48); }
+        var ppSpr = ppC.spell ? null : spriteFor(ppK);
+        if(ppSpr){ var ppDs = (DRAW_R[ppK] || 13) * 1.5 * (ppC.scale || 1); var ppB = ppSpr.b, ppIw = ppSpr.im.naturalWidth || ppSpr.im.width, ppIh = ppSpr.im.naturalHeight || ppSpr.im.height; var ppSx = ppB[1] * ppIw, ppSy = ppB[2] * ppIh, ppSw = (ppB[3] - ppB[1]) * ppIw, ppSh = (ppB[4] - ppB[2]) * ppIh; var ppH = 2.73 * ppDs, ppW = ppH * (ppSw / ppSh); if(ppW > 3.6 * ppDs){ ppW = 3.6 * ppDs; ppH = ppW / (ppSw / ppSh); } ag.drawImage(ppSpr.im, ppSx, ppSy, ppSw, ppSh, Math.max(ppW/2 + 1, Math.min(AW - ppW/2 - 1, ppX)) - ppW / 2, ppY + ppDs * 1.15 - ppH + (ppC.building ? buildingSpriteShift(ppK, ppDs, ppH) : 0), ppW, ppH); /* BV37 flags-C pending model == landed, edge-clamped like aim ghost */ }
+        else { var ppCv = drawCache(ppK, "P"); ag.drawImage(ppCv, ppX - 24, ppY - 24, 48, 48); }
         ag.restore();
       }
-      ag.save(); ag.globalAlpha = 0.55 + 0.15 * Math.sin(performance.now() / 260); ag.strokeStyle = "#e93fd8"; ag.lineWidth = 2; ag.beginPath(); ag.ellipse(pendingPlay.x, pendingPlay.y + 9, (DRAW_R[pendingPlay.key] || 13) * 1.2 + 7, ((DRAW_R[pendingPlay.key] || 13) * 1.2 + 7) * 0.36, 0, 0, 7); ag.stroke(); ag.restore();
+      ag.save(); ag.globalAlpha = 0.55 + 0.15 * Math.sin(performance.now() / 260); ag.strokeStyle = "#e93fd8"; ag.lineWidth = 2; ag.beginPath(); ag.ellipse(pendingPlay.x, pendingPlay.y + 9, (DRAW_R[ppK] || 13) * 1.2 + 7, ((DRAW_R[ppK] || 13) * 1.2 + 7) * 0.36, 0, 0, 7); ag.stroke(); ag.restore();
     }
   }
   drawAimGhost();

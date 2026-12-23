@@ -123,6 +123,10 @@ rep('resolveBuildingSpot("P", pendingPlay.key, qx, qy)', 'resolveBuildingSpot("P
 rep('!deployLegalFor("P", pendingPlay.key, qx, qy)', '!deployLegalFor("P", pkey, qx, qy)')
 rep('if(ckS && CARDS[ckS]) e.cost = CARDS[ckS].cost;', 'if(ckS && CARDS[ckS]) e.cost = realCard(ckS, side).cost;')
 
+# the waiting ghost shows the card Mirror copies
+i0 = h.index("    var ppC = CARDS[pendingPlay.key];"); i1 = h.index("((DRAW_R[pendingPlay.k", i0) + 400
+blk = h[i0:i1]; h = h[:i0] + blk.replace("CARDS[pendingPlay.key]", 'CARDS[ppK]').replace("pendingPlay.key", "ppK").replace("    var ppC =", '    var ppK = realKey(pendingPlay.key, "P"), ppC =', 1) + h[i1:]; n_edits += 1
+
 # ---------------------------------------------------------------- 5. deploying: big swarms, unitKey, shield
 before('  for(var oi=0; oi<n; oi++){ var fo = n===1 ? [0,0]', '''  if(n > 6){ for(var gi = 0; gi < n; gi++){ var inn = gi < 5, ga = inn ? gi*Math.PI*2/5 : (gi-5)*Math.PI*2/(n-5), gr = inn ? 19 : 42; offs.push([Math.round(Math.cos(ga)*gr), ysgn*Math.round(Math.sin(ga)*gr)]); } return offs; } /* Skeleton Army: tight double ring */
   if(n === 6) return [[-15,-24],[15,-24],[-40,0],[40,0],[-65,24],[65,24]].map(function(o){ return [o[0], ysgn*o[1]]; }); /* Minion Horde: wide V, tip forward */
@@ -194,6 +198,10 @@ rep('u.key!=="balloon" && u.key!=="witch") damageTower(', 'u.key!=="balloon" && 
 rep('.forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); }); if(pr.tgt && pr.tgt.isTower && pr.tgt.alive)', '.forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); if(CARDS[pr.fromKey] && CARDS[pr.fromKey].slowT && !CARDS[o.key].building) o.slowT = CARDS[pr.fromKey].slowT; }); if(pr.tgt && pr.tgt.isTower && pr.tgt.alive)')
 rep('(pr.fromKey==="witch" ? "#e93fd8" : "#ff7a29")', '(pr.fromKey==="witch" ? "#e93fd8" : pr.fromKey==="icewizard" ? "#8fdcff" : pr.fromKey==="princess" ? "#ffd34d" : "#ff7a29")')
 after('* ((c.charge && u.chargeReady) ? 2.1 : 1);', ' if(u.slowT > 0) sp *= SLOW_MUL; sp *= paceMul(u);')
+
+# PRINCESS parks on the bridge edge to shoot; the old edge rule made melee troops wait at the bridge centre forever. Melee may walk straight to her along the bridge and hit her there.
+rep('      else if(c.range <= 40 && ((uBand26 && Math.abs(u.x-118) > 23', '      else if(c.range <= 40 && tgt.key !== "princess" && ((uBand26 && Math.abs(u.x-118) > 23')
+rep('    if(inBand26){\n      /* In the water', '    if(inBand26 && inCorr26 && tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){ /* straight along the bridge to her */ }\n    else if(inBand26){\n      /* In the water')
 
 # ---------------------------------------------------------------- 8. mass, sizes, footprints, sounds
 rep('golem:18, golemite:6, minions:2 };', 'golem:18, golemite:6, minions:2, darkprince:6, icewizard:5, princess:3 };')

@@ -1,0 +1,6 @@
+// Mirror copies every card exactly: same units/spell, one less elixir, both sides, twice in a row
+const run=require("./lib.js")(process.argv[2]);const ks=run("Object.keys(CARDS).filter(function(k){return !CARDS[k].internal&&k!=='mirror'})");let bad=0;
+for(const s of ["P","E"])for(const k of ks){const r=JSON.parse(run(`(function(){fresh(4);var s="${s}",k="${k}",y=my(s,560);function sig(f){var n=S.units.length,p=(S.projs||[]).length,z=(S.zones||[]).length,hp=0;f();return S.units.slice(n).map(function(u){return u.key+Math.round((u.burrowed&&u.bx?u.bx:u.x))+","+Math.round(u.burrowed&&u.by?u.by:u.y)+","+Math.round(u.hp)}).join("|")+"/"+(S.projs||[]).slice(p).map(function(q){return q.key}).join()+"/"+((S.zones||[]).length-z)}
+ S.elixir${s}=10;var a=sig(function(){put(s,k,400,y)});function reset(){S.units.length=0;S.projs=[];S.zones=[]} reset(); var ok,e=[];var b=sig(function(){S["elixir"+s]=10;S["hand"+s][0]="mirror";ok=playCard(s,0,400,y);e.push(10-S["elixir"+s])}); reset(); var c=sig(function(){S["elixir"+s]=10;S["hand"+s][0]="mirror";playCard(s,0,400,y)});
+ return JSON.stringify({ok:ok!==false,same:a===b&&b===c,cost:e[0]===Math.max(1,CARDS[k].cost-1),a:a.slice(0,80),b:b.slice(0,80)})})()`));if(!r.ok||!r.same||!r.cost){bad++;console.log("BAD",s,k,JSON.stringify(r))}}
+console.log("mirror checks",ks.length*2,"bad",bad);
