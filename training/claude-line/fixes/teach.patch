@@ -1,0 +1,297 @@
+--- /home/user/engines/c42-m.html	2026-12-22 14:19:11.161547277 +0000
++++ /home/user/engines/c42-t.html	2026-12-22 14:19:08.885547142 +0000
+@@ -2723,8 +2723,6 @@
+    LA_SLICE_DEFAULT ticks later (fixed ticks, never wall time: identical in the browser and headless). */
+ var LA_SLICE_DEFAULT = 15;
+ var LA_PEND = { P:null, E:null };
+-var LA_STATS = null; /* BV32 harness-only: LA job/override counters, null live */
+-function laStat(side, k, n){ if(LA_STATS && LA_STATS[side]) LA_STATS[side][k] = (LA_STATS[side][k] || 0) + (n == null ? 1 : n); }
+ function aiBrain(dt, side, prof){
+   if(!S || S.over) return;
+   var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};
+@@ -2855,38 +2853,6 @@
+   /* 1) SPELLS for value only, by effect type (PvP port, clean play) */
+   if(brain>=2){
+     var pKing = FOET[2];
+-    /* BV30 SPELLNET: learned spell-timing head. Rules generate the aim/value and
+-       kingSafe guardrail; net decides cast-now vs hold around the rule bar.
+-       Teacher mode rollouts cast vs hold (h210) and records advantage labels. */
+-    function spellF(kind, c, val, bar, ax, ay){
+-      var nIn=0, hpIn=0, killV=0;
+-      foesNR.forEach(function(u){ if(Math.hypot(u.x-ax,u.y-ay) <= (c.radius||60)){ nIn++; hpIn+=u.hp; if(u.hp<=c.dmg) killV+=CARDS[u.key].cost/(CARDS[u.key].count||1); } });
+-      var foeWeak=1; FOET.forEach(function(t){ if(!t.king&&t.alive) foeWeak=Math.min(foeWeak,t.hp/2534); });
+-      var myWeak=1; MYT.forEach(function(t){ if(!t.king&&t.alive) myWeak=Math.min(myWeak,t.hp/2534); });
+-      return [1, kind===0?1:0, kind===1?1:0, kind===2?1:0, kind===3?1:0,
+-        val, val/Math.max(0.5,bar), bar, c.cost/10, c.dmg/800, (c.radius||0)/100, (c.towerDmg||0)/400,
+-        ELIX()/10, EST()/10, (ELIX()-EST())/10, (ELIX()-c.cost)/10,
+-        hot.danger/100, cold.danger/100, Math.max(0,Math.min(1,S.t/180)), S.ot?1:0, tbDiff/3000,
+-        Y(ay)/820, ax<270?0:1, nIn/6, hpIn/3000, killV, foeWeak, myWeak,
+-        (MYC()-FOEC())/2, foesNR.length/8, hot.wincon?1:0, hot.berserker?1:0];
+-    }
+-    function spellGate(kind, idx, ax, ay, val, bar){
+-      var c = CARDS[HAND[idx]];
+-      if(D.TEACH_SPELL && ROLLING===0 && val >= 0.5*bar && S.elapsed-(mem._tspT||-9) > 2.0
+-         && typeof window!=="undefined" && window.__mrRecSpell){
+-        mem._tspT = S.elapsed;
+-        var fxT = spellF(kind, c, val, bar, ax, ay), W = D.W || LA_W;
+-        var scC = rollout(side, D, function(){ PCS(idx, ax, ay); }, W, 210);
+-        var scH = rollout(side, D, null, W, 210);
+-        window.__mrRecSpell({fx:fxT, adv:scC-scH, val:val, bar:bar, kind:kind});
+-      }
+-      if(!D.SPELLNET) return val >= bar;
+-      var N=D.SPELLNET, fx=spellF(kind,c,val,bar,ax,ay), o=N.b2;
+-      for(var j=0;j<N.h;j++){ var z=N.b1[j]; for(var q=0;q<N.nIn;q++) z+=N.w1[j*N.nIn+q]*((fx[q]-N.mu[q])/N.sd[q]); o+=N.w2[j]*Math.tanh(z); }
+-      o *= (D.SPELLSCALE==null?1:D.SPELLSCALE);
+-      if(val >= bar) return o > -(D.SPELLVETO==null?0.6:D.SPELLVETO);
+-      return val >= 0.6*bar && o > (D.SPELLCUT==null?0.35:D.SPELLCUT);
+-    }
+     function kingSafe(ax, ay, rad){ return !(pKing.alive && !pKing.active && Math.hypot(pKing.x-ax, pKing.y-ay) <= rad + pKing.r); }
+     var fi = afford(function(k,c){ return c.spell && c.dmg>=400; });
+     if(fi>=0){
+@@ -2899,7 +2865,7 @@
+         if(val > bVal){ bVal = val; bAim = {x:ax, y:ay}; }
+       });
+       FOET.forEach(function(t){ if(t.alive && !t.king && t.hp <= fc.towerDmg && bVal < 5){ bVal = 5; bAim = {x:t.x, y:t.y}; } });
+-      if(bAim && spellGate(0, fi, bAim.x, bAim.y, bVal, D.spellBar)){ PCS(fi, bAim.x, bAim.y); return; }
++      if(bAim && bVal >= D.spellBar){ PCS(fi, bAim.x, bAim.y); return; }
+     }
+     var zi = afford(function(k,c){ return c.spell && !!c.stun; });
+     if(zi>=0){
+@@ -2911,7 +2877,7 @@
+         if(u.key==="berserker") val += (brain>=3 ? 1.8 : 1.2);
+         if(val > zVal){ zVal = val; zBest = u; }
+       });
+-      if(zBest && kingSafe(zBest.x, zBest.y, zc.radius) && spellGate(1, zi, zBest.x, zBest.y, zVal, brain>=3 ? 1.5 : 1.6)){ PCS(zi, zBest.x, zBest.y); return; }
++      if(zBest && zVal >= (brain>=3 ? 1.5 : 1.6) && kingSafe(zBest.x, zBest.y, zc.radius)){ PCS(zi, zBest.x, zBest.y); return; }
+     }
+     var ai2 = afford(function(k,c){ return c.spell && c.dmg>0 && c.radius>=56 && !c.stun && !c.freeze; });
+     if(ai2>=0){
+@@ -2922,7 +2888,7 @@
+         if(n>=2 && val > aVal){ aVal = val; aBest = {x:ax/n, y:ay/n}; }
+       });
+       if(aBest && !kingSafe(aBest.x, aBest.y, ac.radius)) aBest = null;
+-      if(aBest && spellGate(2, ai2, aBest.x, aBest.y, aVal, brain>=3 ? 2.1 : 2.3)){ PCS(ai2, aBest.x, aBest.y); return; }
++      if(aBest && aVal >= (brain>=3 ? 2.1 : 2.3)){ PCS(ai2, aBest.x, aBest.y); return; }
+     }
+     var fzi = afford(function(k,c){ return c.spell && !!c.freeze; });
+     if(fzi>=0){
+@@ -2935,7 +2901,7 @@
+       var zerkClose = foesNR.some(function(u){ return u.key==="berserker" && Y(u.y) < (brain>=3 ? 360 : 430); }); // Champion (drill-trained): never panic-freeze him at the river — the freeze window must overlap tower crossfire + the held counter's DPS, or it buys walking time and nothing else
+       if(brain>=3 && F.freezeDisc!==false && fBest && fVal < 7 && Y(fBest.y) < 440) fBest = null; // Champion freeze discipline: a small blast on THEIR side of the river is walking time, not defense — hold the Freeze for the crossfire window
+       var emergencyF = (hot.danger > 110 && hot.lead && Y(hot.lead.y) < 400) || zerkClose;
+-      if(fBest && kingSafe(fBest.x, fBest.y, fzc.radius) && spellGate(3, fzi, fBest.x, fBest.y, fVal, Math.min(brain>=3 ? 4.2 : 5.4, emergencyF ? 3 : 99, zerkClose ? 2.2 : 99))){ PCS(fzi, fBest.x, fBest.y); return; }
++      if(fBest && (fVal >= (brain>=3 ? 4.2 : 5.4) || (emergencyF && fVal >= 3) || (zerkClose && fVal >= 2.2)) && kingSafe(fBest.x, fBest.y, fzc.radius)){ PCS(fzi, fBest.x, fBest.y); return; }
+     }
+   }
+   /* 2) DEFENSE — PvP defScore port (role derived from Live card fields) */
+@@ -3042,15 +3008,9 @@
+        defScore: score = heuristic + net(24 card x threat features). Only a profile carrying D.DEFNET uses it; its output
+        layer starts at zero, so play is bit-identical until trained (distilled from the defense lookahead's rollout scores). */
+     function defF(k, c, A, sc){ var dps = c.dmg / Math.max(0.15, c.atkSpd || 1);
+-      var lc = A.lead ? CARDS[A.lead.key] : null, laneI = A.x < 270 ? 0 : 1;
+-      var eta2 = A.lead ? Math.max(0, (Y(A.lead.y) - 300) / Math.max(14, lc.speed*1.5)) : 3;
+       return [1, c.cost/10, c.hp/2500, c.dmg/800, Math.min(2.5, dps/350), (c.splash||0) > 0 ? 1 : 0, c.canAir ? 1 : 0, c.flying ? 1 : 0, c.building ? 1 : 0,
+         c.spell ? 1 : 0, (c.range||0)/220, (c.count||1)/4, isSwarm(c) ? 1 : 0, A.danger/100, A.wincon ? 1 : 0, A.tank ? 1 : 0, A.berserker ? 1 : 0,
+-        (A.swarm||0)/4, A.air ? 1 : 0, A.bldg ? 1 : 0, Math.min(2, (A.hp||0)/2000), ELIX()/10, EST()/10, sc/10,
+-        Math.min(3, eta2)/3, A.lead ? Y(A.lead.y)/400 : 1, A.lead ? Math.min(1.5, A.lead.hp/Math.max(1, lc.hp)) : 0,
+-        lc ? lc.speed/80 : 0, A.value/10, A.units.length/6, Math.min(2, A.dps/600),
+-        Math.max(0, MYT[laneI].hp)/2534, Math.max(0, MYT[2].hp)/4008, Math.max(0, FOET[laneI].hp)/2534,
+-        S.elapsed/180, (A.cx - A.x)/150, A.cy/400]; }
++        (A.swarm||0)/4, A.air ? 1 : 0, A.bldg ? 1 : 0, Math.min(2, (A.hp||0)/2000), ELIX()/10, EST()/10, sc/10]; }
+     function defNet(x){ var N = D.DEFNET, o = N.b2; for(var j = 0; j < N.h; j++){ var z = N.b1[j]; for(var q = 0; q < N.nIn; q++) z += N.w1[j*N.nIn+q]*x[q]; o += N.w2[j]*Math.tanh(z); } return o; }
+     HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost) return; var sc = defScore(k, c, A), fx = null;
+       if(D.DEFNET || (typeof window !== "undefined" && window.__mrRecDef)){ fx = defF(k, c, A, sc); if(D.DEFNET) sc += defNet(fx); }
+@@ -3090,8 +3050,8 @@
+        surviving counter-push value, crowns. The heuristic proposes;
+        the simulation disposes. Decision ticks only, cooldown-gated:
+        the frame budget is spent a few times a match, not per frame. */
+-    if(brain>=3 && (F.lookahead || F.lookaheadDef) && ROLLING===0 && S.elapsed - (mem._laT||-9) > (D.laDefCd == null ? 0.7 : D.laDefCd)){
+-      mem._laT = S.elapsed; laStat(side, 'defJobs');
++    if(brain>=3 && (F.lookahead || F.lookaheadDef) && ROLLING===0 && S.elapsed - (mem._laT||-9) > 0.7){
++      mem._laT = S.elapsed;
+       var W = D.W || LA_W;
+       /* DEFENSE LOOKAHEAD = BLUNDER CHECK, not a replacement brain
+          (ablation verdict): free-choice rollout defense measured
+@@ -3103,6 +3063,23 @@
+          answer, or holding — must beat that baseline by a real
+          margin (+120) to override it. The simulation's job on
+          defense is to catch clear blunders, nothing more. */
++      if(D.dTeach){
++        var DT = D.dTeach, laneT = P.ax < 270 ? 118 : 422, optT = [], mkT = function(i, x, y, tag){ optT.push({ i:i, x:Math.round(x), y:Math.round(y), tag:tag, k:i < 0 ? null : HAND[i] }); };
++        ranked.forEach(function(r, ri){ if(DT.top && ri >= DT.top) return; var p0 = placeFor(r.c); mkT(r.i, p0[0], p0[1], "ans"); if(r.c.spell || DT.noSpot) return;
++          [[laneT, 300], [270, 290], [laneT, 190]].forEach(function(q){ if(Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 45) mkT(r.i, q[0], q[1], "ans"); }); });
++        if(!DT.noHold) mkT(-1, 0, 0, "hold");
++        if(!DT.noRace) HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)) mkT(i, 540 - laneT, 380, "race"); });
++        var rollT = function(o, h){ if(!DT.jit) return rollout(side, D, o.i < 0 ? null : function(){ PC(o.i, o.x, o.y); }, W, h); var acc = 0; for(var jt = 1; jt <= DT.jit; jt++) (function(z){ acc += rollout(side, D, function(){ S.rngState = (S.rngState ^ Math.imul(z, 2654435761) ^ Math.imul(S.tick + 1, 40503)) >>> 0; if(o.i >= 0) PC(o.i, o.x, o.y); }, W, h); })(jt); return acc / DT.jit; };
++        if(DT.lag){ if(mem._dtAt == null || S.tick - mem._dtAt > DT.lag + 20){ mem._dtAt = S.tick; mem._laT = S.elapsed - 9; return true; } if(S.tick - mem._dtAt < DT.lag){ mem._laT = S.elapsed - 9; return true; } mem._dtAt = null; }
++        optT.forEach(function(o){ o.s = rollT(o, DT.h0); }); var top0 = optT[0];
++        var keepT = optT.slice().sort(function(a, b){ return b.s - a.s; }).slice(0, DT.keep); [top0].concat(optT.filter(function(o){ return o.tag === "hold"; })).forEach(function(o){ if(keepT.indexOf(o) < 0) keepT.push(o); });
++        if(DT.h) keepT.forEach(function(o){ o.s = rollT(o, DT.h); }); else keepT = optT; var bT = top0; keepT.forEach(function(o){ if(o !== top0 && o.s > (bT === top0 ? top0.s + DT.m : bT.s)) bT = o; });
++        if(typeof window !== "undefined" && window.__dtRec) window.__dtRec({ sd:side, t:S.tick, el:Math.round(ELIX()*10)/10, es:Math.round(EST()*10)/10, h:HAND.slice(), q:QUEUE[0], tm:(side==="E"?S.towersE:S.towersP).map(function(t){ return Math.round(Math.max(0, t.hp)); }), tf:(side==="E"?S.towersP:S.towersE).map(function(t){ return Math.round(Math.max(0, t.hp)); }), ot:S.ot?1:0, lx:Math.round(P.leadX), ly:Math.round(P.leadYB), lk:P.leadKey, dg:Math.round(A.danger), ax:P.ax,
++          u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:optT.map(function(o){ return [o.k, o.x, o.y, o.tag, Math.round(o.s)]; }), top:0, b:optT.indexOf(bT) });
++        if(DT.noPlay) mem._dtHold = false; else {
++        if(typeof window !== "undefined" && window.__dtLog) window.__dtLog(side, bT === top0 ? "same" : bT.tag === "ans" ? (bT.k === top0.k ? "spot" : "card") : bT.tag);
++        mem._dtHold = bT.tag === "hold"; if(bT.i < 0) return false; mem.lastDefKey = bT.k; return PC(bT.i, bT.x, bT.y); }
++      }
+       if(SL > 0 && D.PROP){
+         var PR = D.PROP, lnP = P.ax < 270 ? 118 : 422, oP = [], tw = function(t){ return Math.round(Math.max(0, t.hp)); };
+         ranked.forEach(function(r){ var p0 = placeFor(r.c); oP.push([r.k, Math.round(p0[0]), Math.round(p0[1]), "ans", r.i]); if(r.c.spell) return;
+@@ -3128,31 +3105,29 @@
+         return true;
+       }
+       if(SL > 0){
+-        var nCandS = Math.min(D.laDefCand == null ? 2 : D.laDefCand, ranked.length), hDefS = D.laDefH == null ? LA_HORIZON_DEF : D.laDefH, specsD = [{ fn:function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W:W, h:hDefS }, { fn:null, W:W, h:hDefS }];
+-        for(var rs=1; rs<nCandS; rs++) (function(cand){ specsD.push({ fn:function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W:W, h:hDefS }); })(ranked[rs]);
+-        var jobD = laJob(side, D, specsD), rk = ranked.slice(0, nCandS); laStat(side, 'defSteps', jobD.total);
++        var nCandS = Math.min(2, ranked.length), specsD = [{ fn:function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W:W, h:(D.tHdef || LA_HORIZON_DEF) }, { fn:null, W:W, h:(D.tHdef || LA_HORIZON_DEF) }];
++        for(var rs=1; rs<nCandS; rs++) (function(cand){ specsD.push({ fn:function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W:W, h:(D.tHdef || LA_HORIZON_DEF) }); })(ranked[rs]);
++        var jobD = laJob(side, D, specsD), rk = ranked.slice(0, nCandS);
+         LA_PEND[side] = { S:S, at:S.tick + SL, job:jobD, per:Math.ceil(jobD.total / SL), finish:function(sc){
+-          var mDef = D.laDefMargin == null ? 120 : D.laDefMargin, mHold = D.laDefHoldMargin == null ? mDef : D.laDefHoldMargin;
+-          var bSc = sc[0] + mDef, bC = null; if(sc[1] > sc[0] + mHold){ bSc = sc[1]; bC = "HOLD"; }
++          if(typeof window !== "undefined" && window.__mrRecDef) window.__mrRecDef(side, rk.map(function(r, ri){ return { fx: r.fx, ro: ri === 0 ? sc[0] : sc[ri + 1] }; }), sc[1]);
++          var bSc = sc[0] + 120, bC = null; if(sc[1] > bSc){ bSc = sc[1]; bC = "HOLD"; }
+           for(var q=1; q<rk.length; q++) if(sc[q+1] > bSc){ bSc = sc[q+1]; bC = rk[q]; }
+-          if(bC === "HOLD"){ laStat(side, 'defHold'); return; } if(bC) laStat(side, 'defAlt'); var c0 = bC || rk[0], pl = placeFor(c0.c); mem.lastDefKey = c0.k; PC(c0.i, pl[0], pl[1]); } };
++          if(bC === "HOLD") return; var c0 = bC || rk[0], pl = placeFor(c0.c); mem.lastDefKey = c0.k; PC(c0.i, pl[0], pl[1]); } };
+         return true;
+       }
+-      var hDef = D.laDefH == null ? LA_HORIZON_DEF : D.laDefH, mDef2 = D.laDefMargin == null ? 120 : D.laDefMargin, mHold2 = D.laDefHoldMargin == null ? mDef2 : D.laDefHoldMargin;
+-      var baseSc = rollout(side, D, function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W, hDef);
+-      var bestSc = baseSc + mDef2, bestCand = null;
+-      var holdSc = rollout(side, D, null, W, hDef);
+-      if(holdSc > baseSc + mHold2){ bestSc = holdSc; bestCand = "HOLD"; }
+-      var nCand = Math.min(D.laDefCand == null ? 2 : D.laDefCand, ranked.length); laStat(side, 'defSteps', (nCand + 1) * hDef); // batch-6.1 (arbitration #2): ONE alternative is rolled against the baseline + hold, not two — a defense decision fired 4 rollouts x 210 ticks = 840 nested steps (measured: one step() blocked 357ms on Champion, 182ms on Master). The lookahead is a blunder-check whose override needs a +120 margin; the second alternative was the marginal rollout. Defense rollouts per decision: 4 -> 3 (630 nested steps)
++      var baseSc = rollout(side, D, function(){ var pp = placeFor(ranked[0].c); PC(ranked[0].i, pp[0], pp[1]); }, W, LA_HORIZON_DEF);
++      var bestSc = baseSc + 120, bestCand = null;
++      var holdSc = rollout(side, D, null, W, LA_HORIZON_DEF);
++      if(holdSc > bestSc){ bestSc = holdSc; bestCand = "HOLD"; }
++      var nCand = Math.min(2, ranked.length); // batch-6.1 (arbitration #2): ONE alternative is rolled against the baseline + hold, not two — a defense decision fired 4 rollouts x 210 ticks = 840 nested steps (measured: one step() blocked 357ms on Champion, 182ms on Master). The lookahead is a blunder-check whose override needs a +120 margin; the second alternative was the marginal rollout. Defense rollouts per decision: 4 -> 3 (630 nested steps)
+       for(var rix=1; rix<nCand; rix++){
+         (function(cand){
+-          var sc2 = rollout(side, D, function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W, hDef); cand._ro = sc2;
++          var sc2 = rollout(side, D, function(){ var pp = placeFor(cand.c); PC(cand.i, pp[0], pp[1]); }, W, LA_HORIZON_DEF); cand._ro = sc2;
+           if(sc2 > bestSc){ bestSc = sc2; bestCand = cand; }
+         })(ranked[rix]);
+       }
+       if(typeof window !== "undefined" && window.__mrRecDef) window.__mrRecDef(side, ranked.slice(0, nCand).map(function(r, ri){ return { fx: r.fx, ro: ri === 0 ? baseSc : (r._ro == null ? null : r._ro) }; }), holdSc); // training-only: defense lookahead scores for distillation
+-      if(bestCand === "HOLD"){ laStat(side, 'defHold'); return false; } // the heuristic's answer measured as a clear blunder — keep the elixir
+-      if(bestCand) laStat(side, 'defAlt');
++      if(bestCand === "HOLD") return false; // the heuristic's answer measured as a clear blunder — keep the elixir
+       if(bestCand){
+         var ppL = placeFor(bestCand.c);
+         mem.lastDefKey = bestCand.k;
+@@ -3160,6 +3135,7 @@
+       }
+       // no override: fall through to the heuristic's pick below
+     }
++    if(D.dTeach && ROLLING===0 && mem._dtHold) return false; // teacher chose to hold: do not fall back to the heuristic inside the cooldown
+     var top = ranked[0], pp0 = placeFor(top.c);
+     mem.lastDefKey = top.k;
+     return PC(top.i, pp0[0], pp0[1]);
+@@ -3180,6 +3156,32 @@
+     return;
+   }
+   if(brain>=2 && cold.danger > (brain>=3 ? 26 : 34) && ELIX() >= 5 && defend(cold)) return;
++  if(D.pTeach && ROLLING===0 && !mem._plan && hot.danger < 12 && cold.danger < 12 && ELIX() >= 3 && S.elapsed - (mem._ptT||-9) >= D.pTeach.cd){
++    var PT = D.pTeach, plans = [null], okT = function(k){ var c = CARDS[k]; return c && !c.spell && !c.building && !c.pump && !c.siege && !c.miner; }, hx = HAND.concat([QUEUE[0]]);
++    mem._ptT = S.elapsed;
++    plans.push({ n:"wait", s:[], exp:S.tick + 150 }, { n:"wait", s:[], exp:S.tick + 300 });
++    var supT = hx.filter(function(k){ return okT(k) && !CARDS[k].buildingsOnly && CARDS[k].hp < 1700; }).sort(function(a, b){ return (CARDS[b].range > 40 ? 1 : 0) - (CARDS[a].range > 40 ? 1 : 0) || CARDS[b].cost - CARDS[a].cost; });
++    HAND.forEach(function(k){ var c = CARDS[k]; if(!okT(k) || !(c.buildingsOnly || c.hp >= 1300) || c.cost > ELIX() + 3) return;
++      var sp = supT.filter(function(q){ return q !== k; }).slice(0, 2);
++      [118, 422].forEach(function(lx){
++        plans.push({ n:"solo", s:[{ k:k, x:lx, y:380 }], exp:S.tick + 360 });
++        sp.forEach(function(q){ plans.push({ n:"pair", s:[{ k:k, x:lx, y:380, e:Math.min(10, c.cost + CARDS[q].cost) }, { k:q, f:k }], exp:S.tick + 720 });
++          if(k !== "hog" && !c.flying) plans.push({ n:"back", s:[{ k:k, x:lx, y:62 }, { k:q, f:k }], exp:S.tick + 720 }); }); }); });
++    var svT = null; S.units.forEach(function(u){ var c = CARDS[u.key]; if(u.side === side && u.hp > 0 && c && !c.building && u.hp >= 350 && Y(u.y) > 230 && (!svT || u.hp > svT.hp)) svT = u; });
++    if(svT) supT.slice(0, 3).forEach(function(q){ if(q !== svT.key) plans.push({ n:"conv", s:[{ k:q, f:svT.key }], exp:S.tick + 240 }); });
++    var foe0 = LA_FOE_OVR; if(PT.strong) LA_FOE_OVR = D;
++    var rollP = function(p, h, J){ var acc = 0; for(var z = 1; z <= J; z++) (function(zz){ acc += rollout(side, D, function(){ S.rngState = (S.rngState ^ Math.imul(zz, 2654435761) ^ Math.imul(S.tick + 1, 40503)) >>> 0; var m2 = side === "E" ? S.aiMem : S.aiMemP; m2._plan = p ? JSON.parse(JSON.stringify(p)) : null; }, D.W || LA_W, h); })(z); return acc / J; };
++    var scP = plans.map(function(p){ return rollP(p, PT.h0, 1); }), idP = plans.map(function(_, i){ return i; }).slice(1).sort(function(a, b){ return scP[b] - scP[a]; }).slice(0, PT.keep), b0 = rollP(null, PT.h, PT.jit) + PT.m, bI = 0;
++    idP.forEach(function(i){ var v = rollP(plans[i], PT.h, PT.jit); if(v > b0){ b0 = v; bI = i; } }); LA_FOE_OVR = foe0;
++    if(typeof window !== "undefined" && window.__ptLog) window.__ptLog(side, bI ? plans[bI].n : "usual");
++    if(bI) mem._plan = plans[bI];
++  }
++  if(mem._plan){ var pN = mem._plan, sN = pN.s[0];
++    if(S.tick > pN.exp || (!sN && !pN.exp)) mem._plan = null;
++    else { if(!sN) return; var iN = HAND.indexOf(sN.k), xN = sN.x, yN = sN.y;
++      if(sN.f){ var uN = null; S.units.forEach(function(u){ if(u.side === side && u.hp > 0 && u.key === sN.f && (!uN || Y(u.y) > Y(uN.y))) uN = u; }); if(!uN){ mem._plan = null; return; } xN = uN.x; yN = Math.max(62, Math.min(392, Y(uN.y) - 70)); }
++      if(iN >= 0 && ELIX() >= Math.max(CARDS[sN.k].cost, sN.e || 0) && PC(iN, xN, yN)){ pN.s.shift(); if(!pN.s.length) mem._plan = null; }
++      return; } }
+   if(D.bank && ELIX() < D.bank.el && ELIX() - EST() < D.bank.adv && !(hot.lead && Y(hot.lead.y) < D.bank.near) && !(cold.lead && Y(cold.lead.y) < D.bank.near)
+      && !(D.bank.sup && S.units.some(function(u){ var c = CARDS[u.key]; return u.side === side && u.hp >= 350 && c && !c.building && Y(u.y) > 330; }))) return;
+   /* 2b) ANTI-LEAK (PvP): a straggler the tower can't quite finish before it connects still gets a cheap answer */
+@@ -3300,7 +3302,7 @@
+        known foe answers to this card in hand / cycled out, unseen wildcards, can the foe afford its cheapest known
+        answer, plays until the nearest cycled-out answer returns, cycle exactly known. Only a net with nIn > 104
+        reads them (new weights start at zero); every existing net uses the first 104 inputs, bit-identical. */
+-    var ansNeed = !!(D.MLP && D.MLP.nIn > 104) || !!D.menu2 || !!D.MATKNET || !!D.TEACH_ATK || !!(typeof window !== "undefined" && window.__mrRec), ansIntel = null; // the training recorder logs them for every net
++    var ansNeed = !!(D.MLP && D.MLP.nIn > 104) || !!D.menu2 || !!(typeof window !== "undefined" && window.__mrRec), ansIntel = null; // the training recorder logs them for every net
+     function answers(c, k2){ var a = CARDS[k2]; if(!a) return false; var aDps = a.dmg / Math.max(0.15, a.atkSpd || 1);
+       if(c.flying) return !!(a.canAir || a.flying || (a.spell && a.dmg >= 100));
+       if(isSwarm(c)) return (a.splash||0) > 0 || (a.spell && a.dmg >= 100);
+@@ -3378,21 +3380,13 @@
+       var valsL = rowsL.map(valOf);
+       valsL[0] += (D.holdBias || 0);
+       if(D.ATKNET){ var AN = D.ATKNET; valsL = valsL.map(function(v0, ri){ var r0 = rowsL[ri], hs = AN.b2; for(var ha = 0; ha < AN.h; ha++){ var z = AN.b1[ha]; for(var hb = 0; hb < AN.n; hb++) z += AN.w1[ha*AN.n+hb] * (((r0[hb] || 0) - AN.mu[hb]) / AN.sd[hb]); hs += AN.w2[ha] * Math.tanh(z); } return v0 + hs; }); }
+-      if(D.MATKNET){ var AN=D.MATKNET, aScale=(D.ATKSCALE==null?1:D.ATKSCALE);
+-        for(var ai3=0;ai3<rowsL.length;ai3++){ var ao=AN.b2;
+-          for(var aj=0;aj<AN.h;aj++){ var az=AN.b1[aj]; for(var aq=0;aq<AN.nIn;aq++) az+=AN.w1[aj*AN.nIn+aq]*((rowsL[ai3][aq]-AN.mu[aq])/AN.sd[aq]); ao+=AN.w2[aj]*Math.tanh(az); }
+-          valsL[ai3] += aScale*ao; } }
+-      if(D.TEACH_ATK && ROLLING===0 && LC.length>=1 && S.elapsed-(mem._tatkT||-9) > 0.6
+-         && typeof window!=="undefined" && window.__mrRecAtk){
+-        mem._tatkT = S.elapsed;
+-        var Wt = D.W || LA_W, scoresT = [rollout(side, D, null, Wt, 252)];
+-        LC.forEach(function(cn){ scoresT.push(rollout(side, D, function(){ PC(cn.i, cn.x, cn.y); }, Wt, 252)); });
+-        window.__mrRecAtk({rows:rowsL, scores:scoresT, kinds:["hold"].concat(LC.map(function(cn){return cn.kind;})), vals:valsL});
+-      }
+       var bVL = -1e18; for(var vi=0; vi<valsL.length; vi++) if(valsL[vi] > bVL) bVL = valsL[vi];
+       var tieEpsL = (D.tieEps == null ? 0.02 : D.tieEps), tiedL = [];
+       for(var vj=0; vj<valsL.length; vj++) if(bVL - valsL[vj] <= tieEpsL) tiedL.push(vj);
+       pickL = tiedL.length > 1 ? tiedL[Math.floor(sRand()*tiedL.length)] : tiedL[0];
++      if(D.oTeach && ROLLING===0 && rowsL.length > 1){ if(S.elapsed - (mem._otP||-9) < 1.0) pickL = 0; else { mem._otP = S.elapsed; var opSc = [];
++        for(var opi = 0; opi < rowsL.length; opi++) opSc.push(rollout(side, D, opi === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[opi-1]), D.W || LA_W, D.oTeach.h));
++        pickL = opSc.indexOf(Math.max.apply(null, opSc)); } }
+       if(typeof window !== "undefined" && window.__mrRec) window.__mrRec(side, rowsL, pickL); // BV18 training-only decision recorder (undefined in the live game; reads only, no RNG)
+       if(typeof window !== "undefined" && window.__offTeach && D.menu2 && ROLLING===0 && rowsL.length > 1 && S.elapsed - (mem._otT||-9) >= 2.5){ /* training only */
+         mem._otT = S.elapsed; var otSc = [];
+@@ -3533,8 +3527,8 @@
+          for nothing), the push is vetoed and play falls through to
+          the cheaper pressure options below instead of burning the
+          wincon into a answered lane. */
+-      if(brain>=3 && (F.lookahead || F.lookaheadPush) && ROLLING===0 && S.elapsed - (mem._laP||-9) > (D.laPushCd == null ? 0.9 : D.laPushCd)){
+-        mem._laP = S.elapsed; laStat(side, 'pushJobs');
++      if(brain>=3 && (F.lookahead || F.lookaheadPush) && ROLLING===0 && S.elapsed - (mem._laP||-9) > 0.9){
++        mem._laP = S.elapsed;
+         var W2 = D.W || LA_W;
+         /* Push rollouts run LONG (252 ticks): a push played from the
+            back needs ~4s to reach the tower, and judging it at the
+@@ -3542,12 +3536,11 @@
+            elixir loss — holding won by default and pressure died.
+            The veto also demands a REAL margin (+120): only a push
+            that measures clearly worse than waiting is stopped. */
+-        var hPush = D.laPushH == null ? 252 : D.laPushH, mPush = D.laPushMargin == null ? 120 : D.laPushMargin; laStat(side, 'pushSteps', 2 * hPush);
+-        if(SL > 0){ var chS = choice, jobP = laJob(side, D, [{ fn:function(){ PC(chS.i, chS.x, chS.y); }, W:W2, h:hPush }, { fn:null, W:W2, h:hPush }]);
+-          LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ if(sc[1] <= sc[0] + mPush) PC(chS.i, chS.x, chS.y); else laStat(side, 'pushVeto'); } }; return; }
+-        var pSc = rollout(side, D, function(){ PC(choice.i, choice.x, choice.y); }, W2, hPush);
+-        var hSc = rollout(side, D, null, W2, hPush);
+-        if(hSc <= pSc + mPush){ PC(choice.i, choice.x, choice.y); return; } laStat(side, 'pushVeto');
++        if(SL > 0){ var chS = choice, jobP = laJob(side, D, [{ fn:function(){ PC(chS.i, chS.x, chS.y); }, W:W2, h:252 }, { fn:null, W:W2, h:252 }]);
++          LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ if(sc[1] <= sc[0] + 120) PC(chS.i, chS.x, chS.y); } }; return; }
++        var pSc = rollout(side, D, function(){ PC(choice.i, choice.x, choice.y); }, W2, 252);
++        var hSc = rollout(side, D, null, W2, 252);
++        if(hSc <= pSc + 120){ PC(choice.i, choice.x, choice.y); return; }
+       } else { PC(choice.i, choice.x, choice.y); return; }
+     }
+   }
+@@ -6886,7 +6879,9 @@
+   if(S.over) sc += (S.winner===side ? W.win : -W.win);
+   return sc;
+ }
++var LA_FOE_OVR = null; // training only: a stronger simulated foe
+ function foeProfFor(side){
++  if(LA_FOE_OVR) return LA_FOE_OVR;
+   if(!laIsFair(side) && S.duel && S.duel.profP && S.duel.profE) return side==="E" ? S.duel.profP : S.duel.profE; /* fair: duels model the foe with the same stand-in a human gets */
+   return profForTier("hard"); // vs the human: the foe model is the trained Hard brain
+ }

@@ -1,0 +1,38 @@
+# CARD2 (run by mkcards.py): plays for cards the old brain cannot use. Gene D.SPX = {h, m, cd, k, on?:[keys]}; absent = no change.
+#   At most every cd seconds, for each such card in hand: name the sensible aims, keep the best k by a cheap value, and let the sliced look-ahead compare them with "play on as usual". Options, not rules.
+#   D.saveBig = {el}: while holding a card of 6+ elixir and nothing threatens, bank up to its cost (needs D.bank).
+a = "    var fi = afford(function(k,c){ return c.spell && c.dmg>=400; });\n"
+r(a, """    if(D.SPX && ROLLING === 0 && SL > 0 && !emergency && S.elapsed - (mem._spxT == null ? -99 : mem._spxT) >= D.SPX.cd){
+      var XO = [], uv = function(u){ var c = CARDS[u.key]; return (c.cost || 1) / (c.count || 1) * Math.max(0.3, u.hp / u.max); }, el0 = ELIX(), up = Y(1) < Y(2) ? 1 : -1; /* up: +1 when own-frame y grows with world y */
+      var myL = S.units.filter(function(u){ return u.side === side && u.hp > 0 && !u.burrowed && !CARDS[u.key].building; }), prT = FOET.filter(function(t){ return !t.king && t.alive; }).sort(function(p, q){ return p.hp - q.hp; });
+      var ledX = function(o, t){ var tr = o.targetRef, near = tr && Math.hypot(tr.x - o.x, tr.y - o.y) <= (CARDS[o.key].range || 15) + 30, sp = near ? 0 : (CARDS[o.key].speed || 0) * 1.2 * t; return [o.x + Math.cos(o.faceA || 0) * sp, o.y + Math.sin(o.faceA || 0) * sp]; };
+      var clus = function(rad, cap){ var b = null, bv = 0; foesNR.forEach(function(o){ var v = 0; foesNR.forEach(function(q){ if(Math.hypot(q.x - o.x, q.y - o.y) <= rad) v += uv(q) * Math.min(1, cap / q.hp); }); if(v > bv){ bv = v; b = o; } }); return b && { o:b, v:bv }; };
+      var addX = function(i, x, y, v){ XO.push({ i:i, k:HAND[i], x:Math.max(12, Math.min(528, Math.round(x))), y:Math.round(y), v:v }); }; /* world y */
+      var troop = function(i, c, dv){ var thr = hot.lead && hot.danger > 24; if(thr) addX(i, hot.x + (hot.x < 270 ? 30 : -30), Y(Math.max(150, Math.min(330, Y(hot.lead.y) - 60))), 2 + dv);
+        if(!thr || el0 >= c.cost + 4){ var ld = null; myL.forEach(function(u){ if(Y(u.y) > 300 && u.hp >= 350 && (!ld || u.hp > ld.hp)) ld = u; }); if(ld) addX(i, ld.x, Y(Math.max(130, Math.min(380, Y(ld.y) - 60))), 2.2 + dv); if(el0 >= Math.max(7, c.cost)) { addX(i, prT.length && prT[0].x > 270 ? 422 : 118, Y(380), 1.4 + dv); addX(i, prT.length && prT[0].x > 270 ? 422 : 118, Y(80), 1.2 + dv); } } };
+      HAND.forEach(function(k0, i){ var c = realCard(k0, side), k = realKey(k0, side); if(k === "mirror" || el0 < c.cost || (D.SPX.on && D.SPX.on.indexOf(k0) < 0)) return; var b, p;
+        if(k === "gobbarrel"){ if(hot.danger < 60 || el0 >= 7) prT.forEach(function(t, q){ addX(i, t.x, t.y, 2 - q * .3); }); if(!prT.length && pKing.active) addX(i, pKing.x, pKing.y, 2); }
+        else if(k === "rage"){ b = null; var bv = 0; myL.forEach(function(o){ if(Y(o.y) < 330 && !foesNR.some(function(q){ return Math.hypot(q.x - o.x, q.y - o.y) < 110; })) return; var v = 0; myL.forEach(function(q){ if(Math.hypot(q.x - o.x, q.y - o.y) < 70) v += uv(q); }); foesNR.forEach(function(q){ if(Math.hypot(q.x - o.x, q.y - o.y) < 80) v += .5 * uv(q); }); if(v > bv){ bv = v; b = o; } }); if(b && bv >= 4){ p = ledX(b, 1); addX(i, p[0], p[1], bv / 3); } }
+        else if(k === "log"){ b = null; bv = 0; foesNR.forEach(function(o){ if(o.flying || Y(o.y) > 560) return; var v = 0; foesNR.forEach(function(q){ if(!q.flying && Math.abs(q.x - o.x) < 40 && Y(q.y) >= Y(o.y) - 15 && Y(q.y) < Y(o.y) + 120) v += uv(q) * Math.min(1, 200 / q.hp) + .15; }); if(v > bv){ bv = v; b = o; } }); if(b && bv >= .8) addX(i, b.x, Y(Math.max(60, Math.min(382, Y(b.y) - 45))), bv); }
+        else if(k === "poison"){ b = clus(58, 450); if(b && b.v >= 1.8){ p = ledX(b.o, 1); if(kingSafe(p[0], p[1], 62)) addX(i, p[0], p[1], b.v); prT.forEach(function(t){ if(Math.hypot(t.x - b.o.x, t.y - b.o.y) < 90){ var mx = (t.x + b.o.x) / 2, my = (t.y + b.o.y) / 2; if(kingSafe(mx, my, 62)) addX(i, mx, my, b.v + .3); } }); } }
+        else if(k === "rocket"){ var kt = prT.filter(function(t){ return t.hp <= CARDS.rocket.towerDmg; })[0]; if(kt) addX(i, kt.x, kt.y, 9); b = clus(36, 1484); if(b && b.v >= 2.5){ p = ledX(b.o, 1.3); if(kingSafe(p[0], p[1], 38)) addX(i, p[0], p[1], b.v); } if(prT.length && el0 >= 8.5 && hot.danger < 40) addX(i, prT[0].x, prT[0].y, 1); }
+        else if(k === "threemusk"){ if(hot.danger < 60){ addX(i, 270, Y(80), 3); addX(i, 270, Y(380), 2); } }
+        else if(k === "barbhut" || k === "goblinhut"){ if(hot.danger > 24 || el0 >= c.cost + 1.5) addX(i, hot.x < 270 ? 225 : 315, Y(295), 2); }
+        else if(k0 === "mirror" && !c.spell && !c.siege && !c.pump){ if(c.building) addX(i, hot.x < 270 ? 225 : 315, Y(290), 1.5); else troop(i, c, 0); } });
+      if(XO.length){ XO.sort(function(p, q){ return q.v - p.v || p.i - q.i; }); XO = XO.slice(0, D.SPX.k); mem._spxT = S.elapsed;
+        var doX = function(o){ var ok = CARDS[o.k].spell || CARDS[o.k].building ? PCS(o.i, o.x, o.y) : PC(o.i, o.x, Y(o.y)); if(ok !== false && typeof window !== "undefined" && window.__spx) window.__spx(side, o.k); return ok; };
+        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }].concat(XO.map(function(o){ return { fn:function(){ PCS(o.i, o.x, o.y); }, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }; })));
+        LA_PEND[side] = { S:S, at:S.tick + SL, job:jobX, per:Math.ceil(jobX.total / SL), finish:function(sc){ var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] > (b ? sc[b] : sc[0] + D.SPX.m)) b = q; if(b) doX(XO[b - 1]); } };
+        return; }
+    }
+    var fi = afford(function(k,c){ return c.spell && c.dmg>=400 && !(D.SPX && k === "rocket"); });
+""")
+a = "  if(D.bank && ELIX() < D.bank.el && ELIX() - EST() < D.bank.adv"
+r(a, "  var bankEl = D.bank ? D.bank.el : 0; if(D.saveBig) HAND.forEach(function(k){ var c = CARDS[k]; if(c.cost >= 6 && c.cost > bankEl && (k === \"threemusk\" || k === \"barbhut\" || k === \"rocket\")) bankEl = Math.min(9.5, c.cost + D.saveBig.el); });\n  if(D.bank && ELIX() < bankEl && ELIX() - EST() < D.bank.adv")
+# CARD3 fair play: look-ahead no longer sees a foe spell in flight, a Poison/Rage area or the foe's last card before the 22-tick reaction time (the Goblin Barrel flies 2.6 s, so this now matters).
+r("  o.units = o.units.filter(function(u){ return u.side === side || (u.born || 0) <= tick - RT; });\n  return o;\n", """  o.units = o.units.filter(function(u){ return u.side === side || (u.born || 0) <= tick - RT; });
+  if(o.projs) o.projs = o.projs.filter(function(p){ return p.side === side || !(CARDS[p.key] && CARDS[p.key].spell) || p.t >= RT * SIM_H; });
+  if(o.zones) o.zones = o.zones.filter(function(z){ return z.side === side || z.t >= RT * SIM_H; });
+  o["last" + foe] = plays.length ? plays.map(function(p){ return p.key; }).filter(function(k){ return k !== "mirror"; }).pop() || null : null;
+  return o;
+""")
