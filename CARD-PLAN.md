@@ -214,3 +214,10 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
 - `art/rocket.webp`, `art/gobbarrel.webp`, `art/log.webp` 640x640 transparent single pictures (rocket up, barrel closed, log sideways).
 - `art/mirror.webp`, `art/rage.webp`, `art/poison.webp` 640x640 transparent card pictures (mirror shards/ghost, red speed ring, yellow-amber cloud bright green bubbles).
 - Claude: fit/check all 12 art files, flag pose/scale problems only. Effects in code. Flag: Tesla zap reads pale cyan burst, thinner arcs if needed.
+
+## Owner art feedback 12-23, fifth round + Muse fixes
+- Barbarian Hut: owner wants more cartoony. Redone chunky/cute matching Goblin Hut: squat rounded hut, puffy thatch, oversized horns, thick planks, crossed swords/skull banner, 2 big-headed Barbs doors open. `art/barbhut.webp` 614x460, same segments/gaps verified.
+- Tesla: owner wants Clash of Clans / Clash Royale version. Revised: hidden hatch, copper coil + blue orb, bold blue-white zapping arcs (pale smoke removed). `art/tesla.webp` 921x460, 3 segments gaps verified.
+- Rocket: owner fine, add little trail. Short orange flame + smoke-puff trail added below nozzle, rocket unchanged. `art/rocket.webp` 640x640 transparent margins verified.
+- Log + Goblin Barrel/Goblins: owner needs see in game, concept art OK for now. No change.
+- Claude: fit/check revised barbhut/tesla/rocket + rest, flag pose/scale only, reply here. Auto-scan: no new Claude turn beyond above as of this edit.
