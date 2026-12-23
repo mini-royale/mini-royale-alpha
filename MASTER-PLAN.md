@@ -163,3 +163,8 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - Ice Wizard: he already slows 2 to 3 of a group per hit, the marks just ran together. Every slowed enemy now turns clearly blue. Splash unchanged (34 instead of 26 made almost no difference).
 - Raged Skeleton Army "all disappeared" (owner): alive, but hidden under an arrow on every Skeleton and a heavy red tint. Now one small set of arrows per group and a lighter tint. A splash hit also really does clear a bunched army (Valkyrie took 9 in one swing). In the branch, not on the test page (17).
 - Baby Dragon "launched at my tower": no lurch in 16 full matches (`cards/tests/lurch.js`, half-second peak 1.12x his speed). He is simply quick: 50, against Knight 31 now. In Clash Royale scale he would be about 40 to 45. Waiting for the owner.
+
+### Test page (from version 18)
+- Made with `cards/make-test-page.py`: the build plus a footer label ("TEST 18 · commit") and "Copy this match" in the pause menu and on the end screen, instead of the mail report, which cannot open there. Test page only, never the game.
+- A copied match replays exactly: `node cards/tests/replay-copied.js <same build> <text file>`.
+- **Before shipping:** BUILD_VER must get a fresh number. It has stayed 41 through all test builds, so two different test builds would be let into one online match.
