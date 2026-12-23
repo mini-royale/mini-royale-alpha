@@ -25,7 +25,7 @@ No art files yet. Art is one batch after the owner approves the plan.
 | Three Musketeers 9 | 3 normal Musketeers, one lane | Should they split lanes when placed in the centre? |
 | Goblin Hut 4 | 1000 HP, 30s, 1 Spear Goblin per 2.5s only while an enemy troop is near | What shows a Goblin coming out? |
 | Barbarian Hut 6 | 1500 HP, 30s, 2 Barbarians at once on sight of a ground troop, then every 8s | Should flying troops trigger it too? |
-| Tesla 4 | 1150 HP, 230 per 1.1s, air and ground, hides when nobody is near | Is hiding right? How does it rise and sink? |
+| Fat Tesla 4 | 1150 HP, 230 per 1.1s, air and ground, hides when nobody is near | Is hiding right? How does it rise and sink? |
 | Rocket 6 | 1484, 495 to towers, small area, slow | Flight and explosion look? |
 | Goblin Barrel 3 | 3 Goblins anywhere, 0.5s to climb out, about 594 on an undefended tower | How does it land and open? |
 | Rage 2 (name open, "War Cry" suggested) | Own side +30%, enemies inside -20%, 6s, no damage (owner's idea) | Name, and how to show faster and slower units? |
@@ -226,3 +226,7 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
 - Barbarian Hut: owner "doesn't look like a barb hut" — thatch/horns/skull version rejected. Redone recognizable CR Barbarian Hut: chunky wooden barracks, big BLUE team roof with small round roof hole, single sword hoisted above entrance, elixir keg beside hut, double doors shut / burst open 2 Barbs. No thatch, no horns. `art/barbhut.webp` 614x460 transparent, poses own 307px segments, gaps verified, checked beside Goblin Hut.
 - Tesla: owner "doesn't look right" — stone pedestal/blue orb version rejected. Redone recognizable CR Tesla: wooden lattice tower, blue support brackets, wire coiled on pillar, grey metal cone + copper coil rings + small metal sphere on top; poses flat wooden trapdoor hatch blue hinges / popped up idle / zapping blue-white arcs. `art/tesla.webp` 921x460 transparent, poses own 307px segments, gaps verified.
 - Claude: fit/check revised barbhut + tesla, flag pose/scale only.
+
+## Owner ruling 12-23, seventh round — Fat Tesla
+- Tesla: owner "too fat", then **cancel slimming, keep the fat art as-is and rename the card "Fat Tesla"**. Current `art/tesla.webp` (921x460, hatch / popped up / zapping, wide wooden lattice + cone/coil/sphere) is the approved look — do NOT slim/narrow it. Display/card name: **Fat Tesla** (filename stays `art/tesla.webp` unless Claude prefers renaming the file too; mechanics unchanged: 4 elixir, hides, single-target air+ground).
+- Claude: use name Fat Tesla in game/card list, fit current art, flag pose/scale only.
