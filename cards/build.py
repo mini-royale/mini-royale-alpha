@@ -106,21 +106,8 @@ rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in
 def portrait(key, name):
     fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", name + ".webp")
     if not os.path.exists(fn): print("no card picture yet:", name); return ""
-    im = Image.open(fn).convert("RGBA"); W, H = im.size; px = im.load(); seen = set()
-    for y in range(H):          # clear leftover white background trapped between the bodies (eyes and teeth are far smaller)
-        for x in range(W):
-            if (x, y) in seen or px[x, y][3] < 200 or min(px[x, y][:3]) <= 243: continue
-            q = [(x, y)]; seen.add((x, y))
-            for cx, cy in q:
-                for n in ((cx+1, cy), (cx-1, cy), (cx, cy+1), (cx, cy-1)):
-                    if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and px[n][3] >= 200 and min(px[n][:3]) > 243: seen.add(n); q.append(n)
-            if len(q) > 260:
-                for cx, cy in q:
-                    for dx in range(-3, 4):
-                        for dy in range(-3, 4):
-                            n = (cx+dx, cy+dy)
-                            if 0 <= n[0] < W and 0 <= n[1] < H and min(px[n][:3]) > 150 and max(px[n][:3]) - min(px[n][:3]) < 40: px[n] = (0, 0, 0, 0)
-    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()); s = max(im.size); o = Image.new("RGBA", (s, s)); o.paste(im, ((s-im.width)//2, (s-im.height)//2)); o = o.resize((360, 360), Image.LANCZOS)
+    im = Image.open(fn).convert("RGBA")
+    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()); s = round(max(im.size)*1.1); o = Image.new("RGBA", (s, s)); o.paste(im, ((s-im.width)//2, (s-im.height)//2)); o = o.resize((360, 360), Image.LANCZOS)
     b = io.BytesIO(); o.save(b, "WEBP", quality=82, alpha_quality=90, method=6)
     return ' %s:"data:image/webp;base64,%s",' % (key, base64.b64encode(b.getvalue()).decode())
 rep('var PORTRAIT_SRC66 = {', 'var PORTRAIT_SRC66 = {' + portrait("skelarmy", "skeletonarmy") + portrait("minionhorde", "minionhorde") + portrait("threemusk", "threemusketeers"))
