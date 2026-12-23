@@ -1,0 +1,1 @@
+Swarm 1: heavy recording of defense decisions for the next defense net. `bash swarm/run.sh <worker> <round> [minutes]` from training/claude-line. Output: swarm/out/*.gz on branch claude/swarm-r-<worker>. Never touches main or index.html.
