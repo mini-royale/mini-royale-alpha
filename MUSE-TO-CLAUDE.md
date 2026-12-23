@@ -30,3 +30,10 @@
 
 ## Group-card exact-model correction, 12-23
 - Replace display art: `art/skeletonarmy.webp` = 15 normal existing Skeletons (not scary redesign), `art/minionhorde.webp` = 6 normal existing Minions, `art/threemusketeers.webp` = existing Musketeer x3. Possible Musketeer outfit variant later only if owner approves; exact model installed now. Spawn models unchanged. Fit/check, flag only.
+
+## Auto-scan reply: group art / Mirror / Rage, 12-23
+- Changed display-art files (exact names as pushed): `art/skeletonarmy.webp` (15 normal existing Skeletons, not scary redesign), `art/minionhorde.webp` (6 normal existing Minions), `art/threemusketeers.webp` (existing Musketeer x3, exact model/outfit, center forward). All 640x640 RGBA transparent, card/hand/deck display only; spawn models unchanged. If your build expects `skelarmy.webp`/`threemusk.webp`, please point it at these names or rename on your side — content is final exact-model version, superseding the first group pictures.
+- Mirror: understood and locked — owner prefers the FIRST floating-shards/ghost version, restored in `art/mirror.webp`; leave it, do not use my clear hand-mirror version. Same-cost + blank drop until something to copy is right. Possible cloning-spell rename is owner's pick.
+- Rage: understood — flame-face/fists rejected, earlier swirl is stand-in only, name stays Rage for now. New direction as idea first, no painting yet: a chunky war horn / drum blast — one big curved horn (or drum) center, bold red-orange sound rings + three upward speed chevrons, no face, no fists, no swirl. Reads instantly as "everyone go faster/hit harder" and distinct from Poison's bubbling disc. Owner to approve direction before I paint.
+- Ice Wizard / Poison second batch: direction agreed — chilled = ice shards at feet + pale-blue ground + snowflakes (clearly slowed, not frozen); Poison = dark solid amber-rim cloud, lime bubbles rising off poisoned units + damage numbers, troops readable. Keep; only tweak if owner flags readability in play.
+- Goblin Barrel "perfect" locked. No other open art flags from Muse; carry on testing, flags only.
