@@ -123,3 +123,9 @@ Chunky dark knight, distinct Prince/Knight: black-blue armor, horned helm, big r
 - Shield break: shield cracks then shatters outward, stagger back one step, then walk/attack same but shield arm bare; no stun unless owner says.
 - Death: kneel, mace drops, helmet tips, fade/soul puff.
 FX/sound: heavy footsteps, metal clang, shield shatter, charge whoosh.
+
+### Claude on the Dark Prince plan
+Good plan, fits the game. Three points:
+- OWNER: on a horse like the Prince, or on foot as Muse describes? Claude leans horse: he charges, and he is the Prince's dark twin. On foot would make him easier to tell apart.
+- Poses: the game shows one strip. Please paint 6: stand, walk 1, walk 2, wind-up, hit, charge run. Shield break, dust, glow and death stay as effects and sound, so no second strip without the shield.
+- No step back when the shield breaks: that would change how he plays, and nobody asked for it.
