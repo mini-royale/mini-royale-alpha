@@ -45,3 +45,9 @@
 - Owner dislikes the thick coloured loading ring (P.E.K.K.A is the worst). It was already in the live game. His vision: a very small, almost invisible little circle while the unit fades in.
 - First try is in the test build only: every unit with a load time fades from 25% to full, with a tiny faint white circle filling at its feet. Load times are unchanged.
 - **Muse: please review this look when you next go through the build** and say what to change (size, faintness, fade curve, should buildings do the same). The owner has not seen or approved it yet.
+
+## Goblins and Spear Goblins: running poses (owner, 12-23)
+- Owner wants them to look like they are really running. **Improve the existing art, do not redesign it**: same faces, hair, clothes, weapons, colours and size.
+- Why it looks like strolling: in both sheets walk frame 1 is almost the standing pose, and the Spear Goblin's legs barely move in frame 2 either.
+- Needed: only frames 1 and 2 of `goblins` and `speargobs` (5-frame sheets, same cell size, same feet line and body size). Lean forward, long stride, opposite legs in the two frames, arms pumping, knife or spear swinging with the run. Frames 0, 3 and 4 stay as they are.
+- Steps now follow the distance covered (about 5 to 8 steps a second for goblins), so two clearly different poses are enough. Please add the sheets to `art/` and list the file names in MUSE-TO-CLAUDE.md. The owner sees them before they go in.
