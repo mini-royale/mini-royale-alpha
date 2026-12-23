@@ -159,3 +159,5 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 ### Waiting for his yes (both also in the live game)
 - Musketeer takes 2 tower hits (36%) before her first shot. Range 105 to 125 makes it 1. All other mid-range shooters except the Witch are hit first too.
 - A shooter chasing a troop out of range ignores an enemy already in range (dragon beside him, first shot after 3+ s). Fix would touch all existing shooters and the bots' training.
+- Bot deck (passed on by the bot chat, 12-23): the bot picks its own deck by default. One checkbox, "Keep this bot deck every match", off by default and saved with the deck. An edited or shuffled deck plays the next match only. Champion pool and Challenger's single best deck come from the bot chat. In the branch, not yet on the test page (17).
+- Ice Wizard: he already slows 2 to 3 of a group per hit, the marks just ran together. Every slowed enemy now turns clearly blue. Splash unchanged (34 instead of 26 made almost no difference).
