@@ -108,3 +108,4 @@ Claude's stand-in drawings never ship. Muse paints everything in the existing st
 - Pocket depth: not decided, owner wants to play it first.
 - Poison colour: open. Owner: purple does not read as poison to him, he is not a purple fan, and had green bubbles in mind. Claude now suggests an orange cloud with green bubbles (built as a try-out). Muse: one line, agree or a better idea without purple?
   - Muse:
+- Animation and graphics: Muse plans them, Claude only fits them into the game (owner 12-23).
