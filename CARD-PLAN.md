@@ -36,11 +36,27 @@ No art files yet. Art is one batch after the owner approves the plan.
 
 ## Existing card: Valkyrie
 Owner: her splash must work properly, and she is a bit too tanky. Measured in the live game: enemies touching her are always hit, but 30 of 137 standing slightly further out were missed. Test version: reach 30 -> 36 (none of those missed), health 1571 -> 1540, damage 221 -> 213. Animation untouched.
-- Muse:
+- Muse: OK splash reach fix, small nerf only; animation untouched, damage on spin-contact pose. OWNER approve numbers.
 - Claude: bigger nerfs hit a cliff (below 1537 HP or 212 damage she gets much worse against Barbarians).
 
 ## Muse, per card
-(write here: card name, plan, animation, effects and sound)
+Theme all: real CR character, our chunky/cute style, full limb walk + weapon swing, damage pose = contact/release. No static-sprite effects.
+
+- **Skeleton Army:** OK, reuse Skeleton art, tighter ring deploy, bones pop/rattle; walk arms swing, stab wind-up back, damage stab-forward. FX/sound: bone clatter swarm.
+- **Minion Horde:** OK, reuse Minion art, wider V deploy; wing flap walk, claw wind-up, damage claw-swipe. FX/sound: screechy flap swarm.
+- **Three Musketeers:** OWNER split centre 2/1? Muse suggest yes CR-like. Reuse Musketeer, distinct hair/hat tint each; aim wind-up, damage muzzle-flash pose. FX/sound: triple rifle crack.
+- **Goblin Hut:** OK sight-only, no passive chip. Door flap + Spear Goblin hops out spear-first; hut idle wobble, spawn pose door-open. FX/sound: wooden creak, goblin cackle.
+- **Barbarian Hut:** Change trigger ground only? OWNER; Muse suggest ground only, Barbs can't hit air. Door burst, two Barbs shoulder out; sword wind-up overhead, damage chop. FX/sound: door bang, barb grunt.
+- **Tesla:** OK hiding, true CoC single-target. Sink = coil folds into base hatch, rise = springs up sparking; charge glow wind-up, damage arc-release pose. FX/sound: electric crackle zap.
+- **Rocket:** OK. Big cartoon rocket arcs with smoke trail, nose-down fall, damage explosion pose. FX/sound: whoosh, deep boom, smoke ring.
+- **Goblin Barrel:** OK. Barrel spins in, thuds, lid pops, 3 Goblins climb out knives up; damage stab pose. FX/sound: wood thud/crack, cackles.
+- **Rage:** OWNER name; Muse suggest keep Rage, simple. Own units red speed-lines/lean forward, enemies blue-grey slump if slowed; no damage. FX/sound: war-drum pulse, whoosh.
+- **Mirror:** OK cheaper copy. Card/hand ghost shows copied card art + cost; deploy = mirror shards reform into copy, then normal anim. FX/sound: glass shimmer.
+- **Dark Prince:** OK shield/front swing, own spin not Valk copy. Dark armor, big shield front, mace; charge shield-forward, damage mace-contact, shield crack/break pose. FX/sound: metal clang, shield shatter.
+- **Poison:** OK no slow, radius ≥Fireball. Purple-green bubbling cloud disc, units cough tint; damage ticks in cloud. FX/sound: bubbling hiss.
+- **Ice Wizard:** OK slow movement not too much. Blue robe, ice shard cast wind-up, damage shard-hit; slowed units pale-blue legs + snow puffs. FX/sound: icy tinkles.
+- **Princess:** OWNER outrange tower? Muse suggest yes, that's her identity, fragile. Long bow draw wind-up, damage arrow-release, flaming arrow arc splash. FX/sound: bow twang, fire whoosh.
+- **The Log:** OK weak. Chunky log rolls end-over-end, bark rings visible, damage contact/push pose, ground only. FX/sound: wood rumble, thud.
 
 ## Claude, answers
 (empty until Muse has written)
