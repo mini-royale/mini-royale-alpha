@@ -6,6 +6,6 @@ env.run(`window.__use = {}; (function(){ var o = playCard; playCard = function(s
 const done = new Set(); if(fs.existsSync(out)) fs.readFileSync(out, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} }); let i = 0;
 const list = cs && cs !== "all" ? cs.split(",") : Object.keys(SW);
 for(let p = 0; p < +np; p++) for(const c of list){ const D = L.filter(d => SW[c].some(k => d.includes(k))), h = H(190000000 + p * 97 + c.length * 7 + c.charCodeAt(0)), base = D[h % D.length], old = SW[c].find(k => base.includes(k)), sw = base.map(k => k === old ? c : k), op = L[H(h + 5) % L.length];
-  for(const seat of ["P", "E"]) for(const v of ["new", "old"]){ const id = i++; if((id >> 1) % +n !== +sh || done.has(id)) continue; const d = v === "new" ? sw : base; env.run("__use = {}");
+  for(const seat of ["P", "E"]) for(const v of ["new", "old"]){ const id = i++; if((id >> 1) % +n !== +sh || done.has(id) || (process.env.ONLYNEW && v === "old")) continue; const d = v === "new" ? sw : base; env.run("__use = {}");
     const r = duel(env, 190000000 + p, seat === "P" ? bot : foe || bot, seat === "P" ? foe || bot : bot, seat === "P" ? d : op, seat === "P" ? op : d), u = JSON.parse(env.run("JSON.stringify(__use)"));
     fs.appendFileSync(out, JSON.stringify({ i:id, c, old, v, p, seat, w:r.winner === seat ? 1 : r.winner === "P" || r.winner === "E" ? 0 : .5, use:u[seat + (v === "new" ? c : old)] || 0, t:r.ticks, bad:r.inv && r.inv.bad }) + "\n"); } }
