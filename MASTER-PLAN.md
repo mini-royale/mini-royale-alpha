@@ -168,3 +168,4 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - Made with `cards/make-test-page.py`: the build plus a footer label ("TEST 18 · commit") and "Copy this match" in the pause menu and on the end screen, instead of the mail report, which cannot open there. Test page only, never the game.
 - A copied match replays exactly: `node cards/tests/replay-copied.js <same build> <text file>`.
 - **Before shipping:** BUILD_VER must get a fresh number. It has stayed 41 through all test builds, so two different test builds would be let into one online match.
+- Test page is version 18 = commit 656ecc3 (candidate md5 875c128d1203641a1b10668d5c2b15ec), updated 12-23 21:35 UTC. Muse's goblin run and Ice Wizard sheets are not in it.
