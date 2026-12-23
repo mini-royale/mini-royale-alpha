@@ -71,10 +71,24 @@ rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "gobli
 # ---------------------------------------------------------------- 2b. Muse's art (art/*.webp): trimmed to the picture, recompressed, embedded
 import os, io, base64
 from PIL import Image
-ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1, "darkprince":6, "icewizard":5, "princess":5}  # poses; a repaired copy in cards/art-fixed wins over art/
+ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1, "darkprince":6, "icewizard":5, "princess":5}  # poses
+POSE_SCALE = {("darkprince", 5): 1.28}  # the gallop is drawn smaller than his other poses
+def ANIM_TROOP(n): return n >= 5
+def line_up(key, cells):
+    """troop poses: same ground line, body centred, so nobody jumps sideways between poses"""
+    ps = []
+    for i, c in enumerate(cells):
+        k = POSE_SCALE.get((key, i), 1); c = c.crop(c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox())
+        if k != 1: c = c.resize((round(c.width*k), round(c.height*k)), Image.LANCZOS)
+        col = c.getchannel("A").resize((c.width, 1), Image.BOX).tobytes(); ps.append((c, sum(x*v for x, v in enumerate(col)) // max(1, sum(col))))
+    half = max(max(m, c.width-m) for c, m in ps) + 6; hh = max(c.height for c, m in ps) + 6; out = []
+    for c, m in ps:
+        o = Image.new("RGBA", (2*half, hh)); o.paste(c, (half-m, hh-3-c.height)); out.append(o)
+    return out
 def embed(key, n):
-    here = os.path.dirname(os.path.abspath(__file__)); fx = os.path.join(here, "art-fixed", key + ".webp"); im = Image.open(fx if os.path.exists(fx) else os.path.join(here, "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
+    if ANIM_TROOP(n): cells = line_up(key, cells)
     bb = [c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox() for c in cells]
     x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)
     x0, y0, x1, y1 = max(0, x0-4), max(0, y0-4), min(cells[0].width, x1+4), min(im.height, y1+4); w, hh = x1-x0, y1-y0
@@ -85,7 +99,7 @@ def embed(key, n):
     return '  %s:["data:image/webp;base64,%s", 0],\n' % (key, base64.b64encode(b.getvalue()).decode())
 rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in ART.items()))
 rep('  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved', '  if(u.key==="darkprince" || u.key==="icewizard" || u.key==="princess"){ /* Muse: damage lands on the hit pose, wind-up just before it */\n    if(ph>=0) return 4;\n    if(u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS[u.key].range+(u.targetRef.r||13)+2) return 3; }\n  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved')
-rep('  if(moved) return 1 +', '  if(moved && u.key==="darkprince" && u.chargeReady) return Math.floor(u.walk/1.2)%2 ? 5 : 2; /* gallop */\n  if(moved) return 1 +')
+rep('  if(moved) return 1 +', '  if(moved && u.key==="darkprince" && u.chargeReady) return 5; /* gallop */\n  if(moved) return 1 +')
 rep('  if(an.kind==="cannon"){', '  if(an.kind==="hut"){ return (u.spawnPulse||0) > 0 ? 1 : 0; } /* doors open while somebody comes out */\n  if(an.kind==="tesla"){ return (u.burrowed || u.deployT>0) ? 0 : 1; } /* hatch / coil; the arc to the target is drawn in code */\n  if(an.kind==="cannon"){')
 
 rep('  var spr = spriteFor(key);\n', '  var spr = spriteFor(key, key==="tesla" ? 1 : 0);\n')
