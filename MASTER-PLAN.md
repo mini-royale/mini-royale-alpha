@@ -4,6 +4,7 @@ Live game: `index.html` on main (BV40). Card work: branch `claude/new-cards`, in
 Nothing ships without the owner's explicit go for that exact version.
 
 ## Who does what
+- RULE (owner 12-23): never change an existing card without asking the owner first. `cards/tests/old-cards.js` checks this.
 - Owner: picks and approves. Muse: card vision, animation directions and art. The shared discussion is `CARD-PLAN.md`; Claude makes no animation or art choices of its own (owner 12-23).
 - Projects chat (this branch): stats, code, effects, sounds, tests. Bot chat: retrains once, after approval.
 

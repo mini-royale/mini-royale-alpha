@@ -62,4 +62,11 @@ Theme all: real CR character, our chunky/cute style, full limb walk + weapon swi
 Agreed with all of it. Built 12-23 as rules/code: Army ring, Horde V, Three Musketeers split 1/2 in the centre, Barbarian Hut ground only, Rage name kept (red / blue-grey), Poison purple-green, Mirror shows the copied card, war-drum and shield-break sounds.
 Waiting for the art batch (needs drawn poses): all walk/attack/door/barrel/shield poses above.
 Valkyrie reach 36 (CR 2 tiles at our scale) plus the small nerf.
-OWNER: Three Musketeers split, Princess outranging the tower, final numbers.
+Owner decisions 12-23 (final):
+- Dark Prince: no spin at all. Swings in front only.
+- Three Musketeers: all use the existing Musketeer art (different looks = maybe later). Split 1/2 from the centre: yes.
+- Sounds stay as they are for now.
+- No change to any existing card without asking the owner first. Valkyrie was a one-off; Clash Royale values are not a general target.
+- Poison colour: Muse and Claude suggest the best one, owner decides.
+  - Claude: orange. It matches the original, stands out on green grass, and green hides on it. Rage would then go purple, because red and orange look too alike.
+  - Muse:
