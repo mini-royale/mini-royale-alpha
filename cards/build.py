@@ -85,14 +85,9 @@ def line_up(key, cells):
     for c, m in ps:
         o = Image.new("RGBA", (2*half, hh)); o.paste(c, (half-m, hh-3-c.height)); out.append(o)
     return out
-def defringe(c):
-    """removes the thin white outline: shaves the edge by about 1.5 px"""
-    from PIL import ImageFilter
-    a = c.getchannel("A").point(lambda v: 0 if v < 128 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8)); c = c.copy(); c.putalpha(a); return c
 def embed(key, n):
     im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
-    if key == "princess": cells = [defringe(c) for c in cells]
     if ANIM_TROOP(n) and key != "icewizard": cells = line_up(key, cells)
     bb = [c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox() for c in cells]
     x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)
@@ -258,7 +253,7 @@ rep('if(u.chargeReady && !clash8){ dmg *= 2.2;', 'if(u.chargeReady && !clash8){ 
 
 # ---------------------------------------------------------------- 8. mass, sizes, footprints, sounds
 rep('golem:18, golemite:6, minions:2 };', 'golem:18, golemite:6, minions:2, darkprince:6, icewizard:5, princess:3 };')
-rep('golem:26, golemite:17, minions:13 };', 'golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:13, goblinhut:17, barbhut:18, tesla:16 };')
+rep('golem:26, golemite:17, minions:13 };', 'golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:16 };')
 rep('tombstone:16, infernotower:17 }[key]', 'tombstone:16, infernotower:17, goblinhut:16, barbhut:18, tesla:15 }[key]')
 rep('golemite:["swing",120,0.36], minions:["bite",120,0.36],', 'golemite:["swing",120,0.36], minions:["bite",120,0.36], darkprince:["lance",100,0.6], icewizard:["magic",100,0.4], princess:["arrow",120,0.5], tesla:["tzap",90,0.6],')
 before('  else if(kind === "bite"){', '''  else if(kind === "tzap"){ mrTone({ type:"sawtooth", f0:1100, f1:180, dur:0.1, vol:0.3 * v }); mrNoise({ hp:true, f0:4200, dur:0.06, vol:0.24 * v }); }
