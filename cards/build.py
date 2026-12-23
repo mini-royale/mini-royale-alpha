@@ -53,9 +53,9 @@ rep('return builderTab==="mine" || k !== "berserker"; });', 'return builderTab==
 
 # ---------------------------------------------------------------- 2. placeholder art (until Muse's batch)
 after('CHAR_MAP.golemite = CHAR_MAP.golem;', ''' /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
-[["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"],["darkprince","prince"],["icewizard","wizard"],["princess","archers"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
-var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"saturate(0.4) brightness(1.25)", princess:"hue-rotate(70deg)" };''')
-rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:5,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
+[["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
+var PH_TINT = {};''')
+rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:6,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
 rep('try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)"; }catch(e){}', 'try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)" + (PH_TINT[key] ? " " + PH_TINT[key] : ""); }catch(e){}')
 rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "goblinhut": rect(-0.6,-0.05,1.2,0.9,"#8a5a2b"); g.fillStyle="#57c256"; g.beginPath(); g.moveTo(-0.8*s,0); g.lineTo(0,-0.9*s); g.lineTo(0.8*s,0); g.fill(); rect(-0.2,0.3,0.4,0.55,"#2b1c0e"); break;
     case "barbhut": rect(-0.7,-0.05,1.4,0.9,"#6e4a26"); g.fillStyle="#d9a441"; g.beginPath(); g.moveTo(-0.9*s,0); g.lineTo(0,-0.95*s); g.lineTo(0.9*s,0); g.fill(); rect(-0.25,0.25,0.5,0.6,"#2b1c0e"); break;
@@ -71,9 +71,9 @@ rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "gobli
 # ---------------------------------------------------------------- 2b. Muse's art (art/*.webp): trimmed to the picture, recompressed, embedded
 import os, io, base64
 from PIL import Image
-ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1}  # poses; the three troop strips join once they are fixed
+ART = {"goblinhut":2, "barbhut":2, "tesla":3, "rocket":1, "gobbarrel":1, "log":1, "mirror":1, "rage":1, "poison":1, "darkprince":6, "icewizard":5, "princess":5}  # poses; a repaired copy in cards/art-fixed wins over art/
 def embed(key, n):
-    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
+    here = os.path.dirname(os.path.abspath(__file__)); fx = os.path.join(here, "art-fixed", key + ".webp"); im = Image.open(fx if os.path.exists(fx) else os.path.join(here, "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
     bb = [c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox() for c in cells]
     x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)
@@ -84,6 +84,8 @@ def embed(key, n):
     b = io.BytesIO(); out.save(b, "WEBP", quality=80, alpha_quality=90, method=6)
     return '  %s:["data:image/webp;base64,%s", 0],\n' % (key, base64.b64encode(b.getvalue()).decode())
 rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in ART.items()))
+rep('  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved', '  if(u.key==="darkprince" || u.key==="icewizard" || u.key==="princess"){ /* Muse: damage lands on the hit pose, wind-up just before it */\n    if(ph>=0) return 4;\n    if(u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS[u.key].range+(u.targetRef.r||13)+2) return 3; }\n  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved')
+rep('  if(moved) return 1 +', '  if(moved && u.key==="darkprince" && u.chargeReady) return Math.floor(u.walk/1.2)%2 ? 5 : 2; /* gallop */\n  if(moved) return 1 +')
 rep('  if(an.kind==="cannon"){', '  if(an.kind==="hut"){ return (u.spawnPulse||0) > 0 ? 1 : 0; } /* doors open while somebody comes out */\n  if(an.kind==="tesla"){ return (u.burrowed || u.deployT>0) ? 0 : 1; } /* hatch / coil; the arc to the target is drawn in code */\n  if(an.kind==="cannon"){')
 
 rep('  var spr = spriteFor(key);\n', '  var spr = spriteFor(key, key==="tesla" ? 1 : 0);\n')

@@ -43,7 +43,7 @@ Nothing ships without the owner's explicit go for that exact version.
 Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (reach 30 -> 36 = CR 2 tiles at ~18 px per tile). Animation untouched. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
 
 ## Left before shipping
-Muse + Claude settle `CARD-PLAN.md` -> owner approves and locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.
+Done: cards, plan, all 12 pictures fitted. Left: owner playtests and locks the numbers -> bot chat retrains -> two-phone online test -> owner go.
 
 Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
 Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.
