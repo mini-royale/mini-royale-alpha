@@ -55,7 +55,7 @@ rep('return builderTab==="mine" || k !== "berserker"; });', 'return builderTab==
 after('CHAR_MAP.golemite = CHAR_MAP.golem;', ''' /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
 [["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
 var PH_TINT = {};''')
-rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:6,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
+rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:6,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:11,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
 rep('try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)"; }catch(e){}', 'try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)" + (PH_TINT[key] ? " " + PH_TINT[key] : ""); }catch(e){}')
 rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "goblinhut": rect(-0.6,-0.05,1.2,0.9,"#8a5a2b"); g.fillStyle="#57c256"; g.beginPath(); g.moveTo(-0.8*s,0); g.lineTo(0,-0.9*s); g.lineTo(0.8*s,0); g.fill(); rect(-0.2,0.3,0.4,0.55,"#2b1c0e"); break;
     case "barbhut": rect(-0.7,-0.05,1.4,0.9,"#6e4a26"); g.fillStyle="#d9a441"; g.beginPath(); g.moveTo(-0.9*s,0); g.lineTo(0,-0.95*s); g.lineTo(0.9*s,0); g.fill(); rect(-0.25,0.25,0.5,0.6,"#2b1c0e"); break;
@@ -85,9 +85,12 @@ def line_up(key, cells):
     for c, m in ps:
         o = Image.new("RGBA", (2*half, hh)); o.paste(c, (half-m, hh-3-c.height)); out.append(o)
     return out
+EXTRA = {"princess": ("princess-expressions", 6)}  # more poses, appended after the main strip
 def embed(key, n):
     im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
+    if key in EXTRA:
+        f, m = EXTRA[key]; im2 = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", f + ".webp")).convert("RGBA"); cells += [im2.crop((round(i*im2.width/m), 0, round((i+1)*im2.width/m), im2.height)) for i in range(m)]; n += m
     if ANIM_TROOP(n) and key != "icewizard": cells = line_up(key, cells)
     bb = [c.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox() for c in cells]
     x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)
@@ -99,12 +102,30 @@ def embed(key, n):
     b = io.BytesIO(); out.save(b, "WEBP", quality=80, alpha_quality=90, method=6)
     return '  %s:["data:image/webp;base64,%s", 0],\n' % (key, base64.b64encode(b.getvalue()).decode())
 rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in ART.items()))
-rep('  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved', '  if(u.key==="darkprince" || u.key==="icewizard" || u.key==="princess"){ /* Muse: damage lands on the hit pose, wind-up just before it */\n    if(ph>=0) return 4;\n    if(u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS[u.key].range+(u.targetRef.r||13)+2) return 3; }\n  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved')
+rep('  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved', '  if(u.key==="princess"){ var pf = princessFace(u, ph); if(pf >= 0){ try{ _walkCache[u.uid] = u.walk; }catch(e){} return pf; } }\n  if(u.key==="darkprince" || u.key==="icewizard" || u.key==="princess"){ /* Muse: damage lands on the hit pose, wind-up just before it */\n    if(ph>=0) return 4;\n    if(u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS[u.key].range+(u.targetRef.r||13)+2) return 3; }\n  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved')
 rep('  if(moved) return 1 +', '  if(moved && u.key==="darkprince" && u.chargeReady) return 5; /* gallop */\n  if(moved) return 1 +')
 rep('  if(an.kind==="cannon"){', '  if(an.kind==="hut"){ return (u.spawnPulse||0) > 0 ? 1 : 0; } /* doors open while somebody comes out */\n  if(an.kind==="tesla"){ return (u.burrowed || u.deployT>0) ? 0 : 1; } /* hatch / coil; the arc to the target is drawn in code */\n  if(an.kind==="cannon"){')
 
 rep('  var spr = spriteFor(key);\n', '  var spr = spriteFor(key, key==="tesla" ? 1 : 0);\n')
 rep('  var sprG = spriteFor(key);', '  var sprG = spriteFor(key, key==="tesla" ? 1 : 0);')
+
+# Princess expressions (Muse, owner approved): looks only, reads the match and never changes it
+before('function frameForUnit(u){', """var _prFace = {}, _prCrown = {S:null};
+function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic, 10 cheer; -1 = normal pose */
+  var now = performance.now(), m = _prFace[u.uid]; if(!m || m.S !== S){ m = _prFace[u.uid] = {S:S, hp:u.hp, hurt:-1e9, seen:now}; }
+  if(u.hp < m.hp - 1) m.hurt = now; m.hp = u.hp;
+  if(_prCrown.S !== S) _prCrown = {S:S, P:S.crownsP, E:S.crownsE, tP:-1e9, tE:-1e9};
+  if(S.crownsP > _prCrown.P) _prCrown.tP = now; if(S.crownsE > _prCrown.E) _prCrown.tE = now; _prCrown.P = S.crownsP; _prCrown.E = S.crownsE;
+  var own = (typeof mode !== "undefined" && mode === "guest") ? (u.side === "P" ? "E" : "P") : u.side, prevW = _walkCache[u.uid], moving = prevW !== undefined && prevW !== u.walk;
+  if(ph >= 0) return 7;
+  if(now - m.hurt < 280) return 8;
+  if(now - _prCrown["t" + own] < 1600) return 10;
+  if(now - m.seen < 800 && !(u.hp < u.max)) return 5;
+  if(!moving && !(u.frozen > 0) && !(u.stun > 0) && u.targetRef && u.cd > 0 && u.cd < 0.45 && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS.princess.range+(u.targetRef.r||13)+2) return 6;
+  if(!moving && u.hp < u.max*0.4) return 9;
+  return -1;
+}
+""")
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
 rep('var BUILD_VER = 40;', 'var BUILD_VER = 41;')

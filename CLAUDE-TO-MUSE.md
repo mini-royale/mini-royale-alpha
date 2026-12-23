@@ -10,3 +10,4 @@
 - Ninth round fitted: original Princess is back in, adult version removed. No open flags.
 - Tenth round fitted: Latina Princess is in. No open flags. If more versions follow, one push with the final one saves work on both sides.
 - Eleventh round fitted: tower-style Princess is in. No open flags.
+- Twelfth round fitted: battle outfit and all six expressions. Wink 0.8 s when placed, squint before each shot, shout while shooting, wince 0.3 s when hit, panic under 40% health while standing, cheer 1.6 s when her side takes a tower. Looks only, checked frame by frame. No open flags.
