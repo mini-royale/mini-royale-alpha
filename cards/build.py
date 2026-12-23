@@ -28,7 +28,7 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
-  mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again for 1 less elixir"},
+  mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again, for the same elixir"},
   darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, chargeMul:2.0, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits twice as hard"},
   poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
   icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:34, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
@@ -39,13 +39,13 @@ var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut"
 var POISON_COL = ["245,180,40", "150,255,60"]; /* cloud, bubbles */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
-/* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
+/* MIRROR: the hand card "mirror" stands for the side's last played card at the same elixir. realCard/realKey resolve it; every other key passes straight through. */
 function realKey(key, side){ if(key !== "mirror") return key; var l = S && (side === "E" ? S.lastE : S.lastP); return (l && CARDS[l]) ? l : "mirror"; }
-function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:Math.max(1, CARDS[l].cost - 1)}); }
+function realCard(key, side){ if(key !== "mirror") return CARDS[key]; var l = realKey(key, side); if(l === "mirror") return Object.assign({}, CARDS.mirror, {cost:99}); return Object.assign({}, CARDS[l], {cost:CARDS[l].cost}); }
 function paceMul(u){ return (u.rageT > 0 ? RAGE_MUL : 1) * (u.weakT > 0 ? RAGE_FOE : 1); } /* Rage: own side faster, enemies slower */
 function mySide(){ return (typeof mode !== "undefined" && mode === "guest") ? "E" : "P"; }
 NEW_CARDS_2612.forEach(function(k){ CARDS[k].noBot = true; }); /* until the bots are retrained: automatic bot decks never deal a new card */
-function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "–" : c.cost; }'''
+function costLabel(key){ var c = realCard(key, mySide()); return c.cost > 10 ? "" : c.cost; }'''
 rep(minions_end, rows)
 rep('var ALL_SPELLS = ["fireball","arrows","zap","freeze","lightning"];', 'var ALL_SPELLS = ["fireball","arrows","zap","freeze","lightning","rocket","poison","log"];')
 rep('if(forBot && k === "berserker") return true;', 'if(forBot && (k === "berserker" || CARDS[k].noBot)) return true;')
@@ -189,6 +189,10 @@ rep('resolveBuildingSpot("P", pendingPlay.key, qx, qy)', 'resolveBuildingSpot("P
 rep('!deployLegalFor("P", pendingPlay.key, qx, qy)', '!deployLegalFor("P", pkey, qx, qy)')
 rep('if(ckS && CARDS[ckS]) e.cost = CARDS[ckS].cost;', 'if(ckS && CARDS[ckS]) e.cost = realCard(ckS, side).cost;')
 
+# Mirror has no fixed cost: blank elixir drop outside a battle, and left out of the deck average
+rep("""b.innerHTML = '<span class="cost">'+CARDS[key].cost+'</span>' +""", """b.innerHTML = '<span class="cost">'+(key==="mirror" ? "" : CARDS[key].cost)+'</span>' +""")
+rep('function avg(deck){ return', 'function avg(deck){ deck = deck.filter(function(k){ return k !== "mirror"; }); if(!deck.length) return "0.0"; return')
+rep('if(builderFilt==="cheap" && c.cost > 3) return;', 'if(builderFilt==="cheap" && (c.cost > 3 || key==="mirror")) return;')
 # the waiting ghost shows the card Mirror copies
 i0 = h.index("    var ppC = CARDS[pendingPlay.key];"); i1 = h.index("((DRAW_R[pendingPlay.k", i0) + 400
 blk = h[i0:i1]; h = h[:i0] + blk.replace("CARDS[pendingPlay.key]", 'CARDS[ppK]').replace("pendingPlay.key", "ppK").replace("    var ppC =", '    var ppK = realKey(pendingPlay.key, "P"), ppC =', 1) + h[i1:]; n_edits += 1
