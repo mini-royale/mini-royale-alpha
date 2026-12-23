@@ -19,10 +19,16 @@ r(a, """    if(D.SPX && ROLLING === 0 && SL > 0 && !emergency && S.elapsed - (me
         else if(k === "rocket"){ var kt = prT.filter(function(t){ return t.hp <= CARDS.rocket.towerDmg; })[0]; if(kt) addX(i, kt.x, kt.y, 9); b = clus(36, 1484); if(b && b.v >= 2.5){ p = ledX(b.o, 1.3); if(kingSafe(p[0], p[1], 38)) addX(i, p[0], p[1], b.v); } if(prT.length && el0 >= 8.5 && hot.danger < 40) addX(i, prT[0].x, prT[0].y, 1); }
         else if(k === "threemusk"){ if(hot.danger < 60){ addX(i, 270, Y(80), 3); addX(i, 270, Y(380), 2); } }
         else if(k === "barbhut" || k === "goblinhut"){ if(hot.danger > 24 || el0 >= c.cost + 1.5) addX(i, hot.x < 270 ? 225 : 315, Y(295), 2); }
+        else if(D.SPX.old && c.spell && !c.stun && c.dmg >= 400){ /* Fireball, Lightning: smaller hits are options too, aimed where the troop will be, and between a troop and a tower */
+          b = clus(c.radius - 6, c.dmg); if(b && b.v >= 1.2){ p = ledX(b.o, k === "fireball" ? 1 : .3); if(kingSafe(p[0], p[1], c.radius)) addX(i, p[0], p[1], b.v); prT.forEach(function(t){ if(Math.hypot(t.x - p[0], t.y - p[1]) < c.radius + t.r){ var mx = (t.x + p[0]) / 2, my = (t.y + p[1]) / 2; if(kingSafe(mx, my, c.radius)) addX(i, mx, my, b.v + .8); } }); } }
+        else if(D.SPX.old && c.buildingsOnly && c.speed >= 50 && !c.flying){ /* Hog: with a friend already going, with a cheap troop alongside, or when the foe is low */
+          if(hot.danger < 200){ var tkH = null; myL.forEach(function(u){ if(Y(u.y) > 360 && Y(u.y) < 620 && u.hp >= 350 && (!tkH || Y(u.y) > Y(tkH.y))) tkH = u; }); var lnH = tkH ? tkH.x : prT.length ? prT[0].x : 118, xH = lnH > 270 ? 422 : 118; if(tkH) addX(i, xH, Y(380), 3);
+            var j2 = -1; HAND.forEach(function(q, qi){ var d = CARDS[q]; if(qi !== i && q !== "mirror" && !d.spell && !d.building && !d.pump && !d.siege && !d.miner && d.cost <= 3 && el0 >= c.cost + d.cost && (j2 < 0 || d.cost < CARDS[HAND[j2]].cost)) j2 = qi; });
+            if(j2 >= 0){ addX(i, xH, Y(380), 2.4); XO[XO.length - 1].i2 = j2; } if(EST() <= 4) addX(i, xH, Y(380), 2); } }
         else if(k0 === "mirror" && !c.spell && !c.siege && !c.pump){ if(c.building) addX(i, hot.x < 270 ? 225 : 315, Y(290), 1.5); else troop(i, c, 0); } });
       if(XO.length){ XO.sort(function(p, q){ return q.v - p.v || p.i - q.i; }); XO = XO.slice(0, D.SPX.k); mem._spxT = S.elapsed;
-        var doX = function(o){ var ok = CARDS[o.k].spell || CARDS[o.k].building ? PCS(o.i, o.x, o.y) : PC(o.i, o.x, Y(o.y)); if(ok !== false && typeof window !== "undefined" && window.__spx) window.__spx(side, o.k); return ok; };
-        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }].concat(XO.map(function(o){ return { fn:function(){ PCS(o.i, o.x, o.y); }, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }; })));
+        var doX = function(o){ var ok = CARDS[o.k].spell || CARDS[o.k].building ? PCS(o.i, o.x, o.y) : PC(o.i, o.x, Y(o.y)); if(ok !== false && o.i2 != null) PCS(o.i2, o.x + (o.x < 270 ? 26 : -26), o.y + (Y(1) < Y(2) ? -22 : 22)); if(ok !== false && typeof window !== "undefined" && window.__spx) window.__spx(side, o.k); return ok; };
+        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }].concat(XO.map(function(o){ return { fn:function(){ PCS(o.i, o.x, o.y); if(o.i2 != null) PCS(o.i2, o.x + (o.x < 270 ? 26 : -26), o.y + (Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }; })));
         LA_PEND[side] = { S:S, at:S.tick + SL, job:jobX, per:Math.ceil(jobX.total / SL), finish:function(sc){ var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] > (b ? sc[b] : sc[0] + D.SPX.m)) b = q; if(b) doX(XO[b - 1]); } };
         return; }
     }
