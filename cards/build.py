@@ -55,7 +55,7 @@ rep('return builderTab==="mine" || k !== "berserker"; });', 'return builderTab==
 after('CHAR_MAP.golemite = CHAR_MAP.golem;', ''' /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
 [["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
 var PH_TINT = {};''')
-rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:6,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:11,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
+rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:6,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:13,kind:"troop"}, goblinhut:{n:2,kind:"hut"}, barbhut:{n:2,kind:"hut"}, tesla:{n:3,kind:"tesla"} };')
 rep('try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)"; }catch(e){}', 'try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)" + (PH_TINT[key] ? " " + PH_TINT[key] : ""); }catch(e){}')
 rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "goblinhut": rect(-0.6,-0.05,1.2,0.9,"#8a5a2b"); g.fillStyle="#57c256"; g.beginPath(); g.moveTo(-0.8*s,0); g.lineTo(0,-0.9*s); g.lineTo(0.8*s,0); g.fill(); rect(-0.2,0.3,0.4,0.55,"#2b1c0e"); break;
     case "barbhut": rect(-0.7,-0.05,1.4,0.9,"#6e4a26"); g.fillStyle="#d9a441"; g.beginPath(); g.moveTo(-0.9*s,0); g.lineTo(0,-0.95*s); g.lineTo(0.9*s,0); g.fill(); rect(-0.25,0.25,0.5,0.6,"#2b1c0e"); break;
@@ -85,7 +85,7 @@ def line_up(key, cells):
     for c, m in ps:
         o = Image.new("RGBA", (2*half, hh)); o.paste(c, (half-m, hh-3-c.height)); out.append(o)
     return out
-EXTRA = {"princess": ("princess-expressions", 6)}  # more poses, appended after the main strip
+EXTRA = {"princess": ("princess-expressions", 8)}  # more poses, appended after the main strip
 def embed(key, n):
     im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", key + ".webp")).convert("RGBA"); cw = im.width / n
     cells = [im.crop((round(i*cw), 0, round((i+1)*cw), im.height)) for i in range(n)]
@@ -111,7 +111,7 @@ rep('  var sprG = spriteFor(key);', '  var sprG = spriteFor(key, key==="tesla" ?
 
 # Princess expressions (Muse, owner approved): looks only, reads the match and never changes it
 before('function frameForUnit(u){', """var _prFace = {}, _prCrown = {S:null};
-function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic, 10 cheer; -1 = normal pose */
+function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic, 10 cheer, 11 happy smile, 12 startled; -1 = normal pose */
   var now = performance.now(), m = _prFace[u.uid]; if(!m || m.S !== S){ m = _prFace[u.uid] = {S:S, hp:u.hp, hurt:-1e9, seen:now}; }
   if(u.hp < m.hp - 1) m.hurt = now; m.hp = u.hp;
   if(_prCrown.S !== S) _prCrown = {S:S, P:S.crownsP, E:S.crownsE, tP:-1e9, tE:-1e9};
@@ -121,8 +121,14 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
   if(now - m.hurt < 280) return 8;
   if(now - _prCrown["t" + own] < 1600) return 10;
   if(now - m.seen < 800 && !(u.hp < u.max)) return 5;
+  if(now - (m.scare||-1e9) > 6000 && now > (m.look||0)){ m.look = now + 120; var me = null, i; for(i = 0; i < S.units.length; i++) if(S.units[i].uid === u.uid){ me = S.units[i]; break; } /* the real unit: the guest's view is flipped */
+    if(me){ var boo = (S.projs||[]).some(function(p){ return p.side !== me.side && CARDS[p.key] && CARDS[p.key].spell && Math.hypot(p.x1-me.x, p.y1-me.y) < 90; });
+      for(i = 0; i < S.units.length && !boo; i++){ var o = S.units[i]; if(o.side === me.side || o.hp <= 0 || o.burrowed) continue; if(o.targetRef === me && !m.met) { m.met = 1; boo = true; } else if(CARDS[o.key].hp >= 1300 && o.born != null && (S.tick||0) - o.born < 20 && Math.hypot(o.x-me.x, o.y-me.y) < 120) boo = true; }
+      if(boo) m.scare = now; } }
   if(!moving && !(u.frozen > 0) && !(u.stun > 0) && u.targetRef && u.cd > 0 && u.cd < 0.45 && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS.princess.range+(u.targetRef.r||13)+2) return 6;
   if(!moving && u.hp < u.max*0.4) return 9;
+  if(now - (m.scare||-1e9) < 550) return 12;
+  if(!moving && !u.targetRef && !(u.deployT > 0) && (now - m.seen) % 4500 < 1000) return 11;
   return -1;
 }
 """)

@@ -45,6 +45,9 @@ Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg (re
 ## Left before shipping
 Done: cards, plan, all 12 pictures fitted. Left: owner playtests and locks the numbers -> bot chat retrains -> two-phone online test -> owner go.
 
+## Found in the live game, owner decides
+- Walking units flash their standing pose on every drawn frame that has no game step in between (`flicker.js`: live 7 of 175 frames on a 60 Hz test screen, always exactly those frames). On 120 Hz phones that should be about every second frame. Fix is display only: keep the walking pose for about 0.1 s.
+
 Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
 Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.
 
