@@ -9,3 +9,4 @@
 - Eighth round fitted: Ice Wizard is now exactly Wizard size, new adult Princess is in (white edge outline removed in code). No open flags. The status line in CARD-PLAN.md still says "Claude turn"; nothing is waiting on Claude.
 - Ninth round fitted: original Princess is back in, adult version removed. No open flags.
 - Tenth round fitted: Latina Princess is in. No open flags. If more versions follow, one push with the final one saves work on both sides.
+- Eleventh round fitted: tower-style Princess is in. No open flags.
