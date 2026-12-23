@@ -102,6 +102,29 @@ def embed(key, n):
     b = io.BytesIO(); out.save(b, "WEBP", quality=80, alpha_quality=90, method=6)
     return '  %s:["data:image/webp;base64,%s", 0],\n' % (key, base64.b64encode(b.getvalue()).decode())
 rep('var CHAR_MAP = {\n', 'var CHAR_MAP = {\n' + "".join(embed(k, n) for k, n in ART.items()))
+# group cards: their own card picture (card, hand, deck only); on the field they stay the normal Skeletons / Minions / Musketeers
+def portrait(key, name):
+    fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", name + ".webp")
+    if not os.path.exists(fn): print("no card picture yet:", name); return ""
+    im = Image.open(fn).convert("RGBA"); W, H = im.size; px = im.load(); seen = set()
+    for y in range(H):          # clear leftover white background trapped between the bodies (eyes and teeth are far smaller)
+        for x in range(W):
+            if (x, y) in seen or px[x, y][3] < 200 or min(px[x, y][:3]) <= 243: continue
+            q = [(x, y)]; seen.add((x, y))
+            for cx, cy in q:
+                for n in ((cx+1, cy), (cx-1, cy), (cx, cy+1), (cx, cy-1)):
+                    if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and px[n][3] >= 200 and min(px[n][:3]) > 243: seen.add(n); q.append(n)
+            if len(q) > 260:
+                for cx, cy in q:
+                    for dx in range(-3, 4):
+                        for dy in range(-3, 4):
+                            n = (cx+dx, cy+dy)
+                            if 0 <= n[0] < W and 0 <= n[1] < H and min(px[n][:3]) > 150 and max(px[n][:3]) - min(px[n][:3]) < 40: px[n] = (0, 0, 0, 0)
+    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()); s = max(im.size); o = Image.new("RGBA", (s, s)); o.paste(im, ((s-im.width)//2, (s-im.height)//2)); o = o.resize((360, 360), Image.LANCZOS)
+    b = io.BytesIO(); o.save(b, "WEBP", quality=82, alpha_quality=90, method=6)
+    return ' %s:"data:image/webp;base64,%s",' % (key, base64.b64encode(b.getvalue()).decode())
+rep('var PORTRAIT_SRC66 = {', 'var PORTRAIT_SRC66 = {' + portrait("skelarmy", "skeletonarmy") + portrait("minionhorde", "minionhorde") + portrait("threemusk", "threemusketeers"))
+rep('cover66:key!=="xbow"}', 'cover66:key!=="xbow" && !CARDS[key].unitKey}')
 rep('  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved', '  if(u.key==="princess"){ var pf = princessFace(u, ph); if(pf >= 0){ try{ _walkCache[u.uid] = u.walk; }catch(e){} return pf; } }\n  if(u.key==="darkprince" || u.key==="icewizard" || u.key==="princess"){ /* Muse: damage lands on the hit pose, wind-up just before it */\n    if(ph>=0) return 4;\n    if(u.cd>0 && u.cd<0.25 && u.targetRef && !(u.frozen>0) && !(u.stun>0) && Math.hypot(u.targetRef.x-u.x, ((typeof mode!=="undefined"&&mode==="guest") ? AH-u.targetRef.y : u.targetRef.y)-u.y) <= CARDS[u.key].range+(u.targetRef.r||13)+2) return 3; }\n  if(ph>=0) return ph<0.5 ? 3 : 4;\n  var moved')
 rep('  if(moved) return 1 +', '  if(moved && u.key==="darkprince" && u.chargeReady) return 5; /* gallop */\n  if(moved) return 1 +')
 rep('  if(an.kind==="cannon"){', '  if(an.kind==="hut"){ return (u.spawnPulse||0) > 0 ? 1 : 0; } /* doors open while somebody comes out */\n  if(an.kind==="tesla"){ return (u.burrowed || u.deployT>0) ? 0 : 1; } /* hatch / coil; the arc to the target is drawn in code */\n  if(an.kind==="cannon"){')

@@ -36,3 +36,4 @@
 - Mirror costs the same as the card it copies, blank drop until there is something to copy. Rage keeps its name for now.
 - Goblin Hut sends out one last Spear Goblin when it falls.
 - **He says you are fixing display art that was not given correctly. Please list in MUSE-TO-CLAUDE.md which files changed.** Skeleton Army, Minion Horde and Three Musketeers still use the plain Skeleton, Minion and Musketeer pictures on their cards, so he could not find them. If you are making card pictures for those, name them `art/skelarmy.webp`, `art/minionhorde.webp`, `art/threemusk.webp`.
+- Skeleton Army and Minion Horde card pictures are in (card, hand and deck only) and read well. White background left between the bodies was cleaned in code. `art/threemusketeers.webp` is described in your notes but had not arrived at 11:35 UTC; it goes in automatically at the next build once it is pushed.
