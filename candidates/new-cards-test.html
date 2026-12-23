@@ -1071,7 +1071,7 @@ var CHAR_MAP = {
 };
 CHAR_MAP.golemite = CHAR_MAP.golem; /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
 [["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"],["darkprince","prince"],["icewizard","wizard"],["princess","archers"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
-var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"hue-rotate(160deg) brightness(1.25)", princess:"hue-rotate(70deg)" }; // next build (owner): Golemites become actual little golems — they draw from the Golem's own all-fours crawl sheet (same frames, same gait), at their own smaller draw radius (17 vs 26); supersedes every earlier "Golemites untouched" note
+var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"saturate(0.4) brightness(1.25)", princess:"hue-rotate(70deg)" }; // next build (owner): Golemites become actual little golems — they draw from the Golem's own all-fours crawl sheet (same frames, same gait), at their own smaller draw radius (17 vs 26); supersedes every earlier "Golemites untouched" note
 var charImgs = {};
 Object.keys(CHAR_MAP).forEach(function(k){
   var im = new Image();

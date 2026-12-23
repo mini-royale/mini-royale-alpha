@@ -53,7 +53,7 @@ rep('return builderTab==="mine" || k !== "berserker"; });', 'return builderTab==
 # ---------------------------------------------------------------- 2. placeholder art (until Muse's batch)
 after('CHAR_MAP.golemite = CHAR_MAP.golem;', ''' /* NEW CARDS placeholder art: borrowed strips; PH_TINT recolours the look-alikes */
 [["skelarmy","skeletons"],["minionhorde","minions"],["threemusk","musketeer"],["darkprince","prince"],["icewizard","wizard"],["princess","archers"]].forEach(function(p){ if(CHAR_MAP[p[1]]) CHAR_MAP[p[0]] = CHAR_MAP[p[1]]; });
-var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"hue-rotate(160deg) brightness(1.25)", princess:"hue-rotate(70deg)" };''')
+var PH_TINT = { darkprince:"brightness(0.55) saturate(0.7)", icewizard:"saturate(0.4) brightness(1.25)", princess:"hue-rotate(70deg)" };''')
 rep('infernotower:{n:3,kind:"inferno"} };', 'infernotower:{n:3,kind:"inferno"}, skelarmy:{n:5,kind:"troop"}, minionhorde:{n:5,kind:"fly"}, threemusk:{n:5,kind:"troop"}, darkprince:{n:5,kind:"troop"}, icewizard:{n:5,kind:"troop"}, princess:{n:5,kind:"troop"} };')
 rep('try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)"; }catch(e){}', 'try{ g2.filter = "contrast(1.07) saturate(1.16) brightness(1.03)" + (PH_TINT[key] ? " " + PH_TINT[key] : ""); }catch(e){}')
 rep('    default: face(); rect(-0.45,0.05,0.9,0.85,"#888");', '''    case "goblinhut": rect(-0.6,-0.05,1.2,0.9,"#8a5a2b"); g.fillStyle="#57c256"; g.beginPath(); g.moveTo(-0.8*s,0); g.lineTo(0,-0.9*s); g.lineTo(0.8*s,0); g.fill(); rect(-0.2,0.3,0.4,0.55,"#2b1c0e"); break;
