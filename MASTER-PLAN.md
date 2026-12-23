@@ -30,14 +30,19 @@ Nothing ships without the owner's explicit go for that exact version.
 | Barbarian Hut | 6 | 1500 HP, 30s, 2 Barbarians per 8s, same rule, ground enemies only |
 | Tesla | 4 | 1150 HP, 230 dmg per 1.1s, range 110, air+ground, hides when nobody is within 150 |
 | Rocket | 6 | 1484, 495 to towers, radius 38, slow flight |
-| Goblin Barrel | 3 | 3 Goblins anywhere, 0.7-1.5s flight |
+| Goblin Barrel | 3 | 3 Goblins anywhere, 0.7-1.5s flight, 0.5s to climb out (594 on an undefended tower, was 693) |
 | Rage (rename open) | 2 | owner idea 12-23: own side +30%, enemies inside -20%, move and attack, radius 75, 6s, no damage |
 | Mirror | last card -1 | replays your last card, minimum 1 |
-| Dark Prince | 4 | 1100 HP + 240 shield, 200 dmg; charged hit is a full spin at 2.2x |
+| Dark Prince | 4 | 1000 HP + 240 shield, 190 dmg; half-circle swing in front only, bigger and 2.2x when charged (owner: distinct from Valkyrie) |
 | Poison | 4 | 75/s for 8s, 30/s to towers, radius 62 (Fireball 46), no slow |
 | Ice Wizard | 3 | 688 HP, 90 dmg per 1.7s, slows walking 30% for 2s |
 | Princess | 3 | 261 HP, 140 dmg per 3s (outranges the Princess tower), range 175, small splash |
 | The Log | 2 | 200, 40 to towers, rolls 200 forward, small push, ground only |
+
+Existing card change (owner 12-23): Valkyrie 1571 -> 1540 HP, 221 -> 213 dmg, spin reach 30 -> 36, visible full-circle spin. Cliffs: under 1537 HP she dies one Barbarian hit sooner, under 212 dmg she needs a 4th spin to kill Barbarians.
+
+## Left before shipping
+Owner locks numbers (playtest) -> Muse art batch (6 strips: Dark Prince, Ice Wizard, Princess, Goblin Hut, Barbarian Hut, Tesla; 6 spell pictures: Rocket, Goblin Barrel, Rage, Mirror, Poison, Log) -> bot retrain -> two-phone online test -> owner go.
 
 Known limits: all new cards are kept out of automatic bot decks (`noBot`) until the bot chat retrains; bots have no logic at all for Rage, Mirror, Goblin Barrel or Log.
 Tests: `node cards/tests/<name>.js` (pairs, random-matches, online-sync, parity, duels, pocket). Parity needs `build.py --cards-only`.

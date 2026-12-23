@@ -29,13 +29,14 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
   rage:     {name:"Rage", cost:2, spell:true, dmg:0, towerDmg:0, radius:75, zoneT:6.0, rarity:"epic", noBot:true, desc:"For 6s, your side moves and attacks 30% faster inside, and enemies there are 20% slower at both · no damage"},
   mirror:   {name:"Mirror", cost:1, spell:true, dmg:0, towerDmg:0, radius:0, rarity:"epic", noBot:true, desc:"Plays your last card again for 1 less elixir"},
-  darkprince:{name:"Dark Prince", cost:4, hp:1100, shield:240, dmg:200, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, splash:26, spinR:46, desc:"Shield takes the first hits · swings hit a small area · after a run-up he spins, hitting everything around him for 2.2× damage"},
+  darkprince:{name:"Dark Prince", cost:4, hp:1000, shield:240, dmg:190, range:20, atkSpd:1.3, speed:44, sight:150, rarity:"epic", charge:true, splash:26, sweepR:44, chargeR:60, desc:"Shield takes the first hits · wide swing hits everything IN FRONT of him, never behind · after a run-up the swing is bigger and hits 2.2× harder"},
   poison:   {name:"Poison", cost:4, spell:true, dmg:0, towerDmg:0, radius:62, zoneT:8.0, zoneDmg:75, zoneTower:30, rarity:"epic", desc:"75 damage a second for 8s to everything inside · 30 a second to towers · no slow"},
   icewizard:{name:"Ice Wizard", cost:3, hp:688, dmg:90, range:95, atkSpd:1.7, speed:34, sight:160, rarity:"legendary", canAir:true, splash:26, ranged:true, lob:true, slowT:2.0, desc:"Weak splash, but every hit slows walking by 30% for 2s"},
   princess: {name:"Princess", cost:3, hp:261, dmg:140, range:175, atkSpd:3.0, speed:34, sight:200, rarity:"legendary", canAir:true, splash:36, ranged:true, lob:true, desc:"Very long range splash arrows · dies to almost anything"},
   log:      {name:"The Log", cost:2, spell:true, dmg:200, towerDmg:40, radius:37, roll:200, rarity:"legendary", noBot:true, desc:"Rolls forward, hitting ground troops and pushing them back · weak damage"}
 };
 var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
+var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.30, RAGE_FOE = 0.80, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at 1 less elixir. realCard/realKey resolve it; every other key passes straight through. */
 function realKey(key, side){ if(key !== "mirror") return key; var l = S && (side === "E" ? S.lastE : S.lastP); return (l && CARDS[l]) ? l : "mirror"; }
@@ -158,7 +159,7 @@ before('      if(pr.t >= pr.dur){ S.projs.splice(pj, 1);\n', '''      if(pr.key 
         if(pr.t >= pr.dur || pr.y < 0 || pr.y > AH) S.projs.splice(pj, 1);
         continue; }
 ''')
-before('        else if(pr.key === "arrows"){ for(var pa=0;', '''        else if(pr.key === "gobbarrel"){ S.parts.push({x:pr.x1, y:pr.y1, t:0.4, col:"#b08954", ring:26}); deployUnit(pr.side, "goblins", pr.x1, pr.y1, 3, 2); if(!ROLLING && typeof mrSfxImpact === "function"){ try{ mrSfxImpact("gobbarrel", 0, 0); }catch(e){} } }
+before('        else if(pr.key === "arrows"){ for(var pa=0;', '''        else if(pr.key === "gobbarrel"){ S.parts.push({x:pr.x1, y:pr.y1, t:0.4, col:"#b08954", ring:26}); var gbU = S.uid; deployUnit(pr.side, "goblins", pr.x1, pr.y1, 3, 2); S.units.forEach(function(o){ if(o.uid >= gbU) o.deployT = GB_LAND; }); /* they climb out before they can stab */ if(!ROLLING && typeof mrSfxImpact === "function"){ try{ mrSfxImpact("gobbarrel", 0, 0); }catch(e){} } }
 ''')
 rep('(key==="fireball" ? 375 : 240)', '(key==="fireball" || key==="rocket" ? 375 : 240)')
 rep('key==="fireball"?5:2);\n  if((key==="fireball" || key==="arrows")', 'key==="rocket"?9:key==="fireball"?5:2);\n  if((key==="fireball" || key==="arrows" || key==="rocket")')
@@ -188,8 +189,7 @@ rep('''      u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt;'
 rep('var xd52 = c.dmg / c.atkSpd * dt;', 'var xd52 = c.dmg / c.atkSpd * dt * paceMul(u);')
 rep('var idmg62 = istage62 / c.atkSpd * dt;', 'var idmg62 = istage62 / c.atkSpd * dt * paceMul(u);')
 rep('tgt.key === "prince" && tgt.chargeReady);', '(tgt.key === "prince" || tgt.key === "darkprince") && tgt.chargeReady);')
-rep('var impX = (u.key==="valkyrie" || u.key==="berserker") ? u.x : tgt.x, impY = (u.key==="valkyrie" || u.key==="berserker") ? u.y : tgt.y;', 'var dpSpin = !!(c.spinR && u.chargeReady); if(c.spinR) u.spinHit = dpSpin; /* Dark Prince: a charged hit is a full spin around himself */ var spR = dpSpin ? c.spinR : c.splash; if(dpSpin) S.parts.push({x:u.x, y:u.y, t:0.3, col:"#b9c4ff", ring:spR});\n          var impX = (u.key==="valkyrie" || u.key==="berserker" || dpSpin) ? u.x : tgt.x, impY = (u.key==="valkyrie" || u.key==="berserker" || dpSpin) ? u.y : tgt.y;')
-rep('(Math.hypot(o.x-impX,o.y-impY)<=c.splash+(o.r||13))) && canTarget(u,o); });\n          var launched', '(Math.hypot(o.x-impX,o.y-impY)<=spR+(o.r||13))) && canTarget(u,o); });\n          var launched')
+rep('var foes2 = S.units.filter(function(o){ return o.side!==u.side && o.hp>0 && (u.key==="berserker" ?', 'var swR = c.sweepR ? (u.chargeReady ? c.chargeR : c.sweepR) : 0; if(swR) u.bigSwing = !!u.chargeReady; /* DARK PRINCE: half-circle in front of him (dot product with the direction he strikes) */\n          var foes2 = S.units.filter(function(o){ return o.side!==u.side && o.hp>0 && (swR ? (o === tgt || (!o.burrowed && Math.hypot(o.x-u.x,o.y-u.y) <= swR+(o.r||13) && (o.x-u.x)*dx + (o.y-u.y)*dy > 0)) : u.key==="berserker" ?')
 rep('u.key==="bomber" || u.key==="witch"){ if(!S.projs)', 'u.key==="bomber" || u.key==="witch" || c.lob){ if(!S.projs)')
 rep('u.key!=="balloon" && u.key!=="witch") damageTower(', 'u.key!=="balloon" && u.key!=="witch" && !c.lob) damageTower(')
 rep('.forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); }); if(pr.tgt && pr.tgt.isTower && pr.tgt.alive)', '.forEach(function(o){ if(pr.srcUid != null){ o.lastHitBy = pr.srcUid; o.lastHitT = S.tick; } damage(o, pr.dmg, pr.side); if(CARDS[pr.fromKey] && CARDS[pr.fromKey].slowT && !CARDS[o.key].building) o.slowT = CARDS[pr.fromKey].slowT; }); if(pr.tgt && pr.tgt.isTower && pr.tgt.alive)')
@@ -238,8 +238,12 @@ before('  // towers\n  view.towersE.concat(view.towersP).forEach(function(t){\n 
 after('    hpBar(hpAX, hpAY, 42, /* BV37 flags-C model-anchored bar, both colours/aspects (arena coords) */ u.hp/u.max, uEnr ? "#ff8c1a" : (u.side==="P"?"#3ec6ff":"#ff5b6a"));', '''
     if(u.shield > 0 && c.shield) hpBar(hpAX, hpAY-7, 42, u.shield/c.shield, "#dfe6f2");
     if(u.slowT > 0 || u.rageT > 0 || u.weakT > 0){ ag.lineWidth = 2; ag.strokeStyle = u.rageT > 0 ? "rgba(200,80,240,0.9)" : u.weakT > 0 ? "rgba(120,120,130,0.9)" : "rgba(143,220,255,0.9)"; ag.beginPath(); ag.ellipse(u.x, u.y+ds*0.95, ds*1.05, ds*0.42, 0, 0, 7); ag.stroke(); ag.lineWidth = 1; }
+    if((u.key==="valkyrie" || u.key==="darkprince") && u.atkT > 0 && u.atkDur > 0){ var svP = 1 - u.atkT/u.atkDur, svV = u.key==="valkyrie", svR = svV ? c.splash : (u.bigSwing ? c.chargeR : c.sweepR), svA = u.faceA||0, svC = svV ? "255,150,60" : "190,175,255";
+      ag.save(); ag.globalAlpha = 1 - svP*0.6; ag.fillStyle = "rgba(" + svC + ",0.22)"; ag.strokeStyle = "rgba(" + svC + ",0.95)"; ag.lineWidth = 4; ag.lineCap = "round"; ag.beginPath();
+      if(svV){ ag.arc(u.x, u.y, svR, 0, 7); ag.fill(); for(var svI = 0; svI < 2; svI++){ var svS = svP*Math.PI*2 + svI*Math.PI; ag.beginPath(); ag.arc(u.x, u.y, svR, svS, svS + 2.2); ag.stroke(); } }
+      else { ag.moveTo(u.x, u.y); ag.arc(u.x, u.y, svR, svA - Math.PI/2, svA + Math.PI/2); ag.closePath(); ag.fill(); ag.beginPath(); ag.arc(u.x, u.y, svR, svA - Math.PI/2, svA - Math.PI/2 + Math.PI*Math.min(1, svP*1.6 + 0.25)); ag.stroke(); }
+      ag.restore(); }
     if(u.key==="tesla" && u.atkT > 0 && u.targetRef){ var tzy = (u.targetRef.y != null) ? ((typeof mode !== "undefined" && mode === "guest") ? AH - u.targetRef.y : u.targetRef.y) : u.y; ag.strokeStyle = "rgba(170,235,255,0.95)"; ag.lineWidth = 3; ag.beginPath(); ag.moveTo(u.x, u.y-22); for(var tz = 1; tz < 5; tz++) ag.lineTo(u.x + (u.targetRef.x-u.x)*tz/5 + ((tz%2) ? 7 : -7), u.y-22 + (tzy-u.y+22)*tz/5); ag.lineTo(u.targetRef.x, tzy); ag.stroke(); ag.lineWidth = 1; }''')
-rep('        if(u.key==="valkyrie") ag.rotate(skU*Math.PI*2);', '        if(u.key==="valkyrie" || (u.key==="darkprince" && u.spinHit)) ag.rotate(skU*Math.PI*2);')
 rep('  if(c.spell && c.radius){ /* BV26f', '''  if(key==="log"){ ag.fillStyle = "rgba(255,176,32,0.12)"; ag.strokeStyle = "rgba(255,210,63,0.9)"; ag.lineWidth = 3; ag.beginPath(); ag.rect(gx - c.radius, gy - c.roll, c.radius*2, c.roll); ag.fill(); ag.stroke(); ag.lineWidth = 1; }
   else if(c.spell && c.radius){ /* BV26f''')
 
@@ -269,6 +273,8 @@ after('        u.rampT = (u.rampT || 0) + dt;', ' if(((u.rampT >= 2 && u.rampT -
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:
+    # Valkyrie (owner 12-23): spin easier to see and reaches all the way round; slightly less health and damage
+    rep('valkyrie: {name:"Valkyrie", cost:4, hp:1571, dmg:221, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:30, desc:"Spinning splash"}', 'valkyrie: {name:"Valkyrie", cost:4, hp:1540, dmg:213, range:15, atkSpd:1.5, speed:34, sight:130, rarity:"rare", splash:36, desc:"Spins in a full circle, hitting everything around her"}')
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)
 
