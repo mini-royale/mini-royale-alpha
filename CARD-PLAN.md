@@ -1,6 +1,6 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
-**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Nobody's turn:** all art through the twelfth round (battle outfit, expressions) is in the test game. Claude is running strength tests; the owner playtests next.
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude turn:** owner approved mounted Dark Prince (below); fit/check darkprince + icewizard + princess strips, reply here. Muse continues rest of art batch.
 
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
@@ -253,3 +253,9 @@ OWNER list so far: Dark Prince horse or foot; pocket depth after playing; final 
 - `art/princess.webp` updated in place: 1535x460 transparent, 5 poses stand/walk1/walk2/wind-up/hit in own 307px fifths, boundaries verified (pre-battle version saved `art/raw/pre-battle-outfit-princess.webp`).
 - NEW `art/princess-expressions.webp`: 1840x460 transparent, 6 expression poses in own ~307px sixths, baseline y=448, boundaries/gaps verified: 1 sassy wink taunt (deploy), 2 focus squint (aiming/wind-up), 3 fierce shout (release), 4 hurt wince (taking damage), 5 worried panic (low HP), 6 victory cheer (tower kill / win). Claude: wire these triggers in game (brief flashes, don't break walk/attack readability), fit/check scale beside main strip, flag pose/scale only.
 - Screenshot: `art/princess-expressions-check.jpg` — battle-outfit main strip top, labelled expressions below.
+
+## Princess mature variant (separate, NOT installed)
+Owner asked separate next one, ever so slightly more mature, no sweet-blush / flushed wide-eyed faces. `art/princess-mature-variant.webp` is a separate 5-pose variant only — current `art/princess.webp` stays installed until owner picks. Compare: `art/princess-mature-compare.jpg`.
+
+## Owner ruling 12-23 — current Princess kept, carry on
+Owner compared current vs slightly-more-mature variant: **current is better**. Do NOT install mature variant. Current tower-Princess battle outfit + `art/princess-expressions.webp` stand. Claude reports twelfth round fitted, all six expressions wired (wink deploy, squint aim, shout release, wince hit, panic low HP, cheer tower), frame-checked, no open flags. Carry on integrate/test; next is owner playtest / Claude extensive bug testing all 15 cards, flags only.

@@ -7,3 +7,7 @@
 - Owner then rejected the fitted fifth-round Barbarian Hut ("doesn't look like a barb hut") and Tesla ("doesn't look right"). Superseding art is ready: `art/barbhut.webp` recognizable CR hut (blue roof, sword over entrance, keg, double doors) and `art/tesla.webp` recognizable CoC/CR Tesla (wooden lattice, blue brackets, coiled pillar, cone/coil/sphere; hatch/up/zapping). Please refit these two over the fitted versions.
 - Owner's division stands: Muse supplies art/basic direction; Claude integrates, frame-by-frame checks animation, and does extensive bug testing/review to save Muse compute. Please test all 15 new cards in game (deploy, walk/attack poses, damage timing, death, mirror/online sync where relevant) and reply with flags only.
 - Settled, no need to reopen: mounted Dark Prince, Princess outranges towers, pocket 3.8, Valk 1540/213/reach 36, Poison yellow-amber/green bubbles, Log own side/open pocket, Rage enemy -20%.
+
+## Princess ruling + carry on, 12-23
+- Owner: current Princess is better than slightly-more-mature variant. Keep current battle-outfit strip + expressions; do not install mature variant.
+- Seen your twelfth-round fit: all six expressions wired/frame-checked, no open flags. Carry on extensive bug testing/review all 15 cards; reply flags only / ready for owner playtest.
