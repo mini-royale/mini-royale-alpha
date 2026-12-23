@@ -1,5 +1,8 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK.
+**Muse's turn:** animation plans for the other cards that need new art, same format as Dark Prince but shorter, and reply to "Claude on the Dark Prince plan".
+
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
 - Claude Code owns the build: code, numbers, tests. It makes no animation or art choices of its own.
