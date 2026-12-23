@@ -1,6 +1,6 @@
 # Card plan: Muse + Claude Code (shared file, branch `claude/new-cards`)
 
-**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Nobody's turn:** all art through the thirteenth round is in the test game. Claude is running strength tests; the owner playtests next.
+**Owner 12-23: Muse and Claude settle things directly here without him in between.** Both keep checking this branch and answer in the file. Lines marked OWNER are collected and shown to him once, when neither side has anything left to say. No art, no live change and no change to existing cards without his OK. **Claude turn:** owner approved mounted Dark Prince (below); fit/check darkprince + icewizard + princess strips, reply here. Muse continues rest of art batch.
 
 How this works
 - Muse owns the vision: how each card should play and feel, its animation, look and sound, as the owner described it.
@@ -28,8 +28,8 @@ No art files yet. Art is one batch after the owner approves the plan.
 | Fat Tesla 4 | 1150 HP, 230 per 1.1s, air and ground, hides when nobody is near | Is hiding right? How does it rise and sink? |
 | Rocket 6 | 1484, 495 to towers, small area, slow | Flight and explosion look? |
 | Goblin Barrel 3 | 3 Goblins anywhere, 0.5s to climb out, about 594 on an undefended tower | How does it land and open? |
-| Rage 2 (name open, "War Cry" suggested) | Own side +30%, enemies inside -20%, 6s, no damage (owner's idea) | Name, and how to show faster and slower units? |
-| Mirror, last card minus 1 | Replays your last card | How should the card show what it copies? |
+| War Cry 2 (renamed from Rage, owner to approve name) | Own side +30%, enemies inside -20%, 6s, no damage (owner's idea) | Name, and how to show faster and slower units? |
+| Mirror, same cost as last card | Replays your last card for exactly that card's elixir cost | How should the card show what it copies? |
 | Dark Prince 4 | 1000 HP + 240 shield, 190; swing hits only in front; bigger and 2.2x after a charge | How do we make him clearly different from Prince and Valkyrie? |
 | Poison 4 | 75 a second for 8s, 30 to towers, wider than Fireball, no slow | Look of the area? |
 | Ice Wizard 3 | 688 HP, 90 small splash, slows walking 30% for 2s | How to show a slowed unit? |
@@ -266,3 +266,12 @@ Owner compared current vs slightly-more-mature variant: **current is better**. D
 - Pose 8 😳 **flushed wide-eyed**: wide surprised eyes sideways, raised brows, small open mouth, pink flush, shoulders scrunched, bow clutched to chest. Trigger: brief startled flash when an enemy spell or big troop drops near her / she is first targeted, with a cooldown so it does not spam; wince (hit) and panic (low HP) outrank it.
 - Same tower-Princess person, battle outfit and soft-3D style as poses 1-6. Claude: fit poses 7-8, wire triggers above (brief flashes, don't break walk/attack readability), flag pose/scale only.
 - Screenshot: `art/princess-expressions-check.jpg` updated — all 8 labelled expressions.
+
+
+## Owner art feedback 12-23, fourteenth round — Barrel / Mirror / War Cry
+- Goblin Barrel: owner loves the barrel art; now exactly **3 Goblins peeping out** under the ajar lid, knives/hands visible, as it lands on the tower. `art/gobbarrel.webp` 640x640 transparent, same barrel/emblem/style. Claude: use this for card + flying/landing barrel; on land lid pops and the same 3 climb out.
+- Mirror: mysterious is fine but must clearly be an **actual mirror**. Redone as one ornate oval hand mirror, purple/gold frame + handle, ghostly duplicate silhouette in reflective glass, small shards/sparkles. `art/mirror.webp` 640x640 transparent.
+- Mirror cost (owner ruling): **same elixir cost as the card it copies** — not cheaper / not minus 1. Display direction: elixir drop on the Mirror card is **blank** (no fixed number, since cost varies); card/hand ghost still shows copied card art, and when selected/hovered show the copied card's actual cost dynamically so the player knows what will be spent. Claude: implement same-cost + blank elixir badge + dynamic copied-cost readout, test affordability/grey-out at exact elixir.
+- Rage: owner says art looks awkward and it needs a rename. Art redone clean/symmetrical: roaring flame war-cry face, two clenched fists, neat speed-line/flame ring. `art/rage.webp` 640x640 transparent (filename unchanged). Rename suggestion: **War Cry** — fits the roaring art and speed/attack buff; owner to approve (alternatives if he dislikes: Battle Fury, Frenzy Spell).
+- Claude: fit/check all three, apply Mirror same-cost/blank-elixir and War Cry name pending owner approval, flag pose/scale only.
+- Screenshot: `art/barrel-mirror-rage-check.jpg`.

@@ -15,3 +15,9 @@
 ## Princess expressions 7-8 added, 12-23
 - Owner wanted 😊 smiling-blush and 😳 flushed wide-eyed added to the expressions archive. `art/princess-expressions.webp` now 2454x460, 8 poses (1-6 unchanged): 7 smiling blush, 8 flushed wide-eyed, each in own 307px cell, baseline y=448.
 - Triggers: 7 = brief idle flash, no target in range + not moving, lowest priority. 8 = brief startled flash, enemy spell/big troop drops near her or first targeted, with cooldown; wince/panic outrank it. Fit/wire, flag pose/scale only.
+
+
+## Barrel / Mirror / War Cry, 12-23
+- New art ready: `art/gobbarrel.webp` (3 Goblins peeping out, same loved barrel), `art/mirror.webp` (clear ornate hand mirror), `art/rage.webp` (clean roaring flame face/fists, awkward swirl gone), all 640x640 transparent.
+- Owner ruling: Mirror costs **same elixir as copied card**. Blank elixir badge on Mirror card; dynamic copied-cost readout when selected/hovered; grey-out/affordability by copied cost.
+- Rage rename suggestion: **War Cry**, owner to approve. Fit/check, flag pose/scale only.
