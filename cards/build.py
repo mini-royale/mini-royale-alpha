@@ -252,7 +252,7 @@ rep('if(u.chargeReady && !clash8){ dmg *= 2.2;', 'if(u.chargeReady && !clash8){ 
 
 # ---------------------------------------------------------------- 8. mass, sizes, footprints, sounds
 rep('golem:18, golemite:6, minions:2 };', 'golem:18, golemite:6, minions:2, darkprince:6, icewizard:5, princess:3 };')
-rep('golem:26, golemite:17, minions:13 };', 'golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:20, tesla:16 };')
+rep('golem:26, golemite:17, minions:13 };', 'golem:26, golemite:17, minions:13, skelarmy:11, minionhorde:13, threemusk:14, darkprince:19, icewizard:14, princess:12, goblinhut:17, barbhut:18, tesla:16 };')
 rep('tombstone:16, infernotower:17 }[key]', 'tombstone:16, infernotower:17, goblinhut:16, barbhut:18, tesla:15 }[key]')
 rep('golemite:["swing",120,0.36], minions:["bite",120,0.36],', 'golemite:["swing",120,0.36], minions:["bite",120,0.36], darkprince:["lance",100,0.6], icewizard:["magic",100,0.4], princess:["arrow",120,0.5], tesla:["tzap",90,0.6],')
 before('  else if(kind === "bite"){', '''  else if(kind === "tzap"){ mrTone({ type:"sawtooth", f0:1100, f1:180, dur:0.1, vol:0.3 * v }); mrNoise({ hp:true, f0:4200, dur:0.06, vol:0.24 * v }); }
