@@ -1147,12 +1147,17 @@ function frostSpray(view, uid, x0, y0, bx, by, al, seed){ /* a widening breath o
   var hg = ag.createRadialGradient(ax, ay, 0, ax, ay, 9); hg.addColorStop(0, "rgba(255,255,255," + (0.95*al).toFixed(2) + ")"); hg.addColorStop(1, "rgba(120,210,255,0)"); ag.fillStyle = hg; ag.beginPath(); ag.arc(ax, ay, 9, 0, 7); ag.fill();
   ag.restore();
 }
+var _whk = {};
 function whackOf(u){ /* null = not hitting; k = how far the bomb has come over: 0 upright, below 0 leaning back, 1 on the head */
   if(u.key !== "giantskel" || u.deployT > 0 || u.frozen > 0 || u.stun > 0) return null; var t = u.targetRef, left = !!t && t.x < u.x - 4, ty = t ? ((typeof mode !== "undefined" && mode === "guest") ? AH - t.y : t.y) : u.y, hx = t ? t.x : u.x + 26, hy = t ? ty - (t.isTower ? 34 : (DRAW_R[t.key]||13)*1.25) : u.y - 10;
-  if(u.atkT > 0 && u.atkDur > 0){ var q = 1 - u.atkT/u.atkDur; return {frame:4, k:q < 0.45 ? 1 - 0.12*Math.sin(q/0.45*Math.PI) : 1 - (q - 0.45)/0.55, left:left, hit:q, hx:hx, hy:hy}; }
-  if(!(u.cd > 0 && u.cd < 0.42) || !t || (t.isTower ? !t.alive : !(t.hp > 0))) return null;
-  if(Math.hypot(t.x - u.x, ty - u.y) > CARDS.giantskel.range + (t.r||13) + 3) return null;
-  var w = 1 - u.cd/0.42; return {frame:4, k:w < 0.68 ? -0.28*Math.sin(w/0.68*Math.PI/2) : -0.28 + 1.28*Math.pow((w - 0.68)/0.32, 2), left:left, hit:-1, hx:hx, hy:hy};
+  var now = performance.now(), wm = _whk[u.uid] || (_whk[u.uid] = {up:-1e9, hit:-1e9, fast:false}), T0 = 0.5;
+  if(u.atkT > 0 && u.atkDur > 0){ var q = 1 - u.atkT/u.atkDur, kk; if(now - wm.hit > 60) wm.fast = now - wm.up > 200; wm.hit = now; /* a new hit: was the bomb already up? */
+    if(wm.fast && q < 0.4){ kk = q < 0.18 ? -0.22*(q/0.18) : -0.22 + 1.22*Math.pow((q - 0.18)/0.22, 2); return {frame:4, k:kk, left:left, hit:-1, hx:hx, hy:hy}; } /* somebody dropped right on him: a very quick lift and smack */
+    var q0 = wm.fast ? 0.7 : 0.45; return {frame:4, k:q < q0 ? 1 - 0.12*Math.sin(q/q0*Math.PI) : 1 - (q - q0)/(1 - q0), left:left, hit:wm.fast ? (q - 0.4)*1.2 : q, hx:hx, hy:hy}; }
+  if(!t || (t.isTower ? !t.alive : !(t.hp > 0)) || t.burrowed) return null;
+  var gap = Math.hypot(t.x - u.x, ty - u.y) - CARDS.giantskel.range - (t.r||13), near = Math.max(0, gap)/(CARDS.giantskel.speed*1.5 + (!t.isTower && t.targetRef && t.targetRef.uid === u.uid && Math.hypot(t._pvx||0, t._pvy||0) > 0.05 ? (CARDS[t.key].speed||0)*1.5 : 0)), left9 = Math.max(u.cd||0, near); /* seconds until the hit: his timer or his last steps, whichever is longer */
+  if(left9 >= T0) return null; if(gap <= 0 && !(u.cd > 0) && now - wm.up > 200) return null; /* already in reach with no swing coming, or somebody dropped on him: the quick version shows with the hit */
+  var w = 1 - left9/T0; if(w > 0.35 && left9 > 0) wm.up = now; return {frame:4, k:w < 0.7 ? -0.28*Math.sin(w/0.7*Math.PI/2) : -0.28 + 1.28*Math.pow((w - 0.7)/0.3, 2), left:left, hit:-1, hx:hx, hy:hy};
 }
 function frameForUnit(u){
   if(!u) return 0;

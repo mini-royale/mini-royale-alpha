@@ -591,12 +591,17 @@ if not CARDS_ONLY:
     gsk = re.search(r'\n  giantskel:\{name:[^\n]*', h).group(0); rep(gsk, gsk.replace("speed:34", "speed:27"))
 # He whacks people on the head with the bomb (owner 12-24). Bomb goes up before the hit, comes down over the front as the damage lands, then he straightens up. Picture only
 before('  if(u.key==="giantskel" && ph>=0) return ph<0.5 ? 3 : 4;', '  if(u.key==="giantskel"){ var gw = whackOf(u); if(gw) return gw.frame; }\n')
-before('function frameForUnit(u){', """function whackOf(u){ /* null = not hitting; k = how far the bomb has come over: 0 upright, below 0 leaning back, 1 on the head */
+before('function frameForUnit(u){', """var _whk = {};
+function whackOf(u){ /* null = not hitting; k = how far the bomb has come over: 0 upright, below 0 leaning back, 1 on the head */
   if(u.key !== "giantskel" || u.deployT > 0 || u.frozen > 0 || u.stun > 0) return null; var t = u.targetRef, left = !!t && t.x < u.x - 4, ty = t ? ((typeof mode !== "undefined" && mode === "guest") ? AH - t.y : t.y) : u.y, hx = t ? t.x : u.x + 26, hy = t ? ty - (t.isTower ? 34 : (DRAW_R[t.key]||13)*1.25) : u.y - 10;
-  if(u.atkT > 0 && u.atkDur > 0){ var q = 1 - u.atkT/u.atkDur; return {frame:4, k:q < 0.45 ? 1 - 0.12*Math.sin(q/0.45*Math.PI) : 1 - (q - 0.45)/0.55, left:left, hit:q, hx:hx, hy:hy}; }
-  if(!(u.cd > 0 && u.cd < 0.42) || !t || (t.isTower ? !t.alive : !(t.hp > 0))) return null;
-  if(Math.hypot(t.x - u.x, ty - u.y) > CARDS.giantskel.range + (t.r||13) + 3) return null;
-  var w = 1 - u.cd/0.42; return {frame:4, k:w < 0.68 ? -0.28*Math.sin(w/0.68*Math.PI/2) : -0.28 + 1.28*Math.pow((w - 0.68)/0.32, 2), left:left, hit:-1, hx:hx, hy:hy};
+  var now = performance.now(), wm = _whk[u.uid] || (_whk[u.uid] = {up:-1e9, hit:-1e9, fast:false}), T0 = 0.5;
+  if(u.atkT > 0 && u.atkDur > 0){ var q = 1 - u.atkT/u.atkDur, kk; if(now - wm.hit > 60) wm.fast = now - wm.up > 200; wm.hit = now; /* a new hit: was the bomb already up? */
+    if(wm.fast && q < 0.4){ kk = q < 0.18 ? -0.22*(q/0.18) : -0.22 + 1.22*Math.pow((q - 0.18)/0.22, 2); return {frame:4, k:kk, left:left, hit:-1, hx:hx, hy:hy}; } /* somebody dropped right on him: a very quick lift and smack */
+    var q0 = wm.fast ? 0.7 : 0.45; return {frame:4, k:q < q0 ? 1 - 0.12*Math.sin(q/q0*Math.PI) : 1 - (q - q0)/(1 - q0), left:left, hit:wm.fast ? (q - 0.4)*1.2 : q, hx:hx, hy:hy}; }
+  if(!t || (t.isTower ? !t.alive : !(t.hp > 0)) || t.burrowed) return null;
+  var gap = Math.hypot(t.x - u.x, ty - u.y) - CARDS.giantskel.range - (t.r||13), near = Math.max(0, gap)/(CARDS.giantskel.speed*1.5 + (!t.isTower && t.targetRef && t.targetRef.uid === u.uid && Math.hypot(t._pvx||0, t._pvy||0) > 0.05 ? (CARDS[t.key].speed||0)*1.5 : 0)), left9 = Math.max(u.cd||0, near); /* seconds until the hit: his timer or his last steps, whichever is longer */
+  if(left9 >= T0) return null; if(gap <= 0 && !(u.cd > 0) && now - wm.up > 200) return null; /* already in reach with no swing coming, or somebody dropped on him: the quick version shows with the hit */
+  var w = 1 - left9/T0; if(w > 0.35 && left9 > 0) wm.up = now; return {frame:4, k:w < 0.7 ? -0.28*Math.sin(w/0.7*Math.PI/2) : -0.28 + 1.28*Math.pow((w - 0.7)/0.3, 2), left:left, hit:-1, hx:hx, hy:hy};
 }
 """)
 after('ag.translate(drawXU, cyU+jy+ly+recY);', ' var whk = u.key==="giantskel" ? whackOf(u) : null; if(whk){ if(whk.left) ag.scale(-1, 1); var whA = 0.85, whG = Math.max(0, whk.k), whX = hU*0.9*(0.12*Math.cos(whA) + 0.74*Math.sin(whA)), whY = hU*0.9*(0.12*Math.sin(whA) - 0.74*Math.cos(whA)), whDx = Math.max(-34, Math.min(20, Math.abs(whk.hx - drawXU) - whX)), whDy = Math.max(-26, Math.min(26, whk.hy - (cyU + hU*0.5) - whY)); /* the bomb ends on the head of the target */ ag.translate(whDx*whG, hU*0.5 + whDy*whG); ag.rotate(whk.k*whA); ag.translate(0, -hU*0.5); } if(u.key==="giantskel"){ var gsS = [0.92, 1.08, 1.06, 0.87, 0.90][frameForUnit(u)] || 1; ag.translate(0, hU*0.5); ag.scale(gsS, gsS); ag.translate(0, -hU*0.5); } /* his sheet draws the walk smaller than the other poses (hat 130 wide against 155 to 165): same size in every pose now */')
