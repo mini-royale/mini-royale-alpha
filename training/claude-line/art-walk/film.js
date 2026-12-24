@@ -1,0 +1,10 @@
+// real match, real engine, every drawn frame. node film.js <build> <outdir>
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:560,height:1200},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)));await p.goto('file://'+process.argv[2]);await p.waitForTimeout(3500);
+const r=await p.evaluate(async()=>{window.__FORCE_SEED=7;mode="ai";difficulty="easy";newMatch();stopLoop();aiBrain=function(){};fitArena();let T=1e6;performance.now=()=>T;for(let i=0;i<30;i++){step(SIM_H);T+=1000/60}
+S.units.length=0;[["speargobs",100],["goblins",190],["icewizard",130]].forEach((k,i)=>{deployUnit("P",k[0],k[1],[690,690,780][i],1,1,1)});
+const out=[],log=[],q=arena.width/540;const o=document.createElement('canvas');o.width=480;o.height=720;const g=o.getContext('2d');
+for(let n=0;n<560;n++){if(n===300)deployUnit("E","giant",130,330,1,1,1);step(SIM_H);T+=1000/60;draw();g.drawImage(arena,30*q,440*q,240*q,360*q,0,0,480,720);out.push(o.toDataURL('image/jpeg',.9));log.push(S.units.filter(u=>u.side==="P").map(u=>[u.uid,u.key,+u.x.toFixed(2),+u.y.toFixed(2),frameForUnit(u),+(u.deployT||0).toFixed(2),u.atkT>0?1:0]))}return [out,log,stateHash()]});
+fs.mkdirSync(process.argv[3],{recursive:true});r[0].forEach((d,i)=>fs.writeFileSync(process.argv[3]+'/'+String(i).padStart(3,'0')+'.jpg',Buffer.from(d.split(',')[1],'base64')));fs.writeFileSync(process.argv[3]+'/log.json',JSON.stringify(r[1]));console.log(r[2]);
+const L=r[1],by={};L.forEach((f,i)=>f.forEach(u=>{(by[u[0]+u[1]]=by[u[0]+u[1]]||[]).push([i,...u.slice(2)])}));
+for(const k in by){const a=by[k].filter(z=>z[4]<=0&&!z[5]);let runs=[],c=0,back=0;for(let i=1;i<a.length;i++){if(a[i][3]===a[i-1][3])c++;else{runs.push(c+1);c=0;const d=a[i][3]-a[i-1][3];if(0)back++}}const s={};runs.forEach(x=>s[x]=(s[x]||0)+1);console.log(k,'screen frames each pose is held:',JSON.stringify(s),'poses out of order',back,'poses used',[...new Set(a.map(z=>z[3]))].sort((x,y)=>x-y).join())}
+await b.close()})()
