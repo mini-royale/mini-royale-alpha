@@ -119,3 +119,8 @@ r('var dtP = PR.dt || 1, slP = PR.sl || SL,', 'var slP = PR.sl || SL, dtP = PR.d
 r('function foeProfFor(side){', 'function foeProfFor(side, own){\n  if(own && own.FM === "self") return own;')
 r('foeProf: foeProfFor(side), specs', 'foeProf: foeProfFor(side, prof), specs')
 r('  var foeProf = foeProfFor(side);', '  var foeProf = foeProfFor(side, prof);')
+# TWO10 gene PROP.two = "avg" | "min": every defense option is tried against two imagined foes, D.FM's and the Hard bot; score = average, or the worse one. Needs PROP.cap (steps get coarser to pay for it). Absent = no change.
+r('Math.ceil(cP.length * (PR.h + slP) / slP / PR.cap)', 'Math.ceil(cP.length * (PR.two ? 2 : 1) * (PR.h + slP) / slP / PR.cap)')
+r('dl:Math.round(slP / dtP) }; })); jobP.dt = dtP;', 'dl:Math.round(slP / dtP) }; })); if(PR.two && cP.length > 1){ var fpT = profForTier("hard"); jobP.specs = jobP.specs.concat(jobP.specs.map(function(s){ return Object.assign({ fp:fpT }, s); })); jobP.total *= 2; } jobP.dt = dtP;')
+r('aiBrain(HQ, j.foeSide, j.foeProf);', 'aiBrain(HQ, j.foeSide, sp.fp || j.foeProf);')
+r('finish:function(sc){ var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] + (PR.mix', 'finish:function(sc){ if(PR.two){ var nT = cP.length; sc = cP.map(function(_, i){ return PR.two === "min" ? Math.min(sc[i], sc[i + nT]) : (sc[i] + sc[i + nT]) / 2; }); } var b = 0; for(var q = 1; q < sc.length; q++) if(sc[q] + (PR.mix')
