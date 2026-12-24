@@ -180,3 +180,4 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - **Old cards change here, 3:** spawn impact (the shove when a card lands on an enemy; the owner keeps the rule) is now 30 px at most per played card, as the rule always said. Group cards used to add up, 64 px at worst. The shove is drawn as a 0.17 s glide instead of a hop. Ground cards never move fliers (`air.js`, 840 checks), which the owner wants kept.
 - P.E.K.K.A walks with 7 poses made by the bot chat from her own sheet (`cards/art-in-use/pekka7.webp`). The owner has the bot chat's clip.
 - Owner: Knight, Musketeer, Skeletons and Valkyrie changes are settled. Do not ask again.
+- Test page is version 19 = commit f0f1742 (candidate md5 d11d0272a0b190114f796927b25bfad3), updated 12-24 01:31 UTC after the bot chat's audit passed. Not in it: Muse's goblin run and Ice Wizard sheets, the Champion and Challenger decks. Musketeer's range stays unless the owner brings it up.
