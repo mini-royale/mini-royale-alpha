@@ -85,3 +85,10 @@ r("  if(D.PAT && !emergency && ELIX() < D.PAT.el", """  if(D.leakMax != null){ i
 r('b = q; doP(cP[b]); } };', 'b = q; if(D.dHold && cP[b][4] < 0) (side === "E" ? S.aiMem : S.aiMemP)._pH = S.elapsed; doP(cP[b]); } };')
 i5 = s.index('  function defend(A){'); j5 = s.index('    var ranked = [];', i5); assert j5 - i5 < 2500
 s = s[:j5] + '    if(ROLLING===0 && ((D.dHold && mem._pH != null && S.elapsed - mem._pH < D.dHold) || (D.dChk && mem._laT != null && S.elapsed - mem._laT <= (D.laDefCd == null ? 0.7 : D.laDefCd)))) return false;\n' + s[j5:]
+# TEACH6 teacher engine only: dTeach.prop = k keeps just the options the live bot would check (usual card + the net's k picks), to split the teacher's gain into "more options" and "less noise".
+if 'if(D.dTeach){' in s:
+    r('if(DT.lag){ if(mem._dtAt == null', '''if(DT.prop && D.PROP && (!DT.lag || (mem._dtAt != null && S.tick - mem._dtAt >= DT.lag && S.tick - mem._dtAt <= DT.lag + 20))){ var twT = function(t){ return Math.round(Math.max(0, t.hp)); };
+          var vT = propScore(D.PROP.net, { ax:P.ax, el:Math.round(ELIX()*10)/10, es:Math.round(EST()*10)/10, ot:S.ot?1:0, t:S.tick, h:HAND, tm:(side==="E"?S.towersE:S.towersP).map(twT), tf:(side==="E"?S.towersP:S.towersE).map(twT), lx:Math.round(P.leadX), ly:Math.round(P.leadYB), dg:Math.round(A.danger),
+            u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:optT.map(function(o){ return [o.k, o.x, o.y, o.tag]; }) });
+          optT = [optT[0]].concat(vT.map(function(v, i){ return [v, i]; }).slice(1).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, DT.prop).map(function(q){ return optT[q[1]]; })); }
+        if(DT.lag){ if(mem._dtAt == null''')
