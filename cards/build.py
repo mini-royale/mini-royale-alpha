@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 42;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 43;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -551,9 +551,35 @@ if not CARDS_ONLY:
     before("  for(var sepI=0; sepI<S.units.length; sepI++){", """  S.units.forEach(function(u){ if(u.passT) u.passT = Math.max(0, u.passT - dt); if(u.hp <= 0 || u.flying || CARDS[u.key].building) return; if(u._jx === undefined || Math.hypot(u.x-u._jx, u.y-u._jy) > 8 || u.atkT > 0 || u.deployT > 0 || u.frozen > 0 || u.stun > 0 || u.burrowed){ u._jx = u.x; u._jy = u.y; u._jt = 0; } else u._jt += dt; }); /* bridge jam watch */
 """)
     after("      if(sdd <= 0.01){ sdx = 1; sdy = 0; sdd = 1; }\n      var sMin = Math.max(8, Math.min((sa.r||13) + (sb.r||13) - 3, Math.min((sac.range||15) + (sb.r||13), (sbc.range||15) + (sa.r||13)) - 1));", """
+      if(sa.side !== sb.side && !sa.flying && sdd < sMin + 6 && sa.targetRef !== sb && sb.targetRef !== sa && (sa.sideT > 0 && sb.sideT > 0 || (sa._jt||0) >= 0.6 && (sb._jt||0) >= 0.6)) sideStep(sa, sb, sMin);
       if(sa.side !== sb.side && sdd < sMin && sa.targetRef !== sb && sb.targetRef !== sa){ if((sa._jt||0) >= 2 && (sb._jt||0) >= 2){ sa.passT = sb.passT = 0.5; } if(sa.passT > 0 && sb.passT > 0){ sa.passT = Math.max(sa.passT, 0.2); sb.passT = Math.max(sb.passT, 0.2); continue; } }""")
 
     rep('tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){', 'tgtBand26 && tgtCorr26 && u.targetRef && (u.targetRef.key === "princess" || (u._jt||0) >= 2 || u.jamGo > 0)){ if((u._jt||0) >= 2) u.jamGo = 0.6; else u.jamGo = Math.max(0, (u.jamGo||0) - dt);')
+
+    # two melee units in reach of each other on the bridge's edge strip were not allowed to swing and stood still; after 1.5 s stuck they fight
+    rep('else if(c.range <= 40 && tgt.key !== "princess" && ((uBand26 && Math.abs(u.x-118) > 23', 'else if(c.range <= 40 && tgt.key !== "princess" && !((u._jt||0) >= 1.5 && uCorr26 && tCorr26 && d <= rng) && ((uBand26 && Math.abs(u.x-118) > 23')
+    # owner 12-24: units stuck against each other walk around each other instead of standing or going through (the 2 s slip-through above is only the last resort)
+    before("function moveToward(u, tx, ty, dt){", """function sideStep(a, b, need){ /* two enemies stuck head-on, neither fighting the other: they step apart to opposite shoulders of the lane and walk past. sideX = where this unit wants to be across the lane; it lasts while they are close */
+  if(Math.abs(a.x - b.x) >= need && !(a.sideT > 0)) return; /* already beside each other */
+  var half = (need + 1)/2, mid = (a.x + b.x)/2, s = a.sideT > 0 && b.sideT > 0 ? (a.sideX <= b.sideX ? 1 : -1) : Math.abs(a.x - b.x) > 0.5 ? (a.x < b.x ? 1 : -1) : (a.side === "P" ? 1 : -1);
+  if(Math.min(a.y, b.y) < RIVER + 48 && Math.max(a.y, b.y) > RIVER - 48){ var lo = mid < 270 ? 84 : 388, hi = lo + 68; mid = lo + half > hi - half ? (lo + hi)/2 : Math.max(lo + half, Math.min(hi - half, mid)); }
+  a.sideX = mid - s*half; b.sideX = mid + s*half; a.sideT = b.sideT = 0.7;
+}
+""")
+    before("  var px27 = u.x, py27 = u.y; /* BV39 flags-E pre-move position", """  if(u.sideT > 0 && !u.flying){ u.sideT = Math.max(0, u.sideT - dt); if(Math.abs(u.x - u.sideX) > 2){ gx = u.sideX; gy = u.y + (gy > u.y ? 1 : -1)*Math.abs(u.x - u.sideX)*0.25; } else { gx = u.sideX; gy = u.y + (gy > u.y ? 40 : -40); } }
+""")
+# owner 12-24: Baby Dragon looked as if he jumped forward. His hover swung the picture 5 px up and down once a second (drawn speed 0.62x to 1.44x of his real, constant speed). Now 2 px and slower. Picture only
+rep('Math.sin(performance.now()/1000*6 + (u.uid||u.x)*1.7)*5)', '(u.key === "babydrag" ? Math.sin(performance.now()/1000*2.6 + (u.uid||u.x)*1.7)*2 : Math.sin(performance.now()/1000*6 + (u.uid||u.x)*1.7)*5))')
+
+# ---------------------------------------------------------------- 15. bot decks (owner: Champion plays a pool of its strongest decks, Challenger its best deck, sometimes a near-equal one, Master leans to the strong ones; Berserker only for Challenger). Win shares from the deck cup, 290 games each
+if not CARDS_ONLY:
+    before("function effectiveAiDeck(seed){", """var TOP_DECKS = [["hog","rage","minions","minipekka","skelarmy","valkyrie","speargobs","tombstone"],["barbarians","minipekka","wizard","skelarmy","log","lightning","knight","minions"],["hog","log","minions","minipekka","skeletons","darkprince","speargobs","tombstone"],["balloon","giantskel","witch","barbarians","babydrag","tombstone","poison","zap"],["golem","witch","minions","barbarians","musketeer","tombstone","poison","zap"]], TOP_DECK_W = [25,22,21,18,14]; /* .87 .85 .84 .83 .80 */
+function topDeck(r){ r *= 100; for(var i = 0; i < TOP_DECKS.length - 1; i++){ r -= TOP_DECK_W[i]; if(r < 0) break; } return TOP_DECKS[i].slice(); }
+""")
+    before("  var pick = seed != null ? Math.floor(mulberry((seed ^ 0x5eeddec) >>> 0)()", """  if(difficulty === "champ" || difficulty === "master"){ var tdR = seed != null ? mulberry((seed ^ 0x70bdec) >>> 0) : Math.random, tdA = tdR(), tdB = tdR(); if(difficulty === "champ" || tdA < 0.5) return { deck: topDeck(tdB), manual:false }; }
+""")
+    h, nc = re.subn(r'var CHLG_DECKS *= *\[.*?\]\];?', lambda m: 'var CHLG_DECKS = [["berserker","log","minions","minipekka","skeletons","darkprince","speargobs","tombstone"],["berserker","rage","minions","minipekka","skelarmy","valkyrie","speargobs","tombstone"]];', h, count=1, flags=re.S); assert nc == 1; n_edits += 1
+    h, nc = re.subn(r'CHLG_DECK_W *= *\[[^\]]*\]', 'CHLG_DECK_W = [75,25]', h, count=1); assert nc == 1; n_edits += 1
 
 # ---------------------------------------------------------------- 14. spawn impact (owner keeps the shove): one played card moves an enemy 30 px at most in total, as the rule always said; before, every body of a group card added its own shove. CHANGES OLD GROUP CARDS
 if not CARDS_ONLY:
