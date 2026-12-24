@@ -261,7 +261,7 @@ rep('''function damage(u, dmg, bySide){
 before('  if(key === "lightning"){ applyLightning(side, x, y); return; }', '''  if(key === "rocket" || key === "gobbarrel"){ /* thrown from the King like the Fireball; the Goblin Barrel is the slowest, then the Rocket */
     if(!S.projs) S.projs = [];
     var ktN = (side==="P" ? S.towersP : S.towersE)[2], nx0 = ktN ? ktN.x : 270, ny0 = ktN ? ktN.y : (side==="P" ? 712 : 108), nD = Math.hypot(x-nx0, y-ny0);
-    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? Math.max(0.9, Math.min(2.0, nD/330)) : Math.max(1.2, Math.min(3.0, nD/200)) /* owner 12-23: slow enough to react to, was 440 */) });
+    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? 0.35 + nD/430 /* owner 12-24: a fixed take-off, then the same speed at every distance; the old 0.9 s minimum made every near shot take equally long */ : Math.max(1.2, Math.min(3.0, nD/200)) /* owner 12-23: slow enough to react to, was 440 */) });
     return;
   }
   if(key === "log"){ /* rolls away from its own side; "hit" is a string so snapshots copy it by value */
@@ -587,6 +587,22 @@ if not CARDS_ONLY:
     rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
     rep('(t.side==="P" ? t.y-o.y : o.y-t.y) <= 190); /* BV40-princess forward cap */', '(t.side==="P" ? t.y-o.y : o.y-t.y) <= 166); /* forward cap: her own river bank */')
     rep('ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410);', 'ag.rect(0, rt.side==="P" ? 434 : 0, 540, 386);')
+# Giant Skeleton (owner 12-24: "should not be fast"): walks like Musketeer, 27, was 34, quicker than the Knight
+    gsk = re.search(r'\n  giantskel:\{name:[^\n]*', h).group(0); rep(gsk, gsk.replace("speed:34", "speed:27"))
+# He whacks people on the head with the bomb (owner 12-24). Bomb goes up before the hit, comes down over the front as the damage lands, then he straightens up. Picture only
+before('  if(u.key==="giantskel" && ph>=0) return ph<0.5 ? 3 : 4;', '  if(u.key==="giantskel"){ var gw = whackOf(u); if(gw) return gw.frame; }\n')
+before('function frameForUnit(u){', """function whackOf(u){ /* null = not hitting; k = how far the bomb has come over: 0 upright, below 0 leaning back, 1 on the head */
+  if(u.key !== "giantskel" || u.deployT > 0 || u.frozen > 0 || u.stun > 0) return null; var t = u.targetRef, left = !!t && t.x < u.x - 4, ty = t ? ((typeof mode !== "undefined" && mode === "guest") ? AH - t.y : t.y) : u.y, hx = t ? t.x : u.x + 26, hy = t ? ty - (t.isTower ? 34 : (DRAW_R[t.key]||13)*1.25) : u.y - 10;
+  if(u.atkT > 0 && u.atkDur > 0){ var q = 1 - u.atkT/u.atkDur; return {frame:4, k:q < 0.45 ? 1 - 0.12*Math.sin(q/0.45*Math.PI) : 1 - (q - 0.45)/0.55, left:left, hit:q, hx:hx, hy:hy}; }
+  if(!(u.cd > 0 && u.cd < 0.42) || !t || (t.isTower ? !t.alive : !(t.hp > 0))) return null;
+  if(Math.hypot(t.x - u.x, ty - u.y) > CARDS.giantskel.range + (t.r||13) + 3) return null;
+  var w = 1 - u.cd/0.42; return {frame:4, k:w < 0.68 ? -0.28*Math.sin(w/0.68*Math.PI/2) : -0.28 + 1.28*Math.pow((w - 0.68)/0.32, 2), left:left, hit:-1, hx:hx, hy:hy};
+}
+""")
+after('ag.translate(drawXU, cyU+jy+ly+recY);', ' var whk = u.key==="giantskel" ? whackOf(u) : null; if(whk){ if(whk.left) ag.scale(-1, 1); var whA = 0.85, whG = Math.max(0, whk.k), whX = hU*0.9*(0.12*Math.cos(whA) + 0.74*Math.sin(whA)), whY = hU*0.9*(0.12*Math.sin(whA) - 0.74*Math.cos(whA)), whDx = Math.max(-34, Math.min(20, Math.abs(whk.hx - drawXU) - whX)), whDy = Math.max(-26, Math.min(26, whk.hy - (cyU + hU*0.5) - whY)); /* the bomb ends on the head of the target */ ag.translate(whDx*whG, hU*0.5 + whDy*whG); ag.rotate(whk.k*whA); ag.translate(0, -hU*0.5); } if(u.key==="giantskel"){ var gsS = [0.92, 1.08, 1.06, 0.87, 0.90][frameForUnit(u)] || 1; ag.translate(0, hU*0.5); ag.scale(gsS, gsS); ag.translate(0, -hU*0.5); } /* his sheet draws the walk smaller than the other poses (hat 130 wide against 155 to 165): same size in every pose now */')
+before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', """  view.units.forEach(function(u){ var w = whackOf(u); if(!w || w.hit < 0 || w.hit > 0.7) return; var sx = w.hx, sy = w.hy - 6, a = 1 - w.hit/0.7, r = 9 + w.hit*20; /* BONK star where the bomb lands */
+    ag.save(); ag.globalAlpha = a; ag.translate(sx, sy); ag.beginPath(); for(var i = 0; i < 16; i++){ var q = i*Math.PI/8, R = i % 2 ? r*0.5 : r; ag[i ? "lineTo" : "moveTo"](Math.cos(q)*R, Math.sin(q)*R); } ag.closePath(); ag.fillStyle = "#ffe14d"; ag.fill(); ag.lineWidth = 2; ag.strokeStyle = "#c8640a"; ag.stroke(); ag.restore(); });
+""")
 # Copy this match (owner 12-24): next to the report that goes to Muse, in the pause menu and on the end screen. The text replays the match exactly (cards/tests/replay-copied.js)
 before("function mrReportSend(reportBtnEl, opts){", """function mrMatchText(){ if(!S || !S.inputLog || !S.inputLog.length) return null; return JSON.stringify({ v:(window.MR_BUILD_TAG || "BV" + BUILD_VER), seed:S.seed, tick:S.tick, over:!!S.over, hash:stateHash(), mode:mode, diff:difficulty, level:botLevel, deckP:S.handP.concat(S.queueP).sort(), my:myDeck, bot:S.enemyDeck, man:!!S.botManual, in:S.inputLog.map(function(i){ return [i.tick, i.side, i.hand, i.x, i.y]; }) }); }
 function mrCopyMatch(b){
