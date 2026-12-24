@@ -725,6 +725,8 @@ try{ if(!window.__HEADLESS && typeof fetch === "function" && /^http/.test(locati
 """)
     before("aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck);", 'aiLearnNow = aiDeckMode === "pool" && !challengeCode && !mrTestMode && (difficulty === "champ" || difficulty === "chlg") ? { t:difficulty, pick:eff.pick || { d:edeck.slice(), p:0.5, x:0 } } : null; ')
     before("  if(!testM){ try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} }", '  if(mode === "ai" && !testM) aiLearnEnd(winnerSide);\n')
+# Walks and frost approved by the owner 12-24, picture only
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import walk_art; h = walk_art.apply(h); n_edits += 1
 
 open(out, "w", encoding="utf8").write(h)
 print("ok:", n_edits, "edits,", len(h.encode()), "bytes ->", out)
