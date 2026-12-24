@@ -74,3 +74,6 @@ r("  var defThresh = brain>=3 ? 10 : 14;\n", "  var defThresh = brain>=3 ? 10 : 
 # CARD4 patient style (a human habit no bot in the league had: 77% of their plays came at 4.5 elixir or less). Gene D.PAT = {el, st, sup, sg}: outside defense, play only with el elixir, or when the foe is counted at st or less (and we hold sg+), or, with sup, behind an own 350+ HP troop over the river. Absent = no change.
 r("  var bankEl = D.bank ? D.bank.el : 0; if(D.saveBig)", """  if(D.PAT && !emergency && ELIX() < D.PAT.el && !(EST() <= D.PAT.st && ELIX() >= D.PAT.sg) && !(D.PAT.sup && S.units.some(function(u){ var c = CARDS[u.key]; return u.side === side && u.hp >= 350 && c && !c.building && Y(u.y) > 330; }))) return;
   var bankEl = D.bank ? D.bank.el : 0; if(D.saveBig)""")
+# PAT.dg = seconds to wait after an own play before adding another defender (is one card enough?), never in an emergency (enemy in reach of a tower) and never against Berserker.
+r("  var defThresh = brain>=3 ? 10 : 14;", """  if(D.PAT && D.PAT.dg){ var elP = ELIX(); if(mem._patE != null && elP < mem._patE - 0.9) mem._patT = S.elapsed; mem._patE = elP; if(!emergency && !hot.berserker && mem._patT != null && S.elapsed - mem._patT < D.PAT.dg) return; }
+  var defThresh = brain>=3 ? 10 : 14;""")
