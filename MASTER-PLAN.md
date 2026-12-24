@@ -192,4 +192,9 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - Rocket flight (owner: speed does not scale with distance): was 330 px/s with a 0.9 s minimum and 2.0 s maximum, so everything within about 300 px took equally long. Now 0.35 s take-off plus 430 px/s at every distance: own side 0.70 s, Princess Tower 1.55 (was 1.56), enemy King 1.75 (was 1.83).
 - Giant Skeleton: speed 34 to 27 (owner: "should not be fast"; the number is mine, same as Musketeer). His hit is now a real whack: bomb up before the hit, down on the target's head as the damage lands, bonk star. All his poses are drawn the same size (picture 4 was about a quarter bigger than his walk). Owner likes the bomb landing on the head. Clip: `cards/concepts/giant-skeleton-whack.mp4`.
 - Princess Tower goals, in his words' sense: not on the bridge, yes for middle lures. Both hold; there is no contradiction.
-- The bot chat's walk-around patch (BUILD_VER 43) is NOT merged here: the owner stopped that step.
+- The bot chat's walk-around patch is merged since version 23 (owner: "go ahead and add any updates needed").
+
+### Version 23, BUILD_VER 43 (12-24)
+- From the bot chat: stuck units walk around each other, stuck melee units fight on the bridge edge, Baby Dragon hovers steadily, Champion draws from its 5 strongest decks, Challenger its best deck 75% and a near-equal one 25%, Master half from the strong 5.
+- Giant Skeleton: first hit is a whack too (he lifts the bomb on his last steps; a very quick version if somebody is dropped on him). When he dies the bomb slips out of his hands, thuds and bounces, and he topples over. Pictures only; the 3 s fuse, its countdown ring and the damage are unchanged. Clips: `cards/concepts/giant-skeleton-whack.mp4` (before the first-hit change), `giant-skeleton-death.mp4`.
+- A second tank behind the first at a tower still gets its hits (30 of 30 cases, on average after 11 s, same as in version 22).
