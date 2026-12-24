@@ -113,3 +113,5 @@ r('while(n > 0 && j.i < sp.h && !j.dead){ if(sp.dl && j.i === sp.dl && sp.fn) sp
 r('W:W, h:PR.h + SL, dl:SL }; })); if(cP.length < 2)', 'W:W, h:Math.round((PR.h + slP) / dtP), dl:Math.round(slP / dtP) }; })); jobP.dt = dtP; if(cP.length < 2)')
 r('var jobP = laJob(side, D, cP.length < 2', 'var dtP = PR.dt || 1, slP = PR.sl || SL, jobP = laJob(side, D, cP.length < 2')
 r('LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ var b = 0;', 'LA_PEND[side] = { S:S, at:S.tick + slP, job:jobP, per:Math.ceil(jobP.total / slP), finish:function(sc){ var b = 0;')
+# PROP.cap = most sim steps per tick for the defense look-ahead: the step length is the smallest of 1..PROP.dt that keeps under it (few options = fine steps, many = coarse).
+r('var dtP = PR.dt || 1, slP = PR.sl || SL,', 'var slP = PR.sl || SL, dtP = PR.dt || 1; if(PR.cap) dtP = Math.max(1, Math.min(dtP, Math.ceil(cP.length * (PR.h + slP) / slP / PR.cap))); var')
