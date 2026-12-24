@@ -1,0 +1,3 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch(),cx=await b.newContext({...devices['iPhone 13']}),p=await cx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+process.argv[2]);await p.waitForTimeout(2500);
+console.log(await p.evaluate(()=>{const q=ladderProf('chlg',4);return JSON.stringify({label:q.label,eMul:q.eMul,think:q.think,react:q.react,PAT:q.PAT,ver:BUILD_VER})}));
+await p.evaluate(()=>{mode="ai";difficulty="chlg";botLevel=5;newMatch(null)});await p.waitForTimeout(45000);console.log(await p.evaluate(()=>JSON.stringify({tick:S.tick,elixirE:S.elixirE,botUnits:S.units.filter(u=>u.side==='E').length,playerTowers:S.towersP.map(t=>Math.round(t.hp))})),er);await b.close()})()
