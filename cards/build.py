@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 41;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 42;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -240,9 +240,6 @@ rep('pb.textContent="🎲 AI Pool";', 'pb.textContent="🎲 Random";')
 rep('      aiDeckMode = "pool"; setPick("ai", "pool"); persistDecks(); renderBuilder();', '      aiOwn(); renderBuilder();')
 rep('(aiDeckMode==="pool" ? "AI Pool (random pro deck)" : "your custom deck")', '(aiKeep ? "your deck, every match" : aiDeckMode==="pool" ? "picks its own deck" : "your deck, next match")')
 # end screen: play the same bot deck again
-rep('<button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>', '<button class="btn gold" id="rematchBtn" type="button">↻ Rematch</button>\n            <button class="btn ghost" id="sameBotBtn" type="button" style="display:none;margin-top:8px">↻ Rematch, same bot deck</button>')
-after('if(rb) rb.textContent = mode==="ai" ? "↻ Rematch vs AI" : "↻ Rematch (same room)";', ' var sbB = $("sameBotBtn"); if(sbB) sbB.style.display = mode==="ai" && aiDeckMode==="pool" && !challengeCode ? "" : "none"; if(rb && mode==="ai" && aiDeckMode==="pool" && !challengeCode) rb.textContent = "↻ Rematch, bot picks again";')
-before('$("rematchBtn").addEventListener("click", function(){ mrRematchClick(); });', '$("sameBotBtn").addEventListener("click", function(){ if(mode !== "ai" || !S || !S.enemyDeck) return; aiUse(S.enemyDeck, false); mrRematchClick(); });\n')
 rep('if(builderTab==="ai") aiDeckMode = "custom";', 'if(builderTab==="ai"){ aiDeckMode = "custom"; if(builderPick.ai === "pool") builderPick.ai = "custom"; }')
 # the waiting ghost shows the card Mirror copies
 i0 = h.index("    var ppC = CARDS[pendingPlay.key];"); i1 = h.index("((DRAW_R[pendingPlay.k", i0) + 400
@@ -538,6 +535,25 @@ rep('m:myDeck, a:aiDeck, mode:aiDeckMode,', 'm:myDeck, a:aiDeck, mode:aiDeckMode
 rep('pick==="pool" ? "🎲 Random" :', 'pick==="pool" ? "Bot\'s own" :'); rep('pb.textContent="🎲 Random";', 'pb.textContent="🤖 Bot\'s own";')
 # restarting a running match replays the bot deck picked for it
 rep('  try{ endMatch("E", "left"); }catch(e){}\n  var eo = $("endOverlay"); if(eo) eo.classList.remove("on");\n  newMatch(null);', '  var onceR = aiOnce; try{ endMatch("E", "left"); }catch(e){}\n  var eo = $("endOverlay"); if(eo) eo.classList.remove("on");\n  if(onceR && aiDeckMode === "pool") aiUse(onceR, false);\n  newMatch(null);')
+
+# ---------------------------------------------------------------- 12. shooters (owner 12-23 / 12-24 "fix everything"): walking after something out of range, a shooter now shoots the nearest enemy troop already in range, also over the river. CHANGES OLD CARDS
+if not CARDS_ONLY:
+    after("  var cur = (c.building && !c.siege && c.dmg > 0) ? null : u.targetRef; /* BV36 audit generic hold bypass */", """
+  if(c.ranged && !c.building && cur && (cur.isTower ? cur.alive : cur.hp > 0 && !cur.burrowed)){
+    var curShot = tDist(u, cur) - (cur.r || 13) <= c.range;
+    if(curShot && !cur.isTower && acrossRiverBlocked(u, cur) && validTargetFor(u, cur)){ var engS = nearestEngager(u); if(!engS || engS === cur) return cur; } /* keep shooting over the water */
+    if(!curShot){ var inS = null, inD = Infinity; for(var si9 = 0; si9 < S.units.length; si9++){ var sv = S.units[si9]; if(sv === cur || sv.side === u.side || sv.hp <= 0 || sv.burrowed || CARDS[sv.key].building || !canTarget(u, sv) || backwardSpawnerLure27(u, sv)) continue; var sd9 = tDist(u, sv) - (sv.r || 13); if(sd9 <= c.range && sd9 < inD){ inD = sd9; inS = sv; } }
+      if(inS){ u.targetRef = inS; return inS; } }
+  }""")
+
+# ---------------------------------------------------------------- 13. bridge jam (owner "fix everything"): two enemy units that are not after each other and have both stood blocked for 2 s slide past each other. CHANGES OLD CARDS, only in a jam
+if not CARDS_ONLY:
+    before("  for(var sepI=0; sepI<S.units.length; sepI++){", """  S.units.forEach(function(u){ if(u.passT) u.passT = Math.max(0, u.passT - dt); if(u.hp <= 0 || u.flying || CARDS[u.key].building) return; if(u._jx === undefined || Math.hypot(u.x-u._jx, u.y-u._jy) > 8 || u.atkT > 0 || u.deployT > 0 || u.frozen > 0 || u.stun > 0 || u.burrowed){ u._jx = u.x; u._jy = u.y; u._jt = 0; } else u._jt += dt; }); /* bridge jam watch */
+""")
+    after("      if(sdd <= 0.01){ sdx = 1; sdy = 0; sdd = 1; }\n      var sMin = Math.max(8, Math.min((sa.r||13) + (sb.r||13) - 3, Math.min((sac.range||15) + (sb.r||13), (sbc.range||15) + (sa.r||13)) - 1));", """
+      if(sa.side !== sb.side && sdd < sMin && sa.targetRef !== sb && sb.targetRef !== sa){ if((sa._jt||0) >= 2 && (sb._jt||0) >= 2){ sa.passT = sb.passT = 0.5; } if(sa.passT > 0 && sb.passT > 0){ sa.passT = Math.max(sa.passT, 0.2); sb.passT = Math.max(sb.passT, 0.2); continue; } }""")
+
+    rep('tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){', 'tgtBand26 && tgtCorr26 && u.targetRef && (u.targetRef.key === "princess" || (u._jt||0) >= 2 || u.jamGo > 0)){ if((u._jt||0) >= 2) u.jamGo = 0.6; else u.jamGo = Math.max(0, (u.jamGo||0) - dt);')
 
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.

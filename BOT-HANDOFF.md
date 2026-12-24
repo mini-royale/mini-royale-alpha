@@ -1,6 +1,6 @@
 # Hand-off to the bot chat, 12-23
 
-**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 875c128d1203641a1b10668d5c2b15ec, BUILD_VER 41). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
+**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 422b61f0d245fab78d6a1f21581e6c6a, BUILD_VER 42). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
 
 **Owner, 12-23:** once it is good enough and mechanically bug free, start with the bot chat and have it "coordinate and comprehensively retrain the bots on all the new cards and continue to upgrade all the models".
 
@@ -59,3 +59,6 @@ Numbers may still move after the owner's own playtest. The walking animation was
 - Poison radius 62 to 75.
 - Small mechanics, new cards only: Barbarian Hut leaves 1 Barbarian when it falls, and its pairs share a lane and target the enemy that set the hut off. Skeleton Army dropped within 30 px of the centre at own-side depth 600+ sends 7 left and 8 right.
 - Skeletons at speed 40 may be stronger: win share .51 to .62 when they replace a card (80 paired matches, +-.12, so not certain). Skeleton Army .54 to .57, Tombstone .57 to .55, no clear change.
+
+## 12-24: rules changed for old cards too (BUILD_VER 42)
+Shooter targeting (an enemy in range beats a chase) and bridge jams (stuck 2 s, then slide past). See MASTER-PLAN.md, "Owner 12-24". No card numbers changed.

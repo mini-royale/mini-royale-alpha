@@ -169,3 +169,11 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - A copied match replays exactly: `node cards/tests/replay-copied.js <same build> <text file>`.
 - **Before shipping:** BUILD_VER must get a fresh number. It has stayed 41 through all test builds, so two different test builds would be let into one online match.
 - Test page is version 18 = commit 656ecc3 (candidate md5 875c128d1203641a1b10668d5c2b15ec), updated 12-23 21:35 UTC. Muse's goblin run and Ice Wizard sheets are not in it.
+
+## Owner 12-24 (through the bot chat): one Rematch button, prepare the release, "fix everything"; goblins knocked outside the arena stay (funny)
+- One Rematch button. It follows the checkbox: ticked = same bot deck, not ticked = the bot picks again.
+- BUILD_VER 42. `cards/tests/version-guard.js` fails if rules change under the same number; 40 and 41 are locked in `cards/rules-by-version.json`. `cards/check-all.sh` runs it first, then every check. At release: `version-guard.js <build> --release`.
+- **Old cards change here, 1:** shooters walking after something out of range now shoot the nearest enemy troop already in range, over the river too. Ignored for 1 s or more in 10 matches: 8 before, 0 after. Dragon beside a chasing Wizard, Musketeer, Ice Wizard: 3.0 to 3.5 s before, 0.4 to 0.5 s after. Win shares (50 paired matches per card, about +-.11): no clear change, Giant .50 to .62 is the biggest.
+- **Old cards change here, 2:** bridge jams. Two tanks head-on could block each other for 36 s; after 2 s stuck they now slide past, and melee units stuck on a bridge walk straight at their target. Longest standstill with real health: Giant 36.3 to 4.9 s, Golem 24.4 to 6.9 s, P.E.K.K.A 37.2 to 9.0 s.
+- Musketeer still takes 2 tower hits before her first shot: that is her range (105; 125 makes it 1). A number, so it waits for the owner.
+- P.E.K.K.A's walk: the bot chat is making it.
