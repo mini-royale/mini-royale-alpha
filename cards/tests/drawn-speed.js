@@ -1,0 +1,9 @@
+// drawn.js <page> <key>: where the unit is DRAWN each frame vs where it is, flying to a tower with nothing around
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:390,height:664},deviceScaleFactor:2})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(process.argv[2]));await p.waitForTimeout(2500);
+const r=await p.evaluate(key=>{mode="ai";newMatch(null);stopLoop();aiBrain=function(){};S.countT=0;let T=9e4;performance.now=()=>T;S.units=[];deployUnit("P",key,118,560);const u=S.units[0],f=arena.width/540;const P=CanvasRenderingContext2D.prototype,D=P.drawImage;let cur=null;const Q=opaqueFrac;
+let out=[];const hp0=P.fillRect;
+P.drawImage=function(im){const a=arguments,m=this.getTransform();let X,Y,W,H;if(a.length>=9){X=a[5];Y=a[6];W=a[7];H=a[8]}else{X=a[1];Y=a[2];W=a[3]||im.width;H=a[4]||im.height}const cx=(m.a*(X+W/2)+m.c*(Y+H/2)+m.e)/f,cy=(m.b*(X+W/2)+m.d*(Y+H/2)+m.f)/f,h=Math.abs(m.d*H)/f;if(Math.abs(cx-u.x)<40&&Math.abs(cy-u.y)<60&&h>25&&h<110)cur=[cx,cy,h];return D.apply(this,a)};
+for(let i=0;i<420;i++){S.elixirP=S.elixirE=0;S.towersE.forEach(t=>t.hp=4000);u.hp=900;step(1/60);T+=1000/60;cur=null;draw();out.push([i,u.x,u.y,cur&&cur[0],cur&&cur[1],cur&&cur[2],u.atkT||0])}
+return out},process.argv[3]);
+let mv=[],mx=0,mn=9,rows=[];for(let i=12;i<r.length;i++){const a=r[i-12],c=r[i];if(!a[4]||!c[4])continue;const real=(a[2]-c[2])*5,dr=(a[4]-c[4])*5;if(real>60){mx=Math.max(mx,dr/real);mn=Math.min(mn,dr/real)}if(i%12===0)rows.push(i+": real "+real.toFixed(0)+" drawn "+dr.toFixed(0)+(c[6]>0?" ATTACK":""))}
+console.log(process.argv[3],"drawn speed while flying: "+mn.toFixed(2)+"x to "+mx.toFixed(2)+"x of real");console.log(rows.join("\n"));await b.close()})()
