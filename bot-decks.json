@@ -1,0 +1,14 @@
+{
+  "note": "Decks the Champion and Challenger bots start from, strongest first. The game reads this file; a bad or missing file means the decks built into the game.",
+  "champ": [
+    ["hog","rage","minions","minipekka","skelarmy","valkyrie","speargobs","tombstone"],
+    ["barbarians","minipekka","wizard","skelarmy","log","lightning","knight","minions"],
+    ["hog","log","minions","minipekka","skeletons","darkprince","speargobs","tombstone"],
+    ["balloon","giantskel","witch","barbarians","babydrag","tombstone","poison","zap"],
+    ["golem","witch","minions","barbarians","musketeer","tombstone","poison","zap"]
+  ],
+  "chlg": [
+    ["berserker","log","minions","minipekka","skeletons","darkprince","speargobs","tombstone"],
+    ["berserker","rage","minions","minipekka","skelarmy","valkyrie","speargobs","tombstone"]
+  ]
+}

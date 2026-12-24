@@ -529,7 +529,7 @@ before('      if(lane27 === null && foeT27 && foeT27[0]', '      if(lane27 === n
 
 # The pair goes for the enemy that set the hut off (nearest ground troop), even one that already got past the hut
 before('deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */', 'var hutU = S.uid; ')
-after('deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */;', ' if(u.key === "barbhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd <= c.spawnSight && hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); }')
+after('deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */;', ' if(u.key === "barbhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd > c.spawnSight + 30) return; if((u.side === "P" ? o.y > RIVER : o.y < RIVER)) hd -= 1000; /* an enemy already on this side of the river comes first (owner 12-24: they ran to two Skeletons across the river while a Mini P.E.K.K.A walked past) */ if(hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); }')
 
 rep('m:myDeck, a:aiDeck, mode:aiDeckMode,', 'm:myDeck, a:aiDeck, mode:aiDeckMode, keep:aiKeep,')
 rep('pick==="pool" ? "🎲 Random" :', 'pick==="pool" ? "Bot\'s own" :'); rep('pb.textContent="🎲 Random";', 'pb.textContent="🤖 Bot\'s own";')
@@ -597,17 +597,22 @@ function slideView(view){ /* a unit that jumped further than it can walk since t
   return Object.assign({}, view, {units: view.units.map(function(u){ var m = _slide[u.uid], k = 1 - (now - m.t0)/170; return k > 0 ? Object.assign({}, u, {x:u.x + m.ox*k*k, y:u.y + m.oy*k*k}) : u; })});
 }
 """)
-rep('  var view = (mode==="guest") ? flipState(S) : S;', '  var view = slideView((mode==="guest") ? flipState(S) : S);')
+before("function draw(){\n  if(!S){ return; }", '''function bankView(view){ /* building pictures hang lower than the spot they stand on, so one at the far bank looked as if it stood in the river: drawn 14 px further back. Picture only */
+  var near = function(u){ return u.y < RIVER - 26 && u.y > RIVER - 48 && CARDS[u.key] && CARDS[u.key].building; };
+  return view.units.some(near) ? Object.assign({}, view, {units: view.units.map(function(u){ return near(u) ? Object.assign({}, u, {y:u.y - 14}) : u; })}) : view;
+}
+''')
+rep('  var view = (mode==="guest") ? flipState(S) : S;', '  var view = bankView(slideView((mode==="guest") ? flipState(S) : S));')
 # P.E.K.K.A walks (owner 12-24 "why can't you fix pekka's walk"): 7 poses made by the bot chat from her own sheet: stand, step, other step, wind-up, hit, pass, pass
 pk7 = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art-in-use", "pekka7.webp"), "rb").read()).decode()
 h, npk = re.subn(r'(?<![a-z])pekka:\["data:image/webp;base64,[A-Za-z0-9+/=]+"', lambda m: 'pekka:["data:image/webp;base64,' + pk7 + '"', h); assert npk == 1; n_edits += 1
 h, npk = re.subn(r'(?<![a-z])pekka:\{n:5,kind:"troop"\}', 'pekka:{n:7,kind:"troop"}', h); assert npk == 1; n_edits += 1
 before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u.key==="pekka") return [1,5,2,6][Math.floor(strideOf(u).n*2) % 4]; /* step, pass, other step, pass */\n')
 
-# ---------------------------------------------------------------- 15. buildings keep off the bridge (owner 12-24, own match replayed: Laser Bow stood on the bridge end). BV32 (blue) and BV35 (red) had let the front row creep 30 and 10 px toward the river; it is one tile back again, the same for both sides. CHANGES OLD BUILDINGS
+# ---------------------------------------------------------------- 15. buildings keep off the bridge (owner 12-24, own match replayed: Laser Bow stood on the bridge end). BV32 (blue) and BV35 (red) had let the front row creep 30 and 10 px toward the river; the front row is now 450 / 370, touching the bank and not over the water, the same for both sides (a full tile back, 465 / 355, was too far for the owner). CHANGES OLD BUILDINGS
 if not CARDS_ONLY:
-    rep("  for(y = 25; y < RIVER; y += TILE) rows.push(y);", "  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);")
-    rep("  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);", "  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);")
+    rep("  for(y = 25; y < RIVER; y += TILE) rows.push(y);", "  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);\n  rows.push(RIVER - DEPLOY_BANK - TILE/2);")
+    rep("  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);", "  rows.push(RIVER + DEPLOY_BANK + TILE/2); /* right up against the river, nothing over the water (owner 12-24) */\n  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);")
 # Princess Towers start shooting when a troop leaves the bridge on their side (owner 12-24: "it hits it after the bridge", like Clash Royale), and still cover lures in the middle: forward reach 190 (middle of the river) to 166 (their own bank), sideways reach 214 unchanged. CHANGES EVERY MATCH
 if not CARDS_ONLY:
     rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
@@ -674,6 +679,52 @@ if not CARDS_ONLY:
         row = re.search(r'\n  ' + k + r': *\{name:[^\n]*', h).group(0); rep(row, row.replace("speed:34", "speed:%d" % sp))
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)
+
+# Barbarian Hut: the pair keeps the enemy that set the hut off a little further than normal sight, or the far one of the two turned round into the other lane (owner's match 12-24). New card only
+rep("dc - (cur.r || 13) <= c.sight + 46)", 'dc - (cur.r || 13) <= c.sight + (u.key === "barbarians" && u._spawnY != null && (u.side === "P" ? cur.y > RIVER : cur.y < RIVER) ? 90 : 46))')
+
+# ---------------------------------------------------------------- 16. Champion and Challenger learn which decks beat THIS player (owner 12-24). Remembered on the player's device only; deck choice only, the brains are untouched. Real matches only: never training, tests, codes, Test Mode or a deck the player set
+if not CARDS_ONLY:
+    before("function effectiveAiDeck(seed){", """var AI_LEARN_KEY = "mrl-botlearn-v1", aiLearnNow = null, aiDeckList = null, AI_LEARN_K = 6; /* K = how many matches a deck's starting guess is worth */
+function aiLearnLoad(){ var o = null; try{ o = JSON.parse(localStorage.getItem(AI_LEARN_KEY) || "null"); }catch(e){} if(!o || typeof o !== "object" || Array.isArray(o)) o = {}; ["champ","chlg"].forEach(function(t){ var a = o[t]; if(!a || !Array.isArray(a.m)) a = { run:0, m:[] }; a.run = +a.run || 0; a.m = a.m.filter(function(e){ return e && validDeck(e.d) && e.n >= 0 && e.w >= 0 && e.w <= e.n + 0.001 && e.p > 0 && e.p < 1 && (t === "chlg" || e.d.indexOf("berserker") < 0); }); o[t] = a; }); return o; }
+function aiDeckId(d){ return d.slice().sort().join(); }
+function aiLearnDecks(t, mem){ /* the strong decks first, in order of strength, then the changed ones remembered for this player */
+  var L = aiDeckList || {}, top = L.champ || TOP_DECKS, own = L.chlg || CHLG_DECKS, seen = {}, out = [];
+  function add(d, p, x){ var id = aiDeckId(d); if(seen[id]) return; var e = null; mem.m.forEach(function(q){ if(aiDeckId(q.d) === id) e = q; }); seen[id] = 1; out.push({ d:d.slice(), p:p, w:e ? e.w : 0, n:e ? e.n : 0, x:x }); }
+  if(t === "chlg") own.forEach(function(d, i){ add(d, Math.max(0.47, 0.55 - 0.04*i), 0); });
+  top.forEach(function(d, i){ add(d, t === "chlg" ? 0.44 - 0.01*i : 0.53 - 0.015*i, 0); });
+  mem.m.forEach(function(q){ if(q.x) add(q.d, q.p, 1); });
+  out.forEach(function(c){ c.e = (c.w + c.p*AI_LEARN_K)/(c.n + AI_LEARN_K); }); return out;
+}
+function aiCardKind(k){ var c = CARDS[k]; return c.spell ? "s" : c.building ? "b" : c.buildingsOnly ? "t" : "u"; }
+function aiSwapCard(d, pool, r){ /* one card out, one of the same kind and about the same cost in; only cards from the strong decks, which the bots know how to play */
+  var opts = []; d.forEach(function(k, i){ if(k === "berserker") return; pool.forEach(function(q){ if(q !== "berserker" && d.indexOf(q) < 0 && aiCardKind(q) === aiCardKind(k) && Math.abs(CARDS[q].cost - CARDS[k].cost) <= 1) opts.push([i, q]); }); });
+  if(!opts.length) return d; var o = opts[Math.floor(r()*opts.length)], n = d.slice(); n[o[0]] = o[1]; return n;
+}
+function aiLearnPick(t, seed, o){ /* no side effects: the same memory and seed always give the same deck, so the deck shown is the deck played */
+  var mem = (o || aiLearnLoad())[t], cs = aiLearnDecks(t, mem), r = mulberry((seed ^ 0x1ea12) >>> 0), any = cs.some(function(c){ return c.n > 0; }); if(!any) return null;
+  var best = cs.slice().sort(function(a, b){ return b.e - a.e; })[0];
+  if(r() < (mem.run >= 2 ? 0.5 : 0.1)){ /* winning: try something else against this player */
+    if(r() < 0.5){ var pool = []; cs.forEach(function(c){ if(!c.x) c.d.forEach(function(k){ if(pool.indexOf(k) < 0) pool.push(k); }); }); var v = aiSwapCard(best.d, pool, r); if(r() < 0.3) v = aiSwapCard(v, pool, r); return { d:v, p:Math.max(0.3, Math.min(0.55, best.e) - 0.02), x:1 }; }
+    var lo = cs.filter(function(c){ return c !== best && c.e > 0.35; }).sort(function(a, b){ return a.n - b.n || b.e - a.e; }); if(lo.length) return lo[0];
+  }
+  if(t === "chlg") return best;
+  var win = null, wv = -9; cs.forEach(function(c){ var z = (r() + r() + r() + r() - 2)*1.73, v = c.e + z*Math.sqrt(c.e*(1 - c.e)/(c.n + AI_LEARN_K + 1)); if(v > wv){ wv = v; win = c; } }); return win;
+}
+function aiLearnAdd(o, t, pick, res){ /* res: 1 = the bot won, 0.5 = draw, 0 = the player won. Old matches slowly count less, so it keeps up when the player changes */
+  var mem = o[t], id = aiDeckId(pick.d), e = null; mem.m.forEach(function(q){ q.w *= 0.97; q.n *= 0.97; if(aiDeckId(q.d) === id) e = q; });
+  if(!e){ e = { d:pick.d.slice(), p:pick.p, x:pick.x ? 1 : 0, w:0, n:0 }; mem.m.push(e); } e.w += res; e.n += 1; mem.run = res === 1 ? mem.run + 1 : res === 0 ? 0 : mem.run;
+  var ch = mem.m.filter(function(q){ return q.x; }); if(ch.length > 8){ ch.sort(function(a, b){ return (a.w + a.p*AI_LEARN_K)/(a.n + AI_LEARN_K) - (b.w + b.p*AI_LEARN_K)/(b.n + AI_LEARN_K); }); var out = ch[0] === e ? ch[1] : ch[0]; mem.m = mem.m.filter(function(q){ return q !== out; }); }
+  return o;
+}
+function aiLearnEnd(winnerSide){ var a = aiLearnNow; aiLearnNow = null; if(!a || !S || (S.tick || 0) < 1800) return; /* under 30 s: a restart, not a match */ try{ localStorage.setItem(AI_LEARN_KEY, JSON.stringify(aiLearnAdd(aiLearnLoad(), a.t, a.pick, winnerSide === "E" ? 1 : winnerSide === "P" ? 0 : 0.5))); }catch(e){} }
+/* the strong decks can also come from a small file beside the game, so they can change without a new game version; no file or a bad one = the decks built in */
+try{ if(!window.__HEADLESS && typeof fetch === "function" && /^http/.test(location.protocol || "")) fetch("bot-decks.json", { cache:"no-cache" }).then(function(q){ return q.ok ? q.json() : null; }).then(function(j){ if(!j) return; var o = {}; ["champ","chlg"].forEach(function(t){ var l = (Array.isArray(j[t]) ? j[t] : []).filter(function(d){ return validDeck(d) && (t === "chlg" || d.indexOf("berserker") < 0); }).slice(0, 8); if(l.length) o[t] = l; }); aiDeckList = o; }).catch(function(){}); }catch(e){}
+""")
+    before('  if(difficulty === "chlg"){ // Challenger: weighted draw', """  if((difficulty === "chlg" || difficulty === "champ") && seed != null && !TRAINING && !window.__HEADLESS && window.__FORCE_SEED == null){ var lp = aiLearnPick(difficulty, seed); if(lp) return { deck:lp.d.slice(), manual:difficulty === "chlg", pick:lp }; }
+""")
+    before("aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck);", 'aiLearnNow = aiDeckMode === "pool" && !challengeCode && !mrTestMode && (difficulty === "champ" || difficulty === "chlg") ? { t:difficulty, pick:eff.pick || { d:edeck.slice(), p:0.5, x:0 } } : null; ')
+    before("  if(!testM){ try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} }", '  if(mode === "ai" && !testM) aiLearnEnd(winnerSide);\n')
 
 # Walks and frost approved by the owner 12-24, picture only
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import walk_art; h = walk_art.apply(h); n_edits += 1

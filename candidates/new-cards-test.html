@@ -1728,6 +1728,41 @@ try{ aiKeep = !!(JSON.parse(localStorage.getItem("mrl-decks") || "null") || {}).
 function trioHolds(u){ var t = u.targetRef; return !!t && (t.isTower ? t.alive : t.hp > 0) && Math.hypot(t.x-u.x, t.y-u.y) <= CARDS.musketeer.range + (t.r||13); }
 var TOP_DECKS = [["hog","rage","minions","minipekka","skelarmy","valkyrie","speargobs","tombstone"],["barbarians","minipekka","wizard","skelarmy","log","lightning","knight","minions"],["hog","log","minions","minipekka","skeletons","darkprince","speargobs","tombstone"],["balloon","giantskel","witch","barbarians","babydrag","tombstone","poison","zap"],["golem","witch","minions","barbarians","musketeer","tombstone","poison","zap"]], TOP_DECK_W = [25,22,21,18,14]; /* .87 .85 .84 .83 .80 */
 function topDeck(r){ r *= 100; for(var i = 0; i < TOP_DECKS.length - 1; i++){ r -= TOP_DECK_W[i]; if(r < 0) break; } return TOP_DECKS[i].slice(); }
+var AI_LEARN_KEY = "mrl-botlearn-v1", aiLearnNow = null, aiDeckList = null, AI_LEARN_K = 6; /* K = how many matches a deck's starting guess is worth */
+function aiLearnLoad(){ var o = null; try{ o = JSON.parse(localStorage.getItem(AI_LEARN_KEY) || "null"); }catch(e){} if(!o || typeof o !== "object" || Array.isArray(o)) o = {}; ["champ","chlg"].forEach(function(t){ var a = o[t]; if(!a || !Array.isArray(a.m)) a = { run:0, m:[] }; a.run = +a.run || 0; a.m = a.m.filter(function(e){ return e && validDeck(e.d) && e.n >= 0 && e.w >= 0 && e.w <= e.n + 0.001 && e.p > 0 && e.p < 1 && (t === "chlg" || e.d.indexOf("berserker") < 0); }); o[t] = a; }); return o; }
+function aiDeckId(d){ return d.slice().sort().join(); }
+function aiLearnDecks(t, mem){ /* the strong decks first, in order of strength, then the changed ones remembered for this player */
+  var L = aiDeckList || {}, top = L.champ || TOP_DECKS, own = L.chlg || CHLG_DECKS, seen = {}, out = [];
+  function add(d, p, x){ var id = aiDeckId(d); if(seen[id]) return; var e = null; mem.m.forEach(function(q){ if(aiDeckId(q.d) === id) e = q; }); seen[id] = 1; out.push({ d:d.slice(), p:p, w:e ? e.w : 0, n:e ? e.n : 0, x:x }); }
+  if(t === "chlg") own.forEach(function(d, i){ add(d, Math.max(0.47, 0.55 - 0.04*i), 0); });
+  top.forEach(function(d, i){ add(d, t === "chlg" ? 0.44 - 0.01*i : 0.53 - 0.015*i, 0); });
+  mem.m.forEach(function(q){ if(q.x) add(q.d, q.p, 1); });
+  out.forEach(function(c){ c.e = (c.w + c.p*AI_LEARN_K)/(c.n + AI_LEARN_K); }); return out;
+}
+function aiCardKind(k){ var c = CARDS[k]; return c.spell ? "s" : c.building ? "b" : c.buildingsOnly ? "t" : "u"; }
+function aiSwapCard(d, pool, r){ /* one card out, one of the same kind and about the same cost in; only cards from the strong decks, which the bots know how to play */
+  var opts = []; d.forEach(function(k, i){ if(k === "berserker") return; pool.forEach(function(q){ if(q !== "berserker" && d.indexOf(q) < 0 && aiCardKind(q) === aiCardKind(k) && Math.abs(CARDS[q].cost - CARDS[k].cost) <= 1) opts.push([i, q]); }); });
+  if(!opts.length) return d; var o = opts[Math.floor(r()*opts.length)], n = d.slice(); n[o[0]] = o[1]; return n;
+}
+function aiLearnPick(t, seed, o){ /* no side effects: the same memory and seed always give the same deck, so the deck shown is the deck played */
+  var mem = (o || aiLearnLoad())[t], cs = aiLearnDecks(t, mem), r = mulberry((seed ^ 0x1ea12) >>> 0), any = cs.some(function(c){ return c.n > 0; }); if(!any) return null;
+  var best = cs.slice().sort(function(a, b){ return b.e - a.e; })[0];
+  if(r() < (mem.run >= 2 ? 0.5 : 0.1)){ /* winning: try something else against this player */
+    if(r() < 0.5){ var pool = []; cs.forEach(function(c){ if(!c.x) c.d.forEach(function(k){ if(pool.indexOf(k) < 0) pool.push(k); }); }); var v = aiSwapCard(best.d, pool, r); if(r() < 0.3) v = aiSwapCard(v, pool, r); return { d:v, p:Math.max(0.3, Math.min(0.55, best.e) - 0.02), x:1 }; }
+    var lo = cs.filter(function(c){ return c !== best && c.e > 0.35; }).sort(function(a, b){ return a.n - b.n || b.e - a.e; }); if(lo.length) return lo[0];
+  }
+  if(t === "chlg") return best;
+  var win = null, wv = -9; cs.forEach(function(c){ var z = (r() + r() + r() + r() - 2)*1.73, v = c.e + z*Math.sqrt(c.e*(1 - c.e)/(c.n + AI_LEARN_K + 1)); if(v > wv){ wv = v; win = c; } }); return win;
+}
+function aiLearnAdd(o, t, pick, res){ /* res: 1 = the bot won, 0.5 = draw, 0 = the player won. Old matches slowly count less, so it keeps up when the player changes */
+  var mem = o[t], id = aiDeckId(pick.d), e = null; mem.m.forEach(function(q){ q.w *= 0.97; q.n *= 0.97; if(aiDeckId(q.d) === id) e = q; });
+  if(!e){ e = { d:pick.d.slice(), p:pick.p, x:pick.x ? 1 : 0, w:0, n:0 }; mem.m.push(e); } e.w += res; e.n += 1; mem.run = res === 1 ? mem.run + 1 : res === 0 ? 0 : mem.run;
+  var ch = mem.m.filter(function(q){ return q.x; }); if(ch.length > 8){ ch.sort(function(a, b){ return (a.w + a.p*AI_LEARN_K)/(a.n + AI_LEARN_K) - (b.w + b.p*AI_LEARN_K)/(b.n + AI_LEARN_K); }); var out = ch[0] === e ? ch[1] : ch[0]; mem.m = mem.m.filter(function(q){ return q !== out; }); }
+  return o;
+}
+function aiLearnEnd(winnerSide){ var a = aiLearnNow; aiLearnNow = null; if(!a || !S || (S.tick || 0) < 1800) return; /* under 30 s: a restart, not a match */ try{ localStorage.setItem(AI_LEARN_KEY, JSON.stringify(aiLearnAdd(aiLearnLoad(), a.t, a.pick, winnerSide === "E" ? 1 : winnerSide === "P" ? 0 : 0.5))); }catch(e){} }
+/* the strong decks can also come from a small file beside the game, so they can change without a new game version; no file or a bad one = the decks built in */
+try{ if(!window.__HEADLESS && typeof fetch === "function" && /^http/.test(location.protocol || "")) fetch("bot-decks.json", { cache:"no-cache" }).then(function(q){ return q.ok ? q.json() : null; }).then(function(j){ if(!j) return; var o = {}; ["champ","chlg"].forEach(function(t){ var l = (Array.isArray(j[t]) ? j[t] : []).filter(function(d){ return validDeck(d) && (t === "chlg" || d.indexOf("berserker") < 0); }).slice(0, 8); if(l.length) o[t] = l; }); aiDeckList = o; }).catch(function(){}); }catch(e){}
 function effectiveAiDeck(seed){
   // Returns {deck, manual}: manual=true only for a hand-built custom bot
   // deck — the ONLY way Berserker OP reaches the bot (auto-pick rule).
@@ -1737,6 +1772,7 @@ function effectiveAiDeck(seed){
   // the old unseeded pick dealing different decks to identical runs).
   if(challengeCode) return { deck: AI_DECKS[hashCode(challengeCode) % AI_DECKS.length].slice(), manual:false };
   if(aiDeckMode === "custom") return { deck: aiDeck.slice(), manual:true };
+  if((difficulty === "chlg" || difficulty === "champ") && seed != null && !TRAINING && !window.__HEADLESS && window.__FORCE_SEED == null){ var lp = aiLearnPick(difficulty, seed); if(lp) return { deck:lp.d.slice(), manual:difficulty === "chlg", pick:lp }; }
   if(difficulty === "chlg"){ // Challenger: weighted draw from its own decks, seeded like the pool pick
     var tw = 0, r, ci; CHLG_DECK_W.forEach(function(w){ tw += w; });
     r = (seed != null ? mulberry((seed ^ 0xc4a11e) >>> 0)() : Math.random()) * tw;
@@ -1756,7 +1792,7 @@ function newMatch(enemyDeck){
   if(mode === "ai"){
     var eff = effectiveAiDeck(seed); edeck = eff.deck; botManual = eff.manual;
     if(!botManual && !TRAINING) edeck = edeck.map(function(k){ return k === "berserker" ? "knight" : k; });
-    if(!TRAINING && !(typeof window !== "undefined" && (window.__HEADLESS || window.__FORCE_SEED != null))){ aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck); aiOnce = null; if(aiDeckMode === "custom" && !aiKeep && !challengeCode){ aiOnce = edeck.slice(); aiOwn(); } }
+    if(!TRAINING && !(typeof window !== "undefined" && (window.__HEADLESS || window.__FORCE_SEED != null))){ aiLearnNow = aiDeckMode === "pool" && !challengeCode && !mrTestMode && (difficulty === "champ" || difficulty === "chlg") ? { t:difficulty, pick:eff.pick || { d:edeck.slice(), p:0.5, x:0 } } : null; aiNextSeed = (Math.random() * 4294967296) >>> 0; aiRememberDeck(edeck); aiOnce = null; if(aiDeckMode === "custom" && !aiKeep && !challengeCode){ aiOnce = edeck.slice(); aiOwn(); } }
   }
   var rng = mulberry(seed);
   var p = shuffledDeck(myDeck, rng), e = shuffledDeck(edeck, rng);
@@ -2352,7 +2388,7 @@ function pickTarget(u){
       return cur; /* v37 (owner): SIGHT INTERCEPTION ERASED entirely — the v35 sight-interception mechanism is gone for every unit (the owner never asked for it). A tower lock now breaks only for a body-contact engager (TRIGGER 3), target death, or the item-13 displacement rules. No unit — Prince and Berserker included — has any special lock or exemption; acquisition is the plain model for everyone. */
     }
     var dc = tDist(u, cur);
-    if((!acrossRiverBlocked(u, cur) || (CARDS[cur.key] && CARDS[cur.key].building)) && !backwardBuildingLure26(u, cur) && !backwardSpawnerLure27(u, cur) && dc - (cur.r || 13) <= c.sight + 46){ /* BV39 flags-E: a lock on a spawner troop that ends up behind a crossed marcher drops instead of dragging him back */ /* reports020: building lock holds across river (lure flip-flop fix) */
+    if((!acrossRiverBlocked(u, cur) || (CARDS[cur.key] && CARDS[cur.key].building)) && !backwardBuildingLure26(u, cur) && !backwardSpawnerLure27(u, cur) && dc - (cur.r || 13) <= c.sight + (u.key === "barbarians" && u._spawnY != null && (u.side === "P" ? cur.y > RIVER : cur.y < RIVER) ? 90 : 46)){ /* BV39 flags-E: a lock on a spawner troop that ends up behind a crossed marcher drops instead of dragging him back */ /* reports020: building lock holds across river (lure flip-flop fix) */
       // Lock holds while the target is still in the fight. TRIGGER 3
       // (batch-2, owner — the Mini P.E.K.K.A pathing fix): TRUE body
       // contact outranks a target she is merely walking to or
@@ -2781,6 +2817,8 @@ function boardVersion(){
 function buildingTileRows(){ /* BV35 red/blue parity: tile rows mirror about RIVER — top half 25,55,...,385 and bottom half 435,465,...,795 (385<->435, 355<->465, 25<->795). The old single grid 15+30j put every enemy building 10px farther back than its blue mirror. Blue rows are byte-identical to before; only red rows move 10px toward the river. */
   var rows = [], y;
   for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);
+  rows.push(RIVER - DEPLOY_BANK - TILE/2);
+  rows.push(RIVER + DEPLOY_BANK + TILE/2); /* right up against the river, nothing over the water (owner 12-24) */
   for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);
   return rows;
 }
@@ -4106,7 +4144,7 @@ function step(dt){
       var sFoe = true; if(c.spawnSight){ sFoe = false; for(var sq = 0; sq < S.units.length; sq++){ var sv9 = S.units[sq]; if(sv9.side !== u.side && sv9.hp > 0 && !CARDS[sv9.key].building && canTarget({key:c.spawnKey}, sv9) && Math.hypot(sv9.x-u.x, sv9.y-u.y) <= c.spawnSight + (sv9.r||13)){ sFoe = true; break; } } } /* HUTS: only spawn while a troop their own troops can hit is near */
       u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt; if(!sFoe && u.spawnT < 0.05) u.spawnT = 0.05;
       u.spawnPulse = Math.max(0, (u.spawnPulse||0) - dt);
-      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; var hutU = S.uid; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */; if(u.key === "barbhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd <= c.spawnSight && hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); } if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } /* BV30 spawn sounds: periodic spawns bypass playCard/mrSfxPlay and were silent — read-only audio observer, !ROLLING excludes rollouts/re-sims */ }
+      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; var hutU = S.uid; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */; if(u.key === "barbhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd > c.spawnSight + 30) return; if((u.side === "P" ? o.y > RIVER : o.y < RIVER)) hd -= 1000; /* an enemy already on this side of the river comes first (owner 12-24: they ran to two Skeletons across the river while a Mini P.E.K.K.A walked past) */ if(hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); } if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } /* BV30 spawn sounds: periodic spawns bypass playCard/mrSfxPlay and were silent — read-only audio observer, !ROLLING excludes rollouts/re-sims */ }
     }
     // Prince charge state (PvP model): earned at 82.5px traveled
     // (55 in PvP space x1.5), never expires on its own.
@@ -4618,6 +4656,7 @@ function finalizeEnd(){
   }
   if(mode === "host" && netMode === "interp"){ hostTick = 1; try{ hostBroadcast(); }catch(e){} } // batch-6.3 (B3): the final state goes on the wire BEFORE the end — timer ends returned out of step() before its broadcast tail and king kills sent "end" mid-step, so the guest finalized on a state one broadcast stale and never received the true final towers
   try{ if(conn && conn.open) conn.send({type:"end", winner:winnerSide, tick:S.tick, hash:stateHash(), sd:(LS ? LS.seed : (S.seed || 0)), quit:(S.endReason === "left") ? 1 : 0}); }catch(e){} // batch-6.3 (B1/B9a): the end names the tick and hash it ended at and the match seed it belongs to — the rollback handshake verifies against them; interp receivers ignore the extra fields
+  if(mode === "ai" && !testM) aiLearnEnd(winnerSide);
   if(!testM){ try{ mrRecMatchEnd(winnerSide, isDraw, iWon); }catch(e){} } try{ mrOnFinalize(isDraw, iWon); }catch(e){} // sound-build: end jingle + rematch reset — every end path funnels through finalizeEnd, so fallback ends get both too // A1 (Records): read-only records hook — finalizeEnd runs exactly once per match (S.endSent latch), bot and online alike; it records the outcome and never touches sim state or the trophy math above
 }
 
@@ -4834,10 +4873,14 @@ function slideView(view){ /* a unit that jumped further than it can walk since t
   if(!any) return view;
   return Object.assign({}, view, {units: view.units.map(function(u){ var m = _slide[u.uid], k = 1 - (now - m.t0)/170; return k > 0 ? Object.assign({}, u, {x:u.x + m.ox*k*k, y:u.y + m.oy*k*k}) : u; })});
 }
+function bankView(view){ /* building pictures hang lower than the spot they stand on, so one at the far bank looked as if it stood in the river: drawn 14 px further back. Picture only */
+  var near = function(u){ return u.y < RIVER - 26 && u.y > RIVER - 48 && CARDS[u.key] && CARDS[u.key].building; };
+  return view.units.some(near) ? Object.assign({}, view, {units: view.units.map(function(u){ return near(u) ? Object.assign({}, u, {y:u.y - 14}) : u; })}) : view;
+}
 function draw(){
   if(!S){ return; }
   var __beamQ = []; var __infBeamQ = []; // LASERBOW2 item A: Laser Bow + Inferno streams queued during the unit pass, painted after everything (inferno point-blank beam was painted over by the target body)
-  var view = slideView((mode==="guest") ? flipState(S) : S);
+  var view = bankView(slideView((mode==="guest") ? flipState(S) : S));
   // batch-6.5 (crown cam + tower-fall haptic): tower falls are watched
   // from the RENDER side only. A King fall opens the crown-cam window
   // (the camera swings to 1.5x on the fallen King for ~1s; startLoop
