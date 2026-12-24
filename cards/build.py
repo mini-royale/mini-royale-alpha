@@ -582,6 +582,11 @@ before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u
 if not CARDS_ONLY:
     rep("  for(y = 25; y < RIVER; y += TILE) rows.push(y);", "  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);")
     rep("  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);", "  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);")
+# Princess Towers start shooting when a troop leaves the bridge on their side (owner 12-24: "it hits it after the bridge", like Clash Royale), and still cover lures in the middle: forward reach 190 (middle of the river) to 166 (their own bank), sideways reach 214 unchanged. CHANGES EVERY MATCH
+if not CARDS_ONLY:
+    rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
+    rep('(t.side==="P" ? t.y-o.y : o.y-t.y) <= 190); /* BV40-princess forward cap */', '(t.side==="P" ? t.y-o.y : o.y-t.y) <= 166); /* forward cap: her own river bank */')
+    rep('ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410);', 'ag.rect(0, rt.side==="P" ? 434 : 0, 540, 386);')
 # Copy this match (owner 12-24): next to the report that goes to Muse, in the pause menu and on the end screen. The text replays the match exactly (cards/tests/replay-copied.js)
 before("function mrReportSend(reportBtnEl, opts){", """function mrMatchText(){ if(!S || !S.inputLog || !S.inputLog.length) return null; return JSON.stringify({ v:(window.MR_BUILD_TAG || "BV" + BUILD_VER), seed:S.seed, tick:S.tick, over:!!S.over, hash:stateHash(), mode:mode, diff:difficulty, level:botLevel, deckP:S.handP.concat(S.queueP).sort(), my:myDeck, bot:S.enemyDeck, man:!!S.botManual, in:S.inputLog.map(function(i){ return [i.tick, i.side, i.hand, i.x, i.y]; }) }); }
 function mrCopyMatch(b){
