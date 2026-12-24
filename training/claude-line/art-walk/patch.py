@@ -13,7 +13,7 @@ import json;Z=json.load(open(sys.argv[3]+'/scale.json'))
 c='var hU = 2.73*ds, wU = hU*(swU/shU);';assert h.count(c)==1
 h=h.replace(c,'var zU = '+json.dumps(Z).replace('"','').replace(' ','')+'[u.key] || 1, hU = 2.73*ds*zU, wU = hU*(swU/shU);') # taller sheets (raised staff, hop room): the body itself stays the same size
 c='if(wU > 3.6*ds){ wU = 3.6*ds;';assert h.count(c)==1;h=h.replace(c,'if(wU > 3.6*ds*zU){ wU = 3.6*ds*zU;')
-x=h.index('function frostSpray(');y=h.index('\nfunction frameForUnit',x);y=min(y,h.index('\nvar _walkN',x))
+x=h.index('function frostSpray(');y=h.index('\n}\n',x)+2 # only this function
 h=h[:x]+open(__file__.replace('patch.py','frost.js')).read().rstrip()+h[y:]
 b='Math.abs(Math.sin(strideOf(u).n*Math.PI))*2)';assert h.count(b)==1,h.count(b)
 h=h.replace(b,'(_walkN[u.key] ? 0 : Math.abs(Math.sin(strideOf(u).n*Math.PI))*2))') # the bounce is in the drawing, so the planted foot stays down
