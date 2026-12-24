@@ -1,0 +1,6 @@
+// mk_gaunt.js <dir> <seed> <games per pair> <bots a,b> <foes c,d> — each bot against each foe on the same seeds and decks (new-card library), bots swap seats. CHLb = old #1 with its elixir boost.
+"use strict"; const fs = require("fs"), R = __dirname + "/../runs/", [dir, sd, n, A, F] = process.argv.slice(2), X = JSON.parse(fs.readFileSync(R + "decklib2.json")), V = {}, E = JSON.parse(fs.readFileSync(R + "teacher/exp1/v.json")), O = JSON.parse(require("zlib").gunzipSync(fs.readFileSync(process.env.FOES || "/home/user/swarm-wt/training/claude-line/swarm/v.json.gz")));
+Object.assign(V, O, { R2:E.R2, R3:E.C6c }); Object.keys(V).forEach(k => { if(!A.split(",").concat(F.split(",")).includes(k)) delete V[k]; });
+const H = s => { s = Math.imul(s ^ (s >>> 15), 2246822519); s = Math.imul(s ^ (s >>> 13), 3266489917); return (s ^ (s >>> 16)) >>> 0; }, J = [];
+for(let i = 0; i < n / 2; i++) for(const f of F.split(",")) for(const a of A.split(",")) for(const s of [0, 1]){ const q = +sd + i; J.push({ pair:a + ">" + f, seed:q, a:s ? f : a, b:s ? a : f, deckP:X[H(q) % X.length], deckE:X[H(q + 7e6) % X.length] }); }
+const D = R + "teacher/" + dir + "/"; fs.mkdirSync(D, { recursive:true }); fs.writeFileSync(D + "jobs.json", JSON.stringify(J)); fs.writeFileSync(D + "v.json", JSON.stringify(V)); console.log(J.length, "games", Object.keys(V).join(" "));
