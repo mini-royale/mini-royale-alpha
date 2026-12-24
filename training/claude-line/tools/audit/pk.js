@@ -1,0 +1,9 @@
+const {chromium,devices}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await(await b.newContext({...devices['iPhone 13'],deviceScaleFactor:3})).newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+__dirname+'/page.html');await p.waitForTimeout(2500);
+const d=await p.evaluate(()=>{myDeck=["pekka","knight","archers","giant","fireball","zap","minions","skeletons"];mode="ai";newMatch(null);stopLoop();aiBrain=function(){};S.countT=0;let T=9e4;performance.now=()=>T;const cv=document.createElement('canvas');cv.width=1800;cv.height=640;const g=cv.getContext('2d'),f=arena.width/540;let n=0;
+const shot=()=>{draw();const u=S.units.find(z=>z.key==="pekka");const gy=mode==="guest"?AH-u.y:u.y,X=u.x*f,Y=(gy+3)*f,K=52*f;g.drawImage(arena,X-K,Y-K,2*K,2*K,(n%6)*300,Math.floor(n/6)*320,296,296);n++};
+const go=k=>{for(let i=0;i<k;i++){S.elixirE=0;step(1/60);T+=1000/60;if(i%3===0)draw()}};
+S.units=[];deployUnit("P","pekka",200,640);go(240);shot();
+const u=S.units.find(z=>z.key==="pekka");u.slowT=9;go(20);shot();u.slowT=0;u.rageT=9;go(20);shot();u.rageT=0;u.frozen=2;go(5);shot();u.frozen=0;
+deployUnit("E","giant",u.x,u.y-45);S.units.forEach(z=>{z.deployT=0});let a=0;for(let i=0;i<200&&a<3;i++){go(1);if(u.atkT>0){const ph=1-u.atkT/u.atkDur;if((a===0&&ph>.15)||(a===1&&ph>.55)||(a===2&&ph>.9)){shot();a++}}}
+S.units=S.units.filter(z=>z===u);u.targetRef=null;go(40);mode="guest";for(let i=0;i<3;i++){go(14);shot()}mode="ai";
+return cv.toDataURL()});fs.writeFileSync('pk.png',Buffer.from(d.split(',')[1],'base64'));await p.evaluate(()=>{S.elixirP=10;S.handP[0]="pekka";updateHUD&&updateHUD();renderHand&&renderHand()}).catch(e=>er.push('hand '+e.message));await p.waitForTimeout(500);await p.screenshot({path:'pk-hand.png'});console.log('errors',er);await b.close()})();
