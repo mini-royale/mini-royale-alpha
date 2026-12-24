@@ -251,7 +251,7 @@
        for(var vj=0; vj<valsL.length; vj++) if(bVL - valsL[vj] <= tieEpsL) tiedL.push(vj);
        pickL = tiedL.length > 1 ? tiedL[Math.floor(sRand()*tiedL.length)] : tiedL[0];
 +      if(D.oTeach && ROLLING===0 && rowsL.length > 1){ if(S.elapsed - (mem._otP||-9) < 1.0) pickL = 0; else { mem._otP = S.elapsed; var opSc = [];
-+        for(var opi = 0; opi < rowsL.length; opi++) opSc.push(rollout(side, D, opi === 0 ? null : (function(cn){ return function(){ PC(cn.i, cn.x, cn.y); }; })(LC[opi-1]), D.W || LA_W, D.oTeach.h));
++        for(var opi = 0; opi < rowsL.length; opi++) { var oA = 0, oN = D.oTeach.n || 1; for(var oz = 0; oz < oN; oz++) oA += rollout(side, D, (opi === 0 && !oz) ? null : (function(cn, zz){ return function(){ if(zz) S.rngState = (S.rngState ^ Math.imul(zz, 2654435761) ^ Math.imul(S.tick + 1, 40503)) >>> 0; if(cn) PC(cn.i, cn.x, cn.y); }; })(opi ? LC[opi-1] : null, oz), D.W || LA_W, D.oTeach.h); opSc.push(oA / oN + (opi === pickL ? D.oTeach.m || 0 : 0)); }
 +        pickL = opSc.indexOf(Math.max.apply(null, opSc)); } }
        if(typeof window !== "undefined" && window.__mrRec) window.__mrRec(side, rowsL, pickL); // BV18 training-only decision recorder (undefined in the live game; reads only, no RNG)
        if(typeof window !== "undefined" && window.__offTeach && D.menu2 && ROLLING===0 && rowsL.length > 1 && S.elapsed - (mem._otT||-9) >= 2.5){ /* training only */

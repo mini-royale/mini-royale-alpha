@@ -115,3 +115,7 @@ r('var jobP = laJob(side, D, cP.length < 2', 'var dtP = PR.dt || 1, slP = PR.sl 
 r('LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ var b = 0;', 'LA_PEND[side] = { S:S, at:S.tick + slP, job:jobP, per:Math.ceil(jobP.total / slP), finish:function(sc){ var b = 0;')
 # PROP.cap = most sim steps per tick for the defense look-ahead: the step length is the smallest of 1..PROP.dt that keeps under it (few options = fine steps, many = coarse).
 r('var dtP = PR.dt || 1, slP = PR.sl || SL,', 'var slP = PR.sl || SL, dtP = PR.dt || 1; if(PR.cap) dtP = Math.max(1, Math.min(dtP, Math.ceil(cP.length * (PR.h + slP) / slP / PR.cap))); var')
+# FOE9 gene D.FM = "self": the look-ahead imagines a foe who plays like this bot itself, not like the Hard bot. Still starts from what the bot has seen (fair mask). Absent = no change.
+r('function foeProfFor(side){', 'function foeProfFor(side, own){\n  if(own && own.FM === "self") return own;')
+r('foeProf: foeProfFor(side), specs', 'foeProf: foeProfFor(side, prof), specs')
+r('  var foeProf = foeProfFor(side);', '  var foeProf = foeProfFor(side, prof);')
