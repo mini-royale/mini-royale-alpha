@@ -1,6 +1,6 @@
 # Hand-off to the bot chat, 12-23
 
-**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 422b61f0d245fab78d6a1f21581e6c6a, BUILD_VER 42). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
+**Build to train on:** `candidates/new-cards-test.html` on branch `claude/new-cards` (md5 d11d0272a0b190114f796927b25bfad3, BUILD_VER 42). Made by `cards/build.py` from `index.html` (BV40). Not live, not shipped.
 
 **Owner, 12-23:** once it is good enough and mechanically bug free, start with the bot chat and have it "coordinate and comprehensively retrain the bots on all the new cards and continue to upgrade all the models".
 

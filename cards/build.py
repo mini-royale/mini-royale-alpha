@@ -555,6 +555,29 @@ if not CARDS_ONLY:
 
     rep('tgtBand26 && tgtCorr26 && u.targetRef && u.targetRef.key === "princess"){', 'tgtBand26 && tgtCorr26 && u.targetRef && (u.targetRef.key === "princess" || (u._jt||0) >= 2 || u.jamGo > 0)){ if((u._jt||0) >= 2) u.jamGo = 0.6; else u.jamGo = Math.max(0, (u.jamGo||0) - dt);')
 
+# ---------------------------------------------------------------- 14. spawn impact (owner keeps the shove): one played card moves an enemy 30 px at most in total, as the rule always said; before, every body of a group card added its own shove. CHANGES OLD GROUP CARDS
+if not CARDS_ONLY:
+    before("        sv.dispT = Math.max(sv.dispT || 0, 0.35);", "        var sh0 = shove0[sv.uid], shD = Math.hypot(sv.x - sh0[0], sv.y - sh0[1]); if(shD > 30){ sv.x = sh0[0] + (sv.x - sh0[0])*30/shD; sv.y = sh0[1] + (sv.y - sh0[1])*30/shD; }\n")
+    before("        sv.x = Math.max(14, Math.min(AW - 14, sv.x + Math.cos(sang) * sPush));", "        if(!shove0[sv.uid]) shove0[sv.uid] = [sv.x, sv.y];\n")
+    before('  var splitA = key === "skelarmy"', "  var shove0 = {}; /* where each shoved enemy stood before this card */\n")
+# the shove (and any online correction) is drawn as a short slide instead of a hop. Picture only
+before("function draw(){\n  if(!S){ return; }", """var _slide = {};
+function slideView(view){ /* a unit that jumped further than it can walk since the last picture glides there in 0.17 s; positions in the match are untouched */
+  var now = performance.now(), any = false, i, u, m, d; for(i = 0; i < view.units.length; i++){ u = view.units[i]; m = _slide[u.uid]; var c = CARDS[u.key];
+    if(!m || m.seed !== S.seed || m.key !== u.key || m.mode !== mode || now - m.t > 250){ _slide[u.uid] = {seed:S.seed, key:u.key, mode:mode, x:u.x, y:u.y, t:now, bur:u.burrowed, ox:0, oy:0, t0:-1e9}; continue; }
+    d = Math.hypot(u.x - m.x, u.y - m.y); if(d > 3 + (now - m.t)*0.0015*(c.speed||0)*(u.key === "berserker" ? 4.5 : u.chargeReady ? 2.2 : 1)*1.6 && d < 70 && !u.burrowed && !m.bur && Math.abs(u.kbx||0) + Math.abs(u.kby||0) < 1 && !c.building){ var k0 = Math.max(0, 1 - (now - m.t0)/170); m.ox = m.ox*k0*k0 + m.x - u.x; m.oy = m.oy*k0*k0 + m.y - u.y; m.t0 = now; }
+    m.x = u.x; m.y = u.y; m.t = now; m.bur = u.burrowed; if(now - m.t0 < 170) any = true; }
+  if(!any) return view;
+  return Object.assign({}, view, {units: view.units.map(function(u){ var m = _slide[u.uid], k = 1 - (now - m.t0)/170; return k > 0 ? Object.assign({}, u, {x:u.x + m.ox*k*k, y:u.y + m.oy*k*k}) : u; })});
+}
+""")
+rep('  var view = (mode==="guest") ? flipState(S) : S;', '  var view = slideView((mode==="guest") ? flipState(S) : S);')
+# P.E.K.K.A walks (owner 12-24 "why can't you fix pekka's walk"): 7 poses made by the bot chat from her own sheet: stand, step, other step, wind-up, hit, pass, pass
+pk7 = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art-in-use", "pekka7.webp"), "rb").read()).decode()
+h, npk = re.subn(r'(?<![a-z])pekka:\["data:image/webp;base64,[A-Za-z0-9+/=]+"', lambda m: 'pekka:["data:image/webp;base64,' + pk7 + '"', h); assert npk == 1; n_edits += 1
+h, npk = re.subn(r'(?<![a-z])pekka:\{n:5,kind:"troop"\}', 'pekka:{n:7,kind:"troop"}', h); assert npk == 1; n_edits += 1
+before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u.key==="pekka") return [1,5,2,6][Math.floor(strideOf(u).n*2) % 4]; /* step, pass, other step, pass */\n')
+
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:

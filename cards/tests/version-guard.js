@@ -4,6 +4,9 @@
 // node version-guard.js <build.html> --release  records and locks the number
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),F=path.join(__dirname,"..","rules-by-version.json"),run=require("./lib.js")(process.argv[2]),mode=process.argv[3];
 const ver=run("BUILD_VER"),parts=[run("JSON.stringify([CARDS,MASS,AW,AH,RIVER,typeof RAGE_MUL===\"undefined\"?0:[RAGE_MUL,RAGE_FOE,SLOW_MUL]])")];
+// the rule code itself: everything step() and playCard() can reach, without bot thinking, drawing, sound and menus; comments and spacing ignored
+const code=JSON.parse(run(`(function(){var skip=/^(ai|mr|draw|render|show|log|update|paint|persist|set[A-Z]|clear[A-Z]|open|close|spell(Mark|Col)|emote|haptic|crown|shake|fit|cam)/i,seen={},todo=["step","playCard","snapState","restoreState","stateHash","makeTowers","shuffledDeck","lsTick"];while(todo.length){var n=todo.pop();if(seen[n]||typeof window[n]!=="function"&&typeof globalThis[n]!=="function")continue;var src=String(globalThis[n]||window[n]);if(src.indexOf("[native code]")>=0)continue;seen[n]=src;(src.match(/[A-Za-z_$][\\w$]*(?=\\s*\\()/g)||[]).forEach(function(k){if(!seen[k]&&!skip.test(k))todo.push(k)})}return JSON.stringify(seen)})()`));
+const names=Object.keys(code).sort();parts.push(names.map(n=>n+code[n].replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|\s)\/\/[^\n]*/g,"").replace(/\s+/g,"")).join("|"));if(process.argv.includes("--list"))console.log(names.length,"rule functions:",names.join(" "));
 // eight scripted matches with every card: any rule change that matters shows up in the end state
 const keys=JSON.parse(run("JSON.stringify(Object.keys(CARDS).filter(function(k){return !CARDS[k].internal}))"));
 for(let m=0;m<8;m++){const d=s=>[0,1,2,3,4,5,6,7].map(i=>keys[(m*8+i*(s?5:1)+(s?3:0))%keys.length]).filter((k,i,a)=>a.indexOf(k)===i);const a=d(0),b=d(1);for(const x of [a,b])for(const k of keys)if(x.length<8&&!x.includes(k))x.push(k);

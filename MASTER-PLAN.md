@@ -177,3 +177,6 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - **Old cards change here, 2:** bridge jams. Two tanks head-on could block each other for 36 s; after 2 s stuck they now slide past, and melee units stuck on a bridge walk straight at their target. Longest standstill with real health: Giant 36.3 to 4.9 s, Golem 24.4 to 6.9 s, P.E.K.K.A 37.2 to 9.0 s.
 - Musketeer still takes 2 tower hits before her first shot: that is her range (105; 125 makes it 1). A number, so it waits for the owner.
 - P.E.K.K.A's walk: the bot chat is making it.
+- **Old cards change here, 3:** spawn impact (the shove when a card lands on an enemy; the owner keeps the rule) is now 30 px at most per played card, as the rule always said. Group cards used to add up, 64 px at worst. The shove is drawn as a 0.17 s glide instead of a hop. Ground cards never move fliers (`air.js`, 840 checks), which the owner wants kept.
+- P.E.K.K.A walks with 7 poses made by the bot chat from her own sheet (`cards/art-in-use/pekka7.webp`). The owner has the bot chat's clip.
+- Owner: Knight, Musketeer, Skeletons and Valkyrie changes are settled. Do not ask again.
