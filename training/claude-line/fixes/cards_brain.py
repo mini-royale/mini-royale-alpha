@@ -92,3 +92,18 @@ if 'if(D.dTeach){' in s:
             u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:optT.map(function(o){ return [o.k, o.x, o.y, o.tag]; }) });
           optT = [optT[0]].concat(vT.map(function(v, i){ return [v, i]; }).slice(1).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, DT.prop).map(function(q){ return optT[q[1]]; })); }
         if(DT.lag){ if(mem._dtAt == null''')
+# WIDE7 PROP.cut = { at, keep }: look at many options (PROP.k large) for `at` steps, then only the usual card and the `keep` best so far run to the full length. Same sliced job, steps counted, deterministic. Absent = no change.
+r('function laJobAdvance(j, n){', '''function laCutJob(j, cut){ var n = j.specs.length, h = j.specs.length ? j.specs[0].h : 0, kp = Math.min(n, cut.keep + 1); if(n <= kp || cut.at >= h) return j; j.cut = cut; j.ds = 0; j.total = n * cut.at + kp * (h - cut.at); j.doneSteps = function(){ return j.ds; }; j.st = []; j.pv = []; j.todo = j.specs.map(function(s, i){ return i; }); j.phase = 0; j.q = 0; return j; }
+function laCutAdvance(j, n){ var live = S; ROLLING++;
+  try{ while(n > 0 && !j.done){
+      var k = j.todo[j.q], sp = j.specs[k], end = j.phase ? sp.h : j.cut.at, o = j.st[k], sc = null;
+      if(!o){ S = Object.assign({}, live); restoreState(j.base); o = j.st[k] = { S:S, i:0, dead:false }; try{ if(sp.fn && !sp.dl) sp.fn(); }catch(e){ o.dead = true; } } else S = o.S;
+      try{ while(n > 0 && o.i < end && !o.dead){ if(sp.dl && o.i === sp.dl && sp.fn) sp.fn(); aiBrain(SIM_H, j.foeSide, j.foeProf); if(!sp.dl || o.i >= sp.dl) aiBrain(SIM_H, j.side, j.prof); step(SIM_H); o.i++; j.ds++; n--; if(!S || S.over){ j.ds += end - o.i; o.i = end; o.fin = true; break; } }
+        if(o.i >= end || o.dead) sc = o.dead ? -1e18 : evalFor(j.side, sp.W); }catch(e){ sc = -1e18; o.dead = true; }
+      o.S = S; S = live;
+      if(sc !== null){ if(o.dead){ j.ds += end - o.i; o.i = end; } j.pv[k] = sc; j.q++;
+        if(j.q >= j.todo.length){ if(j.phase){ j.scores = j.specs.map(function(s, i){ return j.todo.indexOf(i) >= 0 ? j.pv[i] : -1e18; }); j.done = true; j.st = null; }
+          else { j.phase = 1; j.q = 0; j.todo = [0].concat(j.pv.map(function(v, i){ return [v, i]; }).slice(1).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, j.cut.keep).map(function(x){ return x[1]; })); j.specs.forEach(function(s, i){ if(j.todo.indexOf(i) < 0) j.st[i] = null; else if(j.st[i].fin || j.st[i].dead){ j.ds += s.h - j.cut.at; j.st[i].i = s.h; } }); } } } } }
+  finally { ROLLING--; S = live; } }
+function laJobAdvance(j, n){ if(j.cut){ if(!j.done && n > 0) laCutAdvance(j, n); return; }''')
+r('if(cP.length < 2) jobP.done = true;', 'if(cP.length < 2) jobP.done = true; else if(PR.cut) laCutJob(jobP, PR.cut);')
