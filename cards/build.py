@@ -675,5 +675,8 @@ if not CARDS_ONLY:
     rep(' ? 260 : 225', ' ? 270 : 270', 6)
     rep(' ? 560 : 595', ' ? 550 : 550', 5)
 
+# Walks and frost approved by the owner 12-24, picture only
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import walk_art; h = walk_art.apply(h); n_edits += 1
+
 open(out, "w", encoding="utf8").write(h)
 print("ok:", n_edits, "edits,", len(h.encode()), "bytes ->", out)
