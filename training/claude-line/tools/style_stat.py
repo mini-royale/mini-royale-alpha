@@ -5,6 +5,7 @@ for f in glob.glob(sys.argv[1]+'/d.?'):
     for l in open(f):
         if not l.strip(): continue
         r=json.loads(l)
+        if not r.get('eb'): continue
         for s,b in(('P',r['a']),('E',r['b'])):
             for t in(b,b+(' WON' if r['winner']==s else ' LOST')):
                 for i in range(4): q[t][i]+=r['eb'][s][i]
