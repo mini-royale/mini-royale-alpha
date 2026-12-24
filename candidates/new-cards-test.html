@@ -2756,8 +2756,8 @@ function boardVersion(){
 }
 function buildingTileRows(){ /* BV35 red/blue parity: tile rows mirror about RIVER — top half 25,55,...,385 and bottom half 435,465,...,795 (385<->435, 355<->465, 25<->795). The old single grid 15+30j put every enemy building 10px farther back than its blue mirror. Blue rows are byte-identical to before; only red rows move 10px toward the river. */
   var rows = [], y;
-  for(y = 25; y < RIVER; y += TILE) rows.push(y);
-  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);
+  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);
+  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);
   return rows;
 }
 function spotGridFor(side, key){
@@ -3988,10 +3988,10 @@ function step(dt){
     // a new unit stepped marginally closer — fire visibly jumping
     // between attackers instead of finishing one.
     var tt = t.targetRef;
-    if(tt && (tt.hp <= 0 || tt.side === t.side || tt.burrowed || (t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) : Math.max(Math.hypot(tt.x-t.x, tt.y-t.y), (t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range /* BV40-princess: forward cap 190 (=214-24, river centreline), side centre reach 214 preserved; King edge 140 */)) tt = null; /* BV27 tower sticky lock, burrowed invalid */
+    if(tt && (tt.hp <= 0 || tt.side === t.side || tt.burrowed || (t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) : Math.max(Math.hypot(tt.x-t.x, tt.y-t.y), (t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range /* BV40-princess: forward cap 190 (=214-24, river centreline), side centre reach 214 preserved; King edge 140 */)) tt = null; /* BV27 tower sticky lock, burrowed invalid */
     if(!tt){
       var tbd = Infinity; /* BV36 reaudit: acquisition bound == hold bound (d <= range, exact edge inclusive); was range+0.001 with strict <, so a target pinned at range+0.0005 was dropped/reacquired every tick */
-      S.units.forEach(function(o){ if(o.side===t.side || o.hp<=0 || o.burrowed) return; var dc26 = Math.hypot(o.x-t.x, o.y-t.y); var d = dc26 - (o.r||13); var elig26 = t.king ? (d <= t.range) : (dc26 <= t.range && (t.side==="P" ? t.y-o.y : o.y-t.y) <= 190); /* BV40-princess forward cap */ if(elig26 && d < tbd) /* BV38 flags-D: eligibility unchanged (Princess centre<=214 bank-exact, front-row siege 215.4 immune; King edge<=140, hold bound same), but acquisition RANKS by edge distance like every other scan — Skeleton centre194/edge181 no longer beats Giant centre199/edge180 */ /* BV36: exact ties first-wins like every other scan (was last-wins); Princess d is centre distance (range 214 = bank); King d stays edge distance */{ tbd = d; tt = o; } /* v37 (steers C+H consistency): tower engagement is INCLUSIVE at the edge, exactly like the siege band and the rings — a foe whose edge is ON the range comes under fire, so the first-shot distance is the range stat every time */ });
+      S.units.forEach(function(o){ if(o.side===t.side || o.hp<=0 || o.burrowed) return; var dc26 = Math.hypot(o.x-t.x, o.y-t.y); var d = dc26 - (o.r||13); var elig26 = t.king ? (d <= t.range) : (dc26 <= t.range && (t.side==="P" ? t.y-o.y : o.y-t.y) <= 166); /* forward cap: her own river bank */ if(elig26 && d < tbd) /* BV38 flags-D: eligibility unchanged (Princess centre<=214 bank-exact, front-row siege 215.4 immune; King edge<=140, hold bound same), but acquisition RANKS by edge distance like every other scan — Skeleton centre194/edge181 no longer beats Giant centre199/edge180 */ /* BV36: exact ties first-wins like every other scan (was last-wins); Princess d is centre distance (range 214 = bank); King d stays edge distance */{ tbd = d; tt = o; } /* v37 (steers C+H consistency): tower engagement is INCLUSIVE at the edge, exactly like the siege band and the rings — a foe whose edge is ON the range comes under fire, so the first-shot distance is the range stat every time */ });
       t.targetRef = tt;
       /* BV37 flags A: NO cd reset on acquisition (kill-feed fix). cd decays while idle, so a genuinely idle tower still fires immediately at the range edge; after a kill the next foe waits out the rest of atkSpd — tower can never shoot faster than atkSpd in any death/switch sequence. Recent-target memory below is kept for hash/snapshot continuity. */
       if(tt){ t._lastTgtUid = tt.uid; var ru26 = (t._recentTgtUids||"").split(",").filter(Boolean); if(ru26.indexOf(String(tt.uid)) < 0){ ru26.push(String(tt.uid)); while(ru26.length > 8) ru26.shift(); t._recentTgtUids = ru26.join(","); } } /* remembered across a boundary drop: targetRef is nulled while out of range, so comparing to it alone still reset cd every oscillation */ // BV37 flags A supersedes steer C fresh-fire: first shot at the range boundary only when the tower was genuinely idle (cd already decayed to <=0); leftover cooldown from a dead target is served in full, so boundary jitter, alternation and kill-feed can never beat atkSpd.
@@ -4911,7 +4911,7 @@ function draw(){
       var rt = null;
       view.towersP.concat(view.towersE).forEach(function(t){ if(t.id === rangeShow.id) rt = t; });
       if(rt && rt.alive){
-        ag.save(); if(!rt.king){ ag.beginPath(); ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410); ag.clip(); } ag.beginPath(); ag.arc(rt.x, rt.y, rt.range + (rt.king ? 13 : 0), 0, 7); /* BV36: Princess ring = centre-reach 214, touches far bank */ /* v37: a tower's ring is drawn around its EDGE — the tower loop engages when a foe's edge distance (center distance minus its radius) is inside range, so the ring radius is the range stat itself, centered on the tower's footprint edge... drawn from the center at radius range + nothing: the circle passes exactly where foe edges first come under fire */
+        ag.save(); if(!rt.king){ ag.beginPath(); ag.rect(0, rt.side==="P" ? 434 : 0, 540, 386); ag.clip(); } ag.beginPath(); ag.arc(rt.x, rt.y, rt.range + (rt.king ? 13 : 0), 0, 7); /* BV36: Princess ring = centre-reach 214, touches far bank */ /* v37: a tower's ring is drawn around its EDGE — the tower loop engages when a foe's edge distance (center distance minus its radius) is inside range, so the ring radius is the range stat itself, centered on the tower's footprint edge... drawn from the center at radius range + nothing: the circle passes exactly where foe edges first come under fire */
         ag.fillStyle = "rgba(255,255,255,0.06)"; ag.fill();
         ag.lineWidth = 2.5; ag.strokeStyle = "rgba(255,210,63,0.9)"; ag.stroke(); ag.lineWidth = 1; ag.restore();
       }
@@ -9131,6 +9131,14 @@ function mrRematchLeave(){
 /* ---------- bug report: outbox + form-to-email relay (next build), mailto fallback ----------
    The MQTT direct-send (item 9) is replaced by the relay below. The mailto
    flow is kept byte-for-byte as the fallback (payload, 6000-char trimming). */
+function mrMatchText(){ if(!S || !S.inputLog || !S.inputLog.length) return null; return JSON.stringify({ v:(window.MR_BUILD_TAG || "BV" + BUILD_VER), seed:S.seed, tick:S.tick, over:!!S.over, hash:stateHash(), mode:mode, diff:difficulty, level:botLevel, deckP:S.handP.concat(S.queueP).sort(), my:myDeck, bot:S.enemyDeck, man:!!S.botManual, in:S.inputLog.map(function(i){ return [i.tick, i.side, i.hand, i.x, i.y]; }) }); }
+function mrCopyMatch(b){
+  var t = mrMatchText(), name = "📋 Copy this match"; if(!t){ b.textContent = "Nothing to copy yet: play a card first"; return; }
+  var ok = function(){ b.textContent = "✅ Copied. Paste it in a chat"; setTimeout(function(){ b.textContent = name; }, 4000); };
+  var box = function(){ var a = $(b.id + "T"); if(!a){ a = document.createElement("textarea"); a.id = b.id + "T"; a.readOnly = true; a.style.cssText = "width:100%;height:70px;margin-top:6px;font-size:11px;box-sizing:border-box"; b.after(a); } a.value = t; a.focus(); a.select(); a.setSelectionRange(0, t.length); var y = false; try{ y = document.execCommand("copy"); }catch(e){} if(y) ok(); else b.textContent = "Press and hold the box, then Copy"; };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, box); else box();
+}
+[["pauseReportBtn", "copyMatchP"], ["reportBtn", "copyMatchE"]].forEach(function(p){ var o = $(p[0]); if(!o || $(p[1])) return; var b = document.createElement("button"); b.type = "button"; b.id = p[1]; b.className = o.className; b.style.cssText = o.style.cssText; b.textContent = "📋 Copy this match"; o.after(b); b.addEventListener("click", function(){ mrCopyMatch(b); }); });
 function mrReportSend(reportBtnEl, opts){
   opts = opts || {};
   var slot = opts.slot || window.__reportSlot; if(!slot) return;

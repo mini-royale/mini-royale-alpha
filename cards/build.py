@@ -604,6 +604,26 @@ h, npk = re.subn(r'(?<![a-z])pekka:\["data:image/webp;base64,[A-Za-z0-9+/=]+"', 
 h, npk = re.subn(r'(?<![a-z])pekka:\{n:5,kind:"troop"\}', 'pekka:{n:7,kind:"troop"}', h); assert npk == 1; n_edits += 1
 before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u.key==="pekka") return [1,5,2,6][Math.floor(strideOf(u).n*2) % 4]; /* step, pass, other step, pass */\n')
 
+# ---------------------------------------------------------------- 15. buildings keep off the bridge (owner 12-24, own match replayed: Laser Bow stood on the bridge end). BV32 (blue) and BV35 (red) had let the front row creep 30 and 10 px toward the river; it is one tile back again, the same for both sides. CHANGES OLD BUILDINGS
+if not CARDS_ONLY:
+    rep("  for(y = 25; y < RIVER; y += TILE) rows.push(y);", "  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);")
+    rep("  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);", "  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);")
+# Princess Towers start shooting when a troop leaves the bridge on their side (owner 12-24: "it hits it after the bridge", like Clash Royale), and still cover lures in the middle: forward reach 190 (middle of the river) to 166 (their own bank), sideways reach 214 unchanged. CHANGES EVERY MATCH
+if not CARDS_ONLY:
+    rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
+    rep('(t.side==="P" ? t.y-o.y : o.y-t.y) <= 190); /* BV40-princess forward cap */', '(t.side==="P" ? t.y-o.y : o.y-t.y) <= 166); /* forward cap: her own river bank */')
+    rep('ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410);', 'ag.rect(0, rt.side==="P" ? 434 : 0, 540, 386);')
+# Copy this match (owner 12-24): next to the report that goes to Muse, in the pause menu and on the end screen. The text replays the match exactly (cards/tests/replay-copied.js)
+before("function mrReportSend(reportBtnEl, opts){", """function mrMatchText(){ if(!S || !S.inputLog || !S.inputLog.length) return null; return JSON.stringify({ v:(window.MR_BUILD_TAG || "BV" + BUILD_VER), seed:S.seed, tick:S.tick, over:!!S.over, hash:stateHash(), mode:mode, diff:difficulty, level:botLevel, deckP:S.handP.concat(S.queueP).sort(), my:myDeck, bot:S.enemyDeck, man:!!S.botManual, in:S.inputLog.map(function(i){ return [i.tick, i.side, i.hand, i.x, i.y]; }) }); }
+function mrCopyMatch(b){
+  var t = mrMatchText(), name = "📋 Copy this match"; if(!t){ b.textContent = "Nothing to copy yet: play a card first"; return; }
+  var ok = function(){ b.textContent = "✅ Copied. Paste it in a chat"; setTimeout(function(){ b.textContent = name; }, 4000); };
+  var box = function(){ var a = $(b.id + "T"); if(!a){ a = document.createElement("textarea"); a.id = b.id + "T"; a.readOnly = true; a.style.cssText = "width:100%;height:70px;margin-top:6px;font-size:11px;box-sizing:border-box"; b.after(a); } a.value = t; a.focus(); a.select(); a.setSelectionRange(0, t.length); var y = false; try{ y = document.execCommand("copy"); }catch(e){} if(y) ok(); else b.textContent = "Press and hold the box, then Copy"; };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, box); else box();
+}
+[["pauseReportBtn", "copyMatchP"], ["reportBtn", "copyMatchE"]].forEach(function(p){ var o = $(p[0]); if(!o || $(p[1])) return; var b = document.createElement("button"); b.type = "button"; b.id = p[1]; b.className = o.className; b.style.cssText = o.style.cssText; b.textContent = "📋 Copy this match"; o.after(b); b.addEventListener("click", function(){ mrCopyMatch(b); }); });
+""")
+
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
 # The far edge is 270 (mirror 550): just outside the King's reach (King y 108, reach 140 + troop radius 13 = 261). Was 225, or 260 with both Princesses down.
 if not CARDS_ONLY:
