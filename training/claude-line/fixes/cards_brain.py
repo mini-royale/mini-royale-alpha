@@ -107,3 +107,9 @@ function laCutAdvance(j, n){ var live = S; ROLLING++;
   finally { ROLLING--; S = live; } }
 function laJobAdvance(j, n){ if(j.cut){ if(!j.done && n > 0) laCutAdvance(j, n); return; }''')
 r('if(cP.length < 2) jobP.done = true;', 'if(cP.length < 2) jobP.done = true; else if(PR.cut) laCutJob(jobP, PR.cut);')
+# COARSE8 PROP.dt = n: the defense look-ahead simulates in steps n times as long (n = 2: half the work per option). PROP.sl = ticks to spread that look-ahead over (default: the usual 15). Absent = no change.
+r('while(n > 0 && j.i < sp.h && !j.dead){ if(sp.dl && j.i === sp.dl && sp.fn) sp.fn(); aiBrain(SIM_H, j.foeSide, j.foeProf); if(!sp.dl || j.i >= sp.dl) aiBrain(SIM_H, j.side, j.prof); step(SIM_H); j.i++; n--;',
+  'while(n > 0 && j.i < sp.h && !j.dead){ var dq = j.dt || 1, HQ = SIM_H * dq; if(sp.dl && j.i === sp.dl && sp.fn) sp.fn(); aiBrain(HQ, j.foeSide, j.foeProf); if(!sp.dl || j.i >= sp.dl) aiBrain(HQ, j.side, j.prof); if(dq > 1) S.tick += dq - 1; step(HQ); j.i++; n--;')
+r('W:W, h:PR.h + SL, dl:SL }; })); if(cP.length < 2)', 'W:W, h:Math.round((PR.h + slP) / dtP), dl:Math.round(slP / dtP) }; })); jobP.dt = dtP; if(cP.length < 2)')
+r('var jobP = laJob(side, D, cP.length < 2', 'var dtP = PR.dt || 1, slP = PR.sl || SL, jobP = laJob(side, D, cP.length < 2')
+r('LA_PEND[side] = { S:S, at:S.tick + SL, job:jobP, per:Math.ceil(jobP.total / SL), finish:function(sc){ var b = 0;', 'LA_PEND[side] = { S:S, at:S.tick + slP, job:jobP, per:Math.ceil(jobP.total / slP), finish:function(sc){ var b = 0;')
