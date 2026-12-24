@@ -38,14 +38,14 @@ const IDLE_SRC = `(function(){ if(window.__idleInstalled) return; window.__idleI
     return oDT.apply(this, arguments); };
   // sins v2 (loss review only): nt = negative trades (foe push = foe plays within 4 s; over the next 10 s the defender spends >= push cost + 2 on its own half), ex = pushes faced;
   // pa/sa = poor answers among spells that hit a tank (tank hit, every nearby damage-dealer missed); ps = passivity (foe left with <= 3 elixir after a play while we hold >= 6, and we make no play on their half within 5 s), po = such openings
-  var oPC3 = playCard; playCard = function(side, hi){ var hand = side === "P" ? S.handP : S.handE, key = hand && hand[hi], cost = key && CARDS[key] ? CARDS[key].cost : 0, y = arguments[3];
+  var oPC3 = playCard; playCard = function(side, hi){ var hand = side === "P" ? S.handP : S.handE, eB = side === "P" ? (S && S.elixirP) : (S && S.elixirE), key = hand && hand[hi], cost = key && CARDS[key] ? CARDS[key].cost : 0, y = arguments[3];
     var pa = 0, sa = 0; if(ROLLING <= 0 && S && S.duel && key && CARDS[key] && CARDS[key].spell && CARDS[key].radius && CARDS[key].dmg > 0){ var sx = arguments[2], sy = y, rad = CARDS[key].radius, hitT = 0, hitS = 0, nearS = 0, tanks = [];
       S.units.forEach(function(u){ if(!u || u.hp <= 0 || u.side === side || !CARDS[u.key]) return; var c = CARDS[u.key], hit = Math.hypot(u.x - sx, u.y - sy) <= rad + 8; if(c.hp >= 1300){ if(hit){ hitT++; tanks.push(u); } } });
       if(hitT){ sa = 1; S.units.forEach(function(u){ if(!u || u.hp <= 0 || u.side === side || !CARDS[u.key]) return; var c = CARDS[u.key]; if(c.hp >= 1300 || !(c.dmg >= 100)) return;
         if(tanks.some(function(t){ return Math.hypot(u.x - t.x, u.y - t.y) <= 200; })){ nearS++; if(Math.hypot(u.x - sx, u.y - sy) <= rad + 8) hitS++; } }); if(nearS > 0 && hitS === 0) pa = 1; } }
     var uid0 = (ROLLING <= 0 && S) ? S.uid : null;
     var r = oPC3.apply(this, arguments);
-    if(r !== false && ROLLING <= 0 && S && S.duel){ var V = S.__sv || (S.__sv = { nt:{P:0,E:0}, ex:{P:0,E:0}, ps:{P:0,E:0}, po:{P:0,E:0}, push:{P:null,E:null}, open:{P:null,E:null} }), me = side, foe = side === "P" ? "E" : "P";
+    if(r !== false && ROLLING <= 0 && S && S.duel){ var EB = S.__eb || (S.__eb = {P:[0,0,0,0],E:[0,0,0,0]}), q = EB[side]; q[0]++; q[1] += eB; if(eB <= 4.5) q[2]++; if(eB >= 7) q[3]++; /* elixir in hand before each play: plays, sum, at 4.5 or less, at 7 or more */ var V = S.__sv || (S.__sv = { nt:{P:0,E:0}, ex:{P:0,E:0}, ps:{P:0,E:0}, po:{P:0,E:0}, push:{P:null,E:null}, open:{P:null,E:null} }), me = side, foe = side === "P" ? "E" : "P";
       var own = side === "P" ? y >= RIVER : y < RIVER, t = S.elapsed;
       // close stale windows
       ["P","E"].forEach(function(d){ var pu = V.push[d]; if(pu && t - pu.t0 > 10){ if(pu.hit){ V.ex[d]++; if(pu.def >= pu.cost + 2) V.nt[d]++; } V.push[d] = null; } var op = V.open[d]; if(op && t - op > 5){ V.ps[d]++; V.open[d] = null; } });
@@ -123,7 +123,7 @@ function duel(env, seed, a, b, deck, deckE){ // a plays P, b plays E; deckE defa
     if(/King/.test(r.reason || "") && (r.winner === "P" || r.winner === "E")){ var L = r.winner === "P" ? "E" : "P", el = S["elixir" + L], h = S["hand" + L] || [];
       var mc = Math.min.apply(null, h.map(function(k){ return CARDS[k] ? CARDS[k].cost : 99; })); dwa = { side:L, elixir:Math.round(el*10)/10, minCost:mc, hit: el >= mc }; }
     var id = S && S.__idle ? { P:S.__idle.P, E:S.__idle.E } : { P:0, E:0 };
-    return { audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd, nt:(S.__sv||{}).nt, ex:(S.__sv||{}).ex, ps:(S.__sv||{}).ps, po:(S.__sv||{}).po, pa:(S.__sv||{}).pa, sa:(S.__sv||{}).sa, tp:(S.__sv||{}).tp, ta:(S.__sv||{}).ta} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
+    return { eb:(S && S.__eb ? {P:S.__eb.P.map(function(v){ return Math.round(v*10)/10; }), E:S.__eb.E.map(function(v){ return Math.round(v*10)/10; })} : null), audit:au, dwa:dwa, inv:window.__inv, idle:id, sins:(S && S.__sins ? {kw:S.__sins.kw, pd:S.__sins.pd, nt:(S.__sv||{}).nt, ex:(S.__sv||{}).ex, ps:(S.__sv||{}).ps, po:(S.__sv||{}).po, pa:(S.__sv||{}).pa, sa:(S.__sv||{}).sa, tp:(S.__sv||{}).tp, ta:(S.__sv||{}).ta} : null), leak:(S && S.__leak ? {P:Math.round(S.__leak.P*10)/10, E:Math.round(S.__leak.E*10)/10} : null), winner:r.winner, cP:r.crownsP, cE:r.crownsE, hpP:r.hpP, hpE:r.hpE, ticks:r.ticks, reason:r.reason, zerk:r.zerkGame }; })(__job)`);
 }
 module.exports = { setup, duel, POOL, addVariants };
 // variants: {name:{base:"esb3-g1", MLP?:{...}, F?:{...}, W?:{...}, <top-level genes>...}} -> profiles on top of a pool bot
