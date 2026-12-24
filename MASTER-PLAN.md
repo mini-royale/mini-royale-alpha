@@ -181,3 +181,8 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - P.E.K.K.A walks with 7 poses made by the bot chat from her own sheet (`cards/art-in-use/pekka7.webp`). The owner has the bot chat's clip.
 - Owner: Knight, Musketeer, Skeletons and Valkyrie changes are settled. Do not ask again.
 - Test page is version 19 = commit f0f1742 (candidate md5 d11d0272a0b190114f796927b25bfad3), updated 12-24 01:31 UTC after the bot chat's audit passed. Not in it: Muse's goblin run and Ice Wizard sheets, the Champion and Challenger decks. Musketeer's range stays unless the owner brings it up.
+
+## Owner 12-24, playing version 19
+- "Why on earth can [Laser Bow] be placed on the bridge?" His copied match replayed exactly: the bot's Laser Bow stood at 105,385, on the bridge end, and took his Princess Tower. Also in the live game: the front building row was 465 / 375 until BV31, blue moved to 435 in BV32, red to 385 in BV35. **Old buildings change here, 4:** the front row is now 465 / 355 for all buildings, the same for both sides. Laser Bow and Mortar still reach the Princess Tower from the lane, but no longer from x 195. This replaces the earlier note to leave placement alone.
+- "I like the idea of being able to copy [a] match", and the report should go to Muse as it already does. Both are now in the game itself: pause menu and end screen. On the test page the report copies instead, because nothing can be sent from there.
+- Watch a copied match: `cards/tests/film-copied.js`.
