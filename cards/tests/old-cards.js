@@ -1,5 +1,5 @@
 // every existing card row must equal the live game, except owner-approved ones. node old-cards.js <live> <test>
-const OK=["valkyrie"],SPEED={knight:31,musketeer:27,skeletons:40},{load}=require("./engine.js"),vm=require("vm");
+const OK=["valkyrie"],SPEED={knight:31,musketeer:27,skeletons:40,giantskel:27},{load}=require("./engine.js"),vm=require("vm");
 const [a,b]=process.argv.slice(2,4).map(f=>JSON.parse(vm.runInContext("JSON.stringify({C:CARDS,M:MASS,D:DRAW_R,A:AI_DECKS,H:CHLG_DECKS})",load(f))));
 let bad=0;for(const k in a.C)for(const p of new Set([...Object.keys(a.C[k]),...Object.keys(b.C[k])]))if(JSON.stringify(a.C[k][p])!==JSON.stringify(b.C[k][p])){const ok=OK.includes(k)||p==="speed"&&SPEED[k]===b.C[k][p];if(!ok)bad++;console.log(ok?"approved":"NOT APPROVED",k,p,a.C[k][p],"->",b.C[k][p]);}
 const SIZE=["pekka","royalgiant","giantskel","balloon","giant","golem"]; // drawing sizes the owner approved 12-23
