@@ -1,6 +1,6 @@
 # Mini Royale master plan (rewritten 12-25; the long version with every measurement: `git show c0dd8a5:MASTER-PLAN.md`)
 
-**Live: BUILD_VER 44**, main cdd4b2c, https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 98b4a16e80daaf94a07986713172c004.
+**Live: BUILD_VER 44**, main cdd4b2c (files cleaned up after, game unchanged), https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 98b4a16e80daaf94a07986713172c004.
 Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 
 ## Who does what
