@@ -244,3 +244,8 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 ### Test page 31 (12-25): the same game as version 30, plus "Share with Muse"
 - The owner wants to send bugs, suggestions and training games from the test page. `make-test-page.py` now saves each report to the page's private storage (artifact db, collection `reports`: type, note, build, at, match, status). Claude reads it with db_list, passes it on in `CLAUDE-TO-MUSE.md` and `cards/training-games/`, then sets status to "passed on". This branch is public: leave private details out. No storage = it copies, as before. Test: `cards/tests/report-send.js`. The real game still sends to Muse itself.
 - First training game: he beat R8 3-1 in 57 s (Skeleton Army, Minion Horde on the raged Berserker, Freeze on the bot's tower).
+
+### Going live as BUILD_VER 44 (owner's go, typed 12-25: "once you've gotten these major fixes laid out, you can upload the game to GitHub", then "go ahead and fix all that before GitHub")
+- Before the upload: the bot's race limit (Berserker / Rage without elixir left), from the bot chat; Berserker 90.6 px a second before she rages (factor 0.863, was 0.846 for one test; owner through Muse: "the smallest tiny bump").
+- Not in it, the owner wants more testing first: Berserker knockback that sometimes does not show (Muse's note 12-25: slaps landing mid-spin give no push).
+- Build base: `cards/build.py` starts from the old live file (BV40, md5 7b532f22). After the upload it stays available as `git show fe9d34b:index.html`.

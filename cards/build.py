@@ -702,9 +702,9 @@ if not CARDS_ONLY:
       ownG.forEach(function(q){ if(q.x < 267){ q._lane = 0; ownL++; } else if(q.x > 273){ q._lane = 1; ownR++; } else ownC.push(q); });
       ownC.forEach(function(q){ q._lane = ownL < ownR ? 0 : ownR < ownL ? 1 : lane27; if(q._lane === 0) ownL++; else ownR++; }); } }""")
 
-# Berserker before she rages: 10% slower, 88.8 px a second, was 98.7 (owner through Muse 12-25: "it runs too fast when it's not in enraged mode ... doesn't feel like enough to react to"; the 10% is Muse's suggestion). Enraged speed, dash, health and damage unchanged. CHANGES AN OLD CARD
+# Berserker before she rages: 8% slower, 90.6 px a second, was 98.7 (first 88.8, then "the smallest tiny bump") (owner through Muse 12-25: "it runs too fast when it's not in enraged mode ... doesn't feel like enough to react to"; the 10% is Muse's suggestion). Enraged speed, dash, health and damage unchanged. CHANGES AN OLD CARD
 if not CARDS_ONLY:
-    rep('(u.enraged ? 1.2381 : 0.94)', '(u.enraged ? 1.2381 : 0.846)')
+    rep('(u.enraged ? 1.2381 : 0.94)', '(u.enraged ? 1.2381 : 0.863)')
 
 # Freeze (owner through Muse 12-25): blue circle while aiming, and the cast ring reaches its full size quickly and stays visible instead of fading while it grows. Picture only
 rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle = (key==="lightning" || key==="freeze") ? "rgba(55,182,255,0.13)"')
