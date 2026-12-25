@@ -20,7 +20,11 @@
   "released": true
  },
  "45": {
-  "rules": "6ef199e8bf972717",
+  "rules": "4c619a36c4ae4309",
+  "released": true
+ },
+ "46": {
+  "rules": "e2f01d234c19535b",
   "released": false
  }
 }

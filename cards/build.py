@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 45;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 46;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -673,12 +673,12 @@ rep('      var dbR = 13*dbPulse;\n      ag.save();', """      var dbR = 13*dbPul
 # Copy this match (owner 12-24): next to the report that goes to Muse, in the pause menu and on the end screen. The text replays the match exactly (cards/tests/replay-copied.js)
 before("function mrReportSend(reportBtnEl, opts){", """function mrMatchText(){ if(!S || !S.inputLog || !S.inputLog.length) return null; return JSON.stringify({ v:(window.MR_BUILD_TAG || "BV" + BUILD_VER), seed:S.seed, tick:S.tick, over:!!S.over, hash:stateHash(), mode:mode, diff:difficulty, level:botLevel, deckP:S.handP.concat(S.queueP).sort(), my:myDeck, bot:S.enemyDeck, man:!!S.botManual, in:S.inputLog.map(function(i){ return [i.tick, i.side, i.hand, i.x, i.y]; }) }); }
 function mrCopyMatch(b){
-  var t = mrMatchText(), name = "📋 Copy this match"; if(!t){ b.textContent = "Nothing to copy yet: play a card first"; return; }
+  var t = mrMatchText(), name = "📋 Copy match"; if(!t){ b.textContent = "Nothing to copy yet: play a card first"; return; }
   var ok = function(){ b.textContent = "✅ Copied. Paste it in a chat"; setTimeout(function(){ b.textContent = name; }, 4000); };
   var box = function(){ var a = $(b.id + "T"); if(!a){ a = document.createElement("textarea"); a.id = b.id + "T"; a.readOnly = true; a.style.cssText = "width:100%;height:70px;margin-top:6px;font-size:11px;box-sizing:border-box"; b.after(a); } a.value = t; a.focus(); a.select(); a.setSelectionRange(0, t.length); var y = false; try{ y = document.execCommand("copy"); }catch(e){} if(y) ok(); else b.textContent = "Press and hold the box, then Copy"; };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, box); else box();
 }
-[["pauseReportBtn", "copyMatchP"], ["reportBtn", "copyMatchE"]].forEach(function(p){ var o = $(p[0]); if(!o || $(p[1])) return; var b = document.createElement("button"); b.type = "button"; b.id = p[1]; b.className = o.className; b.style.cssText = o.style.cssText; b.textContent = "📋 Copy this match"; o.after(b); b.addEventListener("click", function(){ mrCopyMatch(b); }); });
+[["pauseReportBtn", "copyMatchP"], ["reportBtn", "copyMatchE"]].forEach(function(p){ var o = $(p[0]); if(!o || $(p[1])) return; var b = document.createElement("button"); b.type = "button"; b.id = p[1]; b.className = o.className; b.style.cssText = o.style.cssText; b.textContent = "📋 Copy match"; o.after(b); b.addEventListener("click", function(){ mrCopyMatch(b); }); });
 """)
 
 # ---------------------------------------------------------------- 11. pocket (owner 12-23: slightly too close to the King)
@@ -739,6 +739,50 @@ if not CARDS_ONLY:
     rep('var airP = (u.spinT||0) > 0 || Math.hypot(u.kbx||0,u.kby||0) > 35;', 'var airP = Math.hypot(u.kbx||0,u.kby||0) > 35;')
     rep('  if((v.spinT||0) > 0.15) return false;\n', '')
     rep(' if((o.spinT||0) > 0.15) skv40 = Math.min(skv40*0.6, Math.max(0, 34 - Math.hypot(o.kbx||0, o.kby||0))/1.2);', ' if(Math.hypot(o.kbx||0, o.kby||0) > 20) skv40 = Math.min(skv40, Math.max(0, 34 - Math.hypot(o.kbx||0, o.kby||0))/1.2);')
+
+# ---------------------------------------------------------------- Menu that fits every screen (owner 12-25: "kind of annoying and not fit for screens"). It covers the whole screen instead of only the arena, buttons sit two to a row, and the report opens as its own small page. Layout only
+before('#endOverlay{position:absolute;inset:0;display:none;', """#pauseOverlay,#restartOverlay,#dcOverlay{position:fixed;z-index:45;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:10px}
+#restartOverlay{z-index:46}
+body.battling #menuBtn{position:relative;z-index:46}
+#pauseOverlay .box{display:flex;flex-wrap:wrap;gap:8px;max-width:360px;padding:14px;max-height:none}
+#pauseOverlay h2,#pauseOverlay #pauseSub{flex:1 1 100%;margin:0}
+#pauseOverlay #pauseSub:empty{display:none}
+#pauseOverlay .box > .btn{flex:1 1 40%;width:auto;min-width:0;margin:0;padding:10px 6px;font-size:.92rem;order:2}
+#pauseOverlay #pauseResumeBtn,#pauseOverlay #pauseDeckBtn{flex-basis:100%;order:1}
+#pauseOverlay #pauseReportBtn,#pauseOverlay #copyMatchP{order:3}
+#pauseOverlay .box > textarea{flex:1 1 100%;order:3}
+#pauseReportPanel{flex:1 1 100%;order:4;margin:0!important}
+#pauseOverlay .mrAud{flex:1 1 100%;order:5;margin:0;padding-top:6px}
+#pauseOverlay .mrAudRow{margin:4px 0}
+#pauseReportPanel h3{margin:0;font-size:1.2rem}
+#pauseReportPanel .two{display:flex;gap:8px;margin-top:8px}
+#pauseReportPanel .two .btn{flex:1 1 0;width:auto!important;min-width:0;margin:0;padding:10px 4px!important;white-space:nowrap}
+#pauseReportNote,#reportNote{font-size:16px!important} /* under 16px an iPhone zooms the page in when the box is tapped */
+#pauseOverlay .box.rep{align-self:start;margin-top:46px}
+#pauseOverlay .box.rep > *:not(#pauseReportPanel){display:none!important}
+@media(max-height:520px){
+#pauseOverlay .box{max-width:600px;gap:6px;padding:10px 14px}
+#pauseOverlay h2{font-size:1.1rem;flex:0 0 auto} #pauseOverlay #pauseSub{flex:1 1 0;text-align:left;align-self:center;font-size:.8rem}
+#pauseOverlay .box > .btn{flex-basis:22%;padding:8px 4px}
+#pauseOverlay .mrAud{display:flex;gap:12px;align-items:center} #pauseOverlay .mrAudRow{flex:1 1 0;min-width:0} #pauseOverlay .mrAudRow input{min-width:0} #pauseOverlay .mrAudRow span{flex:0 0 auto} #pauseOverlay .mrAudMute{flex:0 0 130px;width:auto;margin:0;padding:8px 4px}
+#pauseOverlay .box.rep{margin-top:0}
+#endOverlay{position:fixed;z-index:45;padding:8px} #endOverlay .box{max-width:560px;padding:8px 14px} #endOverlay h2{font-size:1.2rem} #endOverlay p{margin:2px 0 6px} #endOverlay .row{margin-top:4px} #endOverlay .btn{padding-top:6px;padding-bottom:6px}
+}
+""")
+rep('🐞 Share replay / bug report</button><div id="pauseReportPanel" style="display:none;margin-top:6px"><p ', '🐞 Report a bug</button><div id="pauseReportPanel" style="display:none;margin-top:6px"><h3>🐞 Send a report</h3><p ')
+rep('opacity:.85"></p><div style="display:flex;gap:8px;justify-content:center"><button class="btn ghost" id="pauseReportBugBtn"', 'opacity:.85"></p><div class="two"><button class="btn ghost" id="pauseReportBugBtn"')
+rep('<button class="btn gold" id="pauseReportContinueBtn" type="button">Send &amp; continue</button><button class="btn" id="pauseReportQuitBtn" type="button">Send &amp; quit</button><button class="btn ghost" id="pauseReportCancelBtn" type="button">Cancel</button>', '<div class="two"><button class="btn gold" id="pauseReportContinueBtn" type="button">Send &amp; play on</button><button class="btn" id="pauseReportQuitBtn" type="button">Send &amp; quit</button></div><div class="two"><button class="btn ghost" id="pauseReportCancelBtn" type="button">← Back</button></div>')
+before('function mrMidReportOpen(){', 'function mrMidRepShow(on){ var p = $("pauseReportPanel"); if(!p) return; p.style.display = on ? "block" : "none"; p.parentNode.classList.toggle("rep", !!on); var o = $("pauseOverlay"); if(o) o.scrollTop = 0; }\n')
+rep('  var p = $("pauseReportPanel"); if(p) p.style.display = "block";\n', '  mrMidRepShow(true);\n')
+rep('"Shares replay up to now (tick " + S.tick + ", " + window.__midReportSlot.inputs.length + " inputs)."', '"The match so far is sent along with your note."')
+rep('if(n) n.value = ""; if(n) setTimeout(function(){ try{ n.focus(); n.scrollIntoView({block:"center"}); }catch(e){} }, 50);', 'if(n) n.value = ""; /* the keyboard opens when the player taps the box, not by itself */')
+rep('  window.__midReportSlot = null;\n  var p = $("pauseReportPanel"); if(p) p.style.display = "none";\n', '  window.__midReportSlot = null;\n  mrMidRepShow(false);\n')
+rep('var p = $("pauseReportPanel"); if(p && p.style.display === "block") p.style.display = "none"; else mrMidReportOpen();', 'mrMidReportOpen();')
+rep('prxb.addEventListener("click", function(){ var p = $("pauseReportPanel"); if(p) p.style.display = "none"; });', 'prxb.addEventListener("click", function(){ mrMidRepShow(false); });')
+rep('  if(!S || S.over || mrPause.on) return;\n  window.__mrMenuOpen = true;\n', '  if(!S || S.over || mrPause.on) return;\n  window.__mrMenuOpen = true; mrMidRepShow(false);\n')
+
+# A charging Dark Prince ran past enemies on the way to a tower (owner 12-25: "completely ignored an enemy wizard"). The Prince was let off this in an earlier build; the Dark Prince now follows the same rule
+rep('(!u.chargeReady || u.key === "prince") && tDist(u, cur)', '(!u.chargeReady || c.charge) && tDist(u, cur)')
 
 # Freeze (owner through Muse 12-25): blue circle while aiming, and the cast ring reaches its full size quickly and stays visible instead of fading while it grows. Picture only
 rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle = (key==="lightning" || key==="freeze") ? "rgba(55,182,255,0.13)"')
