@@ -1,5 +1,6 @@
+// (env HOLD = JSON list of decks: one side always holds one of these, the other any library deck)
 // mk_heavy.js <dir> <seed> <spec.json> <foes,comma> <games per bot and foe> — every bot of spec.bots that is not a foe plays the same games: one deck always holds a slow dear card, the other never; decks stay, bots swap.
 "use strict";const fs=require("fs"),R=__dirname+"/../runs/",[dir,sd,sp,fo,n]=process.argv.slice(2),X=JSON.parse(fs.readFileSync(R+"decklib2.json")),V=JSON.parse(fs.readFileSync(sp)),F=fo.split(","),C=["wizard","royalgiant","threemusk","giant","pekka"];
-const h=d=>d.some(c=>C.includes(c)),HV=X.filter(h),LT=X.filter(d=>!h(d)),H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0},J=[];
+const h=d=>d.some(c=>C.includes(c)),HV=process.env.HOLD?JSON.parse(process.env.HOLD):X.filter(h),LT=process.env.HOLD?X:X.filter(d=>!h(d)),H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0},J=[];
 F.forEach((f,fi)=>{for(let i=0;i<n/2;i++){const q=+sd+fi*1e5+i,x=HV[H(q)%HV.length],y=LT[H(q+7e6)%LT.length],s=i%2;for(const m of Object.keys(V))if(!F.includes(m))for(const z of[0,1])J.push({pair:m+">"+f,seed:q,a:z?f:m,b:z?m:f,deckP:s?y:x,deckE:s?x:y})}});
 const D=R+"teacher/"+dir+"/";fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(J.length,"games",Object.keys(V).join(" "));
