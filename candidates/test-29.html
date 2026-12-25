@@ -2517,7 +2517,7 @@ function castSpell(side, key, x, y){
   if(key === "rocket" || key === "gobbarrel"){ /* thrown from the King like the Fireball; the Goblin Barrel is the slowest, then the Rocket */
     if(!S.projs) S.projs = [];
     var ktN = (side==="P" ? S.towersP : S.towersE)[2], nx0 = ktN ? ktN.x : 270, ny0 = ktN ? ktN.y : (side==="P" ? 712 : 108), nD = Math.hypot(x-nx0, y-ny0);
-    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? 0.35 + nD/430 /* owner 12-24: a fixed take-off, then the same speed at every distance; the old 0.9 s minimum made every near shot take equally long */ : Math.max(1.2, Math.min(3.0, nD/200)) /* owner 12-23: slow enough to react to, was 440 */) });
+    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? 0.35 + nD/430 /* owner 12-24: a fixed take-off, then the same speed at every distance; the old 0.9 s minimum made every near shot take equally long */ : Math.max(1.1, Math.min(2.75, nD/220)) /* owner 12-23: slow enough to react to, was 440, then 200; 12-25: ever so slightly faster */) });
     return;
   }
   if(key === "log"){ /* rolls away from its own side; "hit" is a string so snapshots copy it by value */
@@ -2766,6 +2766,9 @@ function deployUnit(side, key, x, y, nForce, noPlaceClamp, spawnOriginY){ /* BV3
       atkT:0, atkDur:0.22, swingFlip:false, faceA:(side==="P"?-Math.PI/2:Math.PI/2), enraged:false, charging:false, chargeT:0, dmgMul:1,
       spawnT:(c.spawnFirst||0), spawnPulse:0, rampT:0, rampKey:null, targetRef:null, pushedT:0, _spawnY:(spawnOriginY == null ? null : spawnOriginY), _lane:lane27, /* BV39 flags-E stamps */ hitFlash:0, burrowed:false, bx:0, by:0, // batch-6.2: spawner clock/pulse + Inferno ramp state ride the unit literal (snapshot/restore copies fields generically, so rollback carries them)
       kbx:0, kby:0, spinT:0 }; if(trioU) nu21.trio = 1; /* Three Musketeers: normal Musketeers in every way, they just make room for each other */ if(hordeU) nu21.horde = 1; if(split3) nu21._lane = i === 0 ? 0 : 1; if(splitA) nu21._lane = off[0] < 0 ? 0 : off[0] > 0 ? 1 : i % 2; if(c.shield) nu21.shield = c.shield; if(c.hides) nu21.hideT = 0; S.units.push(nu21); resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;
+    if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ if(i === 0) var ownG = []; ownG.push(nu21); if(i === n - 1){ var ownL = 0, ownR = 0, ownC = [];
+      ownG.forEach(function(q){ if(q.x < 267){ q._lane = 0; ownL++; } else if(q.x > 273){ q._lane = 1; ownR++; } else ownC.push(q); });
+      ownC.forEach(function(q){ q._lane = ownL < ownR ? 0 : ownR < ownL ? 1 : lane27; if(q._lane === 0) ownL++; else ownR++; }); } }
     if(!c.miner) S.parts.push({x:sx2, y:sy2, t:0.3, col:"#d8cfb8", ring:14}); // deploy poof (v35 animation pass)
     if(!c.miner && !c.building){ // batch-2 (owner, weight law): SPAWN IMPACT — a unit placed directly onto or directly in front of an enemy physically SHOVES it. Universal, no exceptions by card: every unit pushes and is pushed strictly per its MASS — shove depth = footprint overlap (plus a 14px shoulder) times mSpawn/(mSpawn+mVictim), capped at 30px. Heavies move less but ARE movable by sufficient force; a light unit dropped on a heavy one barely budges it. No randomness. The shove is a real displacement, so it sets the victim's dispT — the settled model's displacement signal (interact first, distract second): the shoved enemy re-reads the fight from where it lands, and the placed body in contact can then pull its target. Buildings never shove and are never victims (planted); altitude classes never touch; the Miner burrows in untouched.
       var mS = MASS[key] || 3;
@@ -5452,7 +5455,7 @@ function draw(){
     if(p.key==="gobbarrel" || p.key==="log"){ var nqx = p.x, nqy = p.y - (p.h||0)*(p.key==="log" ? 0 : 1.6);
       ag.save(); ag.fillStyle = "rgba(0,0,0,0.25)";
       if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); var lgS = spriteFor("log"); if(lgS){ var lgH = 74*lgS.im.height/lgS.im.width; ag.drawImage(lgS.im, nqx-37, nqy-lgH/2-Math.abs(Math.sin(p.t*12))*4, 74, lgH); } }
-      else { ag.beginPath(); ag.ellipse(p.x1, p.y1, p.key==="rocket" ? 18 : 12, 6, 0, 0, 7); ag.fill(); if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
+      else { if(p.key==="gobbarrel"){ /* owner 12-25, like Clash Royale: the shadow runs along the ground under the barrel, bigger and darker as it comes down, so both players can see where it is heading */ var gsK = 1 - Math.min(1, (p.h||0)/90); ag.fillStyle = "rgba(0,0,0," + (0.3 + 0.25*gsK).toFixed(2) + ")"; ag.beginPath(); ag.ellipse(p.x, p.y + 6, 13 + 5*gsK, 6 + 2.5*gsK, 0, 0, 7); ag.fill(); } else { ag.beginPath(); ag.ellipse(p.x1, p.y1, 18, 6, 0, 0, 7); ag.fill(); } if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
         ag.translate(nqx, nqy);
         var nsS = spriteFor(p.key); if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0) + Math.PI/2); } else ag.rotate(p.t*9);
         if(nsS){ var nsH = p.key==="rocket" ? 66 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }

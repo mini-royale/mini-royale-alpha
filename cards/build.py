@@ -261,7 +261,7 @@ rep('''function damage(u, dmg, bySide){
 before('  if(key === "lightning"){ applyLightning(side, x, y); return; }', '''  if(key === "rocket" || key === "gobbarrel"){ /* thrown from the King like the Fireball; the Goblin Barrel is the slowest, then the Rocket */
     if(!S.projs) S.projs = [];
     var ktN = (side==="P" ? S.towersP : S.towersE)[2], nx0 = ktN ? ktN.x : 270, ny0 = ktN ? ktN.y : (side==="P" ? 712 : 108), nD = Math.hypot(x-nx0, y-ny0);
-    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? 0.35 + nD/430 /* owner 12-24: a fixed take-off, then the same speed at every distance; the old 0.9 s minimum made every near shot take equally long */ : Math.max(1.2, Math.min(3.0, nD/200)) /* owner 12-23: slow enough to react to, was 440 */) });
+    S.projs.push({ key:key, side:side, x0:nx0, y0:ny0, x1:x, y1:y, x:nx0, y:ny0, h:0, t:0, dur:(key === "rocket" ? 0.35 + nD/430 /* owner 12-24: a fixed take-off, then the same speed at every distance; the old 0.9 s minimum made every near shot take equally long */ : Math.max(1.1, Math.min(2.75, nD/220)) /* owner 12-23: slow enough to react to, was 440, then 200; 12-25: ever so slightly faster */) });
     return;
   }
   if(key === "log"){ /* rolls away from its own side; "hit" is a string so snapshots copy it by value */
@@ -363,7 +363,7 @@ before('    if(p.key && p.key!=="fireball"){\n      var qx = p.x', '''    if(p.k
     if(p.key==="gobbarrel" || p.key==="log"){ var nqx = p.x, nqy = p.y - (p.h||0)*(p.key==="log" ? 0 : 1.6);
       ag.save(); ag.fillStyle = "rgba(0,0,0,0.25)";
       if(p.key==="log"){ ag.beginPath(); ag.ellipse(nqx, nqy+9, 38, 7, 0, 0, 7); ag.fill(); var lgS = spriteFor("log"); if(lgS){ var lgH = 74*lgS.im.height/lgS.im.width; ag.drawImage(lgS.im, nqx-37, nqy-lgH/2-Math.abs(Math.sin(p.t*12))*4, 74, lgH); } }
-      else { ag.beginPath(); ag.ellipse(p.x1, p.y1, p.key==="rocket" ? 18 : 12, 6, 0, 0, 7); ag.fill(); if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
+      else { if(p.key==="gobbarrel"){ /* owner 12-25, like Clash Royale: the shadow runs along the ground under the barrel, bigger and darker as it comes down, so both players can see where it is heading */ var gsK = 1 - Math.min(1, (p.h||0)/90); ag.fillStyle = "rgba(0,0,0," + (0.3 + 0.25*gsK).toFixed(2) + ")"; ag.beginPath(); ag.ellipse(p.x, p.y + 6, 13 + 5*gsK, 6 + 2.5*gsK, 0, 0, 7); ag.fill(); } else { ag.beginPath(); ag.ellipse(p.x1, p.y1, 18, 6, 0, 0, 7); ag.fill(); } if(p.key==="rocket"){ ag.strokeStyle = "rgba(255,90,46,0.8)"; ag.lineWidth = 2; ag.beginPath(); ag.arc(p.x1, p.y1, CARDS.rocket.radius, 0, 7); ag.stroke(); }
         ag.translate(nqx, nqy);
         var nsS = spriteFor(p.key); if(p.key==="rocket"){ ag.rotate(Math.atan2(p.y1-p.y0, p.x1-p.x0) + Math.PI/2); } else ag.rotate(p.t*9);
         if(nsS){ var nsH = p.key==="rocket" ? 66 : 34, nsW = nsH*nsS.im.width/nsS.im.height; ag.drawImage(nsS.im, -nsW/2, -nsH/2, nsW, nsH); } }
@@ -688,6 +688,13 @@ if not CARDS_ONLY:
 
 # Barbarian Hut: the pair keeps the enemy that set the hut off a little further than normal sight, or the far one of the two turned round into the other lane (owner's match 12-24). New card only
 rep("dc - (cur.r || 13) <= c.sight + 46)", 'dc - (cur.r || 13) <= c.sight + (u.key === "barbarians" && u._spawnY != null && (u.side === "P" ? cur.y > RIVER : cur.y < RIVER) ? 90 : 46))')
+
+# Group cards dropped in the middle (owner 12-25): "if you have a bunch of units on one side, why would they shift and go on another side?" They all took ONE lane: that of the nearest enemy, else left. Now everybody takes the side he lands on; one standing on the exact centre line evens the two groups out. Spawned troops (Witch, huts, Tombstone) keep their own rules. CHANGES OLD GROUP CARDS
+if not CARDS_ONLY:
+    after('resolveFootprintOverlap(nu21); sx2 = nu21.x; sy2 = nu21.y;', """
+    if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ if(i === 0) var ownG = []; ownG.push(nu21); if(i === n - 1){ var ownL = 0, ownR = 0, ownC = [];
+      ownG.forEach(function(q){ if(q.x < 267){ q._lane = 0; ownL++; } else if(q.x > 273){ q._lane = 1; ownR++; } else ownC.push(q); });
+      ownC.forEach(function(q){ q._lane = ownL < ownR ? 0 : ownR < ownL ? 1 : lane27; if(q._lane === 0) ownL++; else ownR++; }); } }""")
 
 # ---------------------------------------------------------------- 16. Champion and Challenger learn which decks beat THIS player (owner 12-24). Remembered on the player's device only; deck choice only, the brains are untouched. Real matches only: never training, tests, codes, Test Mode or a deck the player set
 if not CARDS_ONLY:

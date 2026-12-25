@@ -223,3 +223,8 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 ### Version 28 (12-25): version 27 with Challenger 5 = R8 (bot chat)
 - No card or rule change (5505405711d83e19). Recipe as under version 26, but at commit 5fba3be with `runs/r8.json` and label "Challenger Lv5 — R8". Rebuilt here, identical: md5 7a385d556315bb4fb478466c4de06c11, kept as `candidates/test-28.html` (replaces test-27.html). R8 beats R7 about 56% (bot chat's number, bot against bot).
 - Owner's go, typed in the bot chat 12-25 04:48: "go ahead and upload test", "with everything inlcuding fixes and bots strongest". Test page only, not live.
+
+### Version 29 (12-25, owner played 28)
+- **Goblin Barrel** "ever so slightly faster": 220 px a second, was 200; shortest flight 1.1 s, longest 2.75 s. King to Princess Tower 2.34 s, was 2.57. Its shadow now runs along the ground under it, growing as it comes down ("just like Clash Royale"); the old fixed dot on the landing spot is gone. Shadow is picture only.
+- **Group cards in the middle, old cards change here, 6:** every body takes the lane of the side it lands on; exact-centre bodies even out the two groups. Before, the whole card took one lane (nearest enemy's, else left). `middle-drop.js`: 17% of 7,728 bodies crossed over, now 0. Barbarians in the centre go 3 / 2, Skeleton Army 7 / 8. The old Skeleton Army and Three Musketeers special splits are covered by it. Huts, Witch and Tombstone troops keep their own rules.
+- `candidates/test-29.html` = this build plus R8 (recipe under version 28), md5 494a2b58c0a571cb5aef74c5968f1968. Clip: `cards/concepts/barrel-and-middle.mp4`.
