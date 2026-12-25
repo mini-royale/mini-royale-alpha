@@ -219,3 +219,7 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 - Muse's fix, asked for by the owner, folded into `cards/build.py`: rows 435 / 385 against the river, 465 / 355 one tile back still hits, 495 never. Hits identical to live on every tile, both sides. Replaces the 450 / 370 row of versions 24 to 26 and the 465 / 355 front row of 20 to 23. The range question is closed: 216 stays.
 - Why it looked wrong: the spot was off the water, the picture reached 42 px over it. The front row is now drawn at 450 / 356. Picture only (`bankY`). Pictures: `cards/concepts/laser-bow-test27.png`.
 - `candidates/new-cards-test.html` = this build without the new brain; `candidates/test-27.html` = the same plus Challenger 5 R7 (recipe under version 26), which is what the test page shows. Rules 5505405711d83e19.
+
+### Version 28 (12-25): version 27 with Challenger 5 = R8 (bot chat)
+- No card or rule change (5505405711d83e19). Recipe as under version 26, but at commit 5fba3be with `runs/r8.json` and label "Challenger Lv5 — R8". Rebuilt here, identical: md5 7a385d556315bb4fb478466c4de06c11, kept as `candidates/test-28.html` (replaces test-27.html). R8 beats R7 about 56% (bot chat's number, bot against bot).
+- Owner's go, typed in the bot chat 12-25 04:48: "go ahead and upload test", "with everything inlcuding fixes and bots strongest". Test page only, not live.
