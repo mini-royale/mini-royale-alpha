@@ -1,0 +1,1 @@
+{"bots": {"R8": "r8.json", "R7": "r7.json", "R1h": "teacher/exam2/v.json#R1h"}, "pairs": [["R8", "R7", 600, 1], ["R8", "R1h", 300, 0]]}
