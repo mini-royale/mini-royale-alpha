@@ -28,14 +28,13 @@ Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that it takes an undefended tower. Goblins knocked out of the arena stay. A troop that chases something may go on in the new lane. Berserker: big launch now and then, small pushes between, hunts only in range. Never: Draft Mode.
 
 ## Next update
-- [ ] The owner's next list (played BV44 on 12-25). Built as BUILD_VER 45, rules 4948a595489e4419, md5 7e9e4052f337360040c0fe1695073d8d, not live:
-  - Push from behind restored: broke in BV26/27, not by the new cards. `push-offset.js`: Prince behind P.E.K.K.A stays 8 of 8 up to 22 px beside the line, live 0 of 8. Front gains min(25%, .375 x rear/front mass).
-  - Knocked troops keep their attack clock and land a due swing in reach, Berserker excepted. `berserker-meets.js`: P.E.K.K.A 2 hits (was 1), she keeps 10% (was 55%); Musketeer 2 (was 1); Prince, Knight, Mini P.E.K.K.A die before a second swing is due, unchanged.
-  - Goblin Hut troops go for the enemy that set it off: 86% (was 50%), `hut-aim.js`.
+- [ ] **BUILD_VER 45, ready, waits for his go.** Rules 6ef199e8bf972717, `candidates/new-cards-test.html` md5 b1187a8cd2adeae2ba8538557fa1262d; with R8 (5fba3be) md5 033c5f67d80c841187e8607af4e86764.
+  - Push from behind (broke in BV26/27): within 15 px of the line he stays and pushes, 8 of 8; at 18 px he runs past. Live: Prince 0 of 8 even dead centre. Front gains min(25%, .375 x rear/front mass). `push-offset.js`, clip `cards/concepts/push-behind.mp4`.
+  - Berserker: big knock is a straight push without stun, mass 4 to 6 fly 1.5x, every third one twirls (picture). Knocked troops keep their attack clock and land a due swing in reach; she herself does not. `berserker-meets.js`, hits landed on her when calm: Prince, Knight, Valkyrie, Dark Prince, P.E.K.K.A 2, was 1. She still wins every one of these fights, with less health left (Prince 46%, was 65%; P.E.K.K.A 10%, was 55%).
+  - Goblin Hut troops go for the enemy that set it off: 86%, was 50% (`hut-aim.js`). Barbarian Hut 1700 HP, was 1500.
 - [ ] Bot: race limit, no Berserker or Rage that leaves it empty (gene PROP.rc, l 4 e 5). 86 matches against R8: .477 +-.106, unproven; the bot chat tests it.
-- [ ] FLAG: Berserker launches Knight-size troops twice as far and chases them (mass 4 to 6 in `fling()`). One on one: 0.7 to 1.5 tiles, same winners. He plays first.
 - [ ] Bot chat's line-up proposal for Master 1 to Challenger 5: needs the owner's yes.
-- [ ] Barbarian Hut feels weak for 6 (owner 12-25), waits for his pick. It sends 4.3 Barbarians on average, the 5-elixir card gives 5. `hut-options.js`, 8 pushes, own tower damage / counter damage: now 1283 / 1280; 2 when it falls 1068 / 1852 (my pick); every 7 s 1031 / 1387; both 823 / 2019; 40 s life 997 / 1255; 3 per wave 213 / 2102 (too much); more range does not help.
+- [ ] FLAG (owner): Barbarian Hut's first wave sooner than 0.6 s, maybe later, he thinks it may be too strong. Also open: 2 Barbarians when it falls (`hut-options.js`: own tower damage 1283 to 1068, counter damage 1280 to 1852).
 - [ ] To watch: Royal Giant weaker? Barbarian Hut stronger? (changes inside the noise). Giant walks 18% slower while the Berserker hits him, over 40% when she rages.
 
 ## Waiting for the owner, on his word only
