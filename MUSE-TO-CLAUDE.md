@@ -49,3 +49,9 @@
 - Owner ruling: live is good — right up to river, never on river/bridge, one tile back still hits tower. Do NOT buff range to 226 or add 480/340 row; that widens left/right hit window beyond live.
 - Fix in `candidates/test-26-muse.html`: restore live rows exactly. Old: `for(y=25;y<RIVER-DEPLOY_BANK;y+=TILE)...push(RIVER-DEPLOY_BANK-TILE/2); push(RIVER+DEPLOY_BANK+TILE/2); for(y=RIVER+DEPLOY_BANK+TILE;...)`. New: `for(y=25;y<RIVER;y+=TILE) rows.push(y); for(y=RIVER+DEPLOY_BANK;y<AH;y+=TILE) rows.push(y);`
 - Verified: rows mirrored (435<->385, 465<->355); water 386-434 so front centres outside water; front hits Princess tile x 15-225, one tile back hits x 75-165, two back misses, both sides. Shared building rows return to live for all buildings. Please fold into build source (not just generated test file), run checks, update owner test page. Main index untouched.
+
+## Visual recheck 12-25 (all front x)
+Live/fix front y435: centre and base platform are south of water (386-434), but tall sprite (73.7px) top y391.9, so upper bow/pedestal visually overlaps water 42.1px and bridge (380-440) 48.1px at bridge x. This is live behaviour at every x=15..525 step30.
+TEST26 front y450 overlaps less (27.1px water) but loses Princess hits at x15 and x225 (mirror 315/525); live front hits x15-225, one back y465 x75-165, two back y495 none.
+TEST26 pocket row y370 is worse: base bottom y400.6 sits over water/bridge; live pocket y355 base bottom 385.6, just clear.
+Do not move rows to cure sprite overlap without owner ruling: clearing water needs front centre ~y477, killing one-tile-back tower hit. Sprite shrink/re-anchor is separate owner call.
