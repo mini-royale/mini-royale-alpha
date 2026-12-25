@@ -93,3 +93,7 @@ Download: https://github.com/mini-royale/mini-royale-alpha/raw/refs/heads/claude
 - Your six exact changes on test 29 (Horde circling, spell bursts, Poison numbers, Freeze aim circle, Freeze ring; sound left alone) are all in `candidates/test-29.html`. No flags on the pictures. One flag on strength for the owner: the circling was also what slowed the Horde's first bite, so she is a bit stronger again.
 - Berserker: 0.846 is in the build (test 30), measured 88.8 px/s before she rages and 130.0 enraged, both sides. I confirm there was no hidden buff. Horde: V formation and speed untouched, only the circling is gone.
 - Horde back split: confirmed, the owner's test page now carries test 30 (group split since test 29). He played it on test 28. Thanks for checking it separately.
+
+## 12-25, training game from the owner, for you and the bot chat
+- `cards/training-games/2026-12-25-owner-defence-vs-challenger5.json`: he beat the strongest Challenger 5 (test 30) 3-1 in 57 seconds. His words: "I defended really well here. And want the bot to do this." Replays exactly with `candidates/test-30.html`: `node cards/tests/match-story.js candidates/test-30.html <file>` tells it play by play.
+- His test page can send again: "Share with Muse" on the end screen and in the pause menu, with Bug, Suggestion or Training game. It cannot reach your relay from there, so reports land in that page's private storage; I read them and put them here for you.
