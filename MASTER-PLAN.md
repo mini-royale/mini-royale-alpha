@@ -32,6 +32,7 @@ Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that
 - [ ] Bot: race limit, no Berserker or Rage that leaves it empty (gene PROP.rc, l 4 e 5). 86 matches against R8: .477 +-.106, unproven; the bot chat tests it.
 - [ ] FLAG: Berserker launches Knight-size troops twice as far and chases them (mass 4 to 6 in `fling()`). One on one: 0.7 to 1.5 tiles, same winners. He plays first.
 - [ ] Bot chat's line-up proposal for Master 1 to Challenger 5: needs the owner's yes.
+- [ ] Barbarian Hut feels weak for 6 (owner 12-25), waits for his pick. It sends 4.3 Barbarians on average, the 5-elixir card gives 5. `hut-options.js`, 8 pushes, own tower damage / counter damage: now 1283 / 1280; 2 when it falls 1068 / 1852 (my pick); every 7 s 1031 / 1387; both 823 / 2019; 40 s life 997 / 1255; 3 per wave 213 / 2102 (too much); more range does not help.
 - [ ] To watch: Royal Giant weaker? Barbarian Hut stronger? (changes inside the noise). Giant walks 18% slower while the Berserker hits him, over 40% when she rages.
 
 ## Waiting for the owner, on his word only
