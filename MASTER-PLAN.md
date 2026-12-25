@@ -1,6 +1,6 @@
 # Mini Royale master plan (rewritten 12-25; the long version with every measurement: `git show c0dd8a5:MASTER-PLAN.md`)
 
-**Live: BUILD_VER 44**, main cdd4b2c (files cleaned up after, game unchanged), https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 98b4a16e80daaf94a07986713172c004.
+**Live: BUILD_VER 44** (`candidates/new-cards-test.html` on this branch is already 45; the live base is at e45429e), main cdd4b2c (files cleaned up after, game unchanged), https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 98b4a16e80daaf94a07986713172c004.
 Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 
 ## Who does what
@@ -28,7 +28,10 @@ Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that it takes an undefended tower. Goblins knocked out of the arena stay. A troop that chases something may go on in the new lane. Berserker: big launch now and then, small pushes between, hunts only in range. Never: Draft Mode.
 
 ## Next update
-- [ ] The owner's next list.
+- [ ] The owner's next list (played BV44 on 12-25). Built as BUILD_VER 45, rules 4948a595489e4419, md5 7e9e4052f337360040c0fe1695073d8d, not live:
+  - Push from behind restored: broke in BV26/27, not by the new cards. `push-offset.js`: Prince behind P.E.K.K.A stays 8 of 8 up to 22 px beside the line, live 0 of 8. Front gains min(25%, .375 x rear/front mass).
+  - Knocked troops keep their attack clock and land a due swing in reach, Berserker excepted. `berserker-meets.js`: P.E.K.K.A 2 hits (was 1), she keeps 10% (was 55%); Musketeer 2 (was 1); Prince, Knight, Mini P.E.K.K.A die before a second swing is due, unchanged.
+  - Goblin Hut troops go for the enemy that set it off: 86% (was 50%), `hut-aim.js`.
 - [ ] Bot: race limit, no Berserker or Rage that leaves it empty (gene PROP.rc, l 4 e 5). 86 matches against R8: .477 +-.106, unproven; the bot chat tests it.
 - [ ] FLAG: Berserker launches Knight-size troops twice as far and chases them (mass 4 to 6 in `fling()`). One on one: 0.7 to 1.5 tiles, same winners. He plays first.
 - [ ] Bot chat's line-up proposal for Master 1 to Challenger 5: needs the owner's yes.

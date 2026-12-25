@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 44;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 45;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -710,6 +710,26 @@ if not CARDS_ONLY:
 if not CARDS_ONLY:
     rep('else if(o.hp>0 && !CARDS[o.key].building && (o.spinT||0) <= 0.15){', 'else if(o.hp>0 && !CARDS[o.key].building){')
     rep('skv40=100*mf85(MASS[o.key]||3);', 'skv40=Math.max(18, 100*mf85(MASS[o.key]||3)); if((o.spinT||0) > 0.15) skv40 = Math.min(skv40*0.6, Math.max(0, 34 - Math.hypot(o.kbx||0, o.kby||0))/1.2);')
+
+# Pushing from behind (owner 12-25: "put a prince behind a P.E.K.K.A ... it's stuck behind it, and it's a push like Clash Royale"). Worked until BV25. BV27 let the stay-behind rule hold a friend back by 1.2 px a tick at most; a charging Prince walks 2.3, so he slid through her. Now it holds back as much as he walks, never more. And the one in front gains visibly: up to 0.375 x rear mass / front mass, 25% at most (Prince behind P.E.K.K.A 12.5%, was 4%). Up to 17 px beside the line, a bit over half a tile, he falls in line; further out he runs past as before. CHANGES EVERY PUSH
+if not CARDS_ONLY:
+    rep('var backStep26=Math.min(back26,1.2);', 'var backStep26=Math.min(back26, Math.max(1.2, pvR26));')
+    rep('if(along26 > -sMin*0.85 && along26 < sMin*0.5 && lat26 <= (front26.r||13)){', 'if(along26 > -sMin*(lat26 > 6 ? 1.05 : 0.85) && along26 < sMin*0.5 && lat26 <= (front26.r||13) + 4){ if(lat26 > 0.05){ var sd26 = relx26*mdy26 - rely26*mdx26, in26 = Math.min(lat26, 1)*(sd26 > 0 ? -1 : 1); rear26.x += mdy26*in26; rear26.y -= mdx26*in26; } /* roughly behind counts as behind: he falls in line */')
+    rep('if(latA13 > (sb.r || 13)){ misA = true;', 'if(latA13 > (sb.r || 13) + (pvAm13 > Math.hypot(sb._pvx||0, sb._pvy||0) + 0.05 && Math.hypot(sb._pvx||0, sb._pvy||0) > 0.05 ? 4 : 0)){ misA = true;')
+    rep('if(latB13 > (sa.r || 13)){ misB = true;', 'if(latB13 > (sa.r || 13) + (pvBm13 > Math.hypot(sa._pvx||0, sa._pvy||0) + 0.05 && Math.hypot(sa._pvx||0, sa._pvy||0) > 0.05 ? 4 : 0)){ misB = true;')
+    rep('var boost26=Math.min(back26, Math.max(0, pvF26*pushCapFrac26(MASS[rear26.key]||3,MASS[front26.key]||3) + 0.001 - front26._fbAmt));', 'var boost26=Math.min(back26, Math.max(0, pvF26*Math.min(0.25, 0.375*(MASS[rear26.key]||3)/(MASS[front26.key]||3)) + 0.001 - front26._fbAmt));')
+
+# Goblin Hut: its Spear Goblins go for the enemy that set the hut off, one on the hut's side of the river first, like the Barbarian Hut (owner's match 12-25: a Mini P.E.K.K.A stood in range in the right lane for 8 s while three Spear Goblins walked off to the left tower). New card only
+rep('if(u.key === "barbhut"){ var hutF = null', 'if(u.key === "barbhut" || u.key === "goblinhut"){ var hutF = null')
+rep('c.sight + (u.key === "barbarians" && u._spawnY != null', 'c.sight + ((u.key === "barbarians" || u.key === "speargobs") && u._spawnY != null')
+
+# Knocked troops still fight (owner 12-25: "unless it knocks it out of range, units still can hit ... knocks Pekka back, Pekka swings its sword"). A launched or sliding troop had its attack clock stopped and its swing cancelled: his Prince lost 0.8 s that way with the Berserker in reach all the time. Now the clock runs on, and a swing that is due lands if somebody is still in reach; it cannot walk or choose while flying. The Berserker herself keeps the old rule (she used to land 2 or 3 hits while being thrown). CHANGES EVERY KNOCKBACK
+if not CARDS_ONLY:
+    rep('if((u.spinT||0) > 0 || Math.hypot(u.kbx||0, u.kby||0) > 35){ u.atkT = 0; return; }', 'var airK = false; if((u.spinT||0) > 0 || Math.hypot(u.kbx||0, u.kby||0) > 35){ if(u.key === "berserker" || CARDS[u.key].building){ u.atkT = 0; return; } u.cd -= dt * atkPace(u); if(u.cd > 0) return; airK = true; }')
+    rep('    u.cd -= dt * atkPace(u);\n    if(u.firstT>0) u.firstT -= dt;', '    if(!airK) u.cd -= dt * atkPace(u);\n    if(u.firstT>0) u.firstT -= dt;')
+    after('if(Math.abs(u.x - 118) > 40 && Math.abs(u.x - 422) > 40) riverBlock = true;\n    }', '\n    if(airK && (riverBlock || d > rng)){ return; } /* knocked out of reach: nothing to hit */')
+    rep('v.targetRef = null; v.pushedT = 0.45; v.pendingHit = null;', 'v.targetRef = null; v.pushedT = 0.45; if(v.key === "berserker") v.pendingHit = null;')
+    rep('if(pt2 && !(u.spinT>0) && Math.hypot(u.kbx||0,u.kby||0) <= 35 && !(u.stun>0) && !(u.frozen>0) && Math.hypot(pt2.x-u.x, pt2.y-u.y) <= CARDS[u.key].range + (pt2.r || 13) + 52){', 'var airP = (u.spinT||0) > 0 || Math.hypot(u.kbx||0,u.kby||0) > 35; if(pt2 && (!(u.stun>0) || u.pushedT > 0) && !(u.frozen>0) && Math.hypot(pt2.x-u.x, pt2.y-u.y) <= CARDS[u.key].range + (pt2.r || 13) + (airP ? 12 : 52)){')
 
 # Freeze (owner through Muse 12-25): blue circle while aiming, and the cast ring reaches its full size quickly and stays visible instead of fading while it grows. Picture only
 rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle = (key==="lightning" || key==="freeze") ? "rgba(55,182,255,0.13)"')

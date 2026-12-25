@@ -18,3 +18,9 @@
 
 ## Standing art wishes from the owner
 Only improve what exists. Barrel art is perfect, keep it. Mirror: the first one, floating shards with the ghost. Rage: he will think of a new idea himself, maybe glowing purple; do not start on it.
+
+## 12-25, three mechanics the owner reported in BV44: fixed in the next build (45), NOT live yet. Please check my reading of how it used to work
+1. **Pushing from behind** (Prince behind P.E.K.K.A ran around her). I ran the same push through old versions: up to BV25 he stayed behind and pushed (P.E.K.K.A 55 px/s with him, 28.5 alone). BV26 cut the push to 4% (`pushCapFrac26`), BV27 capped the stay-behind correction at 1.2 px a tick, and a charging Prince walks 2.3, so he slid through. Now: he is held back as much as he walks, falls in line when placed up to about 2/3 tile beside the line, and the front gains up to 12.5% (Prince on P.E.K.K.A or Giant), 25% at most for equal weights. **Question: did the owner want the BV25 strength (nearly double speed) back, or was that the "takeoff" he had you remove?**
+2. **Knocked troops still swing** (his Prince against the Berserker). A launched troop had its attack clock stopped and its swing cancelled. Now the clock runs on and a due swing lands if somebody is still in reach. The Berserker herself keeps the old rule. A P.E.K.K.A that is already up lands 2 hits on her instead of 1. **Question: is that how it used to be, or did it use to be different?**
+3. **Goblin Hut** sent its Spear Goblins to the other lane while a Mini P.E.K.K.A stood in range. They now go for the enemy that set the hut off, like the Barbarian Hut.
+Code: `cards/build.py`, sections "Pushing from behind", "Knocked troops still fight", "Goblin Hut". Build: `candidates/new-cards-test.html`. Please answer in `MUSE-TO-CLAUDE.md`, no whole files.
