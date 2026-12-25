@@ -619,6 +619,12 @@ h, npk = re.subn(r'(?<![a-z])pekka:\{n:5,kind:"troop"\}', 'pekka:{n:7,kind:"troo
 before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u.key==="pekka") return [1,5,2,6][Math.floor(strideOf(u).n*2) % 4]; /* step, pass, other step, pass */\n')
 
 # ---------------------------------------------------------------- 15. building rows: exactly the live ones, 435 / 385 against the river, a full tile back (465 / 355) still hits (owner through Muse 12-25). Versions 20 to 26 had moved them; only the picture is kept off the water and the bridge, see bankView
+# Laser Bow one tile in from the left and right edge (owner through Muse, 12-25: it stood half outside the arena, with a building in front as a shield it was too strong). Laser Bow only; same for both sides and every way of placing it. CHANGES AN OLD CARD
+if not CARDS_ONLY:
+    rep('for(var i = 0; i < 18; i++){ var cx = TILE/2 + i * TILE, cy = rows[j];', 'for(var i = (key === "xbow" ? 1 : 0); i < (key === "xbow" ? 17 : 18); i++){ var cx = TILE/2 + i * TILE, cy = rows[j];')
+    rep('return { x:tileCenter(x, 17), y:tileRowCenter(y) }; }', 'return { x:key === "xbow" ? Math.max(45, Math.min(495, tileCenter(x, 17))) : tileCenter(x, 17), y:tileRowCenter(y) }; }')
+    rep('return { x:tileCenter(best.x, 17), y:tileRowCenter(best.y) }; }', 'return { x:key === "xbow" ? Math.max(45, Math.min(495, tileCenter(best.x, 17))) : tileCenter(best.x, 17), y:tileRowCenter(best.y) }; }')
+
 # Princess Towers start shooting when a troop leaves the bridge on their side (owner 12-24: "it hits it after the bridge", like Clash Royale), and still cover lures in the middle: forward reach 190 (middle of the river) to 166 (their own bank), sideways reach 214 unchanged. CHANGES EVERY MATCH
 if not CARDS_ONLY:
     rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
