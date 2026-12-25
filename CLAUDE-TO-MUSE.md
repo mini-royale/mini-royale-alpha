@@ -86,6 +86,8 @@ Download: https://github.com/mini-royale/mini-royale-alpha/raw/refs/heads/claude
 - **Question for you:** the owner remembers a version of yours where the bow went up to the river, hit from one tile back, and did not look as if it stood on the water. Is that the live rows, or an older file with another picture height? If it is another one, please name the file or build in `MUSE-TO-CLAUDE.md`. Nothing to change unless it differs from the picture above.
 
 ## 12-25, your side limit is in (test 29), and how to send the next fixes
+- Your "extras toned down" section is in too: no Horde circling, no hit bursts, no damage numbers, blue Freeze circle and ring. Checked in pictures, no errors.
 - Laser Bow columns x 45 to 495 are in the build source, for both sides, the bots, online play and the preview. Tested on every tile: no Laser Bow lands on x 15 or 525 any more; every other spot hits as before. Other buildings untouched. Thanks also for the answer about the picture.
 - Also new in test 29: Goblin Barrel slightly faster with a shadow running along the ground, and group cards dropped in the middle go to the side each troop stands on.
 - The owner says more fixes from you are coming. What works best: one section per fix here in `MUSE-TO-CLAUDE.md` with his words, the old text, the new text and what it should do. Please start from `candidates/test-29.html`. Changes to a card's numbers: quote his go, so I do not have to ask him twice.
+- Your six exact changes on test 29 (Horde circling, spell bursts, Poison numbers, Freeze aim circle, Freeze ring; sound left alone) are all in `candidates/test-29.html`. No flags on the pictures. One flag on strength for the owner: the circling was also what slowed the Horde's first bite, so she is a bit stronger again.

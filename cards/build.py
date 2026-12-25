@@ -22,8 +22,8 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   skelarmy: {name:"Skeleton Army", cost:3, hp:81, dmg:81, range:13, atkSpd:1.0, speed:34, count:15, sight:130, rarity:"epic", unitKey:"skeletons", desc:"15 Skeletons at once · melts to any splash"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
-  goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
-  barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:170, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
+  goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
+  barbhut:  {name:"Barbarian Hut", cost:6, hp:1500, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
@@ -37,7 +37,7 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
 };
 var NEW_CARDS_2612 = ["skelarmy","minionhorde","threemusk","goblinhut","barbhut","tesla","rocket","gobbarrel","rage","mirror","darkprince","poison","icewizard","princess","log"];
 var POISON_COL = ["245,180,40", "150,255,60"]; /* cloud, bubbles */
-var HORDE_CIRCLE = 0.6; /* Minion Horde: each Minion circles this long before its first bite on a new target (owner 12-23) */
+var HORDE_CIRCLE = 0; /* owner through Muse 12-25: no circling, they bite straight away; was 0.6 */ /* Minion Horde: each Minion circles this long before its first bite on a new target (owner 12-23) */
 var GB_LAND = 0.5; /* Goblin Barrel: seconds before the Goblins move */
 var RAGE_MUL = 1.35, RAGE_FOE = 0.75, SLOW_MUL = 0.70; /* new cards: Rage and Ice Wizard */
 /* MIRROR: the hand card "mirror" stands for the side's last played card at the same elixir. realCard/realKey resolve it; every other key passes straight through. */
@@ -390,7 +390,7 @@ rep('  if(c.spell && c.radius){ /* BV26f', '''  if(key==="log"){ ag.fillStyle = 
 before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  // Poison victims: lime bubbles rising off each one, and the damage number at every bite (picture only, read from the zone)
   (view.zones || []).forEach(function(z){ if(z.key !== "poison") return; var zc = CARDS.poison, ph = z.t - Math.floor(z.t + 1e-6);
     function mark(x, y, hd, dm){ ag.save(); for(var b = 0; b < 4; b++){ var bp = (z.t*0.9 + b*0.27) % 1; ag.globalAlpha = 1 - bp*0.8; ag.fillStyle = "rgb(" + POISON_COL[1] + ")"; ag.strokeStyle = "#2c4a08"; ag.lineWidth = 1.2; ag.beginPath(); ag.arc(x + (b-1.5)*9 + Math.sin(z.t*5 + b)*2, y + 10 - bp*(hd + 6), 4.2 - bp*1.6, 0, 7); ag.fill(); ag.stroke(); }
-      if(z.n > 0 && ph < 0.75){ ag.globalAlpha = Math.min(1, (0.75 - ph)*4); ag.font = "bold 17px 'Baloo 2',sans-serif"; ag.textAlign = "center"; ag.lineWidth = 4; ag.strokeStyle = "#1d2b06"; ag.fillStyle = "#c8ff3d"; ag.strokeText("-" + dm, x, y - hd - ph*16); ag.fillText("-" + dm, x, y - hd - ph*16); } ag.restore(); }
+      ag.restore(); }
     view.units.forEach(function(o){ if(o.side !== z.side && o.hp > 0 && !o.burrowed && Math.hypot(o.x-z.x, o.y-z.y) <= z.r + (o.r||13)) mark(o.x, o.y - (CARDS[o.key].flying ? 14 : 0), (DRAW_R[o.key]||13)*2.4 + 8, zc.zoneDmg); });
     (z.side === "P" ? view.towersE : view.towersP).forEach(function(t){ if(t.alive && Math.hypot(t.x-z.x, t.y-z.y) <= z.r + t.r) mark(t.x + 30, t.y, 34, zc.zoneTower); }); });
 ''')
@@ -414,14 +414,14 @@ before('  view.floats.forEach(function(f){ ag.fillStyle="#fff";', '''  view.unit
 rep('      if(!!sac.flying !== !!sbc.flying) continue;\n', '      if(!!sac.flying !== !!sbc.flying) continue;\n      if(sa.trio && sb.trio && sa.side === sb.side && (trioHolds(sa) || trioHolds(sb))) continue; /* a Musketeer standing to shoot lets her two sisters step up beside her */\n')
 before('function effectiveAiDeck(seed){', 'function trioHolds(u){ var t = u.targetRef; return !!t && (t.isTower ? t.alive : t.hp > 0) && Math.hypot(t.x-u.x, t.y-u.y) <= CARDS.musketeer.range + (t.r||13); }\n')
 # Minion Horde: circle first, then bite. Plain Minions are untouched.
-before('      if(u.cd<=0 && !(u.firstT>0)){ /* v37: no shot', '      if(u.horde){ var hkN = tgt.isTower ? "T" + tgt.id : "U" + tgt.uid; if(u.hordeKey !== hkN){ u.hordeKey = hkN; u.firstT = HORDE_CIRCLE; } }\n')
-before('      if(u.key==="darkprince"){ var dpA', '      if(u.horde && u.firstT>0){ var hcA = u.firstT*13 + (u.uid||0)*1.05, hcR = 13*Math.sin(Math.PI*Math.max(0, Math.min(1, u.firstT/HORDE_CIRCLE))); jx += Math.cos(hcA)*hcR; jy += Math.sin(hcA)*hcR*0.6; }\n')
+before('      if(u.cd<=0 && !(u.firstT>0)){ /* v37: no shot', '      if(HORDE_CIRCLE && u.horde){ var hkN = tgt.isTower ? "T" + tgt.id : "U" + tgt.uid; if(u.hordeKey !== hkN){ u.hordeKey = hkN; u.firstT = HORDE_CIRCLE; } }\n')
+before('      if(u.key==="darkprince"){ var dpA', '      if(HORDE_CIRCLE && u.horde && u.firstT>0){ var hcA = u.firstT*13 + (u.uid||0)*1.05, hcR = 13*Math.sin(Math.PI*Math.max(0, Math.min(1, u.firstT/(HORDE_CIRCLE||1)))); jx += Math.cos(hcA)*hcR; jy += Math.sin(hcA)*hcR*0.6; }\n')
 # Spell hits: one look for all spells, on every unit and tower they really hit: burst in the spell's colour plus the damage number
 rep('damage(o, c.dmg, side); o.stun = Math.max(o.stun||0, c.stun); applyReset(o);', 'damage(o, c.dmg, side); spellMark("lightning", o.x, o.y, c.dmg); o.stun = Math.max(o.stun||0, c.stun); applyReset(o);')
 rep('t.targetRef = null; damageTower(t, c.towerDmg, side); S.parts.push', 't.targetRef = null; damageTower(t, c.towerDmg, side); spellMark("lightning", t.x, t.y - 10, c.towerDmg); S.parts.push')
 rep('      if(c.dmg) damage(o, c.dmg, side);\n', '      if(c.dmg) damage(o, c.dmg, side); spellMark(key, o.x, o.y, c.dmg);\n')
 rep('if(c.dmg && c.towerDmg) damageTower(t, c.towerDmg, side, key==="freeze");', 'if(c.dmg && c.towerDmg) damageTower(t, c.towerDmg, side, key==="freeze"); spellMark(key, t.x, t.y - 10, c.towerDmg);')
-before('function applyLightning(side, x, y){', '''function spellMark(key, x, y, dmg){ S.parts.push({x:x, y:y, t:0.8, dur:0.8, hit:key, dmg:dmg||0}); } /* picture only */
+before('function applyLightning(side, x, y){', '''function spellMark(key, x, y, dmg){ /* owner through Muse 12-25: no burst and no damage numbers, every spell shows its own effect only */ }
 var SPELL_COL = { fireball:"#ff9a2e", rocket:"#ff5a2e", arrows:"#ffe08a", zap:"#6fd0ff", lightning:"#8fd8ff", freeze:"#bdeeff", log:"#e0a86a" };
 ''')
 rep('  view.parts.forEach(function(p){\n    if(p.frz){', '  view.parts.forEach(function(p){ if(p.hit || p.zap) return; /* drawn on top, below */\n    if(p.frz){')
@@ -701,6 +701,12 @@ if not CARDS_ONLY:
     if(n > 1 && !c.building && !c.spell && spawnOriginY == null){ if(i === 0) var ownG = []; ownG.push(nu21); if(i === n - 1){ var ownL = 0, ownR = 0, ownC = [];
       ownG.forEach(function(q){ if(q.x < 267){ q._lane = 0; ownL++; } else if(q.x > 273){ q._lane = 1; ownR++; } else ownC.push(q); });
       ownC.forEach(function(q){ q._lane = ownL < ownR ? 0 : ownR < ownL ? 1 : lane27; if(q._lane === 0) ownL++; else ownR++; }); } }""")
+
+# Freeze (owner through Muse 12-25): blue circle while aiming, and the cast ring reaches its full size quickly and stays visible instead of fading while it grows. Picture only
+rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle = (key==="lightning" || key==="freeze") ? "rgba(55,182,255,0.13)"')
+rep('ag.strokeStyle = key==="lightning" ? "rgba(120,220,255,0.95)"', 'ag.strokeStyle = (key==="lightning" || key==="freeze") ? "rgba(120,220,255,0.95)"')
+rep('ag.strokeStyle = "#aee6ff"; ag.globalAlpha = 1 - fk5;', 'ag.strokeStyle = "#aee6ff"; ag.globalAlpha = Math.min(1, (1 - fk5)*1.6);')
+rep('ag.arc(p.x, p.y, p.ring * (0.4 + 0.6 * fk5), 0, 7)', 'ag.arc(p.x, p.y, p.ring * Math.min(1, 0.4 + 1.2*fk5), 0, 7)')
 
 # ---------------------------------------------------------------- 16. Champion and Challenger learn which decks beat THIS player (owner 12-24). Remembered on the player's device only; deck choice only, the brains are untouched. Real matches only: never training, tests, codes, Test Mode or a deck the player set
 if not CARDS_ONLY:
