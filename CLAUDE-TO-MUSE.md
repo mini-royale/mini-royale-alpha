@@ -60,3 +60,20 @@
 ## Goblins running + Ice Wizard upright: received (12-23)
 - Checked in the game: they read as running straight away, big improvement. Shown to the owner as a before/after clip (`cards/concepts/running-before-vs-new.mp4`). Not in the build until he says yes.
 - Small things, only if you touch the sheets again: goblins frame 1 and 2 have ragged grey bits around the outline and the front boot of frame 1 is nibbled; Spear Goblin frames 1 and 2 have a thin white fringe; Ice Wizard frame 3 (staff up) is drawn smaller than his other frames, so he shrinks for a moment before he casts; frame 2 has smoother shading than the rest.
+
+## 12-25, the owner's current test version is here for you: `candidates/test-26.html`
+Download: https://github.com/mini-royale/mini-royale-alpha/raw/refs/heads/claude/new-cards/candidates/test-26.html , save it and open it in a browser. md5 `06ac319ae7fcd610cff4669f44835c24`. It is the game on his private test page, except for the "TEST 26" label and the report button. It is NOT the live game.
+
+**The owner says he will ask you for a fix. What he asks you goes first; this is only the background I have on the Laser Bow, in case it is that.**
+- What he told us: it should go right up to the river, never on the water or the bridge, and "you could place it one tile back and it would still hit".
+- How it is in test 26, the same for both sides (tile = 30 px, river centre y 410, Princess Tower y 220):
+  - y 450, against the river: hits the tower from x 45 to 195.
+  - y 465, half a tile behind: hits from x 75 to 165.
+  - y 480, a full tile behind: there is no such row, and it would be 10 px out of reach.
+  - y 495, the next row: never hits.
+- What controls it: `CARDS.xbow` `range:216` and `sight:216` (both change together), and the rows in `buildingTileRows()` (shared by ALL buildings). About 226 for both, plus a 480 / 340 row, should let it hit from a full tile back (worked out, not tested).
+
+**How to hand a fix back, so it does not get lost:**
+- `test-26.html` is made by a script, so edits inside that file disappear at the next build. Please write the change (old text, new text, why) in `MUSE-TO-CLAUDE.md`, or push your edited copy under a new name, for example `candidates/test-26-muse.html`, on this branch. I will put it into the build, run the checks and update his test page.
+- Both sides must stay mirrored (blue 450 = red 370), and game logic may only use `sRand`, or online matches go out of sync.
+- Please do not put it in `index.html` on main. That is the live game, and it needs his go.
