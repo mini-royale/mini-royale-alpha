@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 43;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 44;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -711,6 +711,14 @@ rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle 
 rep('ag.strokeStyle = key==="lightning" ? "rgba(120,220,255,0.95)"', 'ag.strokeStyle = (key==="lightning" || key==="freeze") ? "rgba(120,220,255,0.95)"')
 rep('ag.strokeStyle = "#aee6ff"; ag.globalAlpha = 1 - fk5;', 'ag.strokeStyle = "#aee6ff"; ag.globalAlpha = Math.min(1, (1 - fk5)*1.6);')
 rep('ag.arc(p.x, p.y, p.ring * (0.4 + 0.6 * fk5), 0, 7)', 'ag.arc(p.x, p.y, p.ring * Math.min(1, 0.4 + 1.2*fk5), 0, 7)')
+
+# Third choice beside Bug and Suggestion (owner 12-25): a match the bots should learn from. It goes to Muse the same way
+rep('id="reportSugBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Suggestion</button>', 'id="reportSugBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Suggestion</button><button class="btn ghost" id="reportTrnBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Training game</button>')
+rep('id="pauseReportSugBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Suggestion</button>', 'id="pauseReportSugBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Suggestion</button><button class="btn ghost" id="pauseReportTrnBtn" type="button" style="width:auto;padding:4px 14px;font-size:.85rem">Training game</button>')
+after('if(sb){ sb.style.opacity = t === "Suggestion" ? "1" : ".55"; sb.style.borderColor = t === "Suggestion" ? "var(--gold)" : ""; }', ' var tb = $("reportTrnBtn"); if(tb){ tb.style.opacity = t === "Training game" ? "1" : ".55"; tb.style.borderColor = t === "Training game" ? "var(--gold)" : ""; }')
+after('if(g){ g.style.opacity = __midReportType === "Suggestion" ? "1" : ".55"; g.style.borderColor = __midReportType === "Suggestion" ? "var(--gold)" : ""; }', ' var tr = $("pauseReportTrnBtn"); if(tr){ tr.style.opacity = __midReportType === "Training game" ? "1" : ".55"; tr.style.borderColor = __midReportType === "Training game" ? "var(--gold)" : ""; }')
+after('var sb = $("reportSugBtn"); if(sb) sb.addEventListener("click", function(){ reportSetType("Suggestion"); });', ' var tb = $("reportTrnBtn"); if(tb) tb.addEventListener("click", function(){ reportSetType("Training game"); });')
+after('if(prsb) prsb.addEventListener("click", function(){ __midReportType = "Suggestion"; mrMidReportPaint(); });', ' var prtb = $("pauseReportTrnBtn"); if(prtb) prtb.addEventListener("click", function(){ __midReportType = "Training game"; mrMidReportPaint(); });')
 
 # ---------------------------------------------------------------- 16. Champion and Challenger learn which decks beat THIS player (owner 12-24). Remembered on the player's device only; deck choice only, the brains are untouched. Real matches only: never training, tests, codes, Test Mode or a deck the player set
 if not CARDS_ONLY:
