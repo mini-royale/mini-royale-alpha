@@ -43,3 +43,9 @@
 - Goblins/Spear Goblins: only walk frames 1-2 changed, frames 0/3/4 visible-pixel identical, no redesign. Both now lean in with long alternating strides, arms pumping, knife/spear swinging with the run.
 - Ice Wizard: frames 1-4 upright at frame-0 height (451px, baseline y=456), frame 0 untouched. Walk 2 legs/arms swapped vs walk 1 (staff swung back, fist forward); wind-up staff raised; hit upright forward cast, crystal tip right edge x=442 as before for frost origin.
 - Fit/check, flag pose/scale only. Normal Wizard walk fault noted, not changed.
+
+## Laser Bow placement fix, 12-25 (owner asked Muse)
+- Compared live vs TEST 26 (md5 06ac319ae7fcd610cff4669f44835c24). Only placement change: `buildingTileRows()` front rows 450/370 with next row 465/355 (irregular 15px then 30px spacing), vs live front 435/385, one tile back 465/355, two back 495/325. Range/sight 216 unchanged in both.
+- Owner ruling: live is good — right up to river, never on river/bridge, one tile back still hits tower. Do NOT buff range to 226 or add 480/340 row; that widens left/right hit window beyond live.
+- Fix in `candidates/test-26-muse.html`: restore live rows exactly. Old: `for(y=25;y<RIVER-DEPLOY_BANK;y+=TILE)...push(RIVER-DEPLOY_BANK-TILE/2); push(RIVER+DEPLOY_BANK+TILE/2); for(y=RIVER+DEPLOY_BANK+TILE;...)`. New: `for(y=25;y<RIVER;y+=TILE) rows.push(y); for(y=RIVER+DEPLOY_BANK;y<AH;y+=TILE) rows.push(y);`
+- Verified: rows mirrored (435<->385, 465<->355); water 386-434 so front centres outside water; front hits Princess tile x 15-225, one tile back hits x 75-165, two back misses, both sides. Shared building rows return to live for all buildings. Please fold into build source (not just generated test file), run checks, update owner test page. Main index untouched.
