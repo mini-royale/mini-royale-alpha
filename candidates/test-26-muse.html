@@ -2824,7 +2824,7 @@ function spotGridFor(side, key){
   var ver = boardVersion();
   if(_spotCache && _spotCache.ver === ver && _spotCache.side === side && _spotCache.key === key) return _spotCache.grid;
   var grid = [], rows = buildingTileRows();
-  for(var j = 0; j < rows.length; j++) for(var i = 0; i < 18; i++){ var cx = TILE/2 + i * TILE, cy = rows[j]; var pocketWaterRow = (side === "P" ? (cy < RIVER && cy > RIVER - TILE) : (cy > RIVER && cy < RIVER + TILE)); grid.push({x:cx, y:cy, free:(!pocketWaterRow && deployLegalFor(side, key, cx, cy) && !buildingConflict(key, cx, cy)) ? 1 : 0}); } /* reports020: no pocket building on the water/bridge row */
+  for(var j = 0; j < rows.length; j++) for(var i = (key === "xbow" ? 1 : 0); i < (key === "xbow" ? 17 : 18); i++){ var cx = TILE/2 + i * TILE, cy = rows[j]; /* Laser Bow L/R fix 12-25 (owner): xbow columns inset one tile (centres x45..495, never edge x15/525 whose footprint hangs out of arena and hits Princess from out-of-bounds-feeling spots); restored river rows unchanged, other buildings unchanged */ var pocketWaterRow = (side === "P" ? (cy < RIVER && cy > RIVER - TILE) : (cy > RIVER && cy < RIVER + TILE)); grid.push({x:cx, y:cy, free:(!pocketWaterRow && deployLegalFor(side, key, cx, cy) && !buildingConflict(key, cx, cy)) ? 1 : 0}); } /* reports020: no pocket building on the water/bridge row */
   _spotCache = { ver: ver, side: side, key: key, grid: grid };
   return grid;
 }
@@ -5884,7 +5884,7 @@ function pocketCanonFor(side, key, x, y){ /* BV37 flags B: the pocket point a hu
 function clampDeploy(x, y, key){
   var c = CARDS[key]; if(!c || (c.spell && !c.ownSide)) return {x:x, y:y};
   if(c.miner) return {x:Math.max(8, Math.min(AW-8, x)), y:Math.max(8, Math.min(AH-8, y))}; // MINER: no zone clamp — only the arena walls
-  if(legalDeploy(x, y, key)){ if(c.building){ var rsE = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, x, (mode==="guest") ? AH - y : y); if(rsE) return (mode==="guest") ? {x:rsE.x, y:AH - rsE.y} : rsE; return { x:tileCenter(x, 17), y:tileRowCenter(y) }; } return {x:Math.max(10, Math.min(AW-10, x)), y:Math.max(10, Math.min(AH-10, y))}; } // BV23: arena margin clamp // v37fix (owner): no free tile — the ghost shows the SNAPPED aim (mirrors the fallback below), never the raw aim; the play itself fails cleanly, no spend // v37 (steer G): the ghost previews the tile-snapped spot the building will actually occupy — playCard resolves identically
+  if(legalDeploy(x, y, key)){ if(c.building){ var rsE = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, x, (mode==="guest") ? AH - y : y); if(rsE) return (mode==="guest") ? {x:rsE.x, y:AH - rsE.y} : rsE; return { x:(key === "xbow" ? Math.max(45, Math.min(495, tileCenter(x, 17))) : tileCenter(x, 17)), y:tileRowCenter(y) }; /* xbow ghost fallback obeys one-tile column inset */ } return {x:Math.max(10, Math.min(AW-10, x)), y:Math.max(10, Math.min(AH-10, y))}; } // BV23: arena margin clamp // v37fix (owner): no free tile — the ghost shows the SNAPPED aim (mirrors the fallback below), never the raw aim; the play itself fails cleanly, no spend // v37 (steer G): the ghost previews the tile-snapped spot the building will actually occupy — playCard resolves identically
   var et = (mode==="guest") ? S.towersP : S.towersE;
   var bx = Math.max(10, Math.min(AW-10, x));
   var best = {x:bx, y:RIVER+DEPLOY_BANK}, bd = Math.hypot(bx-x, RIVER+DEPLOY_BANK-y); // next build: the shallowest clamp candidate is the bank line itself (was RIVER+5, on the water)
@@ -5898,7 +5898,7 @@ function clampDeploy(x, y, key){
       if(d<=bd){ bd=d; best={x:cx, y:cy}; } /* BV36 audit river-centre tie goes pocket when open */
     }
   }
-  if(c.building){ var rsF = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, best.x, (mode==="guest") ? AH - best.y : best.y); if(rsF) return (mode==="guest") ? {x:rsF.x, y:AH - rsF.y} : rsF; return { x:tileCenter(best.x, 17), y:tileRowCenter(best.y) }; } // v37 (steer G): no free tile nearby — show the snapped aim; the play itself will fail cleanly, no spend
+  if(c.building){ var rsF = resolveBuildingSpot((mode==="guest") ? "E" : "P", key, best.x, (mode==="guest") ? AH - best.y : best.y); if(rsF) return (mode==="guest") ? {x:rsF.x, y:AH - rsF.y} : rsF; return { x:(key === "xbow" ? Math.max(45, Math.min(495, tileCenter(best.x, 17))) : tileCenter(best.x, 17)), y:tileRowCenter(best.y) }; } // v37 (steer G): no free tile nearby — show the snapped aim; the play itself will fail cleanly, no spend
   return best;
 }
 function legalDeploy(x, y, key){
