@@ -275,7 +275,7 @@ before('      if(pr.t >= pr.dur){ S.projs.splice(pj, 1);\n', '''      if(pr.key 
         S.units.forEach(function(o){ if(o.side === pr.side || o.hp <= 0 || o.burrowed || o.flying || pr.hit.indexOf("," + o.uid + ",") >= 0) return;
           if(Math.abs(o.x - pr.x) > lc.radius + (o.r||13) || Math.abs(o.y - pr.y) > 8 + (o.r||13)) return;
           pr.hit += o.uid + ","; damage(o, lc.dmg, pr.side); spellMark("log", o.x, o.y, lc.dmg);
-          if(o.hp > 0 && !CARDS[o.key].building){ o.kby = (o.kby||0) + lf * 420 * Math.min(1.6, Math.max(0.3, 2.6 / (MASS[o.key] || 3))); o.pushedT = S.tick ? 0.3 : 0; if(CARDS[o.key].charge){ o.chargeReady = false; o.chargeDist = 0; } } });
+          if(o.hp > 0 && !CARDS[o.key].building){ var lgk = lf * 182; /* 21 px = 0.7 tile for everybody, as in Clash Royale (owner 12-25: light troops flew 3 tiles); it does not add up with a push already going */ o.kby = lf > 0 ? Math.max(o.kby||0, lgk) : Math.min(o.kby||0, lgk); o.pushedT = S.tick ? 0.3 : 0; if(CARDS[o.key].charge){ o.chargeReady = false; o.chargeDist = 0; } } });
         (pr.side === "P" ? S.towersE : S.towersP).forEach(function(t){ if(!t.alive || pr.hit.indexOf("," + t.id + ",") >= 0 || Math.abs(t.x - pr.x) > lc.radius + t.r || Math.abs(t.y - pr.y) > 8 + t.r) return; pr.hit += t.id + ","; damageTower(t, lc.towerDmg, pr.side); spellMark("log", t.x, t.y - 10, lc.towerDmg); });
         if(pr.t >= pr.dur || pr.y < 0 || pr.y > AH) S.projs.splice(pj, 1);
         continue; }
@@ -766,7 +766,7 @@ body.battling #menuBtn{position:relative;z-index:46}
 #pauseOverlay .box > .btn{flex-basis:22%;padding:8px 4px}
 #pauseOverlay .mrAud{display:flex;gap:12px;align-items:center} #pauseOverlay .mrAudRow{flex:1 1 0;min-width:0} #pauseOverlay .mrAudRow input{min-width:0} #pauseOverlay .mrAudRow span{flex:0 0 auto} #pauseOverlay .mrAudMute{flex:0 0 130px;width:auto;margin:0;padding:8px 4px}
 #pauseOverlay .box.rep{margin-top:0}
-#endOverlay{position:fixed;z-index:45;padding:8px} #endOverlay .box{max-width:560px;padding:8px 14px} #endOverlay h2{font-size:1.2rem} #endOverlay p{margin:2px 0 6px} #endOverlay .row{margin-top:4px} #endOverlay .btn{padding-top:6px;padding-bottom:6px}
+body #endOverlay{position:fixed;z-index:45;padding:8px} body #endOverlay .box{display:flex;flex-wrap:wrap;gap:6px;max-width:600px;padding:10px 14px} body #endOverlay h2,body #endOverlay p,body #mrEndBlock,body #endOverlay .box > .btn,body #reportPanel{flex:1 1 100%;margin:0} body #endOverlay h2{font-size:1.2rem} body #endOverlay .box > .row{flex:1 1 30%;margin:0} body #endOverlay .btn{padding:8px 6px}
 }
 """)
 rep('🐞 Share replay / bug report</button><div id="pauseReportPanel" style="display:none;margin-top:6px"><p ', '🐞 Report a bug</button><div id="pauseReportPanel" style="display:none;margin-top:6px"><h3>🐞 Send a report</h3><p ')
@@ -780,6 +780,16 @@ rep('  window.__midReportSlot = null;\n  var p = $("pauseReportPanel"); if(p) p.
 rep('var p = $("pauseReportPanel"); if(p && p.style.display === "block") p.style.display = "none"; else mrMidReportOpen();', 'mrMidReportOpen();')
 rep('prxb.addEventListener("click", function(){ var p = $("pauseReportPanel"); if(p) p.style.display = "none"; });', 'prxb.addEventListener("click", function(){ mrMidRepShow(false); });')
 rep('  if(!S || S.over || mrPause.on) return;\n  window.__mrMenuOpen = true;\n', '  if(!S || S.over || mrPause.on) return;\n  window.__mrMenuOpen = true; mrMidRepShow(false);\n')
+
+# A report sent during a match finishes in the background: it must not lock the Send button, close the page the player has open by then, or throw him into his mail app while he plays. It stays saved on the device and is sent again by itself
+rep('  function finish(sentLabel){\n', '  function finish(sentLabel){\n    if(opts.slot){ if(reportBtnEl){ reportBtnEl.textContent = sentLabel === "Reported" ? "🐞 Saved, sends later" : "✅ Report sent"; setTimeout(function(){ reportBtnEl.textContent = "🐞 Report a bug"; }, 6000); } return; }\n')
+rep('  if(sdBtn){ sdBtn.disabled = true; sdBtn.textContent = "Sending…"; }\n', '  if(sdBtn && !opts.slot){ sdBtn.disabled = true; sdBtn.textContent = "Sending…"; }\n')
+rep('      else mailtoFallback();\n', '      else if(opts.slot) finish("Reported"); else mailtoFallback();\n')
+
+# Two ways to stand still for good, found by the 12-25 audit. (1) A raging Berserker may cross water anywhere, but the "no hitting across the river off a bridge" rule still held her: she stood at the water beside a building and never hit it. (2) A troop between the arena wall, the river and a building had no way out: after two failed side steps it now walks back first. CHANGES EVERY TROOP, only in that corner
+if not CARDS_ONLY:
+    rep('if(!u.flying && !c.jump && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){', 'if(!u.flying && !c.jump && !(u.key === "berserker" && u.enraged) && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){')
+    rep('        u.detourT = 0.55;\n      }\n', '        u.detourT = 0.55;\n        if(u._unstickN > 2 && !u.flying && (u.x < 60 || u.x > AW - 60) && Math.abs(u.y - RIVER) < 60){ u.detourX = u.x; u.detourY = u.y + (u.y > RIVER ? 58 : -58); u.detourT = Math.min(2.5, 58/Math.max(20, c.speed*1.3)); }\n      }\n')
 
 # A charging Dark Prince ran past enemies on the way to a tower (owner 12-25: "completely ignored an enemy wizard"). The Prince was let off this in an earlier build; the Dark Prince now follows the same rule
 rep('(!u.chargeReady || u.key === "prince") && tDist(u, cur)', '(!u.chargeReady || c.charge) && tDist(u, cur)')
