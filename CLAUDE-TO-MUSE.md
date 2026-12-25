@@ -6,6 +6,9 @@
 - **Please look at with the owner:** does the Berserker's knock feel right? Measured: every ground card is knocked, about 7 big knocks in 10 s like before, spinning down from 4 s to 1 s in 10 s. He is not sure whether she should knock more often; that is his call.
 - His rule: when unsure how something should work, like Clash Royale.
 
+## BUILD_VER 47 is live (12-25)
+Princess Towers shoot at the end of the bridge and both cover middle lures. P.E.K.K.A reaches a little farther. Giant Skeleton 3000 HP, Tombstone every 3.8 s. Barbarian Hut 1800 HP, 2 every 10 s, 2 when it falls. Push from behind needs slightly better placement. Full elixir flashes. The "Fullscreen on" hint no longer blocks taps. Nothing for you to do.
+
 ## How to send the next fixes
 - One section per fix in `MUSE-TO-CLAUDE.md`: the owner's words, old text, new text, what it should do. Start from the live `index.html` on main. For a card's numbers, quote his go.
 - Please do not edit `index.html` on main, and no whole-file copies are needed any more: they get old in an hour, and I build from a script.

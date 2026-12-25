@@ -1,6 +1,6 @@
 # Hand-off to the bot chat (rewritten 12-25; old version: `git show c0dd8a5:BOT-HANDOFF.md`)
 
-**Base to train on:** `candidates/new-cards-test.html` on `claude/new-cards` at c25372b, md5 077deaacf90a4ef52545df2713eaecca, BUILD_VER 46, rules c1a933e4a02bda80. These are the live rules. Live = this + R8b (368f249), md5 673f39f569ef144cab2f7517b316439b.
+**Base to train on:** `candidates/new-cards-test.html` on `claude/new-cards`, md5 d8136482224fb9d6c378a3f18102cac4, BUILD_VER 47, rules d907734491112ecc. These are the live rules. Live = this + R8b (368f249), md5 fed5aea1ede0f7715051208b2600d1c8.
 
 - Differences from BV40: MASTER-PLAN.md, "Numbers in the live game".
 - `noBot` keeps the 15 new cards out of automatic decks except in the strong lists; say when one can come off.

@@ -1,6 +1,6 @@
 # Mini Royale master plan (rewritten 12-25; the long version with every measurement: `git show c0dd8a5:MASTER-PLAN.md`)
 
-**Live: BUILD_VER 46** (12-25), main c122dfd, https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 673f39f569ef144cab2f7517b316439b. Base = `candidates/new-cards-test.html` at c25372b (md5 077deaacf90a4ef52545df2713eaecca, rules c1a933e4a02bda80). 45 (main b6040bb) was live for about an hour: 44 + the Dark Prince line.
+**Live: BUILD_VER 47** (12-25), main 84a6208, https://mini-royale.github.io/mini-royale-alpha/ , index.html md5 fed5aea1ede0f7715051208b2600d1c8. Base = `candidates/new-cards-test.html`, rules d907734491112ecc, with R8b (368f249). Live before: 46 = main c122dfd.
 Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 
 ## Who does what
@@ -11,17 +11,17 @@ Back to the old game: put `git show fe9d34b:index.html` (BV40) on main.
 
 ## How the game is built
 1. `python3 cards/build.py index.html out.html` on THIS branch. Here `index.html` is the old BV40 file on purpose: it is the base every edit is applied to. Do not replace it with the live one.
-2. Bot brain, on `claude/a3-claude-line` at the commit the bot chat names, in `training/claude-line`: `python3 fixes/mkcards.py out.html e.html`, then `node tools/mk_seat.js e.html ship.html chlg 4 runs/<bot>.json "<label>"`. Live 46 = commit 368f249, runs/r8b.json, "Challenger Lv5 — R8b" (R8 + race limit; a habit fix, not proven stronger: +.004 +-.014).
+2. Bot brain, on `claude/a3-claude-line` at the commit the bot chat names, in `training/claude-line`: `python3 fixes/mkcards.py out.html e.html`, then `node tools/mk_seat.js e.html ship.html chlg 4 runs/<bot>.json "<label>"`. Live 47 = commit 368f249, runs/r8b.json, "Challenger Lv5 — R8b" (R8 + race limit; a habit fix, not proven stronger: +.004 +-.014).
 3. Checks: `bash cards/check-all.sh ship.html <folder>` (about 4 min; some tank waits, Goblins outside the arena and crowd hops are normal), `cards/tests/live-page.js` (two phones, reports, old version refused), `bot-deck.js`, `learn.js`, `all-seats.js`.
-4. Number: 44, 45 and 46 are locked. The next rule change is 47 (`BUILD_VER` in build.py); `version-guard.js <file> --accept` while testing, `--release` when it ships. Ship `index.html` and `bot-decks.json` together.
+4. Number: 44 to 47 are locked. The next rule change is 48 (`BUILD_VER` in build.py); `version-guard.js <file> --accept` while testing, `--release` when it ships. Ship `index.html` and `bot-decks.json` together.
 5. Private test page: `cards/make-test-page.py <build> <out> <test number> <commit>`. Do not update it while he plays. Reports sent there are in its storage, collection `reports`.
 - His copied matches: `match-story.js` (play by play), `who-killed.js`, `replay-copied.js`, `film-copied.js`. Use the exact build named in "v". Training games: `cards/training-games/` (the first one needs `git show c0dd8a5:candidates/test-30.html`).
 - Adding a card: checklist in the long version, "every place a card touches".
 
 ## Numbers in the live game that differ from BV40
 - Knight speed 31, Musketeer and Three Musketeers 27, Skeletons and Army 40, Giant Skeleton 27. Valkyrie 1540 HP, 213 damage, splash 36. Berserker 90.6 px/s before she rages (enraged 130), every slap pushes.
-- Goblin Barrel 220 px/s with a ground shadow. Rocket 0.35 s + 430 px/s. Poison radius 75. Rage own +35%, enemies -25%, no damage. Ice Wizard slows walking and attacks 30% for 2 s, splash 26. Huts notice enemies at 185. Barbarian Hut 1700 HP, one Barbarian when it falls, defends its own side first, pair stays together. Minion Horde bites at once.
-- Groups dropped in the middle: each troop takes the side it lands on. Shove from a landing card 30 px at most. Princess Tower forward reach 166, sideways 214. Pocket edge 270 / 550. Buildings: rows as in BV40, front row only drawn off the water (`bankY`). Laser Bow x 45 to 495, range 216, one tile back still hits.
+- Goblin Barrel 220 px/s with a ground shadow. Rocket 0.35 s + 430 px/s. Poison radius 75. Rage own +35%, enemies -25%, no damage. Ice Wizard slows walking and attacks 30% for 2 s, splash 26. Huts notice enemies at 185. Barbarian Hut 1800 HP, 2 every 10 s, 2 when it falls, defends its own side first, pair stays together. Minion Horde bites at once.
+- Groups dropped in the middle: each troop takes the side it lands on. Shove from a landing card 30 px at most. Princess Tower forward reach 178, sideways 245. Pocket edge 270 / 550. Buildings: rows as in BV40, front row only drawn off the water (`bankY`). Laser Bow x 45 to 495, range 216, one tile back still hits.
 - Shooters hit an enemy already in range; stuck tanks slide past after 2 s; stuck enemies walk around each other.
 - Champion and Challenger learn on the device which decks beat this player; `bot-decks.json` holds the strong decks.
 
@@ -37,14 +37,14 @@ Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that
   - Raging Berserker at the water's edge now hits the building beside her. A troop between wall, river and building walks back out.
   - Pause menu over the whole screen, two buttons a row, report on its own page; end screen fits sideways; the report button never locks and never opens the mail app during play (`menu-taps.js`, `menu-shots.js`).
 - Audits, 12-25: `ignore-audit.js` (every troop on every troop: only an underground Miner and a target already being hit are left alone), `hit-audit.js`, `spell-audit.js`, `audit.js` (72 matches, 354,000 frames, no one stands still).
-- [ ] **BUILD_VER 47, test copy only, waits for his go.** `candidates/new-cards-test.html`, rules a927a5c5c423972b. All asked for by the owner 12-25:
+- [x] **47 is live.** All asked for by the owner 12-25:
   - Princess Towers: forward 166 to 178 (shoot at the end of the bridge, not on it), sideways 214 to 245: every middle lure with a cannon on x 255 / 285, rows 465 to 525, draws both towers (`tower-reach.js`, `tower-edge.js`). Fixes the Witch on the edge, and the Baby Dragon at the bank burning a Cannon unshot.
-  - Hut troops: first target in range 1236 of 1236 and 1200 of 1200, and they no longer walk off to the tower while somebody is in range (`hut-inrange.js`).
-  - P.E.K.K.A reach 16 to 24 (gap like the Knight's; 26 would make her beat a calm Berserker 8 of 8). Giant Skeleton 3193 to 3000 HP. Tombstone wave 3.5 to 3.8 s. Barbarian Hut 1700 to 1800 HP. Push from behind within 13 px, was 15.
+  - Hut troops: first target is somebody in range (always was), after that their own eyesight. Keeping them on the hut's range was built and taken out: "you shouldn't have it run after something if it's not in the eyesight". They go out on the side of the enemy, every one over that side's bridge (`hut-side.js`).
+  - P.E.K.K.A reach 16 to 24 (gap like the Knight's; 26 would make her beat a calm Berserker 8 of 8). Giant Skeleton 3193 to 3000 HP. Tombstone wave 3.5 to 3.8 s. Push from behind within 13 px, was 15.
   - Full elixir: bar and number flash from normal to gold and back, about once a second.
   - Checks clean. `giant-jam.js` now shows 39.7 s for two P.E.K.K.As a side (18 cases, was 11 and 8.3 s): that test never lets anybody die. With real health the rear one waits 6.5 s at most (was 5.1). Caused by her reach, any value from 20 up.
-- Barbarian Hut: he keeps 2 every 8 s, 1800 HP, nothing else; do not overtune. 12 s waves with 2 on death: dropped by him. Goblin Hut sends 13 in its life, Barbarian Hut 9. Defending against 18 single attackers (`huts-defend.js`, tower damage let through): no card 2516, Goblin Hut 571, Barbarian Hut 105 on the ground; both 0 against air. 1700 or 1800 HP made no difference there. Never make its rhythm faster.
-- [ ] **Next: the big bot training run** (bot chat), on the 46 rules, nothing shipped from it: Challenger first, Champion a bit harder, Master a spread of average human strength, Easy and Medium unchanged (settings identical in 40, 44, 46). Save every real gain.
+- Barbarian Hut in 47: 1800 HP, 2 every 10 s (was 8), 2 when it falls (was 1): 8 in its life, was 9; never more than the Goblin Hut (13). Pushes of two cards shut down (`hut-shutdown.js`): 63% before, 77% with 2 on death at 8 s, 68% as shipped; Inferno Tower 55%, Goblin Hut 7%. 120 bot matches each: .458 before, .442 now, difference -.017 +-.061. If too strong: his order is a slightly longer spawn time.
+- [ ] **Next: the big bot training run** (bot chat), on the 47 rules, nothing shipped from it: Challenger first, Champion a bit harder, Master a spread of average human strength, Easy and Medium unchanged (settings identical in 40, 44, 46). Save every real gain.
 - [ ] Prince and Witch, his match: he kept the tower because it was nearer than she was (76 against 114 px). Clash Royale does the same. Unchanged.
 - [ ] Balance suggestions, waiting for him, nothing changed (`value.js`, tower damage undefended / let through when defending): Wizard 5 (702 / 539) is worse than Witch 5 (1728 / 112) both ways. Barbarians 5 do 5030 undefended, a Prince 2534. Speeds of the riders 50, Clash Royale about 40 to 45.
 - [ ] Bot chat's line-up proposal for Master 1 to Challenger 5: needs the owner's yes.

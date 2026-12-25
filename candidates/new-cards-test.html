@@ -642,7 +642,7 @@ var CARDS = {
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:27, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
   goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
-  barbhut:  {name:"Barbarian Hut", cost:6, hp:1800, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
+  barbhut:  {name:"Barbarian Hut", cost:6, hp:1800, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:10, spawnFirst:0.6, spawnSight:185, deathSpawnCount:2, desc:"Building · sends 2 Barbarians every 10s, but only while an enemy ground troop is near · 2 more come out when it falls · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
@@ -2253,14 +2253,6 @@ function tryPeel(u, cur){
 }
 /* v37 (owner): the v35 sight-interception function is removed — the whole mechanism is erased; see pickTarget. */
 function pickTarget(u){
-  var t = pickTargetCore(u);
-  if(u._hutX == null || u._spawnY == null || !t || !t.isTower || (u.side === "P" ? u.y <= RIVER : u.y >= RIVER)) return t;
-  var hk = u.key === "barbarians" ? "barbhut" : "goblinhut", R = CARDS[hk].spawnSight + 30, best = null, bd = 1e9;
-  S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget(u, o) || (u.side === "P" ? o.y <= RIVER : o.y >= RIVER) || Math.hypot(o.x - u._hutX, o.y - u._spawnY) - (o.r||13) > R) return; var d = Math.hypot(o.x - u.x, o.y - u.y); if(d < bd){ bd = d; best = o; } });
-  if(best){ u.targetRef = best; return best; }
-  return t;
-}
-function pickTargetCore(u){
   var c = CARDS[u.key];
   if(c.pump || (c.building && !c.siege && !(c.dmg > 0))){ u.targetRef = null; return null; } /* BV38 flags-D: dmg0 buildings (Collector, Tombstone) never acquire/hold/contact-steal a target — Tombstone fell into the generic sight+46 hold and tracked foes it can never shoot; it still soaks win-con aggro as a building */
   if(c.building && !c.siege && c.dmg > 0){ var curB = u.targetRef; if(curB && validTargetFor(u, curB) && (tDist(u, curB) - (curB.r || 13)) <= c.range) return curB; if(curB) u.targetRef = null; } /* BV36 audit: never fall into generic sight+46 hold */ /* reports020/021: building lock ends at RANGE, not sight+12 — Inferno was locked on out-of-range targets (edge up to 137 > range 115) ignoring Archers in range */ /* BV27: building lock holds until target dies/leaves band — no contact/nearer steal (Inferno ramp included) */ // batch-2 (owner): BUILDINGS NEVER RETARGET off a tower — a building locked onto a tower holds that lock while the tower lives and stays in its range band: no troop distracts it, no body contact steals it, displacement does not apply to buildings. The lock is only re-read when the tower dies or leaves the band.
@@ -4184,7 +4176,7 @@ function step(dt){
       var sFoe = true; if(c.spawnSight){ sFoe = false; for(var sq = 0; sq < S.units.length; sq++){ var sv9 = S.units[sq]; if(sv9.side !== u.side && sv9.hp > 0 && !CARDS[sv9.key].building && canTarget({key:c.spawnKey}, sv9) && Math.hypot(sv9.x-u.x, sv9.y-u.y) <= c.spawnSight + (sv9.r||13)){ sFoe = true; break; } } } /* HUTS: only spawn while a troop their own troops can hit is near */
       u.spawnT = (u.spawnT == null ? (c.spawnFirst||0) : u.spawnT) - dt; if(!sFoe && u.spawnT < 0.05) u.spawnT = 0.05;
       u.spawnPulse = Math.max(0, (u.spawnPulse||0) - dt);
-      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; var hutU = S.uid; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */; if(u.key === "barbhut" || u.key === "goblinhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd > c.spawnSight + 30) return; if((u.side === "P" ? o.y > RIVER : o.y < RIVER)) hd -= 1000; /* an enemy already on this side of the river comes first (owner 12-24: they ran to two Skeletons across the river while a Mini P.E.K.K.A walked past) */ if(hd < hutD){ hutD = hd; hutF = o; } }); S.units.forEach(function(o){ if(o.uid >= hutU) o._hutX = u.x; }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); } if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } /* BV30 spawn sounds: periodic spawns bypass playCard/mrSfxPlay and were silent — read-only audio observer, !ROLLING excludes rollouts/re-sims */ }
+      if(u.spawnT <= 0){ u.spawnT += c.spawnCd; u.spawnPulse = 0.45; var hutU = S.uid; deployUnit(u.side, c.spawnKey, u.x, u.y, c.spawnCount, 2, u.y) /* BV39 flags-E spawn origin */ /* BV30: spawns centered on spawner, edge clamp only */; if(u.key === "barbhut" || u.key === "goblinhut"){ var hutF = null, hutD = 1e9; S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget({key:c.spawnKey}, o)) return; var hd = Math.hypot(o.x-u.x, o.y-u.y) - (o.r||13); if(hd > c.spawnSight + 30) return; if((u.side === "P" ? o.y > RIVER : o.y < RIVER)) hd -= 1000; /* an enemy already on this side of the river comes first (owner 12-24: they ran to two Skeletons across the river while a Mini P.E.K.K.A walked past) */ if(hd < hutD){ hutD = hd; hutF = o; } }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF; o._lane = hutF.x < 270 ? 0 : 1; } }); } if(!ROLLING && typeof mrSfxSpawn === "function"){ try{ mrSfxSpawn(u.key); }catch(e){} } /* BV30 spawn sounds: periodic spawns bypass playCard/mrSfxPlay and were silent — read-only audio observer, !ROLLING excludes rollouts/re-sims */ }
     }
     // Prince charge state (PvP model): earned at 82.5px traveled
     // (55 in PvP space x1.5), never expires on its own.
@@ -6293,14 +6285,14 @@ document.addEventListener("pointerdown", function(){ if(__fsTried) return; __fsT
 function showFsToast(){ // v37 (owner): a brief toast when fullscreen engages at the open — ONCE per session, lobby only, auto-fades, swipe (or tap) to dismiss, never blocks play
   if(window.__fsToastShown || document.getElementById("fsToast")) return; window.__fsToastShown = true;
   var t = document.createElement("div"); t.id = "fsToast"; t.textContent = "Fullscreen on — pinch or swipe back to get the Chrome tab.";
-  t.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:90;background:rgba(20,24,34,.92);color:#ffe9a8;border:1px solid rgba(255,210,63,.65);border-radius:999px;padding:8px 16px;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45);opacity:0;transition:opacity .45s ease;max-width:92vw;text-align:center;touch-action:none;";
+  t.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:90;background:rgba(20,24,34,.92);color:#ffe9a8;border:1px solid rgba(255,210,63,.65);border-radius:999px;padding:8px 16px;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45);opacity:0;transition:opacity .45s ease;max-width:92vw;text-align:center;pointer-events:none;";
   document.body.appendChild(t);
   requestAnimationFrame(function(){ t.style.opacity = "1"; });
   var gone = false, sxT = null;
   function dismiss(){ if(gone) return; gone = true; t.style.opacity = "0"; setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 480); }
   t.addEventListener("pointerdown", function(e){ sxT = e.clientX; });
   t.addEventListener("pointermove", function(e){ if(sxT !== null && Math.abs(e.clientX - sxT) > 42) dismiss(); });
-  t.addEventListener("pointerup", function(){ if(sxT !== null) dismiss(); });
+  setTimeout(function(){ document.addEventListener("pointerdown", dismiss, { once:true, capture:true }); }, 700);
   setTimeout(dismiss, 4200);
 }
 document.addEventListener("fullscreenchange", function(){ if(document.fullscreenElement || document.webkitFullscreenElement) showFsToast(); /* v37 gate fix: the game boots with a live demo state (S exists and the battling class is set from load), so a lobby-state guard could NEVER fire — the once-per-session guard inside showFsToast is the boot-only rule: the first engage of the session shows it, no engage after that ever does (including any re-engage mid-battle). */ }); // engage in the lobby/open only — a battle start never pops it

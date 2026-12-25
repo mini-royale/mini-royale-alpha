@@ -23,7 +23,7 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
   goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
-  barbhut:  {name:"Barbarian Hut", cost:6, hp:1800, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
+  barbhut:  {name:"Barbarian Hut", cost:6, hp:1800, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:10, spawnFirst:0.6, spawnSight:185, deathSpawnCount:2, desc:"Building · sends 2 Barbarians every 10s, but only while an enemy ground troop is near · 2 more come out when it falls · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
@@ -796,18 +796,11 @@ if not CARDS_ONLY:
     rep('if(!u.flying && !c.jump && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){', 'if(!u.flying && !c.jump && !(u.key === "berserker" && u.enraged) && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){')
     rep('        u.detourT = 0.55;\n      }\n', '        u.detourT = 0.55;\n        if(u._unstickN > 2 && !u.flying && (u.x < 60 || u.x > AW - 60) && Math.abs(u.y - RIVER) < 60){ u.detourX = u.x; u.detourY = u.y + (u.y > RIVER ? 58 : -58); u.detourT = Math.min(2.5, 58/Math.max(20, c.speed*1.3)); }\n      }\n')
 
-# Hut troops go for whoever is in the hut's range, always (owner 12-25: "It should be 100% if it's in range"). They picked well when they came out, but after their first target died some walked off to the enemy tower with the attacker still in range. Both huts
-if not CARDS_ONLY:
-    rep('if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF;', 'S.units.forEach(function(o){ if(o.uid >= hutU) o._hutX = u.x; }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF;')
-    rep('function pickTarget(u){', """function pickTarget(u){
-  var t = pickTargetCore(u);
-  if(u._hutX == null || u._spawnY == null || !t || !t.isTower || (u.side === "P" ? u.y <= RIVER : u.y >= RIVER)) return t;
-  var hk = u.key === "barbarians" ? "barbhut" : "goblinhut", R = CARDS[hk].spawnSight + 30, best = null, bd = 1e9;
-  S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget(u, o) || (u.side === "P" ? o.y <= RIVER : o.y >= RIVER) || Math.hypot(o.x - u._hutX, o.y - u._spawnY) - (o.r||13) > R) return; var d = Math.hypot(o.x - u.x, o.y - u.y); if(d < bd){ bd = d; best = o; } });
-  if(best){ u.targetRef = best; return best; }
-  return t;
-}
-function pickTargetCore(u){""")
+# Hut troops: first target is somebody in the hut's range, after that they use their own eyesight. A version that kept them on anybody in the hut's range was built and taken out again (owner 12-25: "you shouldn't have it run after something if it's not in the eyesight")
+
+# The "Fullscreen on" hint lay over the top buttons for 4 s and swallowed the taps. Taps go through it now, and any tap or swipe still makes it go away
+rep('opacity:0;transition:opacity .45s ease;max-width:92vw;text-align:center;touch-action:none;";', 'opacity:0;transition:opacity .45s ease;max-width:92vw;text-align:center;pointer-events:none;";')
+rep('  t.addEventListener("pointerup", function(){ if(sxT !== null) dismiss(); });\n', '  setTimeout(function(){ document.addEventListener("pointerdown", dismiss, { once:true, capture:true }); }, 700);\n')
 
 # Owner 12-25: "slightly reduce giant skeleton health", "slightly reduce tombstone skeleton spawn rate", and the P.E.K.K.A "had to walk too closely ... its sword is bigger than that": her body (21) was bigger than her reach (16), so she only hit once the bodies overlapped. Reach 24, the same gap as the Knight's (26 made her beat a calm Berserker 8 of 8 instead of 0 of 8)
 if not CARDS_ONLY:
