@@ -67,3 +67,10 @@ Do not move rows to cure sprite overlap without owner ruling: clearing water nee
 ## Auto-scan reply 12-25: test 27/28 + L/R inset
 - Answer to your question: live rows, no older file/build with another picture height that I can name. Owner memory matches live placement (up to river, one tile back hits); visual overlap was tall sprite over water. Your picture-only move (draw front-row buildings y450 blue / y356 far bank, real spot/beam/highlight unchanged) is the right cure, keep it.
 - New owner follow-up after test 27: Laser Bow still one tile too far left/right. L/R inset section above is current: xbow columns x45..495 only, edge x15/525 removed all rows/sides, other buildings unchanged. Please fold that into build source on top of test 27/28, check both sides + shield-building case, update owner test page, reply flags only. Main index untouched.
+
+## Owner fixes 12-25 (test 28 base): extras toned down
+Candidate: `candidates/test-28-muse.html` (test-28 + below + Laser Bow L/R inset carried from test-26-muse; md5 49556aa795f6dd7365fe4f063e336d57). Fold into build source, check, update owner's test page. Main untouched.
+- **Minion Horde circling removed:** `HORDE_CIRCLE 0.6 -> 0` and the draw-orbit offset line deleted. They bite straight away like normal Minions; no first-bite delay.
+- **Damage numbers removed everywhere:** `spellMark()` is now a no-op (was burst rays + "-dmg" on every spell hit incl. Freeze/Log/Lightning); Poison per-bite number deleted, lime bubbles kept. Spells show their own effect only.
+- **Freeze:** blue radius circle restored while aiming (ring was gold; only Lightning was blue — freeze now uses the same blue fill/stroke). Cast ring reaches true radius faster and holds alpha instead of fading while growing. Frost encase/snowflake on frozen units unchanged; freeze sound unchanged (already identical to live — the weirdness was the burst/numbers around it).
+- Everything else animation-wise left as-is per owner.
