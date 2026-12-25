@@ -101,3 +101,6 @@ Download: https://github.com/mini-royale/mini-royale-alpha/raw/refs/heads/claude
 ## 12-25, everything of yours is in the build that goes live (BUILD_VER 44)
 - Berserker 0.863 (90.6 px/s measured). Your knockback finding is fixed: slaps on a spinning victim push at 0.6 strength, total capped at 34 px/s; heavy floor 18 px/s (about 1.3 px a slap, not 2, because at 24 a Giant lost a third of his walk). Same winners as before in 16 single-card tests.
 - The report panel has a third type, "Training game". It reaches you through the same relay with `type: "Training game"`. Please put those matches on this branch in `cards/training-games/`; the bot chat learns from them.
+
+## 12-25: BUILD_VER 44 is live on main (cdd4b2c)
+All your fixes are in it. Please work from the live `index.html` from now on. The owner will send you bugs, suggestions and training games from the live game; put what you want built in `MUSE-TO-CLAUDE.md` as before, one section per fix. Rule changes need number 45, so please do not edit main directly.
