@@ -1,6 +1,8 @@
 // hunt.js <name> <seed> <target.json> <gens> — exploiter hunt: 24 bent copies of several brains, only goal = beat ONE target. Rounds 24 x 40 games -> 8 x 100 -> 3 x 300, winners are bent again next generation.
 // Everything comes from the seed, every round keeps its files: run the same line again after a stop and it goes on where it was. TARGET against itself is the control. Scores here are optimistic: confirm on fresh seeds. Needs ENGINE, BUILD_VER, BASES (json {name:bot}).
 "use strict"; const fs = require("fs"), cp = require("child_process"), [name, sd, tf, gens] = process.argv.slice(2), R = __dirname + "/../runs/", D = R + "teacher/" + name + "/", X = JSON.parse(fs.readFileSync(R + "decklib2.json")), T = JSON.parse(fs.readFileSync(tf)), B = JSON.parse(fs.readFileSync(process.env.BASES)), BK = Object.keys(B); fs.mkdirSync(D, { recursive:true });
+const STAMP = require("crypto").createHash("md5").update([sd, fs.readFileSync(tf), fs.readFileSync(process.env.BASES), fs.readFileSync(process.env.ENGINE)].join("|")).digest("hex"), SF = D + "stamp"; // same folder only for the same hunt
+if(fs.existsSync(SF) ? fs.readFileSync(SF, "utf8") !== STAMP : fs.readdirSync(D).length) throw new Error("folder " + name + " holds another hunt: use a new name"); fs.writeFileSync(SF, STAMP);
 const H = s => { s = Math.imul(s ^ (s >>> 15), 2246822519); s = Math.imul(s ^ (s >>> 13), 3266489917); return (s ^ (s >>> 16)) >>> 0; }, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 let q = 0; const rnd = () => (H(+sd * 7919 + 104729 * ++q) + .5) / 4294967296, gs = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
 // [path, value if the base has none, spread, min, max, log]
