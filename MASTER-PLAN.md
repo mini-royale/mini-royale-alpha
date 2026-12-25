@@ -41,6 +41,8 @@ Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that
 - [ ] Prince and Witch, his match: he kept the tower because it was nearer than she was (76 against 114 px). Clash Royale does the same. Unchanged.
 - [ ] Balance suggestions, waiting for him, nothing changed (`value.js`, tower damage undefended / let through when defending): Wizard 5 (702 / 539) is worse than Witch 5 (1728 / 112) both ways. Barbarians 5 do 5030 undefended, a Prince 2534. Speeds of the riders 50, Clash Royale about 40 to 45.
 - [ ] Bot chat's line-up proposal for Master 1 to Challenger 5: needs the owner's yes.
+- [ ] Owner is thinking about how troops pushed against or into the river should behave. Fine as it is while they get out again. Do not change it before he says so.
+- Goblin Hut and the Mini P.E.K.K.A in the other lane (his case, `hut-mini.js`, hut x 255, lane 422): 44 sent 0 of 12 at him, 46 sends 4 of 12, 30 hits. The rest not traced. Noticed at 192 px beside and behind the tower, not at 200.
 - [ ] FLAG (owner): Barbarian Hut's first wave sooner than 0.6 s, maybe later, he thinks it may be too strong. Also open: 2 Barbarians when it falls (`hut-options.js`: own tower damage 1283 to 1068, counter damage 1280 to 1852).
 - [ ] To watch: Royal Giant weaker? Barbarian Hut stronger? (changes inside the noise). Giant walks 18% slower while the Berserker hits him, over 40% when she rages.
 
