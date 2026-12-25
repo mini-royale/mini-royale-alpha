@@ -272,3 +272,6 @@
   weak1 DONE (2,400 games, 0 faults): H .634+-.025, L .694+-.023, diff -.060+-.034 -> REAL, rule met. Same sign on all three rivals (-.04 / -.07 / -.07); holding the dear card .559, facing it .708. Next build = slow-push play.
   CORRECTION to the build choice: the smaller edge with dear cards shows in most earlier pairings too (R8 vs R7 .527 / .571, R7 vs outsiders the same), and the slow attack teacher finds nothing extra there on top of FS (head6 H .509 / .513, 112 pairs each). So it may be less room for skill in those decks, not a missing habit; tank support already did nothing in gen6. No new code yet.
   heavy1 (n14-m, fresh, same games for each bot, one deck always holds a dear card; tools/mk_heavy.js): R8, BG (BIG saving mode 6/250/4), TK (back a living 1200+ tank at any elixir, ty 200), E9 (save to 9 instead of 8) vs CHLb / ga9hx / MUSEqx, 200 per foe. Rule: paired gain >= +.03 over the three -> fresh confirm, incl. other decks; else this lead is closed.
+  heavy1 DONE (2,400 games, 0 faults), paired against R8, 600 each: BG -.003+-.010, TK -.007+-.039, E9 -.016+-.030 -> lead CLOSED, nothing built.
+  RANK 1 re-checked: the saved v.json bots play like the page's seats (56/56).
+  LINE-UP built LOCALLY only (runs/lineup29.json, tools/mk_lineup.js), not handed over: waits for the owner's yes.
