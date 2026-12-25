@@ -1,0 +1,7 @@
+const {load}=require('/home/user/mini-royale-alpha/training/claude-line/engine.js'),vm=require('vm'),f=process.argv[2],c=load(f);
+const r=JSON.parse(vm.runInContext(`(function(){var out={};mode="ai";window.__HEADLESS=true;var ab=aiBrain;aiBrain=function(){};
+["P","E"].forEach(function(sd){for(var x=15;x<=270;x+=5)for(var y=${process.argv[3]||420};y<=530;y+=5){myDeck=["xbow","mortar","cannon","tombstone","knight","giant","zap","arrows"];newMatch(null);S.units.length=0;S.elixirP=S.elixirE=10;S.handP[0]="xbow";S.handE[0]="xbow";
+ var yy=sd==="P"?y:820-y;var n0=S.units.length;var ok=playCard(sd,0,x,yy);var u=S.units[S.units.length-1];if(ok===false||S.units.length===n0||!u||u.key!=="xbow")continue;var k=sd+"|"+Math.round(u.x)+"|"+Math.round(sd==="P"?u.y:820-u.y);if(out[k]!=null)continue;
+ S.units.forEach(function(){});var T=sd==="P"?S.towersE:S.towersP,h=T.map(function(t){return t.hp});for(var i=0;i<360;i++)step(1/60);out[k]=T.map(function(t,j){return t.hp<h[j]?1:0}).join("")}});return JSON.stringify(out)})()`,c));
+const R={};for(const k in r){const[s,x,y]=k.split('|');((R[s]=R[s]||{})[y]=R[s][y]||{})[x]=r[k]}
+console.log('##',f.split('/').pop());for(const s in R)for(const y of Object.keys(R[s]).sort((a,b)=>a-b)){const o=R[s][y],xs=Object.keys(o).map(Number).sort((a,b)=>a-b);console.log(s,'depth',y,'hits from x:',xs.filter(x=>/1/.test(o[x])).join(' ')||'none','| misses:',xs.filter(x=>!/1/.test(o[x])).join(' '))}
