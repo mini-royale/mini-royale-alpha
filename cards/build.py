@@ -597,11 +597,20 @@ function slideView(view){ /* a unit that jumped further than it can walk since t
   return Object.assign({}, view, {units: view.units.map(function(u){ var m = _slide[u.uid], k = 1 - (now - m.t0)/170; return k > 0 ? Object.assign({}, u, {x:u.x + m.ox*k*k, y:u.y + m.oy*k*k}) : u; })});
 }
 """)
-before("function draw(){\n  if(!S){ return; }", '''function bankView(view){ /* building pictures hang lower than the spot they stand on, so one at the far bank looked as if it stood in the river: drawn 14 px further back. Picture only */
-  var near = function(u){ return u.y < RIVER - 26 && u.y > RIVER - 48 && CARDS[u.key] && CARDS[u.key].building; };
-  return view.units.some(near) ? Object.assign({}, view, {units: view.units.map(function(u){ return near(u) ? Object.assign({}, u, {y:u.y - 14}) : u; })}) : view;
+before("function draw(){\n  if(!S){ return; }", '''function bankY(key, y){ /* the front building row stands 1 px off the water, so its picture hung over the river and the bridge ends (owner: never on them). Drawn against the bank instead. Picture only: spot, reach and hits are the live ones */
+  if(!CARDS[key] || !CARDS[key].building) return y; return y > RIVER && y < RIVER + 40 ? RIVER + 40 : y < RIVER && y > RIVER - 54 ? RIVER - 54 : y;
+}
+function bankView(view){
+  var near = function(u){ return bankY(u.key, u.y) !== u.y; };
+  return view.units.some(near) ? Object.assign({}, view, {units: view.units.map(function(u){ return near(u) ? Object.assign({}, u, {y:bankY(u.key, u.y), realY:u.y}) : u; })}) : view;
 }
 ''')
+# beams, firing pictures and the tower highlight measure from the real spot, not from the picture
+rep('-u.y) <= (CARDS.xbow.range||216)+(u.targetRef.r||13)', '-(u.realY == null ? u.y : u.realY)) <= (CARDS.xbow.range||216)+(u.targetRef.r||13)')
+rep('- u.y) <= (CARDS.xbow.range||216) + (xt52.r||13)', '- (u.realY == null ? u.y : u.realY)) <= (CARDS.xbow.range||216) + (xt52.r||13)')
+rep('-u.y); if(idist35 >', '-(u.realY == null ? u.y : u.realY)); if(idist35 >')
+rep('if(Math.hypot(twx - gx, twy - gy) - (tw2.r || 34) <= c.range)', 'if(Math.hypot(twx - gx, twy - gp.y) - (tw2.r || 34) <= c.range)')
+rep('var gp = clampDeploy(aim.x, aim.y, key), gx = gp.x, gy = gp.y;', 'var gp = clampDeploy(aim.x, aim.y, key), gx = gp.x, gy = bankY(key, gp.y);')
 rep('  var view = (mode==="guest") ? flipState(S) : S;', '  var view = bankView(slideView((mode==="guest") ? flipState(S) : S));')
 # P.E.K.K.A walks (owner 12-24 "why can't you fix pekka's walk"): 7 poses made by the bot chat from her own sheet: stand, step, other step, wind-up, hit, pass, pass
 pk7 = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art-in-use", "pekka7.webp"), "rb").read()).decode()
@@ -609,10 +618,7 @@ h, npk = re.subn(r'(?<![a-z])pekka:\["data:image/webp;base64,[A-Za-z0-9+/=]+"', 
 h, npk = re.subn(r'(?<![a-z])pekka:\{n:5,kind:"troop"\}', 'pekka:{n:7,kind:"troop"}', h); assert npk == 1; n_edits += 1
 before('  if(moved) return 1 + Math.floor(strideOf(u).n) % 2;', '  if(moved && u.key==="pekka") return [1,5,2,6][Math.floor(strideOf(u).n*2) % 4]; /* step, pass, other step, pass */\n')
 
-# ---------------------------------------------------------------- 15. buildings keep off the bridge (owner 12-24, own match replayed: Laser Bow stood on the bridge end). BV32 (blue) and BV35 (red) had let the front row creep 30 and 10 px toward the river; the front row is now 450 / 370, touching the bank and not over the water, the same for both sides (a full tile back, 465 / 355, was too far for the owner). CHANGES OLD BUILDINGS
-if not CARDS_ONLY:
-    rep("  for(y = 25; y < RIVER; y += TILE) rows.push(y);", "  for(y = 25; y < RIVER - DEPLOY_BANK; y += TILE) rows.push(y);\n  rows.push(RIVER - DEPLOY_BANK - TILE/2);")
-    rep("  for(y = RIVER + DEPLOY_BANK; y < AH; y += TILE) rows.push(y);", "  rows.push(RIVER + DEPLOY_BANK + TILE/2); /* right up against the river, nothing over the water (owner 12-24) */\n  for(y = RIVER + DEPLOY_BANK + TILE; y < AH; y += TILE) rows.push(y);")
+# ---------------------------------------------------------------- 15. building rows: exactly the live ones, 435 / 385 against the river, a full tile back (465 / 355) still hits (owner through Muse 12-25). Versions 20 to 26 had moved them; only the picture is kept off the water and the bridge, see bankView
 # Princess Towers start shooting when a troop leaves the bridge on their side (owner 12-24: "it hits it after the bridge", like Clash Royale), and still cover lures in the middle: forward reach 190 (middle of the river) to 166 (their own bank), sideways reach 214 unchanged. CHANGES EVERY MATCH
 if not CARDS_ONLY:
     rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
