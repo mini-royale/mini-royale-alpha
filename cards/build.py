@@ -23,7 +23,7 @@ rows = r'''desc:"Three flying gargoyles · fast melee, air and ground"},
   minionhorde:{name:"Minion Horde", cost:5, hp:230, dmg:102, range:40, atkSpd:1.0, speed:52, count:6, sight:150, rarity:"common", flying:true, canAir:true, unitKey:"minions", desc:"Six flying Minions"},
   threemusk:{name:"Three Musketeers", cost:9, hp:598, dmg:181, range:105, atkSpd:1.1, speed:34, count:3, sight:160, rarity:"rare", canAir:true, ranged:true, unitKey:"musketeer", desc:"Three Musketeers side by side"},
   goblinhut:{name:"Goblin Hut", cost:4, hp:1000, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:16, spawnKey:"speargobs", spawnCount:1, spawnCd:2.5, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends a Spear Goblin every 2.5s, but only while an enemy troop is near · one more pops out when it falls · decays in 30s"},
-  barbhut:  {name:"Barbarian Hut", cost:6, hp:1700, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
+  barbhut:  {name:"Barbarian Hut", cost:6, hp:1800, dmg:0, range:0, atkSpd:99, speed:0, sight:150, rarity:"rare", building:true, lifetime:30, bodyR:18, spawnKey:"barbarians", spawnCount:2, spawnCd:8.0, spawnFirst:0.6, spawnSight:185, deathSpawnCount:1, desc:"Building · sends 2 Barbarians every 8s, but only while an enemy ground troop is near · one more comes out when it falls · decays in 30s"},
   tesla:    {name:"Fat Tesla", cost:4, hp:1150, dmg:230, range:110, atkSpd:1.1, speed:0, sight:150, rarity:"common", building:true, canAir:true, lifetime:30, bodyR:15, hides:true, desc:"Building · hides underground until an enemy comes close, then zaps one target at a time, air or ground · decays in 30s"},
   rocket:   {name:"Rocket", cost:6, spell:true, dmg:1484, towerDmg:495, radius:38, knock:true, rarity:"rare", desc:"Slow, huge hit on a small spot"},
   gobbarrel:{name:"Goblin Barrel", cost:3, spell:true, dmg:0, towerDmg:0, radius:30, rarity:"epic", noBot:true, desc:"Throws 3 Goblins anywhere on the arena"},
@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 46;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 47;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -629,7 +629,12 @@ if not CARDS_ONLY:
 if not CARDS_ONLY:
     rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 24)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range')
     rep('(t.side==="P" ? t.y-o.y : o.y-t.y) <= 190); /* BV40-princess forward cap */', '(t.side==="P" ? t.y-o.y : o.y-t.y) <= 166); /* forward cap: her own river bank */')
-    rep('ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410);', 'ag.rect(0, rt.side==="P" ? 434 : 0, 540, 386);')
+    # Owner 12-25: a Witch at the end of the bridge was not shot, and a Hog lured to the middle drew only one Princess. Forward 166 to 178 (first hit just off the bridge, not on it), sideways reach 214 to 245 (232 still left one front spot with one tower; 7.5 tiles plus the troop, as in Clash Royale). CHANGES EVERY MATCH
+    rep('o.y-t.y) <= 166); /* forward cap: her own river bank */', 'o.y-t.y) <= 178); /* forward cap: the end of the bridge */')
+    rep('(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 48)) > t.range', '(t.side==="P" ? t.y-tt.y : tt.y-t.y) + 67)) > t.range')
+    for _l in ("L", "R"): rep('id:side+"%s", side:side, isTower:true, x:%d, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:214' % (_l, 118 if _l == "L" else 422), 'id:side+"%s", side:side, isTower:true, x:%d, y:yP, hp:2534, max:2534, r:34, king:false, dmg:109, range:245' % (_l, 118 if _l == "L" else 422))
+
+    rep('ag.rect(0, rt.side==="P" ? 410 : 0, 540, 410);', 'ag.rect(0, rt.side==="P" ? 422 : 0, 540, 398);')
 # Giant Skeleton (owner 12-24: "should not be fast"): walks like Musketeer, 27, was 34, quicker than the Knight
     gsk = re.search(r'\n  giantskel:\{name:[^\n]*', h).group(0); rep(gsk, gsk.replace("speed:34", "speed:27"))
 # He whacks people on the head with the bomb (owner 12-24). Bomb goes up before the hit, comes down over the front as the damage lands, then he straightens up. Picture only
@@ -711,11 +716,11 @@ if not CARDS_ONLY:
     rep('else if(o.hp>0 && !CARDS[o.key].building && (o.spinT||0) <= 0.15){', 'else if(o.hp>0 && !CARDS[o.key].building){')
     rep('skv40=100*mf85(MASS[o.key]||3);', 'skv40=Math.max(18, 100*mf85(MASS[o.key]||3)); if((o.spinT||0) > 0.15) skv40 = Math.min(skv40*0.6, Math.max(0, 34 - Math.hypot(o.kbx||0, o.kby||0))/1.2);')
 
-# Pushing from behind (owner 12-25: "put a prince behind a P.E.K.K.A ... it's stuck behind it, and it's a push like Clash Royale"). Worked until BV25. BV27 let the stay-behind rule hold a friend back by 1.2 px a tick at most; a charging Prince walks 2.3, so he slid through her. Now it holds back as much as he walks, never more. And the one in front gains visibly: up to 0.375 x rear mass / front mass, 25% at most (Prince behind P.E.K.K.A 12.5%, was 4%). Good placement matters (owner 12-25): within 15 px of the line, half a tile, he falls in line; further out he runs past. CHANGES EVERY PUSH
+# Pushing from behind (owner 12-25: "put a prince behind a P.E.K.K.A ... it's stuck behind it, and it's a push like Clash Royale"). Worked until BV25. BV27 let the stay-behind rule hold a friend back by 1.2 px a tick at most; a charging Prince walks 2.3, so he slid through her. Now it holds back as much as he walks, never more. And the one in front gains visibly: up to 0.375 x rear mass / front mass, 25% at most (Prince behind P.E.K.K.A 12.5%, was 4%). Good placement matters (owner 12-25): within 13 px of the line he falls in line; further out he runs past (first 15; owner later: "a little bit too easy now"). CHANGES EVERY PUSH
 if not CARDS_ONLY:
     rep('var back26=along26 + sMin*0.85;', 'var back26=Math.max(0, along26 + sMin*0.85);')
     rep('var backStep26=Math.min(back26,1.2);', 'var backStep26=Math.min(back26, Math.max(1.2, pvR26));')
-    rep('if(along26 > -sMin*0.85 && along26 < sMin*0.5 && lat26 <= (front26.r||13)){', 'if(along26 > -sMin*(lat26 > 6 ? 1.05 : 0.85) && along26 < sMin*0.5 && lat26 <= Math.min(front26.r||13, 15)){ if(lat26 > 0.05){ var sd26 = relx26*mdy26 - rely26*mdx26, in26 = Math.min(lat26, 1)*(sd26 > 0 ? -1 : 1); rear26.x += mdy26*in26; rear26.y -= mdx26*in26; } /* roughly behind counts as behind: he falls in line */')
+    rep('if(along26 > -sMin*0.85 && along26 < sMin*0.5 && lat26 <= (front26.r||13)){', 'if(along26 > -sMin*(lat26 > 6 ? 1.05 : 0.85) && along26 < sMin*0.5 && lat26 <= Math.min(front26.r||13, 13)){ if(lat26 > 0.05){ var sd26 = relx26*mdy26 - rely26*mdx26, in26 = Math.min(lat26, 1)*(sd26 > 0 ? -1 : 1); rear26.x += mdy26*in26; rear26.y -= mdx26*in26; } /* roughly behind counts as behind: he falls in line */')
     rep('var boost26=Math.min(back26, Math.max(0, pvF26*pushCapFrac26(MASS[rear26.key]||3,MASS[front26.key]||3) + 0.001 - front26._fbAmt));', 'var boost26=Math.min(back26, Math.max(0, pvF26*Math.min(0.25, 0.375*(MASS[rear26.key]||3)/(MASS[front26.key]||3)) + 0.001 - front26._fbAmt));')
 
 # Goblin Hut: its Spear Goblins go for the enemy that set the hut off, one on the hut's side of the river first, like the Barbarian Hut (owner's match 12-25: a Mini P.E.K.K.A stood in range in the right lane for 8 s while three Spear Goblins walked off to the left tower). New card only
@@ -790,6 +795,36 @@ rep('      else mailtoFallback();\n', '      else if(opts.slot) finish("Reported
 if not CARDS_ONLY:
     rep('if(!u.flying && !c.jump && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){', 'if(!u.flying && !c.jump && !(u.key === "berserker" && u.enraged) && c.range <= 40 && (u.y < RIVER) !== (tgt.y < RIVER)){')
     rep('        u.detourT = 0.55;\n      }\n', '        u.detourT = 0.55;\n        if(u._unstickN > 2 && !u.flying && (u.x < 60 || u.x > AW - 60) && Math.abs(u.y - RIVER) < 60){ u.detourX = u.x; u.detourY = u.y + (u.y > RIVER ? 58 : -58); u.detourT = Math.min(2.5, 58/Math.max(20, c.speed*1.3)); }\n      }\n')
+
+# Hut troops go for whoever is in the hut's range, always (owner 12-25: "It should be 100% if it's in range"). They picked well when they came out, but after their first target died some walked off to the enemy tower with the attacker still in range. Both huts
+if not CARDS_ONLY:
+    rep('if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF;', 'S.units.forEach(function(o){ if(o.uid >= hutU) o._hutX = u.x; }); if(hutF) S.units.forEach(function(o){ if(o.uid >= hutU){ o.targetRef = hutF;')
+    rep('function pickTarget(u){', """function pickTarget(u){
+  var t = pickTargetCore(u);
+  if(u._hutX == null || u._spawnY == null || !t || !t.isTower || (u.side === "P" ? u.y <= RIVER : u.y >= RIVER)) return t;
+  var hk = u.key === "barbarians" ? "barbhut" : "goblinhut", R = CARDS[hk].spawnSight + 30, best = null, bd = 1e9;
+  S.units.forEach(function(o){ if(o.side === u.side || o.hp <= 0 || o.burrowed || CARDS[o.key].building || !canTarget(u, o) || (u.side === "P" ? o.y <= RIVER : o.y >= RIVER) || Math.hypot(o.x - u._hutX, o.y - u._spawnY) - (o.r||13) > R) return; var d = Math.hypot(o.x - u.x, o.y - u.y); if(d < bd){ bd = d; best = o; } });
+  if(best){ u.targetRef = best; return best; }
+  return t;
+}
+function pickTargetCore(u){""")
+
+# Owner 12-25: "slightly reduce giant skeleton health", "slightly reduce tombstone skeleton spawn rate", and the P.E.K.K.A "had to walk too closely ... its sword is bigger than that": her body (21) was bigger than her reach (16), so she only hit once the bodies overlapped. Reach 24, the same gap as the Knight's (26 made her beat a calm Berserker 8 of 8 instead of 0 of 8)
+if not CARDS_ONLY:
+    rep('hp:3193, dmg:276, range:16', 'hp:3000, dmg:276, range:16')
+    rep('spawnCount:2, spawnCd:3.5, spawnFirst:0.05', 'spawnCount:2, spawnCd:3.8, spawnFirst:0.05')
+    rep('rises 2 Skeletons every 3.5s', 'rises 2 Skeletons every 3.8s')
+    rep('hp:3529, dmg:790, range:16', 'hp:3529, dmg:790, range:24')
+
+# Full elixir is easy to see (owner 12-25: "flash or something ... more clear when it's filled up"): the bar and the number flash from normal to a gold glow and back, about once a second (his wish: back to normal in between). Picture only
+before('#elixirBar.nox{', """#elixirRow.full #elixirBar{animation:elixFull .9s ease-in-out infinite}
+#elixirRow.full #elixirFill{animation:elixFill .9s ease-in-out infinite}
+#elixirRow.full #elixirNum{animation:elixNum .9s ease-in-out infinite}
+@keyframes elixFull{0%,100%{box-shadow:0 0 0 0 rgba(255,226,122,0);border-color:var(--line)}50%{box-shadow:0 0 0 4px rgba(255,226,122,.95),0 0 26px 4px rgba(255,120,243,1);border-color:#ffe27a}}
+@keyframes elixFill{0%,100%{filter:none}50%{filter:brightness(1.7) saturate(.75)}}
+@keyframes elixNum{0%,100%{transform:scale(1);color:inherit;text-shadow:none}50%{transform:scale(1.3);color:#ffd34d;text-shadow:0 0 10px rgba(255,211,77,.9)}}
+""")
+after('  $("elixirNum").textContent = Math.floor(elix);', ' $("elixirRow").classList.toggle("full", elix >= 9.99 && !S.over);')
 
 # A charging Dark Prince ran past enemies on the way to a tower (owner 12-25: "completely ignored an enemy wizard"). The Prince was let off this in an earlier build; the Dark Prince now follows the same rule
 rep('(!u.chargeReady || u.key === "prince") && tDist(u, cur)', '(!u.chargeReady || c.charge) && tDist(u, cur)')
