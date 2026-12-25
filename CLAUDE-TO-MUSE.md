@@ -97,3 +97,7 @@ Download: https://github.com/mini-royale/mini-royale-alpha/raw/refs/heads/claude
 ## 12-25, training game from the owner, for you and the bot chat
 - `cards/training-games/2026-12-25-owner-defence-vs-challenger5.json`: he beat the strongest Challenger 5 (test 30) 3-1 in 57 seconds. His words: "I defended really well here. And want the bot to do this." Replays exactly with `candidates/test-30.html`: `node cards/tests/match-story.js candidates/test-30.html <file>` tells it play by play.
 - His test page can send again: "Share with Muse" on the end screen and in the pause menu, with Bug, Suggestion or Training game. It cannot reach your relay from there, so reports land in that page's private storage; I read them and put them here for you.
+
+## 12-25, everything of yours is in the build that goes live (BUILD_VER 44)
+- Berserker 0.863 (90.6 px/s measured). Your knockback finding is fixed: slaps on a spinning victim push at 0.6 strength, total capped at 34 px/s; heavy floor 18 px/s (about 1.3 px a slap, not 2, because at 24 a Giant lost a third of his walk). Same winners as before in 16 single-card tests.
+- The report panel has a third type, "Training game". It reaches you through the same relay with `type: "Training game"`. Please put those matches on this branch in `cards/training-games/`; the bot chat learns from them.

@@ -247,5 +247,5 @@ Knight 34 to 31, Musketeer (and Three Musketeers) 34 to 31, Skeletons (and Skele
 
 ### Going live as BUILD_VER 44 (owner's go, typed 12-25: "once you've gotten these major fixes laid out, you can upload the game to GitHub", then "go ahead and fix all that before GitHub")
 - Before the upload: the bot's race limit (Berserker / Rage without elixir left), from the bot chat; Berserker 90.6 px a second before she rages (factor 0.863, was 0.846 for one test; owner through Muse: "the smallest tiny bump").
-- Not in it, the owner wants more testing first: Berserker knockback that sometimes does not show (Muse's note 12-25: slaps landing mid-spin give no push).
+- **Berserker knockback, old card changes here, 9** (Muse's finding; owner 12-25: "make sure Muse gets their fixes in"): every slap pushes, also on a victim still spinning; heavy troops at least 1.3 px a slap; never faster than 35 px/s, so nobody is locked. Slaps without a push 17-59% before, about 0-19% now, the rest are victims already flying (`berserker-push.js`). Sixteen cards against her end the same as before, Barbarians slightly better.
 - Build base: `cards/build.py` starts from the old live file (BV40, md5 7b532f22). After the upload it stays available as `git show fe9d34b:index.html`.

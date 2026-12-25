@@ -706,6 +706,11 @@ if not CARDS_ONLY:
 if not CARDS_ONLY:
     rep('(u.enraged ? 1.2381 : 0.94)', '(u.enraged ? 1.2381 : 0.863)')
 
+# Berserker: every slap pushes (owner through Muse 12-25: "it hits it but it doesn't actually knock it back"). A victim still spinning from the last launch got damage and no push; heavy troops moved 0.6 px. Now a spinning one is pushed too, never faster than 35 px/s, the speed above which a troop cannot swing, and nobody less than 1.3 px a slap. CHANGES AN OLD CARD
+if not CARDS_ONLY:
+    rep('else if(o.hp>0 && !CARDS[o.key].building && (o.spinT||0) <= 0.15){', 'else if(o.hp>0 && !CARDS[o.key].building){')
+    rep('skv40=100*mf85(MASS[o.key]||3);', 'skv40=Math.max(18, 100*mf85(MASS[o.key]||3)); if((o.spinT||0) > 0.15) skv40 = Math.min(skv40*0.6, Math.max(0, 34 - Math.hypot(o.kbx||0, o.kby||0))/1.2);')
+
 # Freeze (owner through Muse 12-25): blue circle while aiming, and the cast ring reaches its full size quickly and stays visible instead of fading while it grows. Picture only
 rep('ag.fillStyle = key==="lightning" ? "rgba(55,182,255,0.13)"', 'ag.fillStyle = (key==="lightning" || key==="freeze") ? "rgba(55,182,255,0.13)"')
 rep('ag.strokeStyle = key==="lightning" ? "rgba(120,220,255,0.95)"', 'ag.strokeStyle = (key==="lightning" || key==="freeze") ? "rgba(120,220,255,0.95)"')
