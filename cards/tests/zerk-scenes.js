@@ -22,7 +22,7 @@ module.exports = [
  ["Giant Skeleton", "gs4", "She defends your tower from him", "", [e(0,"giantskel",R,430), Z(.8,390,570)], { cy:480, secs:9 }],
  ["Golem", "go1", "Golem deep on your side, then you push behind her", "", [e(0,"golem",L,500), Z(1.2,140,610), p(5,"musketeer",L,660)], { cy:490, secs:11 }],
  ["Golem", "go2", "Golem at the bridge", "", [e(0,"golem",R,440), Z(2,R,570)], { cy:460, secs:10 }],
- ["Golem", "go3", "Golem on their side as she attacks", "", [e(0,"golem",L,300), Z(1.4,L,520)], { secs:10 }],
+ ["Golem", "go3", "Golem on their side as she attacks", "", [e(0,"golem",L,300), Z(1.4,L,520)], { secs:15 }],
  ["Golem", "go4", "She runs behind your own Golem", "", [p(0,"golem",R,400), Z(2.5,R,520), e(4,"knight",R,250)], { secs:11 }],
  ["Others", "ot1", "Mini P.E.K.K.A in the middle", "", [Z(0,R,520), e(1,"minipekka",310,300)], { secs:8 }],
  ["Others", "ot2", "P.E.K.K.A placed up front to stop her", "", [Z(0,L,640), e(1,"pekka",L+24,350)], { secs:11 }],

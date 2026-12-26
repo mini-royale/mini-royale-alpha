@@ -1,0 +1,7 @@
+// defenders dropped right beside her while she hits a tower: how soon they swing, tower damage, who stops her. node at-the-tower.js <build> <label>
+const run=require("./lib.js")(process.argv[2]);
+const r=run(`(function(){var out=[];["knight","valkyrie","minipekka","prince","giantskel","pekka","barbarians","musketeer"].forEach(function(k){var F=[],H=[],D=[],W=0,n=0;[-1,1].forEach(function(sd){[285,300,315,330].forEach(function(y){[20,45,67].forEach(function(dx){[1.6,2.4].forEach(function(when){fresh(7+n);S.units.length=0;deployUnit("P","berserker",118,480,0,1);var b=S.units[0],v=null,f=null,h=0,t0=S.towersE.reduce(function(a,t){return a+t.hp},0),t=0,own={};for(var i=0;i<900;i++){S.t=180;S.elixirP=S.elixirE=0;if(i===Math.round(when*60)){var n0=S.uid;deployUnit("E",k,118+sd*dx,y,0,1);v=S.units.filter(function(u){return u.uid>=n0});}
+ var at=v&&v.map(function(u){return [u.cd,b.hp]}),bh=b.hp;ticks(1);if(v){v.forEach(function(u,j){if(u.hp>0&&u.cd>at[j][0]+.3&&u.targetRef===b){h++;if(f===null)f=(i-when*60)/60}});if(b.hp<=0||!v.some(function(u){return u.hp>0}))break}}
+ n++;F.push(f===null?9:f);H.push(h);D.push(t0-S.towersE.reduce(function(a,t){return a+Math.max(0,t.hp)},0));if(b.hp<=0)W++;})})})});
+ var av=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};out.push(k+": first swing "+av(F).toFixed(1)+"s swings "+av(H).toFixed(1)+" tower dmg "+Math.round(av(D))+" stops her "+W+"/"+n)});return out.join("\\n")})()`);
+console.log(process.argv[3]+"\n"+r);
