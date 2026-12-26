@@ -2252,7 +2252,7 @@ function tryPeel(u, cur){
   return A;
 }
 /* v37 (owner): the v35 sight-interception function is removed — the whole mechanism is erased; see pickTarget. */
-function princessReach(t, o){ var dx = o.x - t.x, f = t.side === "P" ? t.y - o.y : o.y - t.y; return Math.hypot(dx, o.y - t.y) <= t.range && (f <= 0 || (Math.abs(dx) < 285 && f <= 166*Math.sqrt(1 - dx*dx/81225))); } /* 81225 = 285 x 285 */
+function princessReach(t, o){ var f = t.side === "P" ? t.y - o.y : o.y - t.y, a = Math.abs(o.x - t.x)/t.range, b = f/166; if(f <= 0) return Math.hypot(o.x - t.x, o.y - t.y) <= t.range; return a*a*Math.sqrt(a) + b*b*Math.sqrt(b) <= 1; } /* one smooth curve: 166 ahead, t.range to the side; only sqrt, so every browser agrees */
 function pickTarget(u){
   var c = CARDS[u.key];
   if(c.pump || (c.building && !c.siege && !(c.dmg > 0))){ u.targetRef = null; return null; } /* BV38 flags-D: dmg0 buildings (Collector, Tombstone) never acquire/hold/contact-steal a target — Tombstone fell into the generic sight+46 hold and tracked foes it can never shoot; it still soaks win-con aggro as a building */
@@ -5016,7 +5016,7 @@ function draw(){
       var rt = null;
       view.towersP.concat(view.towersE).forEach(function(t){ if(t.id === rangeShow.id) rt = t; });
       if(rt && rt.alive){
-        ag.save(); if(!rt.king){ ag.beginPath(); var rsg = rt.side==="P" ? -1 : 1; for(var rxi = -285; rxi <= 285; rxi += 5) ag.lineTo(rt.x + rxi, rt.y + rsg*166*Math.sqrt(1 - rxi*rxi/81225)); ag.lineTo(rt.x + 285, rt.y - rsg*300); ag.lineTo(rt.x - 285, rt.y - rsg*300); ag.closePath(); ag.clip(); } ag.beginPath(); ag.arc(rt.x, rt.y, rt.range + (rt.king ? 13 : 0), 0, 7); /* BV36: Princess ring = centre-reach 214, touches far bank */ /* v37: a tower's ring is drawn around its EDGE — the tower loop engages when a foe's edge distance (center distance minus its radius) is inside range, so the ring radius is the range stat itself, centered on the tower's footprint edge... drawn from the center at radius range + nothing: the circle passes exactly where foe edges first come under fire */
+        ag.save(); ag.beginPath(); if(rt.king) ag.arc(rt.x, rt.y, rt.range + 13, 0, 7); else { var rsg = rt.side==="P" ? -1 : 1, rq; for(rq = -40; rq <= 40; rq++){ var rcs = Math.sin(rq/40*Math.PI/2); ag.lineTo(rt.x + rt.range*rcs, rt.y + rsg*166*Math.pow(Math.max(0, 1 - Math.pow(Math.abs(rcs), 2.5)), 0.4)); } for(rq = 40; rq >= -40; rq--) ag.lineTo(rt.x + rt.range*Math.sin(rq/40*Math.PI/2), rt.y - rsg*rt.range*Math.cos(rq/40*Math.PI/2)); ag.closePath(); } /* BV36: Princess ring = centre-reach 214, touches far bank */ /* v37: a tower's ring is drawn around its EDGE — the tower loop engages when a foe's edge distance (center distance minus its radius) is inside range, so the ring radius is the range stat itself, centered on the tower's footprint edge... drawn from the center at radius range + nothing: the circle passes exactly where foe edges first come under fire */
         ag.fillStyle = "rgba(255,255,255,0.06)"; ag.fill();
         ag.lineWidth = 2.5; ag.strokeStyle = "rgba(255,210,63,0.9)"; ag.stroke(); ag.lineWidth = 1; ag.restore();
       }
