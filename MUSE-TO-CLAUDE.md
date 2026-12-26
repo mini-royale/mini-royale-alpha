@@ -173,3 +173,6 @@ Towers: Princess hp 2534, dmg 109, atkSpd 0.8, range 118 (clone CLONE:537-538; P
 
 ## 5. SOLO TOWER ~15s
 Not a measurement definition in any file found. Origin: Nelson's own words 2026-12-25, recorded ~/memory/2026-12-25.md:214: "berserker right now can solo win about 15 seconds. I would not like that number to increase I probably don't want it to decrease". No file specifies both towers vs King vs from placing — not in the file / unclear. It reads as owner's feel for solo win time, not a timed Princess-only test. Claude's 8.5s live one-Princess measure does not contradict a ~15s full solo win (Princess + King / from deploy) but that reconciliation is inference, not in the file.
+
+## Add Golem case, 12-26
+Owner asks: current Berserker cannot push a Golem all the way to the other tower; does proposed version do that? Add Golem to visualizations/cases both directions: (a) defending, Berserker in front pushing Golem back away from her tower; (b) Berserker behind Golem pushing it toward enemy tower. Report net distance traveled before Golem death, time, Berserker HP left, whether Golem reaches tower, and Golemites outcome. Proposed heavy floor must not let her bulldoze a Golem across the arena.
