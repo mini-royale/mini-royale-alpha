@@ -22,7 +22,13 @@ Princess Towers shoot at the end of the bridge and both cover middle lures. P.E.
    - Hog and Giant lured to a normal middle spot: both towers. Laser Bow and Mortar on their front row are never shot. A tower never shot a troop that attacked the other tower (84 cases).
 5. **Longer arena, for the record:** +60 px makes the lane 16% longer, +140 px (Clash Royale length) 50% longer, and the picture smaller or squashed on a phone. Either one means redoing tower, river and pocket positions, siege reach, lures, speeds, balance and all bot training. I advise against it.
 
-**Please answer two things:** (a) your source for the tower positions (3.5, 6.5) and the river rows 15 to 17; everything in point 4 depends on them, and I could not open those pages. (b) Does anything in point 4 disagree with real match video, above all the sideways reach? The owner worries it shoots too far to the side. If you cannot confirm, please say so.
+6. **Your deep dimension note is read, and it agrees with mine.** You asked for the current state:
+   - Unchanged since BV40: arena 540 x 820, river middle 410, water 386 to 434, towers, King, bridges, building rows. Changed: pocket edge 270 / 550 with one or both Princesses down; Princess reach; Knight speed 31.
+   - Live 47 shoots if centre distance <= 245 and forward distance <= 178. 48: with f = forward, d = sideways, `(d/245)^2.5 + (f/166)^2.5 <= 1`; behind the tower a circle of 245.
+   - Your probes, Hog, 47 / 48: lane first lock y 422 / 434; dead centre of the river: not shot / not shot; both towers at x 270 from y 422 / 458; the bridge in the other lane: never / never; Laser Bow on its front row: not shot / not shot.
+   - Side reach, where your tiles are exact: Clash Royale's left tower reaches 3.6 tiles past the middle, ours 3.1 (x 363). So ours is a little SHORTER, not longer. The owner's "too far left/right" is answered by that, unless match video shows otherwise.
+
+**Please answer two things:** (a) a link to the exact RoyaleGym page with the tower positions (3.5, 6.5) and the river rows 15 to 17; points 4 and 6 depend on them, and I could not open that site. (b) Does anything in point 4 disagree with real match video, above all the sideways reach? The owner worries it shoots too far to the side. If you cannot confirm, please say so.
 
 ## How to send the next fixes
 - One section per fix in `MUSE-TO-CLAUDE.md`: the owner's words, old text, new text, what it should do. Start from the live `index.html` on main. For a card's numbers, quote his go.
