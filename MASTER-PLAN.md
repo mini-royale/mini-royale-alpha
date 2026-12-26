@@ -56,6 +56,15 @@ Knight, Musketeer, Skeletons, Valkyrie numbers. Laser Bow spots, range, and that
 - [ ] FLAG (owner): Barbarian Hut's first wave sooner than 0.6 s, maybe later, he thinks it may be too strong. Also open: 2 Barbarians when it falls (`hut-options.js`: own tower damage 1283 to 1068, counter damage 1280 to 1852).
 - [ ] To watch: Royal Giant weaker? Barbarian Hut stronger? (changes inside the noise). Giant walks 18% slower while the Berserker hits him, over 40% when she rages.
 
+## Saved ideas, 12-26 (owner: "make sure all the other ideas in game are saved")
+Nothing here is live. GitHub and the main game wait until his Berserker is settled.
+- **Agreed, goes in with the next update:** Princess Tower reach as one smooth curve, nothing shot on the bridge (BUILD_VER 48, already in his test room).
+- **Berserker, the current idea (Muse, liked by the owner):** 1750 HP, 179 damage, 5 slaps a second (0.199 s), same damage a second as live. Push a slap = 72 px / weight, no cap: Knight 12, Giant Skeleton 7, Giant 6 (counted as 12, really 18), Golem 4. Every 4th slap x1.85 with the spin. She follows her knock so he can hit back. `python3 cards/tests/hit-speed-berserker.py <live build> <out> 72 1.85 1.5 1 179 .199`
+- **His benchmarks for her:** P.E.K.K.A up front stops her before the tower, too close to the tower she gets a few hits in (`pekka-benchmark.js`); nobody defends, she wins in about 15 s, barely (`solo-win.js`); a Golem or Giant with backup still works (`tank-push.js`); dead center strong, off-center weak (`off-center.js`); Giant Skeleton defends her well (`hits-back.js`); Golem at most slowly back to the bridge (`golem-push.js`).
+- **Berserker, kept for later:** the weight of troops behind a tank counts against the push (his idea: 72 / (tank + backup)), so a stronger push could bring a lone Golem back to the bridge; Giant 8 / Golem 6 px (matches the first nerf's pushing speed, but a Golem push only gets 1.0 tile); 4 slaps a second, 223 damage, so each 0.24 s claw finishes; a tank gets used to the slaps; tanks only slowed.
+- **Dropped by him:** the softer version, the damage-a-second cut with 1850 HP, old card numbers in the test room.
+- **Open, he never decided:** Tombstone waves 4.0 s instead of 3.8 (4 on death stays); Barbarians 598 HP so a Mini P.E.K.K.A one-shots them; troops slide off a tower they are knocked into (switch in the test room, More); Barbarian Hut first wave a little later; how troops pushed into the river behave.
+
 ## Waiting for the owner, on his word only
 Rage in glowing purple, and its picture. Mirror's name (likes Shadow Copy / Echo). Speeds of Prince, Dark Prince, Balloon, Baby Dragon (about 40 to 45 would match Clash Royale, now 50). Musketeer takes 2 tower hits before her first shot in the old game, 1 now.
 
