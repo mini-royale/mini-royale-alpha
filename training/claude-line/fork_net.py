@@ -69,6 +69,7 @@ if os.environ.get('OLD'): # held-out comparison with a net already in use (it mu
     P=PN
 n=fit(np.arange(ND));R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
 W={'nIn':X.shape[1],'h':HID,'mu':R(torch.tensor(mu)),'sd':R(torch.tensor(sd)),'l':R(n.l.weight*.1),'w1':R(n.a.weight),'b1':R(n.a.bias),'w2':R(n.b.weight),'k':n.k.item(),'o':n.o.item()}
-if KIND=='D':W['keys']=KEYS
+if KIND=='D' or BRD:W['keys']=KEYS
+if BRD:W['brd']=1
 json.dump(W,open(out,'w'))
 with torch.no_grad():json.dump({'x':X[ix[:4,:3]].tolist(),'v':VAL[ix[:4,:3]].tolist(),'p':n(np.arange(4))[:,:3].tolist()},open(out+'.check','w'))
