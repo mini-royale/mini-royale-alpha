@@ -825,6 +825,17 @@ if not CARDS_ONLY:
 """)
     rep('(t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) : Math.max(Math.hypot(tt.x-t.x, tt.y-t.y), (t.side==="P" ? t.y-tt.y : tt.y-t.y) + 67)) > t.range', '(t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) > t.range : !princessReach(t, tt))')
     rep('(dc26 <= t.range && (t.side==="P" ? t.y-o.y : o.y-t.y) <= 178)', 'princessReach(t, o)')
+    # Owner 12-26: Tombstone 4.0 s ("4.0 sounds good"; 3.5 at first, 3.8 in 47), Barbarians 598 so a Mini P.E.K.K.A (598) needs one hit; 4 Skeletons on death and the Barbarian Hut stay
+    rep('spawnCd:3.8, spawnFirst:0.05, deathSpawnCount:4', 'spawnCd:4.0, spawnFirst:0.05, deathSpawnCount:4')
+    rep('rises 2 Skeletons every 3.8s', 'rises 2 Skeletons every 4s')
+    rep('barbarians:{name:"Barbarians", cost:5, hp:636', 'barbarians:{name:"Barbarians", cost:5, hp:598')
+    # Owner 12-26: "the tower should be interactive ... consistent": a troop knocked into a tower glances off and slides round it instead of sticking to the wall. No random: off to the side he is on, dead centre towards the middle of the arena (King: each side its own right hand), so both players get the same
+    rep('u.x += (u.kbx||0)*dt; u.y += (u.kby||0)*dt;\n', 'towerGlance(u); u.x += (u.kbx||0)*dt; u.y += (u.kby||0)*dt;\n')
+    before('function pickTarget(u){', """function towerGlance(u){ if(u.flying || u.burrowed) return; var kx = u.kbx||0, ky = u.kby||0, sp = Math.hypot(kx, ky); if(sp < 25) return;
+  for(var i = 0; i < 6; i++){ var t = i < 3 ? S.towersP[i] : S.towersE[i-3]; if(!t || !t.alive) continue; var dx = u.x - t.x, dy = u.y - t.y, d = Math.hypot(dx, dy) || 1; if(d > t.r + (u.r||13) + 5 || kx*dx + ky*dy >= 0) continue;
+    var side = Math.abs(dx) > 1 ? (dx > 0 ? 1 : -1) : t.x < 269 ? 1 : t.x > 271 ? -1 : u.side === "P" ? 1 : -1, tx = -dy/d, ty = dx/d, s = tx*side >= 0 ? 1 : -1;
+    u.kbx = (tx*s + dx/d*0.25)*sp*0.8; u.kby = (ty*s + dy/d*0.25)*sp*0.8; return; } }
+""")
     rep('ag.save(); if(!rt.king){ ag.beginPath(); ag.rect(0, rt.side==="P" ? 422 : 0, 540, 398); ag.clip(); } ag.beginPath(); ag.arc(rt.x, rt.y, rt.range + (rt.king ? 13 : 0), 0, 7);', 'ag.save(); ag.beginPath(); if(rt.king) ag.arc(rt.x, rt.y, rt.range + 13, 0, 7); else { var rsg = rt.side==="P" ? -1 : 1, rq; for(rq = -40; rq <= 40; rq++){ var rcs = Math.sin(rq/40*Math.PI/2); ag.lineTo(rt.x + rt.range*rcs, rt.y + rsg*166*Math.pow(Math.max(0, 1 - Math.pow(Math.abs(rcs), 2.5)), 0.4)); } for(rq = 40; rq >= -40; rq--) ag.lineTo(rt.x + rt.range*Math.sin(rq/40*Math.PI/2), rt.y - rsg*rt.range*Math.cos(rq/40*Math.PI/2)); ag.closePath(); }')
 
 # A charging Dark Prince ran past enemies on the way to a tower (owner 12-25: "completely ignored an enemy wizard"). The Prince was let off this in an earlier build; the Dark Prince now follows the same rule

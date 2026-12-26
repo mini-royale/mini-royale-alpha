@@ -8,12 +8,12 @@ def rep(a, b):
 t = re.search(r"<title>[^<]*</title>", h).group(0)
 h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)
 rep(t, '<title>Mini Royale test room</title><meta name="claude:search" content="A test room for a browser card-battle game with two lanes and towers. A person taps the arena to place any card for either side, slows down or repeats the scene, and changes card and tower numbers with sliders while the game runs.">')
-i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:.6, big:1.75, every:4 };\n' % ver + h[i:]
-# his hit-speed idea, the same code as the recordings (tests/hit-speed-berserker.py), on as soon as push is above 0: push (1 = 48 px / weight^.6 a slap), wt (how much weight counts), big, every
+i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:1, big:1.85, every:4 };\n' % ver + h[i:]
+# his hit-speed idea, the same code as the recordings (tests/hit-speed-berserker.py), on as soon as push is above 0: push (1 = 72 px / weight, the Giant counted as 12 a slap), wt (how much weight counts), big, every
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);', 'u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? (TR_K.push ? 0.665 : 0.7) : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(TR_K.push && u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n', '''function slapPush(att, v){ if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), big = v.slapN % (att.enraged ? ev + 2 : ev) === 0, D = 48 * TR_K.push / Math.pow(MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), big = v.slapN % (att.enraged ? ev + 2 : ev) === 0, D = 72 * TR_K.push / Math.pow(v.key === "giant" && MASS.giant === 18 ? 12 : MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }
