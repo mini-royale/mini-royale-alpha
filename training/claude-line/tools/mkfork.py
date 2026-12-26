@@ -1,8 +1,8 @@
-# mkfork.py <n19-m.html> <n19-f.html>: adds the two recorder hooks fork_rec.js needs (training copy only; without the hooks set it plays exactly the same)
+# mkfork.py <m engine> <out>: adds the two recorder hooks fork_rec.js needs (training copy only; without the hooks set it plays exactly the same). They sit BEFORE the FKN15 nets: option 0 = the pick those nets start from, so new nets replace old ones and never stack.
 import sys
 s=open(sys.argv[1]).read()
 def r(a,b):
     global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
-r("    if(pickL === 0) return;\n","    if(window.__fkA && ROLLING === 0) pickL = window.__fkA(side, rowsL, pickL, valsL, LC, D);\n    if(pickL === 0) return;\n")
-r("._pH = S.elapsed; doP(cP[b]); } };","._pH = S.elapsed; if(window.__fkD && ROLLING === 0) window.__fkD(side, cP, b, sc, D, P, A, vP, kP); doP(cP[b]); } };")
+r("    if(D.FKA && valsL && ROLLING === 0 && !D.FKA.off){","    if(window.__fkA && ROLLING === 0 && valsL && !(D.FKA && S.elapsed < (mem._fkH || -9))) pickL = window.__fkA(side, rowsL, pickL, valsL, LC, D);\n    if(D.FKA && valsL && ROLLING === 0 && !D.FKA.off){")
+r("if(D.FKD && cP.length > 1){ var Yf","if(window.__fkD && ROLLING === 0) window.__fkD(side, cP, b, sc, D, P, A, vP, kP); if(D.FKD && cP.length > 1){ var Yf")
 open(sys.argv[2],'w').write(s)
