@@ -130,3 +130,17 @@ r('dl:Math.round(slP / dtP) }; })); if(PR.two', 'dl:Math.round(slP / dtP) }; }))
 r('(sc[i] + sc[i + nT]) / 2; }); } var b = 0;', '(sc[i] + sc[i + nT]) / 2; }); } if(penP) sc = sc.map(function(v, i){ return v - penP[i]; }); var b = 0;')
 # PRE13 gene D.defY.hv / hy / hel: a push holding a troop of hv+ full HP may be answered from depth hy (not only defY.y) once hel elixir is there (not only defY.el). Why: R8 watched a P.E.K.K.A walk up for 13 s. Absent = no change.
 r('if(D.defY && !A.bldg && Y(A.lead.y) > D.defY.y && ELIX() < D.defY.el) return false;', 'if(D.defY && !A.bldg && Y(A.lead.y) > D.defY.y && ELIX() < D.defY.el && !(D.defY.hv && ELIX() >= D.defY.hel && Y(A.lead.y) <= D.defY.hy && A.units.some(function(u){ return u.max >= D.defY.hv; }))) return false;')
+
+# PKT14 gene D.PKT = {el, k, m, h, dg}: once a foe Princess Tower is down, troops may be dropped past the river next to the King (one strong card, or two together), as options the look-ahead compares with playing on. Until 47 no bot ever did (0 of 110,946 troop plays in play47); the owner wins that way (runs/human/2026-12-26). el = least elixir, k = options kept, m = margin, h = look length, dg = no pocket play above this danger. Absent = no change.
+r('      if(XO.length){ XO.sort(function(p, q){ return q.v - p.v || p.i - q.i; }); XO = XO.slice(0, D.SPX.k); mem._spxT = S.elapsed;', """      var hX = D.SPX.h, mX = XO.length ? null : null, KO = [];
+      if(D.PKT && el0 >= D.PKT.el && hot.danger < D.PKT.dg && FOET.some(function(t){ return !t.king && !t.alive; })){
+        var tkI = []; HAND.forEach(function(k0, i){ var c = realCard(k0, side); if(k0 !== "mirror" && !c.spell && !c.building && !c.pump && !c.siege && !c.miner && !(c.lifetime > 0) && el0 >= c.cost) tkI.push([i, c]); });
+        FOET.forEach(function(t){ if(t.king || t.alive) return; var xK = t.x < 270 ? 178 : 362, push = function(i, i2, v){ KO.push({ i:i, i2:i2, k:HAND[i], x:xK, y:Math.round(Y(545)), v:v, pk:1 }); };
+          tkI.forEach(function(p){ var c = p[1]; push(p[0], null, c.cost + (c.buildingsOnly ? 2 : 0));
+            tkI.forEach(function(q){ if(q[0] !== p[0] && c.hp >= 700 && q[1].hp < c.hp && !(c.count > 1) && el0 >= c.cost + q[1].cost) push(p[0], q[0], c.cost + q[1].cost + 1 + (c.buildingsOnly ? 2 : 0)); }); }); });
+        KO.sort(function(p, q){ return q.v - p.v || p.i - q.i || (p.i2 || 0) - (q.i2 || 0) || p.x - q.x; }); var one = KO.filter(function(o){ return o.i2 == null; })[0]; KO = KO.slice(0, D.PKT.k); if(one && KO.indexOf(one) < 0) KO[KO.length - 1] = one; if(KO.length) hX = Math.max(hX, D.PKT.h); }
+      if(XO.length || KO.length){ XO.sort(function(p, q){ return q.v - p.v || p.i - q.i; }); XO = XO.slice(0, D.SPX.k).concat(KO); mem._spxT = S.elapsed;""")
+r('      var hX = D.SPX.h, mX = XO.length ? null : null, KO = [];', '      var hX = D.SPX.h, KO = [];')
+r('[{ fn:null, W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }].concat(XO.map(', '[{ fn:null, W:D.W || LA_W, h:hX + SL, dl:SL }].concat(XO.map(')
+r('W:D.W || LA_W, h:D.SPX.h + SL, dl:SL }; })));', 'W:D.W || LA_W, h:hX + SL, dl:SL }; })));')
+r('if(sc[q] > (b ? sc[b] : sc[0] + D.SPX.m)) b = q; if(b) doX(XO[b - 1]); }', 'if(sc[q] > sc[0] + (XO[q - 1].pk ? D.PKT.m : D.SPX.m) && (!b || sc[q] > sc[b])) b = q; if(b) doX(XO[b - 1]); }')
