@@ -32,34 +32,28 @@ function flingApply(fq){
     if v.get("grace"): rep('if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);', 'if(tgt.key === "berserker" && u.key !== "berserker" && u.zkN && S.tick - (u.lastHitT||-99) < 18) rng = Math.max(rng, %d); if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);' % v["grace"])
     rep('t:0.24, dur:0.24, rake:1', 't:%(claw)s, dur:%(claw)s, rake:1' % v)
     open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
-# The two old versions. Sources: Muse's notes (clone: 2100 hp, 255 every 0.22 s, raging 382.5 every 0.154 s, every slap launches, spins 0.55 s, stuns 0.35 s small / 0.12 s large, breaks the lock; first in-game file: same numbers, 10 px shove, lock broken, no spin or stun)
-# and the oldest build in this repo, 5cb8b12: speeds are the old game's exact ones (70, x1.35 raging), rage was instant, no hunt ring or dash yet, one launch carried a big troop ~35 px whatever it weighed (175 x 1.4 / 7), other cards' numbers from its table. A light troop's launch distance is not written anywhere: same 35 px.
-OLD = dict(knight="speed:31>34", archers="dmg:95>89", musketeer="speed:27>34", babydrag="speed:50>52", skeletons="speed:40>34", prince="hp:1317>1520", valkyrie="hp:1540>1654 dmg:213>221 splash:36>30", wizard="hp:583>598", bomber="hp:350>332 dmg:285>271", speargobs="dmg:74>67", pekka="hp:3529>3750 range:24>16")
-import re
-def old():
-    global h
-    for k, ch in OLD.items():
-        m = re.search(r"^  %s: *\{name:" % k, h, re.M); e = h.index("\n", m.start()); l = h[m.start():e]
-        for c in ch.split():
-            f, v = c.split(":"); a, b = v.split(">"); l2 = re.sub(r"\b%s: ?%s\b" % (f, re.escape(a)), "%s:%s" % (f, b), l, count=1); assert l2 != l, (k, c); l = l2
-        h = h[:m.start()] + l + h[e:]
-    rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
-    rep('((u.key==="berserker") ? (u.enraged ? 1.2381 : 0.863) : 1)', '((u.key==="berserker") ? (u.enraged ? 1.35 : 1) : 1)')
-    rep('u.charging = true; u.chargeT = CHARGE_T;', 'eruptEnrage(u); return;')
-    rep('if(u.key === "berserker" && u.enraged){ /* v37 HUNTER', 'if(false){ /* v37 HUNTER')
-    rep('bdd > (c.range || 26) + 6 && bdd <= 95', 'false')
-h = h0
+# The two originals in TODAY'S game: only her own stats and her push are old, every other card is live. From Muse's old-files packet (a4d36a3, file and line numbers there).
+# The clone's arena was 360 wide, today's is 540, so speeds and pushes are x1.5 (the oldest live file did exactly that).
+# O = original clone: 2100 hp, 255 every 0.22 s, raging at once at half health (x1.5 damage, x0.7 time, x1.35 speed), 105 px/s; every slap: 175 x 1.5 (small) or x 0.85 (big) x 1.5 px/s, random +-27, pop 39, spin 0.55 s, stun 0.35 / 0.12 s, lock lost, no cooldown, stacks; no hunt ring, no dash
+# W = first on this website: the very first index.html in this repo (5cb8b12, Nov 21): 1710 hp, 134 every 0.14 s, 105 / 133 px/s, hunt ring, dash and 1.1 s wind-up as today; launch 175 x 3.6 x (1/weight)^0.85 with that file's weights, random +-27, pop, spin, stun and lock break, at most every 0.7 s / 1.4 s, never while still spinning; slaps in between push nothing
+# N = oldest Mini Royale live file (v17): 1800 hp, 155 every 0.15 s, same speeds, a short wind-up before the rage; the same launch, but at most every 0.7 s (small) / 1.4 s (big); the slaps in between push nothing
 def rep(a, b):
     global h
     assert h.count(a) == 1, ("old", h.count(a), a[:80]); h = h.replace(a, b)
-old()
-rep('if(v.lastFlingT !== undefined && nowT - v.lastFlingT < (small ? 0.7 : 1.4)) return false;', '')
-rep('if(o.hp>0 && fling(u, o, 195) && !launched)', 'if(o.hp>0 && fling(u, o, 175) && !launched)')
-rep('if(fq.twirl) v.spinT = 0.55;', 'v.spinT = 0.55; v.stun = Math.max(v.stun||0, fq.stun); v.pendingHit = null;')
-rep('var p = power * 3.6 * mfF * ((MASS[v.key]||3) >= 4 && (MASS[v.key]||3) <= 6 ? 1.5 : 1);', 'var p = power * 1.4; mfF = 0;')
-open(f"{out}/zkO.html", "w", encoding="utf8", newline="").write(h)
-h = h0
-old()
-rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(u.key==="berserker"){ if(o.hp>0 && !CARDS[o.key].building){ var ndx=o.x-u.x, ndy=o.y-u.y, ndd=Math.hypot(ndx,ndy)||1; o.x=Math.max(10,Math.min(AW-10,o.x+ndx/ndd*10)); o.y=Math.max(10,Math.min(AH-10,o.y+ndy/ndd*10)); o.targetRef=null; } } else if(c.knock && u.key==="berserker"){')
-open(f"{out}/zkN.html", "w", encoding="utf8", newline="").write(h)
+for n, hp, dmg, T in (("O", 2100, 255, .22), ("N", 1800, 155, .15), ("W", 1710, 134, .14)):
+    h = h0
+    rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:%d, dmg:%d, range:16, atkSpd:%s' % (hp, dmg, T))
+    rep('((u.key==="berserker") ? (u.enraged ? 1.2381 : 0.863) : 1)', '((u.key==="berserker") ? (u.enraged ? %s : 1) : 1)' % (1.27 if n == "W" else 1.35))
+    if n != "W":
+      rep('if(u.key === "berserker" && u.enraged){ /* v37 HUNTER', 'if(false){ /* v37 HUNTER')
+      rep('bdd > (c.range || 26) + 6 && bdd <= 95', 'false')
+      rep('u.charging = true; u.chargeT = CHARGE_T;', 'eruptEnrage(u); return;' if n == "O" else 'u.charging = true; u.chargeT = 0.594;')
+    rep('if(v.lastFlingT !== undefined && nowT - v.lastFlingT < (small ? 0.7 : 1.4)) return false;', '' if n == "O" else 'if((v.spinT||0) > 0.15 || (v.lastFlingT !== undefined && nowT - v.lastFlingT < (small ? 0.7 : 1.4))) return false;')
+    rep('if(o.hp>0 && fling(u, o, 195) && !launched)', 'if(o.hp>0 && fling(u, o, 175) && !launched)')
+    rep('else if(o.hp>0 && !CARDS[o.key].building){ /* BV40-zerk: launch cadence', 'else if(false){ /* BV40-zerk: launch cadence')
+    rep('var p = power * 3.6 * mfF * ((MASS[v.key]||3) >= 4 && (MASS[v.key]||3) <= 6 ? 1.5 : 1);', 'var p = power * (small ? 1.5 : 0.85) * 1.5; mfF = 1;' if n != "W" else 'mfF = Math.pow(1 / ({skeletons:1,goblins:1,speargobs:1,archers:2,bomber:2,musketeer:3,wizard:3,berserker:3,babydrag:4,knight:4,valkyrie:4,miner:4,hog:5,prince:6,minipekka:7,giant:9,pekka:10}[v.key] || {barbarians:4,giantskel:9,golem:10,skelarmy:1,darkprince:6,witch:3,icewizard:3}[v.key] || 3), 0.85); var p = power * 3.6 * mfF;')
+    rep('kx:(dx/dd)*p, twirl', 'kx:(dx/dd)*p + (sRand()*54 - 27), twirl')
+    rep('if(fq.twirl) v.spinT = 0.55;', 'v.spinT = 0.55; v.stun = Math.max(v.stun||0, fq.stun); v.zkOld = 1;')
+    rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && !(u.zkOld && u.spinT > 0) ? 14 : 7)*dt)')
+    open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
 open(f"{out}/zkLIVE.html", "w", encoding="utf8", newline="").write(h0); print("built", *V)
