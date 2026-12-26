@@ -1,0 +1,31 @@
+4000 games 168285 boards 33645 held out
+evalFor points per logit 1769
+evalFor                    log-loss 0.4602 right 0.765 | by quarter 0.649 0.509 0.394 0.249
+evalFor, scale by time     log-loss 0.4543 right 0.765 | by quarter 0.644 0.502 0.394 0.237
++ towers, crowns, by time  log-loss 0.4412 right 0.778 | by quarter 0.626 0.489 0.384 0.224
+weights 5905
+learned, epoch 1 (train 0.419) log-loss 0.4486 right 0.776 | by quarter 0.624 0.497 0.387 0.249
+learned, epoch 2 (train 0.406) log-loss 0.4393 right 0.780 | by quarter 0.619 0.490 0.383 0.224
+learned, epoch 3 (train 0.399) log-loss 0.4356 right 0.776 | by quarter 0.616 0.490 0.378 0.217
+learned, epoch 4 (train 0.396) log-loss 0.4390 right 0.779 | by quarter 0.620 0.496 0.386 0.211
+learned, epoch 5 (train 0.392) log-loss 0.4337 right 0.779 | by quarter 0.615 0.488 0.379 0.209
+learned, epoch 6 (train 0.390) log-loss 0.4331 right 0.780 | by quarter 0.614 0.487 0.379 0.209
+learned, epoch 7 (train 0.389) log-loss 0.4344 right 0.780 | by quarter 0.615 0.489 0.382 0.209
+learned, epoch 8 (train 0.389) log-loss 0.4340 right 0.781 | by quarter 0.615 0.489 0.381 0.208
+best 0.4331
+=====
+4000 games 168285 boards 33645 held out
+evalFor points per logit 1769
+evalFor                    log-loss 0.4602 right 0.765 | by quarter 0.649 0.509 0.394 0.249
+evalFor, scale by time     log-loss 0.4543 right 0.765 | by quarter 0.644 0.502 0.394 0.237
++ towers, crowns, by time  log-loss 0.4412 right 0.778 | by quarter 0.626 0.489 0.384 0.224
+weights 8401
+learned, epoch 1 (train 0.399) log-loss 0.4499 right 0.776 | by quarter 0.610 0.493 0.397 0.264
+learned, epoch 2 (train 0.372) log-loss 0.4288 right 0.786 | by quarter 0.600 0.474 0.377 0.225
+learned, epoch 3 (train 0.351) log-loss 0.4340 right 0.786 | by quarter 0.605 0.484 0.384 0.222
+learned, epoch 4 (train 0.337) log-loss 0.4449 right 0.784 | by quarter 0.613 0.496 0.400 0.230
+learned, epoch 5 (train 0.327) log-loss 0.4478 right 0.784 | by quarter 0.615 0.502 0.402 0.231
+learned, epoch 6 (train 0.321) log-loss 0.4477 right 0.785 | by quarter 0.613 0.501 0.405 0.230
+learned, epoch 7 (train 0.317) log-loss 0.4515 right 0.785 | by quarter 0.616 0.506 0.408 0.235
+learned, epoch 8 (train 0.317) log-loss 0.4519 right 0.785 | by quarter 0.617 0.508 0.408 0.233
+best 0.4288
