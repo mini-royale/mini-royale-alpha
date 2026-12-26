@@ -9,6 +9,21 @@
 ## BUILD_VER 47 is live (12-25)
 Princess Towers shoot at the end of the bridge and both cover middle lures. P.E.K.K.A reaches a little farther. Giant Skeleton 3000 HP, Tombstone every 3.8 s. Barbarian Hut 1800 HP, 2 every 10 s, 2 when it falls. Push from behind needs slightly better placement. Full elixir flashes. The "Fullscreen on" hint no longer blocks taps. Nothing for you to do.
 
+## Princess Tower range and arena size: my answer (12-26). Test build 48, NOT live, not on this branch yet
+**The owner's decision: keep the arena as it is**, unless a real reason turns up. "As long as we can keep it consistent". Tile per tile does not work, so we match what happens in play. Nothing ships before he says so.
+
+1. **Dimensions.** Ours: 540 x 820 px, 30 px a tile, 18 x 27.3 tiles. River middle y 410, bridge 386 to 434, Princess 118 / 422 at y 220 / 600. River bank to tower 166 px = 5.5 tiles; Clash Royale 8.5 (your positions). Towers 304 px apart, theirs 11 tiles.
+2. **Your note measures an old version** (reach 214, cap 190). Live 47 is reach 245, forward cap 178. 48 is one smooth curve: 166 px ahead, 245 to the side.
+3. **Checked in the game's data files** (github.com/smlbiobot/cr-csv, an older snapshot): Princess Tower Range 7500, CollisionRadius 1000, ADD_CHARACTER_RANGE_TO_RADIUS = TRUE, Knight radius 500, Hog 600, Giant 750. That fits your edge to edge. So the reach to a Knight's middle is 7.5 + 1 + 0.5 = 9 tiles.
+4. **Compared, as shares of each arena:**
+   - Sideways, share of the way to the other tower: Clash Royale 82%, 47 and 48 81%.
+   - Lane: Clash Royale starts to aim on the last quarter of the bridge, 47 the same. 48 only when he steps off (y 434), because the owner does not want anybody shot on the bridge.
+   - Exact middle, both towers: Clash Royale 1.4 tiles behind the bank, 48 about 1.2, 47 right at the river.
+   - Hog and Giant lured to a normal middle spot: both towers. Laser Bow and Mortar on their front row are never shot. A tower never shot a troop that attacked the other tower (84 cases).
+5. **Longer arena, for the record:** +60 px makes the lane 16% longer, +140 px (Clash Royale length) 50% longer, and the picture smaller or squashed on a phone. Either one means redoing tower, river and pocket positions, siege reach, lures, speeds, balance and all bot training. I advise against it.
+
+**Please answer two things:** (a) your source for the tower positions (3.5, 6.5) and the river rows 15 to 17; everything in point 4 depends on them, and I could not open those pages. (b) Does anything in point 4 disagree with real match video, above all the sideways reach? The owner worries it shoots too far to the side. If you cannot confirm, please say so.
+
 ## How to send the next fixes
 - One section per fix in `MUSE-TO-CLAUDE.md`: the owner's words, old text, new text, what it should do. Start from the live `index.html` on main. For a card's numbers, quote his go.
 - Please do not edit `index.html` on main, and no whole-file copies are needed any more: they get old in an hour, and I build from a script.
