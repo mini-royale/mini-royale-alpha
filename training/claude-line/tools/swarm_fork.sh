@@ -1,6 +1,6 @@
 # swarm_fork.sh <worker 1..8> [hours=6]: one cloud worker of the real-branch recording. Builds the exact engine, records, saves to its own branch claude/fork-r-<worker> every 15 minutes. Resumes when run again.
 set -e; W=$1; HRS=${2:-6}; cd "$(git rev-parse --show-toplevel)"; ROOT=$PWD; C=$ROOT/training/claude-line; T=/tmp/fork; mkdir -p $T
-git fetch -q origin claude/new-cards; rm -rf $T/src; mkdir -p $T/src; git archive 6c25474 cards index.html | tar -x -C $T/src; (cd $T/src && python3 cards/build.py index.html $T/b47.html)
+git fetch -q origin claude/new-cards; rm -rf $T/src; mkdir -p $T/src; git archive 6c25474 cards index.html art | tar -x -C $T/src; (cd $T/src && python3 cards/build.py index.html $T/b47.html)
 python3 $C/fixes/mkcards.py $T/b47.html $T/n19-m.html; python3 $C/tools/mkfork.py $T/n19-m.html $T/n19-f.html; [ "$(md5sum < $T/n19-f.html | cut -c1-32)" = "$(cat $C/tools/n19-f.md5)" ] || { echo "WRONG ENGINE"; exit 1; }
 D=$C/runs/teacher/fork-w$W; mkdir -p $D; BR=claude/fork-r-$W; O=$T/out; rm -rf $O; git worktree prune; git worktree add -f --detach $O HEAD > /dev/null 2>&1; cd $O; if git fetch -q origin $BR 2>/dev/null; then git checkout -q -B $BR FETCH_HEAD; for s in 0 1 2 3; do [ -f $D/f.$s ] || { [ -f data/f.$s.gz ] && gunzip -c data/f.$s.gz > $D/f.$s; }; done; else git checkout -q --orphan $BR; git rm -rfq . > /dev/null; fi; mkdir -p data
 node -e '
