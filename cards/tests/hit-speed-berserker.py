@@ -18,10 +18,12 @@ function flingApply(fq){
 ''' % (k,p,big))
 CL='Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1))'; rep('t:0.24, dur:0.24, rake:1','t:%s, dur:%s, rake:1' % (CL,CL)) # one slap, one whole claw
 rep('if(d <= rng && !riverBlock){','''if(u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){ /* she follows her own knock right up to him, so he can reach her as well */
-      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*%s, (d - near) / 60)); d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
+      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*%s, (d - near) / 60)); u._pvx = u._pvy = 0; /* her follow-up steps are not a body press on him */ d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''' % chase)
 # the game brakes knocks under 60 px/s twice as hard and cuts them off under 6: that halved the small pushes on heavy troops. A slapped troop slides with the one normal brake, so it really moves the px asked for
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)','(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;','var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;','if(Math.abs(u.kby) < cut) u.kby = 0;')
 rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);','ag.rotate(Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1));') # WHACK: the victim rocks as it flies, as in the old files, no clean twirl
+# setup bug 12-26: the normal body contact shoved the one she slaps a second time, more or less depending on who stood on the field first (Giant Skeleton 97 px instead of 72). His share of that contact is dropped; hers stays, so a walking Golem or Giant still shoulders her back. setup-audit.js checks it
+rep('        if(skel641){ if(saSkel641){','        if(sa.side !== sb.side){ if(sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30) pushB = 0; else if(sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30) pushA = 0; }\n        if(skel641){ if(saSkel641){')
 open(out,'w',encoding='utf8',newline='').write(h)
