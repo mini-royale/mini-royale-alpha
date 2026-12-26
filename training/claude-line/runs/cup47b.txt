@@ -1,0 +1,59 @@
+games 2720 faults 0
+0.856 chlg 2      berserker minions minipekka rage skelarmy speargobs tombstone valkyrie
+0.856 chlg 1      berserker darkprince log minions minipekka skeletons speargobs tombstone
+0.856 new B       berserker minions minipekka mirror rage skelarmy speargobs tombstone
+        vs chlg 1: +0.000 +-0.091
+        vs chlg 2: +0.000 +-0.087
+0.812 new B       berserker darkprince log miner minions skeletons speargobs tombstone
+        vs chlg 1: -0.044 +-0.075
+        vs chlg 2: -0.044 +-0.083
+0.794 new B       berserker darkprince log minions minipekka skeletons tesla tombstone
+        vs chlg 1: -0.062 +-0.076
+        vs chlg 2: -0.062 +-0.081
+0.700 new         goblinhut hog minions rage skelarmy speargobs tombstone valkyrie
+        vs champ 1: +0.150 +-0.107 PASS
+        vs champ 2: +0.344 +-0.112 PASS
+        vs champ 3: +0.119 +-0.111 PASS
+        vs champ 4: +0.219 +-0.114 PASS
+        vs champ 5: +0.200 +-0.115 PASS
+0.650 new         arrows barbarians barbhut fireball minipekka prince skelarmy witch
+        vs champ 1: +0.100 +-0.111
+        vs champ 2: +0.294 +-0.115 PASS
+        vs champ 3: +0.069 +-0.105
+        vs champ 4: +0.169 +-0.107 PASS
+        vs champ 5: +0.150 +-0.116 PASS
+0.644 new         babydrag cannon goblins knight minions minipekka mirror tombstone
+        vs champ 1: +0.094 +-0.114
+        vs champ 2: +0.287 +-0.110 PASS
+        vs champ 3: +0.062 +-0.105
+        vs champ 4: +0.163 +-0.110 PASS
+        vs champ 5: +0.144 +-0.112 PASS
+0.644 new         hog minions minipekka princess rage skelarmy speargobs tombstone
+        vs champ 1: +0.094 +-0.120
+        vs champ 2: +0.287 +-0.100 PASS
+        vs champ 3: +0.062 +-0.105
+        vs champ 4: +0.163 +-0.109 PASS
+        vs champ 5: +0.144 +-0.112 PASS
+0.637 new         darkprince log minions minipekka musketeer skeletons speargobs tombstone
+        vs champ 1: +0.087 +-0.116
+        vs champ 2: +0.281 +-0.111 PASS
+        vs champ 3: +0.056 +-0.107
+        vs champ 4: +0.156 +-0.098 PASS
+        vs champ 5: +0.138 +-0.123 PASS
+0.581 champ 3     darkprince hog log minions minipekka skeletons speargobs tombstone
+0.550 champ 1     hog minions minipekka rage skelarmy speargobs tombstone valkyrie
+0.544 new         barbarians knight log minions minipekka skelarmy threemusk wizard
+        vs champ 1: -0.006 +-0.113
+        vs champ 2: +0.188 +-0.124 PASS
+        vs champ 3: -0.037 +-0.112
+        vs champ 4: +0.062 +-0.117
+        vs champ 5: +0.044 +-0.123
+0.537 new         arrows barbarians barbhut minipekka poison prince skeletons witch
+        vs champ 1: -0.013 +-0.109
+        vs champ 2: +0.181 +-0.114 PASS
+        vs champ 3: -0.044 +-0.115
+        vs champ 4: +0.056 +-0.107
+        vs champ 5: +0.037 +-0.121
+0.500 champ 5     barbarians golem minions musketeer poison tombstone witch zap
+0.481 champ 4     babydrag balloon barbarians giantskel poison tombstone witch zap
+0.356 champ 2     barbarians knight lightning log minions minipekka skelarmy wizard
