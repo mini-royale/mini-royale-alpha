@@ -48,6 +48,11 @@ P=P.masked_fill(~m,-1e9)
 def pol(mar,hm):
     Q=P-torch.where(HD,hm,mar);Q[:,0]=0;q=Q.argmax(1);g=T[torch.arange(ND),q].numpy();u,iv=np.unique(G,return_inverse=True);r=np.bincount(iv,g-g.mean());h=HD[torch.arange(ND),q].numpy();return '%+.4f +- %.4f, switches %.0f%% (to hold %.0f%%)'%(g.mean(),1.96*np.sqrt((r**2).sum())/ND,100*(q>0).float().mean(),100*(h&(q.numpy()>0)).mean())
 for mar,hm in((0,0),(.01,.01),(.02,.02),(.01,.05),(0,9),(9,0),(9,.05)):print('margin play %.2f hold %.2f |'%(mar,hm),pol(torch.tensor(float(mar)),torch.tensor(float(hm))))
+if os.environ.get('OLD'): # held-out comparison with a net already in use (it must not have seen these folders)
+    W0=json.load(open(os.environ['OLD']));W0=W0.get('net',W0);z=((X-np.array(W0['mu'],'f'))/np.array(W0['sd'],'f')).clip(-5,5);a=np.maximum(z@np.array(W0['w1'],'f').reshape(W0['h'],-1).T+np.array(W0['b1'],'f'),0)@np.array(W0['w2'],'f')+z@np.array(W0['l'],'f')+W0['k']*VAL
+    v=torch.tensor(a.astype('f'))[J];v=v-v[:,:1]+W0['o'];v[:,0]=0;PN=P;P=v.masked_fill(~m,-1e9)
+    for mar,hm in((0,0),(.01,.05),(0,9)):print('OLD NET margin play %.2f hold %.2f |'%(mar,hm),pol(torch.tensor(float(mar)),torch.tensor(float(hm))))
+    P=PN
 n=fit(np.arange(ND));R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
 W={'nIn':X.shape[1],'h':HID,'mu':R(torch.tensor(mu)),'sd':R(torch.tensor(sd)),'l':R(n.l.weight*.1),'w1':R(n.a.weight),'b1':R(n.a.bias),'w2':R(n.b.weight),'k':n.k.item(),'o':n.o.item()}
 if KIND=='D':W['keys']=KEYS
