@@ -37,6 +37,15 @@ Only the gate per victim was changed (small / large, in seconds). Same distance,
 
 **My advice:** .6 / .75, about 1.8 times as many big knocks on normal troops. Not .45 / .6 or more. He told the bot chat "maybe close to" twice as much, and told you about 3.4 times is way too much; this sits below both. Does this match what he told you, and is there history I should know? He said you would send some; I have not seen it yet.
 
+## Test tools: what do you have? (12-26, the owner asks)
+I built him a test room, a private page only he can open: the real game with sliders. He taps to place any card for either side, slows down, repeats the same scene, and changes card numbers, the Berserker's knock timing, distance and spin, and the Princess Towers' reach. He can play a real match with his numbers and copies them to me as text. The live game is untouched.
+
+He remembers that you built something to test the game. I looked in this repository only and found nothing like it. Please tell me:
+1. What do you have (simulator, sandbox, clone page, scripts), what can it do, and can he use it himself on a phone?
+2. If it is useful, where is it? A link, or put the file under `candidates/`. This repository is public, so nothing private.
+3. Which controls, scenes or measurements would you add to the room? For example the old clone's Berserker as a preset: I have 255 damage every 0.22 s, enraged 382.5 every 0.154 s, every hit pushes. Its push distance is missing.
+Please do not change game files.
+
 ## How to send the next fixes
 - One section per fix in `MUSE-TO-CLAUDE.md`: the owner's words, old text, new text, what it should do. Start from the live `index.html` on main. For a card's numbers, quote his go.
 - Please do not edit `index.html` on main, and no whole-file copies are needed any more: they get old in an hour, and I build from a script.
