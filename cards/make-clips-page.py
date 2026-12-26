@@ -1,4 +1,4 @@
-"""Fill clips-page.html, make the posters and one long video per section. python3 make-clips-page.py <clips folder> <out folder>"""
+"""Fill clips-page.html. python3 make-clips-page.py <clips folder> <out folder>"""
 import json, os, shutil, subprocess, sys
 src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); R = json.load(open(src + "/res.json")); LN = ["Live now", "New", "Neither"]
 def line(i, names):
@@ -38,7 +38,7 @@ def run(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=Tr
 if __name__ == "__main__":
     for s in D:
         for c in s["clips"]:
-            i = c["id"]; shutil.copy(f"{src}/{i}.mp4", out); run("-ss", "1.2", "-i", f"{src}/{i}.mp4", "-frames:v", "1", "-q:v", "5", f"{out}/{i}.jpg")
+            i = c["id"]; shutil.copy(f"{src}/{i}.mp4", out)
     h = open(os.path.dirname(os.path.abspath(__file__)) + "/clips-page.html", encoding="utf8").read(); assert h.count("/*DATA*/[]") == 1
     open(out + "/index.html", "w", encoding="utf8").write(h.replace("/*DATA*/[]", json.dumps(D, ensure_ascii=False, indent=1).replace("</", "<\\/"))); print(sum(len(s["clips"]) for s in D), "clips")
     for s in D: print("\n".join(c["id"] + " " + c["res"] for c in s["clips"]))
