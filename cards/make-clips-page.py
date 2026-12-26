@@ -3,13 +3,14 @@ import json, os, shutil, subprocess, sys
 src, out = sys.argv[1:3]; shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 VS = {"": [("Original clone", "O"), ("Oldest live (v17)", "N"), ("First on website", "W"), ("Live now", "LIVE"), ("Muse's numbers", "A"), ("Muse, can hit back", "D")], "H": [("Live now", "LIVE"), ("No big slap", "H1"), ("Muse: 1.9 times", "A"), ("3 times", "H3")]}
 INTRO = {"Giants": "Giant Skeleton, Giant and P.E.K.K.A in the situations where they matter.", "One against one": "Straight fights, then the tower.", "Pulled and lured": "They distract her, she chases.", "Buildings and busy fights": "She is not alone.", "The big slap": "Muse makes every 4th slap (every 6th while raging) push 1.9 times as far, with no extra damage. Here is that number at three strengths."}
-BACK = [("giantskel", "Giant Skeleton"), ("pekka", "P.E.K.K.A"), ("knight", "Knight"), ("valkyrie", "Valkyrie"), ("minipekka", "Mini P.E.K.K.A"), ("prince", "Prince")]; BV = VS[""]
+BACK = [("giantskel", "Giant Skeleton"), ("pekka", "P.E.K.K.A"), ("knight", "Knight"), ("minipekka", "Mini P.E.K.K.A")]; BV = VS[""]
 def tables():
     """hits landed on her (hits-back.js, head on), pushed tiles (push.js) and the average tower damage of all situations"""
     hb = {k: {l[:10].strip(): l.split("hits ")[1].split(" ")[0] for l in open(f"{src}/../hb{k}.txt") if "head on" in l} for _, k in BV}; sc = {k: json.load(open(f"{src}/../sc{k}.json")) for _, k in BV}; pu = {k: dict((w.split(" ")[0], w.split(" ")[1].split("px")[0]) for w in open(f"{src}/../pu{k}.txt").read().strip().split(", ")) for _, k in BV}
-    row = lambda c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"; til = lambda x: "stands or walks on" if float(x) < 8 else "%.1f" % (float(x) / 30); ids = [i for i in sc["LIVE"] if i[0] != "b"]
-    A = "<div class='scroll'><table><thead><tr><th>Hits landed on her</th>" + "".join(f"<th>{n}</th>" for n, _ in BV) + "</tr></thead><tbody>" + "".join(row([n] + [str(round(float(hb[k][c]), 1)).replace(".0", "") for _, k in BV]) for c, n in BACK) + "</tbody></table></div>"
-    B = "<div class='scroll'><table><thead><tr><th>Strength</th>" + "".join(f"<th>{n}</th>" for n, _ in BV) + "</tr></thead><tbody>" + row(["Tiles a Knight is pushed in 3 s"] + [til(pu[k]["knight"]) for _, k in BV]) + row(["Tiles a Giant Skeleton is pushed in 3 s"] + [til(pu[k]["giantskel"]) for _, k in BV]) + row(["Average tower damage"] + [round(sum(sc[k][i][2] for i in ids) / len(ids) / 10) * 10 for _, k in BV]) + "</tbody></table></div>"
+    row = lambda c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"; til = lambda x: "0" if float(x) < 8 else "%.1f" % (float(x) / 30); ids = [i for i in sc["LIVE"] if i[0] != "b"]
+    tab = lambda head, rows: "<table class='tight'><thead><tr>" + "".join(f"<th>{x}</th>" for x in head) + "</tr></thead><tbody>" + "".join(map(row, rows)) + "</tbody></table>"
+    A = tab(["Hits on her by"] + [n for _, n in BACK], [[n] + [str(round(float(hb[k][c]), 1)).replace(".0", "") for c, _ in BACK] for n, k in BV])
+    B = tab(["", "Knight pushed, tiles in 3 s", "Giant Skeleton pushed", "Tower damage"], [[n, til(pu[k]["knight"]), til(pu[k]["giantskel"]), round(sum(sc[k][i][2] for i in ids) / len(ids) / 10) * 10] for n, k in BV])
     return A, B, len(ids)
 def zerk():
     global FILES; q = subprocess.run(["node", os.path.dirname(os.path.abspath(__file__)) + "/tests/zerk-film.js", src + "/..", "--list"], capture_output=True, text=True, check=True).stdout; assert "MISSING" not in q, "film first:\n" + q; FILES = dict(l.split("=") for l in q.split())
