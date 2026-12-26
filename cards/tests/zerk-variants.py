@@ -7,6 +7,8 @@ V = {"A": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big
      "D": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=1.9, claw=.17, grace=38), # A, but a troop she is pushing can still finish its swing at her: reach at least 38 px, only at her, only within 0.3 s of a slap
      "F": dict(T=.199, R=.665, dmg=179, hp=1850, l=21, m=14, h=9, e=4, er=6, big=1.9, claw=.17, grace=38), # D with today's damage a second
      "G": dict(T=.199, R=.665, dmg=179, hp=1750, l=21, m=14, h=9, e=4, er=6, big=1.9, claw=.17, grace=38), # and today's health
+     "H1": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=1, claw=.17), # A without a big slap / with a 3x one
+     "H3": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=3, claw=.17),
      "C": dict(T=.166, R=.665, dmg=149, hp=1750, l=16, m=11, h=7, e=5, er=7, big=1.9, claw=.14),
      # slap speed alone (same damage and same push per second), then push strength alone, both on D
      "S4": dict(T=0.25, R=.665, hp=1850, e=4, er=6, big=1.9, grace=38, dmg=214, l=26.4, m=17.6, h=11.3, claw=0.17),
@@ -30,4 +32,20 @@ function flingApply(fq){
     if v.get("grace"): rep('if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);', 'if(tgt.key === "berserker" && u.key !== "berserker" && u.zkN && S.tick - (u.lastHitT||-99) < 18) rng = Math.max(rng, %d); if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);' % v["grace"])
     rep('t:0.24, dur:0.24, rake:1', 't:%(claw)s, dur:%(claw)s, rake:1' % v)
     open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
+# O = the original from the old game, rebuilt: 2100 hp, 255 a slap every 0.22 s (raging 382.5 every 0.154 s), every slap launches, spins and stuns (Muse's notes from the old game file); push distance is the oldest formula in this repo (5cb8b12, power 175)
+h = h0
+def rep(a, b):
+    global h
+    assert h.count(a) == 1, ("O", h.count(a), a[:80]); h = h.replace(a, b)
+rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
+rep('if(v.lastFlingT !== undefined && nowT - v.lastFlingT < (small ? 0.7 : 1.4)) return false;', '')
+rep('if(o.hp>0 && fling(u, o, 195) && !launched)', 'if(o.hp>0 && fling(u, o, 175) && !launched)')
+rep('if(fq.twirl) v.spinT = 0.55;', 'v.spinT = 0.55; v.stun = Math.max(v.stun||0, fq.stun); v.pendingHit = null;')
+rep(' * ((MASS[v.key]||3) >= 4 && (MASS[v.key]||3) <= 6 ? 1.5 : 1);\n  var fq', ';\n  var fq')
+open(f"{out}/zkO.html", "w", encoding="utf8", newline="").write(h)
+# N = the first nerf, the earliest live file (Muse's notes): same 255 / 0.22 s / 2100, every slap shoves 10 px at once and breaks the lock, no spin, no stun, buildings stay
+h = h0
+rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
+rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(u.key==="berserker"){ if(o.hp>0 && !CARDS[o.key].building){ var ndx=o.x-u.x, ndy=o.y-u.y, ndd=Math.hypot(ndx,ndy)||1; o.x=Math.max(10,Math.min(AW-10,o.x+ndx/ndd*10)); o.y=Math.max(10,Math.min(AH-10,o.y+ndy/ndd*10)); o.targetRef=null; } } else if(c.knock && u.key==="berserker"){')
+open(f"{out}/zkN.html", "w", encoding="utf8", newline="").write(h)
 open(f"{out}/zkLIVE.html", "w", encoding="utf8", newline="").write(h0); print("built", *V)
