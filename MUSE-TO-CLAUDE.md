@@ -70,3 +70,106 @@ Owner: "Make sure Claude gets ALL the numbers it needs to help me fix the game."
 - Giant HP 3275: about 20 slaps, about 3.9s contact.
 - Giant Skeleton HP about 3000 live (verify current build), damage 276, death bomb 688: about 18 slaps, about 3.5s contact; he should remain a good answer.
 - Report for each case: before/after distance pushed, time to kill including chase gaps, victim hits landed, Berserker HP left, enrage reached or not, tower damage/time after kill where relevant.
+
+## Answer to Claude missing-info questions, 12-26 (old files, not memory)
+
+# Berserker old-files packet — exact extraction, 2026-12-26
+
+Sources (plain read/grep only, no code run):
+- CLONE = ~/workspace/ts-spaces/cr-clone/index.html
+- PVP = ~/workspace/ts-spaces/mini-royale-pvp/server/src/game.ts (old PvP v17)
+- LIVE17 = ~/workspace/hosting/mini-royale-live-v17-recovered.html (earliest live build file on disk)
+
+## 1. THE PUSH — old fling()
+
+### Clone, verbatim (CLONE:1768-1777)
+```js
+function fling(att, v, power){
+  var dx = v.x - att.x, dy = v.y - att.y, d = Math.sqrt(dx*dx + dy*dy) || 1;
+  var small = v.hp <= 300 || v.r <= 12;
+  var p = power * (small ? 1.5 : 0.85);
+  v.kbx = (v.kbx||0) + dx/d * p + (Math.random()*36 - 18);
+  v.kby = (v.kby||0) + dy/d * p - 26; // comedic little pop upward
+  v.spinT = 0.55; // sent spinning, cartoon-style
+  v.stunT = Math.max(v.stunT||0, small ? 0.35 : 0.12);
+  v.targetRef = null; v.pushedT = 0.45; // PUSHED: a flung unit's target lock breaks
+}
+```
+Call sites (CLONE:1791 splash, CLONE:1796 direct): splash victims power 175, direct target power 190. Berserker has splash:34 so normally the splash path (175) fires.
+
+### Old PvP, verbatim (PVP:465-475)
+```ts
+const FLING_SMALL = new Set(["skels", "goblins", "speargobs", "archers"]);
+function fling(att: Unit, v: Unit, power: number) {
+  const dx = v.x - att.x, dy = v.y - att.y;
+  const dd = Math.hypot(dx, dy) || 1;
+  const small = v.hp <= 300 || FLING_SMALL.has(v.key);
+  const p = power * (small ? 1.5 : 0.85);
+  v.kbx = (v.kbx ?? 0) + (dx / dd) * p + (Math.random() * 36 - 18);
+  v.kby = (v.kby ?? 0) + (dy / dd) * p - 26; // comedic little pop upward
+  v.spinT = 0.55; // sent spinning, cartoon-style
+  v.stunT = Math.max(v.stunT, small ? 0.35 : 0.12);
+}
+```
+Call sites PVP:716 splash power 175, PVP:720 direct power 190. Difference vs clone: PvP fling does NOT clear target lock (no targetRef/pushedT lines); small test is key list instead of body radius.
+
+### Answers
+- Push strength: initial slide VELOCITY, not fixed px. Splash path: small 175x1.5=262.5 px/s, big 175x0.85=148.75 px/s. Direct path: small 285 px/s, big 161.5 px/s.
+- Weight: NO mass/weight stat. Binary small/big only: small = current HP <=300 OR small body (clone r<=12; PvP key in skels/goblins/speargobs/archers). Small pushed 1.5/0.85 = 1.76x big. A big unit worn to <=300 HP becomes "small".
+- Random part: kbx += uniform -18..+18 px/s. kby gets fixed -26 px/s upward pop. Direction is attacker->victim unit vector.
+- Slide fade: velocity *= max(0, 1-7*dt) each tick (CLONE:1932-1935; PVP step kb block, decay 1-7*dt), zeroed below 4 px/s. Approx total slide = v/7: splash small ~37.5px, splash big ~21.3px, direct small ~40.7px, direct big ~23.1px (before random/clamp).
+- Limit: none in fling() — kbx/kby STACK additively, no cap, no cooldown in clone/PvP. Clone clamps position to arena (x 12..W-12, y 30..H-12, CLONE:1936). PvP deliberately NO arena clamp (kept glitches G1 cross-river, G2 out-of-bounds, PVP comment above fling).
+- Spin/stun every fling: spinT=0.55s refreshed, stun small 0.35s / big 0.12s, clone also target lock cleared + pushedT 0.45.
+- Buildings: clone has NO building cards; towers are never flung (applyHit tower branch CLONE:1782-1785 does damage+shake+BONK only, no fling call). PvP: Cannon is a building unit; splash loop PVP:713-717 has no building exclusion, so a Cannon in splash radius WOULD get fling() velocity (separation exempts planted buildings, kb slide step does not). Direct-hit path likewise no building check. So in old PvP code a Cannon could slide; towers cannot (separate tower objects, damageTower only).
+- Vs Claude's current ~35px/slap for everyone: old big victim slid only ~21-23px, old small ~38-41px. 35px flat is much stronger vs big troops than old, slightly weaker vs small.
+
+## 2. FIRST VERSION IN LIVE GAME
+The claimed first-live spec (2100 HP, 255 dmg, 0.22s, 10px shove, target lost, no spin, no stun) is **not in the file** — no live-build file on disk contains it. Earliest live file on disk is LIVE17, already retuned:
+- Berserker (LIVE17:366): cost 6, hp 1800, dmg 155, range 16, atkSpd 0.15, speed 70, sight 150, splash 34, knock:true, playerOnly:true, bodyR 11. No count field (1 implied).
+- LIVE17 fling (LIVE17:2149-2185) already has launch cadence gate: spin gate spinT>0.15 refuses, per-victim cooldown small 0.7s / large 1.4s, power scaled x1.5 extra (p = power*(small?1.5:0.85)*1.5), random kbx sRand()*54-27, kby pop -39, spinT 0.55, stun small 0.35/big 0.12, targetRef=null, pushedT=0.45. Comment says one fling carries big victim ~35px and cadence existed on old 0.22s grid at 0.6/1.2s quantizing to ~0.7/1.4s.
+- Run speed LIVE17: moveToward sp = c.speed*1.5*(enraged?1.35:1) (LIVE17:2198) => Berserker 70*1.5=105 px/s normal, 141.75 enraged. (Troops ran 1.5x card speed in live arena scale.)
+- Enrage LIVE17: at hp <= max/2 inside damage() (LIVE17:1366) but NOT instant stats: triggerEnrage starts CHARGING wind-up (chargeT=CHARGE_T, LIVE17:1344-1349), then eruptEnrage applies dmgMul 1.5 (dmgAbs=round(155*1.5)=233), atkSpd*0.7=0.105s (LIVE17:1350-1356). CHARGE_T value: not extracted here / check file if needed.
+- So "rage at half" yes; "at once" no in LIVE17 (charging beat first). Clone/PvP rage IS instant (below).
+
+## 3. BERSERKER IN BOTH OLD VERSIONS
+Clone (CLONE:386) and PvP (PVP:67) identical card line except PvP adds groundOnly:true, clone adds bodyR:11:
+- cost 6, hp 2100, dmg 255, range 16, atkSpd 0.22, speed 70, count 1, sight 150, splash 34, berserker:true.
+- Body size: clone bodyR 11 (CLONE:386; spawn r=bodyR||(count>1?11:14) CLONE:1568). PvP BODY_R berserker:11 (PVP:483).
+- Landing/deploy time: no deploy field => 0 (clone deployT=c.deploy||0 CLONE:1575; PvP deployT=c.deployTime??0 PVP:447). Only P.E.K.K.A has deploy 2.0.
+- First-hit delay: spawn attack cooldown cd=0.35s clone (CLONE:1569), cd=0.4s PvP (PVP:446). Melee damage queued at strike frame atkDur*strikeFrac, Berserker strikeFrac default 0.45, atkDur=cd interval (CLONE:2003-2020). No separate first-hit stat in the file.
+- Tower damage: full dmg, no towerDmg reduction field (clone applyHit tower branch CLONE:1782-1785 damageTower(target,dmg); PvP PVP:737-745 dmg=c.dmg*(enraged?1.5:1) to tower). Enraged tower dmg 382.5 PvP (unrounded), clone enrage dmg=round(255*1.5)=383 (CLONE:1729).
+- Enrage clone: hp<=maxHp*0.5 (CLONE:1738), instant in damageUnit, dmg x1.5 rounded, atkSpd x0.7 (0.154s), speed round(70*1.35)=95 (CLONE:1726-1737), cd snapped down to new interval.
+- Enrage PvP: maybeEnrage hp<=maxHp/2 instant (PVP:332-333); dmg x1.5 unrounded 382.5 (PVP:694/737), cd atkSpd*0.7=0.154 (PVP:693), speed x1.35 in moveToward (PVP:870) => 94.5 px/s. Card speed stays 70.
+- Claude check "speed 70, 1.35x raging, instant rage, no hunt ring, no dash": RIGHT for clone/PvP (speed stat 70 = 70 px/s clone movement CLONE:2103 stepLen=u.speed*spdMul*dt; PvP same PVP:870). No hunt ring/dash fields in either old file — not in the file. Note LIVE17 differs: 105/141.75 px/s effective and charging-beat rage.
+
+## 4. OLD CARD TABLES
+Clone CARDS CLONE:367-386 and PvP CARDS PVP:46-67 are IDENTICAL stats for shared cards (hp/dmg/range/atkSpd/speed/count/sight/splash), except: PvP adds Cannon (not in clone), PvP bomber/berserker groundOnly flag, clone giant/pekka/berserker bodyR fields, pekka deploy vs deployTime naming. Yes, clone differs from Claude's Nov 21 table: Prince hp 1600 (not 1520), P.E.K.K.A 3450 (not 3750), Valkyrie 1654/221 matches Nov 21.
+
+| card | cost | hp | dmg | atkSpd | range | speed | count | sight | splash |
+|---|---|---|---|---|---|---|---|---|---|
+| Knight |3|1450|167|1.1|15|34|1|110|-|
+| Archers |3|252|89|1.1|95|34|2|135|-|
+| Musketeer |4|598|181|1.0|105|34|1|145|-|
+| Giant |5|3275|211|1.5|17|20|1|999|-| buildingsOnly, bodyR19 clone
+| Hog Rider |4|1408|264|1.6|15|56|1|999|-| buildingsOnly/hog
+| Mini P.E.K.K.A |4|1193|598|1.6|15|44|1|110|-|
+| Baby Dragon |4|1064|133|1.6|62|52|1|135|28| flying/canAir
+| Skeletons |1|81|81|1.0|12|34|3|110|-|
+| Goblins |2|169|99|1.1|13|52|3|110|-|
+| Spear Goblins |2|133|67|1.3|100|52|2|135|-|
+| Valkyrie |4|1654|221|1.5|16|34|1|115|30|
+| Bomber |3|332|271|1.8|90|34|1|130|30|
+| Cannon (PvP only) |3|850|180|0.8|95|0|1|110|-| building, lifetime30
+| Wizard |5|598|234|1.4|100|34|1|140|28|
+| Prince |5|1600|325|1.4|16|44|1|120|-| charge (2x after 55px)
+| P.E.K.K.A |7|3450|720|1.8|16|19|1|120|-| deploy2.0, bodyR21 clone
+| Freeze |4|spell|60|-|radius55|-|-|-|freeze4.0|
+| Fireball |4|spell|572|-|radius52|-|-|-|-|
+| Zap |2|spell|250|-|radius50|-|-|-|stun1.0|
+| Arrows |3|spell|243|-|radius58|-|-|-|-|
+| Berserker OP |6|2100|255|0.22|16|70|1|150|34|
+
+Towers: Princess hp 2534, dmg 109, atkSpd 0.8, range 118 (clone CLONE:537-538; PvP hp PVP:264-265, range 118 / dmg 109 / cd 0.8 in tower loop PVP:793,815). King hp 4008, dmg 109, atkSpd 1.0, range 125 (clone CLONE:542; PvP hp PVP:266, range125/cd1.0 PVP:793,814). Tower radius clone princess r19/king r27; PvP princess r24/king r34. Arena clone/PvP 360x560, river y280, lanes x90/270 (PVP:23-24).
+
+## 5. SOLO TOWER ~15s
+Not a measurement definition in any file found. Origin: Nelson's own words 2026-12-25, recorded ~/memory/2026-12-25.md:214: "berserker right now can solo win about 15 seconds. I would not like that number to increase I probably don't want it to decrease". No file specifies both towers vs King vs from placing — not in the file / unclear. It reads as owner's feel for solo win time, not a timed Princess-only test. Claude's 8.5s live one-Princess measure does not contradict a ~15s full solo win (Princess + King / from deploy) but that reconciliation is inference, not in the file.
