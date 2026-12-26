@@ -176,3 +176,6 @@ Not a measurement definition in any file found. Origin: Nelson's own words 2026-
 
 ## Add Golem case, 12-26
 Owner asks: current Berserker cannot push a Golem all the way to the other tower; does proposed version do that? Add Golem to visualizations/cases both directions: (a) defending, Berserker in front pushing Golem back away from her tower; (b) Berserker behind Golem pushing it toward enemy tower. Report net distance traveled before Golem death, time, Berserker HP left, whether Golem reaches tower, and Golemites outcome. Proposed heavy floor must not let her bulldoze a Golem across the arena.
+
+## Golem defense target feel, 12-26
+Owner likes defending a Golem with Berserker, but pushing it the same way she pushes everything else is way too much. Target: she should slowly push a defending Golem back up toward the bridge at most, not across the arena to the other tower, so owner can still build a push behind it. Tune heavy-end scaling/floor/cap to hit that feel; visualize Golem starting deep on defender side and ending near bridge, plus build-behind-it counterpush scene.
