@@ -1,0 +1,11 @@
+// rec_play.js <jobs.json> <out> <shard> <n> <variants.json> [evalProfile] — like rec_state.js, plus hands and every real play, for the plan-attack-and-defense-together build.
+// {i,a,b,w, s:[board every 2 s: as rec_state (0-9), then handP, handE, queueP, queueE], p:[[tick, 1 if P, card key, x, y, elixir left], ..]}. The foe's hand is for the recording only: a bot may only ever use what its fair tracker knows.
+const fs = require("fs"), { setup, duel, addVariants } = require("../pool.js"), [jf, out, sh, n, vf, ep] = process.argv.slice(2), env = setup(); addVariants(env, JSON.parse(fs.readFileSync(vf)));
+env.run(`window.__st = []; window.__pl = []; (function(){ var o = step, pc = playCard, W = __POOL[${JSON.stringify(ep || "R8b")}].W;
+playCard = function(side, h, x, y){ var k = S && (side === "P" ? S.handP : S.handE)[h], r = pc.apply(this, arguments); if(r !== false && ROLLING <= 0 && S && S.duel) __pl.push([S.tick, side === "P" ? 1 : 0, k, Math.round(x), Math.round(y), +(side === "P" ? S.elixirP : S.elixirE).toFixed(1)]); return r; };
+step = function(dt){ var r = o.apply(this, arguments);
+  if(ROLLING <= 0 && S && S.duel && !S.over && S.tick > 0 && S.tick % 120 === 0) __st.push([S.tick, S.ot ? 1 : 0, +S.elixirP.toFixed(2), +S.elixirE.toFixed(2), S.towersP.map(function(t){ return Math.max(0, Math.round(t.hp)); }), S.towersE.map(function(t){ return Math.max(0, Math.round(t.hp)); }), S.towersP[2].active ? 1 : 0, S.towersE[2].active ? 1 : 0, Math.round(evalFor("P", W)),
+    S.units.filter(function(u){ return u.hp > 0; }).map(function(u){ return [u.key, u.side === "P" ? 1 : 0, Math.round(u.x), Math.round(u.y), Math.round(u.hp)]; }), S.handP.slice(), S.handE.slice(), S.queueP.slice(), S.queueE.slice()]);
+  return r; }; })();`);
+const done = new Set(); if(fs.existsSync(out)) fs.readFileSync(out, "utf8").split("\n").forEach(l => { try{ done.add(JSON.parse(l).i); }catch(e){} });
+JSON.parse(fs.readFileSync(jf)).forEach((j, i) => { if(i % +n !== +sh || done.has(i)) return; env.run("__st = []; __pl = []"); const r = duel(env, j.seed, j.a, j.b, j.deckP, j.deckE); fs.appendFileSync(out, JSON.stringify({ i, a:j.a, b:j.b, w:r.winner === "P" ? 1 : r.winner === "E" ? 0 : .5, bad:(r.inv || {}).bad || 0, s:JSON.parse(env.run("JSON.stringify(__st)")), p:JSON.parse(env.run("JSON.stringify(__pl)")) }) + "\n"); });
