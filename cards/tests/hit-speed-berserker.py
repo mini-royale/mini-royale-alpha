@@ -1,5 +1,6 @@
 # the hit-speed idea on the live build: 5 slaps a second instead of 6.7, damage a slap 134 -> 179 (raging 201 -> 268 at 7.5 a second), so damage a second stays 893 / 2010; health and speed live
-# values 12-26, 4 slaps a second so the 0.24 s claw always finishes: python3 hit-speed-berserker.py <live build> <out> 48 1.75 1.5 .6 223 0.249   (push px = 45 / weight^.55, big slap x1.75, chase speed x1.5)
+# THE IDEA 12-26 (Muse, liked by the owner): python3 hit-speed-berserker.py <live build> <out> 72 1.85 1.5 1 179 .199 = 72 px / weight a slap: Golem 4, Giant 6 (counted as 12, his real weight is 18), Giant Skeleton 7, Knight 12, no cap; every 4th slap x1.85 with the spin
+# earlier try, 4 slaps a second so the 0.24 s claw always finishes: python3 hit-speed-berserker.py <live build> <out> 48 1.75 1.5 .6 223 0.249   (push px = 45 / weight^.55, big slap x1.75, chase speed x1.5)
 import sys
 src,out,k,big,chase,p,dmg,slap=(sys.argv[1:]+['179','0.199'])[:8]; h=open(src,encoding='utf8',newline='').read()
 def rep(a,b):
@@ -10,7 +11,7 @@ rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);','u.cd = 
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){','o.lastHitT = S.tick; if(u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ /* every slap knocks, the heavier the shorter; every 4th (raging 6th) is the big one with the spin. No stun, no lock break, his attack clock runs on */
   if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = v.slapN %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = v.slapN %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(v.key === "giant" ? 12 : MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }

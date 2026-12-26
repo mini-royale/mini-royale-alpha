@@ -1,4 +1,4 @@
 #!/bin/bash
 # the Berserker page in one go: berserker-page.sh <live build> <work folder>. Situations: zerk-scenes.js. Proposal: the four numbers below (hit-speed-berserker.py).
-set -e; cd "$(dirname "$0")"; python3 zerk-variants.py "$1" "$2"; python3 hit-speed-berserker.py "$1" "$2/zkNEW.html" 45 1.75 1.5 .55
+set -e; cd "$(dirname "$0")"; python3 zerk-variants.py "$1" "$2"; python3 hit-speed-berserker.py "$1" "$2/zkNEW.html" 72 1.85 1.5 1 179 .199
 node zerk-film.js "$2"; python3 ../make-clips-page.py "$2" "$2/page"
