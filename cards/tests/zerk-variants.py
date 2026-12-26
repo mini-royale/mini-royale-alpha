@@ -10,6 +10,7 @@ V = {"A": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big
      "H1": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=1, claw=.17), # A without a big slap / with a 3x one
      "H3": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=3, claw=.17),
      "E": dict(T=.199, R=.665, dmg=170, hp=1850, l=9.45, m=6.3, h=4.05, e=4, er=6, big=1.9, claw=.17, grace=38), # softer: D with 0.45 of the push
+     "M": dict(T=.199, R=.665, dmg=170, hp=1850, l=21, m=14, h=9, e=4, er=6, big=1.9, claw=.17, close=1), # A, and she runs in until the troop can reach her too, slapping on the way. With A she stops 19+ px away, his reach is 16: his swing is ready the whole fight and never lands (why.js trace)
      "C": dict(T=.166, R=.665, dmg=149, hp=1750, l=16, m=11, h=7, e=5, er=7, big=1.9, claw=.14),
      # slap speed alone (same damage and same push per second), then push strength alone, both on D
      "S4": dict(T=0.25, R=.665, hp=1850, e=4, er=6, big=1.9, grace=38, dmg=214, l=26.4, m=17.6, h=11.3, claw=0.17),
@@ -31,6 +32,7 @@ function flingApply(fq){
   var v = fq.v; if(fq.zk){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }
 ''' % v)
     if v.get("grace"): rep('if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);', 'if(tgt.key === "berserker" && u.key !== "berserker" && u.zkN && S.tick - (u.lastHitT||-99) < 18) rng = Math.max(rng, %d); if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);' % v["grace"])
+    if v.get("close"): rep('if(d <= rng && !riverBlock){', 'if(u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 14){ var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt, (d - near) / 60)); d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }\n    if(d <= rng && !riverBlock){')
     rep('t:0.24, dur:0.24, rake:1', 't:%(claw)s, dur:%(claw)s, rake:1' % v)
     open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
 # The two originals in TODAY'S game: only her own stats and her push are old, every other card is live. From Muse's old-files packet (a4d36a3, file and line numbers there).
