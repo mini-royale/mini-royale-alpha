@@ -1,0 +1,4 @@
+4420c4420
+<       if(sdd < sMin){
+---
+>       if(sdd < sMin && !(sa.side !== sb.side && (sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30 || sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30))){ /* the one she is slapping moves by the slap alone: the body contact on top of it depended on who stood on the field first */
