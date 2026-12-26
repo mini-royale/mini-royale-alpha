@@ -1,5 +1,5 @@
 # fork_net.py <A|D> <out.json> <dir[,dir..]>: learn from real branches (fork_rec.js). Target = win chance of an option minus that of the bot's own pick; input = only what the bot knows. 5 folds by match; the number that counts is the held-out gain of switching to the option the model likes, with errors by match.
-HID=48;EP=20
+import os;HID=int(os.environ.get("HID",48));EP=int(os.environ.get("EP",20))
 import json,glob,sys,math,numpy as np,torch,torch.nn as nn
 KIND,out,DS=sys.argv[1],sys.argv[2],sys.argv[3].split(',');torch.manual_seed(1);np.random.seed(1);torch.set_num_threads(4)
 KEYS=json.load(open('runs/teacher/nc1/keys.json'));KI={k:i for i,k in enumerate(KEYS)};NK=len(KEYS);X=[];Y=[];DI=[];GI=[];VAL=[];HOLD=[];gi=di=0
