@@ -39,9 +39,18 @@ for d in DS:
                         ld=[0.]*NK;ck=min(foe,key=lambda u:math.hypot(u[2]-x['lx'],u[3]-x['ly']),default=None)
                         if ck and ck[0] in KI:ld[KI[ck[0]]]=1.
                         r=[x['el']/10,x['est']/10,x['t']/10800,min(x['dg'],2000)/1000,x['ly']/820]+[v/2534 for v in tm+tf]+[xo if o[0] else 0,o[2]/820,o[3]=='hold',o[3]=='race',o[3]=='ans',near(foe),near(own),sum(u[4] for u in foe)/4000,sum(u[4] for u in own)/4000,(o[2]-x['ly'])/820 if o[0] else 0]+hk+ld
-                    X.append([float(v) for v in r]);Y.append(p[q]-p[0]);DI.append(di);GI.append(gi);VAL.append((x['val'][q]-x['val'][0])/(1 if KIND=='A' else 500));HOLD.append(x['k'][q].startswith('hold'))
+                        if BRD: # whole board seen from the attacked lane, plus hand
+                            g4=[0.]*(4*NK);hh=[0.]*NK;a=[0.]*4
+                            for u in us:
+                                w=(0 if u[1] else 2)+(0 if (u[2]>=270)==fl else 1)
+                                if u[0] in KI:g4[w*NK+KI[u[0]]]+=u[4]/1000
+                                a[w]=max(a[w],(u[3] if u[1] else 820-u[3])/820)
+                            for h in x['h']:
+                                if h in KI:hh[KI[h]]=1.
+                            r=r+a+g4+hh
+                    X.append(np.array(r,'f'));Y.append(p[q]-p[0]);DI.append(di);GI.append(gi);VAL.append((x['val'][q]-x['val'][0])/(1 if KIND=='A' else 500));HOLD.append(x['k'][q].startswith('hold'))
                 di+=1
-X=np.array(X,'f');Y=np.array(Y,'f');DI=np.array(DI);GI=np.array(GI);VAL=np.clip(np.array(VAL,'f'),-6,6)
+X=np.stack(X);Y=np.array(Y,'f');DI=np.array(DI);GI=np.array(GI);VAL=np.clip(np.array(VAL,'f'),-6,6)
 first=np.r_[True,DI[1:]!=DI[:-1]];st=np.where(first)[0];ND=len(st);ln=np.diff(np.r_[st,len(DI)]);M=ln.max();ix=np.full((ND,M),-1)
 for d in range(ND):ix[d,:ln[d]]=np.arange(st[d],st[d]+ln[d])
 m=torch.tensor(ix>=0);J=np.maximum(ix,0);mu,sd=X.mean(0),X.std(0)+1e-3;Z=torch.tensor(((X-mu)/sd).clip(-5,5))[J];V=torch.tensor(VAL)[J];T=torch.tensor(Y)[J];T=T-T[:,:1];HD=torch.tensor(np.array(HOLD))[J]&m;G=GI[st];print(gi,'matches',ND,'decisions',len(Y),'options',X.shape[1],'inputs')
