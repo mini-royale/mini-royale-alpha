@@ -1,6 +1,6 @@
 # fork_room.py <dir>: how much better than the bot's own pick is another option, judged fairly: choose on noise run 1, score on run 2 (and the other way round). Error by match.
 import json,glob,sys,math,collections
-R=[json.loads(l) for f in glob.glob(sys.argv[1]+'/f.?') for l in open(f)];print(len(R),'matches, faults',sum(r['bad']>0 for r in R))
+R=[json.loads(l) for f in glob.glob(sys.argv[1]+'/f.*') for l in open(f)];print(len(R),'matches, faults',sum(r['bad']>0 for r in R))
 def st(L):
     n=sum(len(x) for x in L)
     if n<2: return 'none'
