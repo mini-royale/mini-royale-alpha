@@ -1,11 +1,11 @@
 # the hit-speed idea on the live build: 5 slaps a second instead of 6.7, damage a slap 134 -> 179 (raging 201 -> 268 at 7.5 a second), so damage a second stays 893 / 2010; health and speed live
-# settled values 12-26: python3 hit-speed-berserker.py <live build> <out> 45 1.75 1.5 .55   (push px = 45 / weight^.55, big slap x1.75, chase speed x1.5)
+# values 12-26, 4 slaps a second so the 0.24 s claw always finishes: python3 hit-speed-berserker.py <live build> <out> 48 1.75 1.5 .6 223 0.249   (push px = 45 / weight^.55, big slap x1.75, chase speed x1.5)
 import sys
-src,out,k,big,chase,p=sys.argv[1:7]; h=open(src,encoding='utf8',newline='').read()
+src,out,k,big,chase,p,dmg,slap=(sys.argv[1:]+['179','0.199'])[:8]; h=open(src,encoding='utf8',newline='').read()
 def rep(a,b):
     global h
     assert h.count(a)==1,(h.count(a),a[:80]); h=h.replace(a,b)
-rep('dmg:134, range:16, atkSpd:0.14','dmg:179, range:16, atkSpd:0.199')
+rep('dmg:134, range:16, atkSpd:0.14','dmg:%s, range:16, atkSpd:%s' % (dmg,slap))
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);','u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.665 : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){','o.lastHitT = S.tick; if(u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ /* every slap knocks, the heavier the shorter; every 4th (raging 6th) is the big one with the spin. No stun, no lock break, his attack clock runs on */
@@ -15,7 +15,7 @@ rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ 
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }
 ''' % (k,p,big))
-rep('t:0.24, dur:0.24, rake:1','t:0.17, dur:0.17, rake:1')
+CL='Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1))'; rep('t:0.24, dur:0.24, rake:1','t:%s, dur:%s, rake:1' % (CL,CL)) # one slap, one whole claw
 rep('if(d <= rng && !riverBlock){','''if(u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){ /* she follows her own knock right up to him, so he can reach her as well */
       var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*%s, (d - near) / 60)); d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''' % chase)
