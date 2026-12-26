@@ -1,0 +1,1 @@
+cd /home/user/mini-royale-alpha/training/claude-line; for p in m:n23-m zi:n23zi-m zw:n23zw-m; do e=${p%%:*}; bash tools/run_exp.sh zk$e /home/user/engines/${p#*:}.html 48 >/dev/null 2>&1; echo "== $e"; python3 tools/arm_score.py zk$e R8b; done
