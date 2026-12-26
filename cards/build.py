@@ -147,7 +147,7 @@ function princessFace(u, ph){ /* 5 wink, 6 aim squint, 7 shout, 8 wince, 9 panic
 """)
 
 # ---------------------------------------------------------------- 3. match state: hash, snapshot, restore, online
-rep('var BUILD_VER = 40;', 'var BUILD_VER = 47;')
+rep('var BUILD_VER = 40;', 'var BUILD_VER = 48;')
 before('  (S.handP.join(",") + "|" + S.handE.join(","))', '''  /* NEW CARDS: mixed only when in use, so a match without them hashes exactly as before */
   S.units.forEach(function(u){ if(u.slowT || u.rageT || u.weakT || u.shield || u.hideT){ mix(u.uid); mix(Math.round((u.slowT||0) * 60)); mix(Math.round((u.rageT||0) * 60)); mix(Math.round((u.weakT||0) * 60)); mix(Math.round((u.shield||0) * 4)); mix(Math.round((u.hideT||0) * 60)); } });
   if(S.zones && S.zones.length){ mix(S.zones.length); S.zones.forEach(function(z){ mix(z.key.length); mix(z.side === "P" ? 1 : 2); mix(Math.round(z.x * 8)); mix(Math.round(z.y * 8)); mix(Math.round(z.t * 60)); mix(z.n || 0); }); }
@@ -818,6 +818,14 @@ before('#elixirBar.nox{', """#elixirRow.full #elixirBar{animation:elixFull .9s e
 @keyframes elixNum{0%,100%{transform:scale(1);color:inherit;text-shadow:none}50%{transform:scale(1.3);color:#ffd34d;text-shadow:0 0 10px rgba(255,211,77,.9)}}
 """)
 after('  $("elixirNum").textContent = Math.floor(elix);', ' $("elixirRow").classList.toggle("full", elix >= 9.99 && !S.over);')
+
+# Princess Towers hit where they hit in Clash Royale (owner 12-26: "you shouldn't really be shot on the bridge", "top of middle ... doesn't hit in Clash Royale, I'd be fine with that in this game too"). The reach is round in front: it ends where the bridge ends in her own lane (166) and falls back towards the middle, where both start 26 px behind the river bank. Sideways 245 as before. The ring shows the same shape. CHANGES EVERY MATCH
+if not CARDS_ONLY:
+    before('function pickTarget(u){', """function princessReach(t, o){ var dx = o.x - t.x, f = t.side === "P" ? t.y - o.y : o.y - t.y; return Math.hypot(dx, o.y - t.y) <= t.range && (f <= 0 || (Math.abs(dx) < 285 && f <= 166*Math.sqrt(1 - dx*dx/81225))); } /* 81225 = 285 x 285 */
+""")
+    rep('(t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) : Math.max(Math.hypot(tt.x-t.x, tt.y-t.y), (t.side==="P" ? t.y-tt.y : tt.y-t.y) + 67)) > t.range', '(t.king ? Math.hypot(tt.x-t.x, tt.y-t.y) - (tt.r||13) > t.range : !princessReach(t, tt))')
+    rep('(dc26 <= t.range && (t.side==="P" ? t.y-o.y : o.y-t.y) <= 178)', 'princessReach(t, o)')
+    rep('ag.beginPath(); ag.rect(0, rt.side==="P" ? 422 : 0, 540, 398); ag.clip(); }', 'ag.beginPath(); var rsg = rt.side==="P" ? -1 : 1; for(var rxi = -285; rxi <= 285; rxi += 5) ag.lineTo(rt.x + rxi, rt.y + rsg*166*Math.sqrt(1 - rxi*rxi/81225)); ag.lineTo(rt.x + 285, rt.y - rsg*300); ag.lineTo(rt.x - 285, rt.y - rsg*300); ag.closePath(); ag.clip(); }')
 
 # A charging Dark Prince ran past enemies on the way to a tower (owner 12-25: "completely ignored an enemy wizard"). The Prince was let off this in an earlier build; the Dark Prince now follows the same rule
 rep('(!u.chargeReady || u.key === "prince") && tDist(u, cur)', '(!u.chargeReady || c.charge) && tDist(u, cur)')
