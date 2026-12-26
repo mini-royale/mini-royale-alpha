@@ -1,5 +1,5 @@
 # fork_net.py <A|D> <out.json> <dir[,dir..]>: learn from real branches (fork_rec.js). Target = win chance of an option minus that of the bot's own pick; input = only what the bot knows. 5 folds by match; the number that counts is the held-out gain of switching to the option the model likes, with errors by match.
-import os;HID=int(os.environ.get("HID",48));EP=int(os.environ.get("EP",20))
+import os;HID=int(os.environ.get("HID",48));EP=int(os.environ.get("EP",20));BRD=int(os.environ.get("BRD",0))
 import json,glob,sys,math,numpy as np,torch,torch.nn as nn
 KIND,out,DS=sys.argv[1],sys.argv[2],sys.argv[3].split(',');torch.manual_seed(1);np.random.seed(1);torch.set_num_threads(4)
 KEYS=json.load(open('runs/teacher/nc1/keys.json'));KI={k:i for i,k in enumerate(KEYS)};NK=len(KEYS);X=[];Y=[];DI=[];GI=[];VAL=[];HOLD=[];gi=di=0
@@ -14,7 +14,21 @@ for d in DS:
                 if x['kind']!=KIND or len(x['v'])<2:continue
                 p=[sum(v)/len(v) for v in x['v']]
                 for q in range(len(p)):
-                    if KIND=='A':r=x['x'][q]
+                    if KIND=='A':
+                        r=x['x'][q]
+                        if BRD: # board seen from the option: units in its lane / the other lane, hand, card and spot (hold: lane of the bot's own best play)
+                            b=x['b'];s=next((v for v in [x['xy'][q]]+x['xy'] if v),[270,0]);fl=s[0]>=270;g4=[0.]*(4*NK);hk=[0.]*NK;cd=[0.]*NK;a=[0.]*4
+                            for u in b['u']:
+                                w=(0 if u[1] else 2)+(0 if (u[2]>=270)==fl else 1)
+                                if u[0] in KI:g4[w*NK+KI[u[0]]]+=u[4]/1000
+                                a[w]=max(a[w],(u[3] if u[1] else 820-u[3])/820)
+                            for h in b['h']:
+                                if h in KI:hk[KI[h]]=1.
+                            c=x['k'][q].split(':')[0]
+                            if c in KI:cd[KI[c]]=1.
+                            tm,tf=b['tm'],b['tf']
+                            if fl:tm=[tm[1],tm[0],tm[2]];tf=[tf[1],tf[0],tf[2]]
+                            r=r+[x['t']/10800,x['el']/10,x['est']/10,(540-s[0] if fl else s[0])/540,s[1]/820]+a+[v/2534 for v in tm+tf]+g4+hk+cd
                     else:
                         o=x['o'][q];fl=x['ax']>=270;xo=(540-o[1] if fl else o[1])/540;hk=[0.]*NK
                         if o[0]:hk[KI[o[0]]]=1.
