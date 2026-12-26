@@ -32,20 +32,34 @@ function flingApply(fq){
     if v.get("grace"): rep('if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);', 'if(tgt.key === "berserker" && u.key !== "berserker" && u.zkN && S.tick - (u.lastHitT||-99) < 18) rng = Math.max(rng, %d); if(u.key === "balloon") rng = Math.max(6, (tgt.r||13) - 8);' % v["grace"])
     rep('t:0.24, dur:0.24, rake:1', 't:%(claw)s, dur:%(claw)s, rake:1' % v)
     open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
-# O = the original from the old game, rebuilt: 2100 hp, 255 a slap every 0.22 s (raging 382.5 every 0.154 s), every slap launches, spins and stuns (Muse's notes from the old game file); push distance is the oldest formula in this repo (5cb8b12, power 175)
+# The two old versions. Sources: Muse's notes (clone: 2100 hp, 255 every 0.22 s, raging 382.5 every 0.154 s, every slap launches, spins 0.55 s, stuns 0.35 s small / 0.12 s large, breaks the lock; first in-game file: same numbers, 10 px shove, lock broken, no spin or stun)
+# and the oldest build in this repo, 5cb8b12: speeds are the old game's exact ones (70, x1.35 raging), rage was instant, no hunt ring or dash yet, one launch carried a big troop ~35 px whatever it weighed (175 x 1.4 / 7), other cards' numbers from its table. A light troop's launch distance is not written anywhere: same 35 px.
+OLD = dict(knight="speed:31>34", archers="dmg:95>89", musketeer="speed:27>34", babydrag="speed:50>52", skeletons="speed:40>34", prince="hp:1317>1520", valkyrie="hp:1540>1654 dmg:213>221 splash:36>30", wizard="hp:583>598", bomber="hp:350>332 dmg:285>271", speargobs="dmg:74>67", pekka="hp:3529>3750 range:24>16")
+import re
+def old():
+    global h
+    for k, ch in OLD.items():
+        m = re.search(r"^  %s: *\{name:" % k, h, re.M); e = h.index("\n", m.start()); l = h[m.start():e]
+        for c in ch.split():
+            f, v = c.split(":"); a, b = v.split(">"); l2 = re.sub(r"\b%s: ?%s\b" % (f, re.escape(a)), "%s:%s" % (f, b), l, count=1); assert l2 != l, (k, c); l = l2
+        h = h[:m.start()] + l + h[e:]
+    rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
+    rep('((u.key==="berserker") ? (u.enraged ? 1.2381 : 0.863) : 1)', '((u.key==="berserker") ? (u.enraged ? 1.35 : 1) : 1)')
+    rep('u.charging = true; u.chargeT = CHARGE_T;', 'eruptEnrage(u); return;')
+    rep('if(u.key === "berserker" && u.enraged){ /* v37 HUNTER', 'if(false){ /* v37 HUNTER')
+    rep('bdd > (c.range || 26) + 6 && bdd <= 95', 'false')
 h = h0
 def rep(a, b):
     global h
-    assert h.count(a) == 1, ("O", h.count(a), a[:80]); h = h.replace(a, b)
-rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
+    assert h.count(a) == 1, ("old", h.count(a), a[:80]); h = h.replace(a, b)
+old()
 rep('if(v.lastFlingT !== undefined && nowT - v.lastFlingT < (small ? 0.7 : 1.4)) return false;', '')
 rep('if(o.hp>0 && fling(u, o, 195) && !launched)', 'if(o.hp>0 && fling(u, o, 175) && !launched)')
 rep('if(fq.twirl) v.spinT = 0.55;', 'v.spinT = 0.55; v.stun = Math.max(v.stun||0, fq.stun); v.pendingHit = null;')
-rep(' * ((MASS[v.key]||3) >= 4 && (MASS[v.key]||3) <= 6 ? 1.5 : 1);\n  var fq', ';\n  var fq')
+rep('var p = power * 3.6 * mfF * ((MASS[v.key]||3) >= 4 && (MASS[v.key]||3) <= 6 ? 1.5 : 1);', 'var p = power * 1.4; mfF = 0;')
 open(f"{out}/zkO.html", "w", encoding="utf8", newline="").write(h)
-# N = the first nerf, the earliest live file (Muse's notes): same 255 / 0.22 s / 2100, every slap shoves 10 px at once and breaks the lock, no spin, no stun, buildings stay
 h = h0
-rep('name:"Berserker OP", cost:6, hp:1750, dmg:134, range:16, atkSpd:0.14', 'name:"Berserker OP", cost:6, hp:2100, dmg:255, range:16, atkSpd:0.22')
+old()
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(u.key==="berserker"){ if(o.hp>0 && !CARDS[o.key].building){ var ndx=o.x-u.x, ndy=o.y-u.y, ndd=Math.hypot(ndx,ndy)||1; o.x=Math.max(10,Math.min(AW-10,o.x+ndx/ndd*10)); o.y=Math.max(10,Math.min(AH-10,o.y+ndy/ndd*10)); o.targetRef=null; } } else if(c.knock && u.key==="berserker"){')
 open(f"{out}/zkN.html", "w", encoding="utf8", newline="").write(h)
 open(f"{out}/zkLIVE.html", "w", encoding="utf8", newline="").write(h0); print("built", *V)

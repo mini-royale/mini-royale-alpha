@@ -2,6 +2,14 @@
 // group, id, title, what happens, drops, optional: rage (she starts at half health), cy (middle of the picture), hx (swap lanes)
 const Z = (t, x, y) => [t, "P", "berserker", x, y], e = (t, k, x, y) => [t, "E", k, x, y], p = (t, k, x, y) => [t, "P", k, x, y], L = 118, R = 422;
 module.exports = [
+ ["Muse's priority list", "c1", "Knight chase, going up", "She meets a Knight, chases him, then goes for the tower.", [Z(0,L,520), e(0,"knight",L,300)]],
+ ["Muse's priority list", "c2", "Knight chase, coming down at you", "The other direction and lane: her against your Knight.", [[0,"E","berserker",R,300], p(0,"knight",R,520)], { foe:1, cy:500 }],
+ ["Muse's priority list", "c3", "Valkyrie", "Can you see every push? Does she still land her spin?", [Z(0,L,520), e(0,"valkyrie",L,300)]],
+ ["Muse's priority list", "c4", "Giant Skeleton", "Is he still a good answer, with his hits and his bomb?", [Z(0,R,520), e(0,"giantskel",R,300)]],
+ ["Muse's priority list", "c5", "Giant", "He is on his way to your tower.", [e(0,"giant",L,330), Z(1.2,L,540)], { cy:430 }],
+ ["Muse's priority list", "c6", "Prince", "His charge against her push.", [Z(0,R,520), e(0,"prince",R,290)]],
+ ["Muse's priority list", "c7", "Mini P.E.K.K.A", "Does his big hit land?", [Z(0,L,520), e(0,"minipekka",L,300)]],
+ ["Muse's priority list", "c8", "Alone against the tower", "Nobody defends.", [Z(0,L,520)]],
  ["Pulled to the middle", "k1", "Knight in the middle", "You send her up the left. They drop a Knight in the middle to pull her off the lane.", [Z(0,L,520), e(1,"knight",235,300)]],
  ["Pulled to the middle", "k2", "Skeletons in the middle", "The cheap pull: 1 elixir.", [Z(0,L,520), e(1,"skeletons",235,300)]],
  ["Pulled to the middle", "k3", "Goblins in the middle", "The same pull from the right lane.", [Z(0,R,520), e(1,"goblins",305,300)]],

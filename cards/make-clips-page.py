@@ -2,7 +2,7 @@
 import json, os, shutil, subprocess, sys
 src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); R = json.load(open(src + "/res.json"))
 LN = ["Live now", "New", "Neither"]
-VS = {"": [("Original clone", "O"), ("First nerf", "N"), ("Live now", "LIVE"), ("Muse's numbers", "A")], "H": [("Live now", "LIVE"), ("No big slap", "H1"), ("Muse: 1.9 times", "A"), ("3 times", "H3")], "F": [("Live now", "LIVE"), ("Muse's numbers", "A"), ("Muse, can hit back", "D"), ("First nerf", "N")]}
+VS = {"": [("Original clone", "O"), ("First in game", "N"), ("Live now", "LIVE"), ("Muse's numbers", "A")], "H": [("Live now", "LIVE"), ("No big slap", "H1"), ("Muse: 1.9 times", "A"), ("3 times", "H3")], "F": [("Live now", "LIVE"), ("Muse's numbers", "A"), ("Muse, can hit back", "D"), ("First in game", "N")]}
 INTRO = {"Pulled to the middle": "She heads up the lane and a troop in the middle drags her sideways.", "Distracted again and again": "One bait after another, so she keeps turning and chasing.", "Lured to the top": "Baits placed high, so both towers and the King can shoot her.", "Hitting objects": "Buildings can't be pushed, so here you see her stand and slap.", "In a big push": "She isn't alone.", "On your own side": "She defends first.", "Berserker against Berserker": "Both sides use the same version. Health below is yours.",
  "The big slap": "Muse makes every 4th slap (every 6th while raging) push 1.9 times as far. It does no extra damage. Here is that one number at three strengths.", "Can they hit her back?": "With Muse's push many troops are knocked out of reach before they can swing. \"Can hit back\" is the same Muse version, but a troop she is pushing may still finish its swing."}
 def zerk():
