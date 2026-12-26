@@ -58,5 +58,6 @@ for n, hp, dmg, T in (("O", 2100, 255, .22), ("N", 1800, 155, .15), ("W", 1710, 
     rep('kx:(dx/dd)*p, twirl', 'kx:(dx/dd)*p + (sRand()*54 - 27), twirl')
     rep('if(fq.twirl) v.spinT = 0.55;', 'v.spinT = 0.55; v.stun = Math.max(v.stun||0, fq.stun); v.zkOld = 1;')
     rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && !(u.zkOld && u.spinT > 0) ? 14 : 7)*dt)')
+    rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1));') # rocking flight, as drawn in 5cb8b12
     open(f"{out}/zk{n}.html", "w", encoding="utf8", newline="").write(h)
 open(f"{out}/zkLIVE.html", "w", encoding="utf8", newline="").write(h0); print("built", *V)

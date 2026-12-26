@@ -22,6 +22,9 @@ CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; 
 rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){
       var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*1.5, (d - near) / 60)); d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''')
+rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
+rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;', 'var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;', 'if(Math.abs(u.kby) < cut) u.kby = 0;')
+rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(TR_K.push ? Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1) : (0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);')
 rep('nowT - v.lastFlingT < (small ? 0.7 : 1.4)', 'nowT - v.lastFlingT < (small ? (TR_K.gapS === 0.7 ? 0.7 : TR_K.gapS - 0.001) : (TR_K.gapL === 1.4 ? 1.4 : TR_K.gapL - 0.001))')
 rep('kx:(dx/dd)*p,', 'kx:(dx/dd)*p*TR_K.dist,')
 rep('ky:(dy/dd)*p + (att.side === "P" ? -39 : 39) * mfF', 'ky:((dy/dd)*p + (att.side === "P" ? -39 : 39) * mfF)*TR_K.dist')
