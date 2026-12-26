@@ -27,3 +27,46 @@ read 12-25
 - Make before/after visual comparisons in actual in-game arena view, not abstract charts only: current live Berserker vs proposed 5 slaps/sec standard noticeable push every slap + twirl about every 4th slap. Show her starting at one side/top and pushing a few different units down/across the screen, and also mirrored/other side of map so owner sees both directions/lanes.
 - Include health bars over time in the scenes (Berserker and victim), so owner can see kill time, damage taken, enrage point if reached, and whether victim still lands hits while being pushed. Label each scene plainly: BEFORE/AFTER, victim, start/end position or distance pushed, time to kill, Berserker HP left.
 - Suggested scenes: Knight chase across arena then toward tower; Valkyrie medium readability; Giant Skeleton heavy worst case / good answer; Giant reliable kill; Prince or Mini P.E.K.K.A victim-hits-landed check; mirror if useful. Short clips/GIFs preferred if feasible, otherwise frame strips/contact sheets at clear timestamps. Test-only, no live change.
+
+## Berserker ALL NUMBERS packet + prioritized owner cases, 12-26
+Owner: "Make sure Claude gets ALL the numbers it needs to help me fix the game." Claude asked for prioritized owner cases for batched test-room runs. Priority order below. Test-only, no live change without owner go.
+
+### Priority owner cases (run/visualize in this order)
+1. Knight chase: Berserker placed near top, pushes/chases Knight across toward opponent side, kills it, then runs to tower. Before/after, both lanes/directions, health bars visible.
+2. Valkyrie medium readability: standard push visible every slap? Valk hits landed? HP left both?
+3. Giant Skeleton heavy worst case: standard push visible despite mass? Does he remain a good answer (hits back + bomb)? HP left both?
+4. Giant reliable kill: time/distance pushed, HP left, then tower threat.
+5. Prince / Mini P.E.K.K.A: victim hits landed while pushed; no invulnerability/stun unless knocked out of range.
+6. Mirror Berserker + lure across lanes: trade result, lure counterplay survives.
+7. Solo tower time: must stay dangerous, about current ~15s solo win; chasing units already partly nerfs tower damage, do not double-nerf.
+
+### Current live modern Berserker numbers
+- Cost 6, HP 1750, enrage at 875 (half), damage 134/hit, hit interval 9 ticks, 6-2/3 hits/sec, DPS about 893.
+- Enraged: damage 201/hit, interval 6 ticks, 10 hits/sec, DPS 2010.
+- Run speed about 90.6 px/s normal, 130 enraged. Splash 34, range 16, sight 150, bodyR 11.
+- Noticeable big knockback/twirl repeat: large victim about every 10th hit (about once per 1.5s continuous contact, about 0.67/sec), small victim about every 5th hit (about once per 0.75s, about 1.33/sec). Per-victim timer, less often in real play when contact breaks/targets switch/die. Other slaps are tiny nudges, barely visible on heavies — owner thought big hits were normal hits; that invisible small-hit tier is the issue.
+- Visual slap and slap sound already match hit rate one-for-one, but 6-2/3/sec plus claw effect lasting into next slap reads as vibration/overlap.
+
+### CR Clone reference numbers (identity target, NOT to copy power)
+- HP 2100, enrage 1050, damage 255/hit, interval 0.22s, about 4.5 hits/sec by design (about 4-1/3 continuous), DPS about 1159.
+- Enraged damage 382.5/hit, about 6.5 hits/sec by design, DPS about 2484.
+- Every hit knocked back, refreshed spin, stunned (small about 1/3s, large about 1/8s), broke target lock. Do NOT restore clone stun/target-cancel/invulnerability or clone DPS/HP.
+
+### Proposed main test package A
+- HP 1850, enrage 925, damage 170/hit, 5 hits/visual slaps/slap sounds/standard knockbacks per second, DPS 850 (about 5% below modern 893).
+- Enraged damage 255/hit, 7.5 hits/sec, DPS about 1913 (about 5% below modern 2010). Run speeds unchanged.
+- Standard noticeable push EVERY slap: roughly 8-10px minimum heavy, 12-16px medium, 18-24px light. No standard-hit stun/target break; victim attack clock keeps running; victim hits if still in range.
+- Twirl bigger launch about every 4th normal slap / every 6th enraged slap, about 1.25 twirls/sec, roughly 1.75-2x standard distance. Twirl appearance/current longer launch is fine.
+- Claw effect shortened to finish before next slap; contact pose/claw/sound/damage/victim movement land on same beat; BONK/twirl effect only on twirl slap.
+- Owner accepts about 5% DPS cut ONLY if knockback clearly better. Goal is not low-damage follower. Health buff is a later lever if chasing takes too long (more enraged time is a big buff); do not chase health as separate test now.
+
+### Options B and C to compare
+- B damage-kept: same 5/sec rhythm/standard push/twirl, DPS closer to modern (about 893 normal / 2010 enraged) if chase time already nerfs tower damage enough.
+- C milder rhythm: only if 5/sec feels too slow in play/visualization; report exact hit rate/damage/DPS/push frequency you test.
+
+### Victim reference HP / contact kill-time at proposed 850 DPS (before chase gaps)
+- Knight HP 1450: about 9 slaps, about 1.7s contact.
+- Valkyrie HP 1540, damage 213: about 10 slaps, about 1.8s contact.
+- Giant HP 3275: about 20 slaps, about 3.9s contact.
+- Giant Skeleton HP about 3000 live (verify current build), damage 276, death bomb 688: about 18 slaps, about 3.5s contact; he should remain a good answer.
+- Report for each case: before/after distance pushed, time to kill including chase gaps, victim hits landed, Berserker HP left, enrage reached or not, tower damage/time after kill where relevant.
