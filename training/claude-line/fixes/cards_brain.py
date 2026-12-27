@@ -197,3 +197,7 @@ r("if(D.FKA && valsL && ROLLING === 0 && !D.FKA.off){", "var fkA = D.FKZ && D.FK
 r("pickL = fkPick(D.FKA, pickL, 0, valsL, function(i){ return D.FKA.net.brd ? fkRowA(D.FKA.net.keys,", "pickL = fkPick(fkA, pickL, 0, valsL, function(i){ return fkA.net.brd ? fkRowA(fkA.net.keys,")
 r("if(D.FKD && cP.length > 1){ var Yf", "var fkD = D.FKZ && D.FKZ.FKD && seenK(\"berserker\") ? D.FKZ.FKD : D.FKD; if(fkD && cP.length > 1){ var Yf")
 r("b = fkPick(D.FKD, b, cP.findIndex(function(o){ return o[4] < 0; }), sc, function(i){ return fkRowD(D.FKD.net.keys,", "b = fkPick(fkD, b, cP.findIndex(function(o){ return o[4] < 0; }), sc, function(i){ return fkRowD(fkD.net.keys,")
+
+# CAP20 gene D.SPX.cap = most look-ahead steps per game tick for the spell planner: a bigger job is simulated in steps of 2 (3, ..) ticks, as PR.cap does. (R11 with 5 options ran 105-111 steps a tick, the live bots at most 71 -> 50 ms spikes.) Absent = no change.
+r("        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hX + SL, dl:SL }].concat(", "        var dtX = D.SPX.cap ? Math.max(1, Math.ceil((XO.length + 1) * (hX + SL) / SL / D.SPX.cap)) : 1, hS = Math.round((hX + SL) / dtX), dS = Math.round(SL / dtX);\n        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hS, dl:dS }].concat(")
+r("(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hX + SL, dl:SL }; })));", "(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hS, dl:dS }; }))); jobX.dt = dtX;")
