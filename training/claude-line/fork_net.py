@@ -1,8 +1,9 @@
+# env ON=<dir,..>: score held-out only on these folders (train on all); OLD=<net>; BRD=1.
 # fork_net.py <A|D> <out.json> <dir[,dir..]>: learn from real branches (fork_rec.js). Target = win chance of an option minus that of the bot's own pick; input = only what the bot knows. 5 folds by match; the number that counts is the held-out gain of switching to the option the model likes, with errors by match.
 import os;HID=int(os.environ.get("HID",48));EP=int(os.environ.get("EP",20));BRD=int(os.environ.get("BRD",0))
 import json,glob,sys,math,numpy as np,torch,torch.nn as nn
 KIND,out,DS=sys.argv[1],sys.argv[2],sys.argv[3].split(',');torch.manual_seed(1);np.random.seed(1);torch.set_num_threads(4)
-KEYS=json.load(open('runs/teacher/nc1/keys.json'));KI={k:i for i,k in enumerate(KEYS)};NK=len(KEYS);X=[];Y=[];DI=[];GI=[];VAL=[];HOLD=[];gi=di=0
+KEYS=json.load(open('runs/teacher/nc1/keys.json'));KI={k:i for i,k in enumerate(KEYS)};NK=len(KEYS);X=[];Y=[];DI=[];GI=[];SRC=[];ZK=[];VAL=[];HOLD=[];gi=di=0
 SW='A' # attack rows are already features; defense rows are built here
 for d in DS:
     for f in sorted(glob.glob('runs/teacher/'+d+'/f.*')):
@@ -49,6 +50,7 @@ for d in DS:
                                 if h in KI:hh[KI[h]]=1.
                             r=r+a+g4+hh
                     X.append(np.array(r,'f'));Y.append(p[q]-p[0]);DI.append(di);GI.append(gi);VAL.append((x['val'][q]-x['val'][0])/(1 if KIND=='A' else 500));HOLD.append(x['k'][q].startswith('hold'))
+                SRC.append(DS.index(d));ZK.append(any(u[0]=='berserker' and not u[1] for u in (x['b']['u'] if KIND=='A' else x['u'])) if (KIND=='D' or 'b' in x) else False)
                 di+=1
 X=np.stack(X);Y=np.array(Y,'f');DI=np.array(DI);GI=np.array(GI);VAL=np.clip(np.array(VAL,'f'),-6,6)
 first=np.r_[True,DI[1:]!=DI[:-1]];st=np.where(first)[0];ND=len(st);ln=np.diff(np.r_[st,len(DI)]);M=ln.max();ix=np.full((ND,M),-1)
@@ -68,14 +70,20 @@ for k in range(5):
     n=fit(np.where(G%5!=k)[0]);te=np.where(G%5==k)[0]
     with torch.no_grad():P[te]=n(te)
 P=P.masked_fill(~m,-1e9)
-def pol(mar,hm):
-    Q=P-torch.where(HD,hm,mar);Q[:,0]=0;q=Q.argmax(1);g=T[torch.arange(ND),q].numpy();u,iv=np.unique(G,return_inverse=True);r=np.bincount(iv,g-g.mean());h=HD[torch.arange(ND),q].numpy();return '%+.4f +- %.4f, switches %.0f%% (to hold %.0f%%)'%(g.mean(),1.96*np.sqrt((r**2).sum())/ND,100*(q>0).float().mean(),100*(h&(q.numpy()>0)).mean())
+SEL=np.ones(ND,bool)
+if os.environ.get('ON'):SEL=np.isin(np.array(SRC),[DS.index(q) for q in os.environ['ON'].split(',')])
+ZK=np.array(ZK)
+def pol(mar,hm,S=None):
+    S=SEL if S is None else S
+    Q=P-torch.where(HD,hm,mar);Q[:,0]=0;q=Q.argmax(1);g=T[torch.arange(ND),q].numpy();u,iv=np.unique(G[S],return_inverse=True);r=np.bincount(iv,g[S]-g[S].mean());h=HD[torch.arange(ND),q].numpy();N=S.sum();return '%+.4f +- %.4f (%d), switches %.0f%% (to hold %.0f%%)'%(g[S].mean(),1.96*np.sqrt((r**2).sum())/N,N,100*(q.numpy()>0)[S].mean(),100*(h&(q.numpy()>0))[S].mean())
 for mar,hm in((0,0),(.01,.01),(.02,.02),(.01,.05),(0,9),(9,0),(9,.05)):print('margin play %.2f hold %.2f |'%(mar,hm),pol(torch.tensor(float(mar)),torch.tensor(float(hm))))
+_z=lambda t:[print(t,'margin %.2f/%.2f'%w,'no Berserker',pol(torch.tensor(float(w[0])),torch.tensor(float(w[1])),SEL&~ZK),'| BERSERKER',pol(torch.tensor(float(w[0])),torch.tensor(float(w[1])),ZK)) for w in((0,0),(.01,.05)) if ZK.any()]
+_z('NEW')
 if os.environ.get('OLD'): # held-out comparison with a net already in use (it must not have seen these folders)
     W0=json.load(open(os.environ['OLD']));W0=W0.get('net',W0);z=((X-np.array(W0['mu'],'f'))/np.array(W0['sd'],'f')).clip(-5,5);a=np.maximum(z@np.array(W0['w1'],'f').reshape(W0['h'],-1).T+np.array(W0['b1'],'f'),0)@np.array(W0['w2'],'f')+z@np.array(W0['l'],'f')+W0['k']*VAL
     v=torch.tensor(a.astype('f'))[J];v=v-v[:,:1]+W0['o'];v[:,0]=0;PN=P;P=v.masked_fill(~m,-1e9)
     for mar,hm in((0,0),(.01,.05),(0,9)):print('OLD NET margin play %.2f hold %.2f |'%(mar,hm),pol(torch.tensor(float(mar)),torch.tensor(float(hm))))
-    P=PN
+    _z('OLD');P=PN
 n=fit(np.arange(ND));R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
 W={'nIn':X.shape[1],'h':HID,'mu':R(torch.tensor(mu)),'sd':R(torch.tensor(sd)),'l':R(n.l.weight*.1),'w1':R(n.a.weight),'b1':R(n.a.bias),'w2':R(n.b.weight),'k':n.k.item(),'o':n.o.item()}
 if KIND=='D' or BRD:W['keys']=KEYS
