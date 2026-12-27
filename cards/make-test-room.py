@@ -13,13 +13,18 @@ i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = {
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);', 'u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? (TR_K.push ? 0.665 : 0.7) : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(TR_K.push && u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n', '''function slapPush(att, v){ if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), nth = v.slapN % (att.enraged ? ev + 2 : ev) === 0, big = nth && TR_K.big > 1, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:nth }; if(big) v.bigN = (v.bigN||0) + 1; /* the live spin on the same slap in every version; only a WHACK also flies farther */
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), nth = v.slapN % (att.enraged ? ev + 2 : ev) === 0, big = nth && TR_K.big > 1, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big }; if(big){ v.bigN = (v.bigN||0) + 1; whackDust(v); }
   if(TR_K.list && v.targetRef === att && (v.cd||0) <= 0.3 && d <= Math.max(CARDS[v.key].range, (v.r||13) - 3) + (att.r||13)){ v.swing = S.tick + 24; v.swingU = att.uid; } /* he was swinging at her: that hit still lands */
   if(big && TR_K.beat && att.targetRef === v) att.plant = S.tick + Math.round(TR_K.beat * 60); /* she finishes the WHACK before she runs after him */
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
+/* the launch, picture only (owner 12-27: "boing/wham launch effect on whack, not spin only"): he leaves the ground while he spins, his shadow stays down, dust at take-off and landing */
+function whackLift(u){ return TR_K.push && u.bigN && u.spinT > 0 ? Math.sin(Math.min(1, u.spinT/0.55)*Math.PI) * 56/Math.sqrt(TR_W[u.key] || MASS[u.key] || 3) : 0; }
+function whackDust(v){ var r = v.r||13; for(var i = 0; i < 6; i++) S.parts.push({x:v.x + (i-2.5)*r*0.5, y:v.y + r*1.7 + (i%2)*3, t:0.32, col:"#d8c79a"}); S.parts.push({x:v.x, y:v.y + r*1.5, t:0.28, col:"#fff2c4", ring:r*1.3}); }
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.55; return; }
 ''')
+rep('if((u.spinT||0) > 0) u.spinT -= dt;', 'if((u.spinT||0) > 0){ u.spinT -= dt; if(TR_K.push && u.bigN && u.spinT <= 0){ whackDust(u); if((MASS[u.key]||3) >= 10) S.shake = Math.max(S.shake||0, 2); } }')
+rep('cyU = botU - hU/2;', 'cyU = botU - hU/2 - whackLift(u);')
 rep('var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13);', 'var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13); if(TR_K.list && u.swing >= S.tick && u.swingU === tgt.uid && u.cd <= 0.31) rng += 40;')
 rep('o.hp>0 && (swR ? (o === tgt', 'o.hp>0 && (TR_K.list && o === tgt && u.swing >= S.tick && u.swingU === o.uid ? true : swR ? (o === tgt')
 rep('(airP ? 12 : 52)', '(airP && !(TR_K.list && S.tick - (u.slapT||-99) < 30) ? 12 : 52)')

@@ -1,4 +1,4 @@
-# Fight report (test room 16 · version 48)
+# Fight report (test room 17 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Giant Skeleton red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Muse's idea | Unit chaser | Unit chaser whack |
 |---|---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 3.30 | 4.30 | 4.02 | 4.25 |
+| Fight ends after (s) | 3.30 | 4.25 | 4.02 | 4.25 |
 | Who is left | Berserker 1198 | Berserker 101 | Berserker 377 | Berserker 101 |
 | Slaps (WHACKs, live: big knocks) | 23 (3) | 16 (3) | 16 (0) | 16 (3) |
 | He flies per normal slap | 1 | 6.3 | 7 | 6.3 |
-| He flies per WHACK or big knock | 7.9 | 12.6 | - | 11.6 |
-| Out of her reach (s) | 0.00 | 0.70 | 0.00 | 0.60 |
-| Widest gap | 0 | 4.6 | 0 | 3.6 |
+| He flies per WHACK or big knock | 7.9 | 11.6 | - | 11.6 |
+| Out of her reach (s) | 0.00 | 0.60 | 0.00 | 0.60 |
+| Widest gap | 0 | 3.6 | 0 | 3.6 |
 | He hits her (times) | 2 | 4 | 3 | 4 |
-| Moved back in total | 7.3 | 108.9 | 108.8 | 107.2 |
+| Moved back in total | 7.3 | 107.2 | 108.8 | 107.2 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,52 +31,52 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 11, 21 | 4, 8, 12 | - | 4, 8, 12 |
-| Spin lasts (s) | 0.55 | 0.55 | 0.55 | 0.55 |
+| Spin lasts (s) | 0.55 | 0.55 | - | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
-This version uses the normal weights, so OFF is expected for Archers, Valkyrie, Giant and P.E.K.K.A.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list (here on purpose for Archers and Valkyrie).
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 24.7 | 33.3 | 45.7 | OFF |
-| Knight | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Valkyrie | 12 | 14.8 | 22.2 | 27.4 | OFF |
-| Giant Skeleton | 7 | 7.4 | 13 | 13.7 | OK |
-| Santa Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| Giant | 6 | 4.1 | 11.1 | 7.6 | OFF |
-| P.E.K.K.A | 5 | 4.1 | 9.3 | 7.6 | OFF |
-| Baby Golem | 4 | 4.1 | 7.4 | 7.6 | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 3 | 24 | 24.7 | 44.4 | 45.7 | OK, not the list |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 5 | 14.4 | 14.8 | 26.6 | 27.4 | OK, not the list |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## Pure push, Unit chaser: wanted against measured
 
-He stands still and nobody walks: px from the slap to the moment of her next one.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list.
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 18.5 | - | - | OK |
-| Knight | 12 | 12.4 | - | - | OK |
-| Valkyrie | 12 | 12.4 | - | - | OK |
-| Giant Skeleton | 7 | 7.2 | - | - | OK |
-| Santa Giant | 6 | 6.2 | - | - | OK |
-| Giant | 6 | 6.2 | - | - | OK |
-| P.E.K.K.A | 5 | 5.2 | - | - | OK |
-| Baby Golem | 4 | 4.1 | - | - | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 4 | 18 | 18.5 | - | - | OK |
+| Knight | 12 | 6 | 12 | 12.4 | - | - | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | - | - | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | - | - | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
+| Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | - | - | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | - | - | OK |
 
 ## Pure push, Unit chaser whack: wanted against measured
 
-He stands still and nobody walks: px from the slap to the moment of her next one.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list.
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 18.5 | 33.3 | 34.3 | OK |
-| Knight | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Valkyrie | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Giant Skeleton | 7 | 7.2 | 13 | 13.3 | OK |
-| Santa Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| P.E.K.K.A | 5 | 5.2 | 9.3 | 9.5 | OK |
-| Baby Golem | 4 | 4.1 | 7.4 | 7.6 | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 4 | 18 | 18.5 | 33.3 | 34.3 | OK |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## What happens, Live now
 
@@ -109,41 +109,41 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 
 ## What happens, Muse's idea
 
-0.42  slap 1: Berserker OP blue hits Giant Skeleton red for 179, he has 2821 left, he flies 7.1 px
+0.42  slap 1: Berserker OP blue hits Giant Skeleton red for 179, he has 2821 left, he flies 6.9 px
 0.42  Giant Skeleton red hits Berserker OP blue for 276, 1474 left
-0.62  slap 2: Berserker OP blue hits Giant Skeleton red for 179, he has 2642 left, he flies 7.1 px
-0.82  slap 3: Berserker OP blue hits Giant Skeleton red for 179, he has 2463 left, he flies 7.1 px
-1.02  WHACK, slap 4: Berserker OP blue hits Giant Skeleton red for 179, he has 2284 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
-1.10  gap opens: he is out of her reach, she has to run
-1.33  slap 5: Berserker OP blue hits Giant Skeleton red for 179, he has 2105 left, he flies 4.4 px
-1.33  gap closed: he is in reach again
-1.53  slap 6: Berserker OP blue hits Giant Skeleton red for 179, he has 1926 left, he flies 7.1 px
-1.73  slap 7: Berserker OP blue hits Giant Skeleton red for 179, he has 1747 left, he flies 7.1 px
+0.62  slap 2: Berserker OP blue hits Giant Skeleton red for 179, he has 2642 left, he flies 6.9 px
+0.82  slap 3: Berserker OP blue hits Giant Skeleton red for 179, he has 2463 left, he flies 6.9 px
+1.02  WHACK, slap 4: Berserker OP blue hits Giant Skeleton red for 179, he has 2284 left, he flies 11.6 px and is 9.3 px away when she hits again, because he walks back
+1.12  gap opens: he is out of her reach, she has to run
+1.32  slap 5: Berserker OP blue hits Giant Skeleton red for 179, he has 2105 left, he flies 4.9 px
+1.32  gap closed: he is in reach again
+1.52  slap 6: Berserker OP blue hits Giant Skeleton red for 179, he has 1926 left, he flies 6.9 px
+1.72  slap 7: Berserker OP blue hits Giant Skeleton red for 179, he has 1747 left, he flies 6.9 px
 1.82  Giant Skeleton red hits Berserker OP blue for 276, 1198 left
-1.93  WHACK, slap 8: Berserker OP blue hits Giant Skeleton red for 179, he has 1568 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
+1.92  WHACK, slap 8: Berserker OP blue hits Giant Skeleton red for 179, he has 1568 left, he flies 11.6 px and is 9.3 px away when she hits again, because he walks back
 1.98  tower, bomb or spell hits Berserker OP blue for 109, 1089 left
 2.02  gap opens: he is out of her reach, she has to run
-2.25  slap 9: Berserker OP blue hits Giant Skeleton red for 179, he has 1389 left, he flies 4.4 px
-2.25  gap closed: he is in reach again
-2.45  slap 10: Berserker OP blue hits Giant Skeleton red for 179, he has 1210 left, he flies 7.1 px
-2.65  slap 11: Berserker OP blue hits Giant Skeleton red for 179, he has 1031 left, he flies 7.1 px
+2.22  slap 9: Berserker OP blue hits Giant Skeleton red for 179, he has 1389 left, he flies 4.9 px
+2.22  gap closed: he is in reach again
+2.42  slap 10: Berserker OP blue hits Giant Skeleton red for 179, he has 1210 left, he flies 6.9 px
+2.62  slap 11: Berserker OP blue hits Giant Skeleton red for 179, he has 1031 left, he flies 6.9 px
 2.75  tower, bomb or spell hits Berserker OP blue for 109, 980 left
-2.85  WHACK, slap 12: Berserker OP blue hits Giant Skeleton red for 179, he has 852 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
-2.93  gap opens: he is out of her reach, she has to run
-3.17  slap 13: Berserker OP blue hits Giant Skeleton red for 179, he has 673 left, he flies 4.6 px and is 4 px away when she hits again, because he walks back
-3.17  gap closed: he is in reach again
-3.25  Giant Skeleton red hits Berserker OP blue for 276, 704 left
-3.25  Berserker OP blue is at half health: stands and charges up
+2.82  WHACK, slap 12: Berserker OP blue hits Giant Skeleton red for 179, he has 852 left, he flies 11.6 px and is 9.3 px away when she hits again, because he walks back
+2.92  gap opens: he is out of her reach, she has to run
+3.12  slap 13: Berserker OP blue hits Giant Skeleton red for 179, he has 673 left, he flies 4.3 px
+3.12  gap closed: he is in reach again
+3.27  Giant Skeleton red hits Berserker OP blue for 276, 704 left
+3.27  Berserker OP blue is at half health: stands and charges up
 3.50  tower, bomb or spell hits Berserker OP blue for 109, 595 left
 4.30  tower, bomb or spell hits Berserker OP blue for 109, 486 left
-4.33  Berserker OP blue is ENRAGED
-4.45  slap 14 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 404 left, he flies 6.9 px
-4.58  slap 15 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 135 left, he flies 6.9 px
-4.65  Giant Skeleton red hits Berserker OP blue for 276, 210 left
-4.72  slap 16 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 0 left, last hit
-4.72  Giant Skeleton red DIES
-5.03  tower, bomb or spell hits Berserker OP blue for 109, 101 left
-5.12  red Princess Tower is being hit, 2265 left
+4.35  Berserker OP blue is ENRAGED
+4.40  slap 14 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 404 left, he flies 6.7 px
+4.53  slap 15 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 135 left, he flies 6.7 px
+4.67  Giant Skeleton red hits Berserker OP blue for 276, 210 left
+4.67  slap 16 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 0 left, last hit
+4.67  Giant Skeleton red DIES
+5.02  tower, bomb or spell hits Berserker OP blue for 109, 101 left
+5.08  red Princess Tower is being hit, 2265 left
 
 ## What happens, Unit chaser
 

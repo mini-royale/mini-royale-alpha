@@ -1,4 +1,4 @@
-# Fight report (test room 16 · version 48)
+# Fight report (test room 17 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -31,52 +31,52 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 11, 21 | 4, 8, 12, 16 | - | 4, 8, 12, 16 |
-| Spin lasts (s) | 0.55 | 0.55 | 0.55 | 0.55 |
+| Spin lasts (s) | 0.55 | 0.55 | - | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
-This version uses the normal weights, so OFF is expected for Archers, Valkyrie, Giant and P.E.K.K.A.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list (here on purpose for Archers and Valkyrie).
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 24.7 | 33.3 | 45.7 | OFF |
-| Knight | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Valkyrie | 12 | 14.8 | 22.2 | 27.4 | OFF |
-| Giant Skeleton | 7 | 7.4 | 13 | 13.7 | OK |
-| Santa Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| Giant | 6 | 4.1 | 11.1 | 7.6 | OFF |
-| P.E.K.K.A | 5 | 4.1 | 9.3 | 7.6 | OFF |
-| Baby Golem | 4 | 4.1 | 7.4 | 7.6 | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 3 | 24 | 24.7 | 44.4 | 45.7 | OK, not the list |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 5 | 14.4 | 14.8 | 26.6 | 27.4 | OK, not the list |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## Pure push, Unit chaser: wanted against measured
 
-He stands still and nobody walks: px from the slap to the moment of her next one.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list.
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 18.5 | - | - | OK |
-| Knight | 12 | 12.4 | - | - | OK |
-| Valkyrie | 12 | 12.4 | - | - | OK |
-| Giant Skeleton | 7 | 7.2 | - | - | OK |
-| Santa Giant | 6 | 6.2 | - | - | OK |
-| Giant | 6 | 6.2 | - | - | OK |
-| P.E.K.K.A | 5 | 5.2 | - | - | OK |
-| Baby Golem | 4 | 4.1 | - | - | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 4 | 18 | 18.5 | - | - | OK |
+| Knight | 12 | 6 | 12 | 12.4 | - | - | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | - | - | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | - | - | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
+| Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | - | - | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | - | - | OK |
 
 ## Pure push, Unit chaser whack: wanted against measured
 
-He stands still and nobody walks: px from the slap to the moment of her next one.
+He stands still and nobody walks: px from the slap to the moment of her next one. Wanted = 72 / his weight against her slaps, so it follows when a weight is changed; "not the list" marks a push that differs from the owner's list.
 
-| Card | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
-|---|---|---|---|---|---|
-| Archers | 18 | 18.5 | 33.3 | 34.3 | OK |
-| Knight | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Valkyrie | 12 | 12.4 | 22.2 | 22.9 | OK |
-| Giant Skeleton | 7 | 7.2 | 13 | 13.3 | OK |
-| Santa Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| Giant | 6 | 6.2 | 11.1 | 11.4 | OK |
-| P.E.K.K.A | 5 | 5.2 | 9.3 | 9.5 | OK |
-| Baby Golem | 4 | 4.1 | 7.4 | 7.6 | OK |
+| Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
+|---|---|---|---|---|---|---|---|
+| Archers | 18 | 4 | 18 | 18.5 | 33.3 | 34.3 | OK |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Santa Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (the game's Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## What happens, Live now
 
@@ -129,14 +129,14 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 3.12  gap closed: he is in reach again
 3.32  slap 14: Berserker OP blue hits Santa Giant red for 179, he has 658 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
 3.52  slap 15: Berserker OP blue hits Santa Giant red for 179, he has 479 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-3.65  tower, bomb or spell hits Berserker OP blue for 109, 1641 left
+3.67  tower, bomb or spell hits Berserker OP blue for 109, 1641 left
 3.72  WHACK, slap 16: Berserker OP blue hits Santa Giant red for 179, he has 300 left, he flies 9.5 px and is 8.2 px away when she hits again, because he walks back
 3.82  gap opens: he is out of her reach, she has to run
 4.02  slap 17: Berserker OP blue hits Santa Giant red for 179, he has 121 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
 4.02  gap closed: he is in reach again
 4.22  slap 18: Berserker OP blue hits Santa Giant red for 179, he has 0 left, last hit
 4.22  Santa Giant red DIES
-4.43  tower, bomb or spell hits Berserker OP blue for 109, 1532 left
+4.45  tower, bomb or spell hits Berserker OP blue for 109, 1532 left
 
 ## What happens, Unit chaser
 
