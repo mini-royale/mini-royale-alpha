@@ -14,7 +14,7 @@ let mine = {}, seed = 7, scene = [], moved = {}, meter = { t:0, dP:0, dE:0, kn:0
 Object.assign(TR, { room:true, play:false, sp:0, side:"E", pick:null, use:true, shoot:true, towers:false, range:false, bot:false, grp:"list", kind:"All", tab:"place" });
 const KEY = "mr-testroom-v1"; try{ let raw = null; try{ raw = sessionStorage.getItem(KEY); }catch(e){} TR.saved = JSON.parse(raw || localStorage.getItem(KEY) || "null"); if(TR.saved && TR.saved.mine) mine = TR.saved.mine; if(!TR.saved.v6){ delete mine.zv; delete mine.berserker; delete mine.zerk; } /* the tries before 12-26 morning are gone: she starts as live */ }catch(e){}
 if(!(TR.saved && TR.saved.sure)) mine.tower = Object.assign({ shape:1, ahead:166 }, mine.tower); // changes he already said yes to are on from the start and stay in his list
-const save = () => { const t = JSON.stringify({ mine, scene, slots, sure:1, v6:1, v10:1, v11:1, v14:1, v16:1, v17:1, v18:1, before }); [() => sessionStorage, () => localStorage].forEach(g => { try{ g().setItem(KEY, t); }catch(e){} }); }; // twice: a reload right after a change can lose the localStorage one
+const save = () => { const t = JSON.stringify({ mine, scene, slots, sure:1, v6:1, v10:1, v11:1, v14:1, v16:1, v17:1, v18:1, v19:1, before }); [() => sessionStorage, () => localStorage].forEach(g => { try{ g().setItem(KEY, t); }catch(e){} }); }; // twice: a reload right after a change can lose the localStorage one
 addEventListener("pagehide", () => save());
 /* the pushes he wants are fixed (light 18, Knight 12, Giant Skeleton 7, Giant 6, P.E.K.K.A 5, Golem 4); the weight is what is fitted: weight = 72 / push */
 const FIT = { giantskel:72 / 7, royalgiant:12, giant:12, pekka:72 / 5, golem:18 }, fitW = k => { const m = M0[k] || 3, l = val("zv", "list"); return l ? FIT[k] || (l === 2 ? val(k, "mass") : m >= 5 ? 6 : 4) : val(k, "mass"); };
@@ -133,7 +133,7 @@ function tools(){ const t = $$("trTool"); t.textContent = ""; if(!sel) return; c
   t.append(btn("Numbers", () => { sel = null; TR.tab = "nums"; TR.grp = k; body(); }, false, "trNum")); }
 const KEYROWS = ["hp", "shield", "dmg", "atkSpd", "speed", "range", "pushW", "mass", "spawnCd"];
 const onField = () => { const q = [...new Set(scene.map(e => e.k).concat(S ? S.units.filter(u => u.hp > 0).map(u => u.key) : []))].filter(k => D0[k] && !CARDS[k].internal); return q.sort((a, b) => (b === "berserker") - (a === "berserker")); };
-const IDEA = { berserker:{ dmg:179, atkSpd:.2 }, zv:{ push:1, chase:1, list:2, beat:.3 } }, CHASER = { berserker:IDEA.berserker, zv:{ push:1, chase:1, list:1, big:1 } }, WHACK = { berserker:IDEA.berserker, zv:{ push:1, chase:1, list:1, beat:.3 } }, isIdea = (c, l, g) => val("zv", "push") === 1 && val("zv", "list") === (l || 0) && val("zv", "big") === (g || 1.85) && val("zv", "beat") === (g ? 0 : .3) && val("zv", "chase") === c && val("berserker", "dmg") === 179 && val("berserker", "atkSpd") === .2 && val("berserker", "hp") === 1750 && !mine.zerk;
+const IDEA = { berserker:{ dmg:179, atkSpd:.2 }, zv:{ push:1, chase:1, list:2, beat:.3 } }, CHASER = { berserker:IDEA.berserker, zv:{ push:1, chase:1, list:1 } }, WHACK = { berserker:IDEA.berserker, zv:{ push:1, chase:1, list:1, beat:.3 } }, isIdea = (c, l, now) => val("zv", "push") === 1 && val("zv", "list") === (l || 0) && val("zv", "big") === 1.85 && val("zv", "beat") === (now ? 0 : .3) && val("zv", "chase") === c && val("berserker", "dmg") === 179 && val("berserker", "atkSpd") === .2 && val("berserker", "hp") === 1750 && !mine.zerk;
 function setZerk(o){ const m = {}; for(const q in mine) if(!["berserker", "zv", "zerk"].includes(q)) m[q] = mine[q]; mine = Object.assign(m, JSON.parse(JSON.stringify(o))); changed(); body(); }
 /* ---- FIGHT REPORT: the fight on the screen, played in every version, written down for an AI to read (Muse asked for no videos, owner 12-27). Same engine, same seed as Play ---- */
 const VERS = () => [["Live now", {}], ["Muse's idea", IDEA], ["Unit chaser", CHASER], ["Unit chaser whack", WHACK]], WANT = { archers:18, knight:12, valkyrie:12, giantskel:7, royalgiant:6, giant:6, pekka:5, golem:4 };
@@ -239,7 +239,7 @@ if(TR.saved && TR.saved.v11 && !TR.saved.v14 && mine.zv && mine.zv.chase === 1){
 /* the room opened on the version without WHACK and spin and nothing said so (owner 12-27: "animations are not there for whack or spin"): once over to Unit chaser whack */
 /* owner 12-27: adjusted numbers back to the list, once; what he had can be brought back under More */
 if(TR.saved && TR.saved.v11 && !TR.saved.v17){ const old = {}; for(const g of TUNED) if(mine[g]) old[g] = mine[g]; if(Object.keys(old).length){ const z = mine.zv || {}, m = {}; before = { scene:JSON.stringify(scene), old:JSON.stringify(old) }; for(const g in mine) if(!old[g]) m[g] = mine[g]; mine = Object.assign(m, JSON.parse(JSON.stringify(!z.push ? {} : z.big === 1 ? CHASER : z.chase == null ? IDEA : WHACK))); } }
-if(TR.saved && TR.saved.v11 && !TR.saved.v18 && mine.zv && mine.zv.big === 1) mine.zv = JSON.parse(JSON.stringify(WHACK.zv));
+if(TR.saved && TR.saved.v11 && !TR.saved.v19 && mine.zv && mine.zv.big === 1) mine.zv = JSON.parse(JSON.stringify(WHACK.zv));
 if(!(TR.saved && TR.saved.v11)) bridgeFight(); /* once; after that the room opens as he left it */
 apply(); setTimeout(setUp, 400);
 })();

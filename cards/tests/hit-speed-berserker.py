@@ -14,9 +14,10 @@ rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ 
   var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = att.slapC %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
-  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.55; return; }
+  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl){ v.spinT = 0.55; v.bigN = (v.bigN||0) + 1; } return; }
 ''' % (k,p,big))
 CL='Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1))'; rep('t:0.24, dur:0.24, rake:1','t:%s, dur:%s, rake:1' % (CL,CL)) # one slap, one whole claw
+rep('function moveToward(u, tx, ty, dt){\n','function moveToward(u, tx, ty, dt){\n  if(u.bigN && u.spinT > 0) return;\n') # WHACKED: stays where he was thrown until the spin is over, as in the test room
 rep('if(d <= rng && !riverBlock){','''if(u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){ /* she follows her own knock right up to him, so he can reach her as well */
       var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*%s, (d - near) / 60)); u._pvx = u._pvy = 0; /* her follow-up steps are not a body press on him */ d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''' % chase)
