@@ -14,7 +14,7 @@ let mine = {}, seed = 7, scene = [], moved = {}, meter = { t:0, dP:0, dE:0, kn:0
 Object.assign(TR, { room:true, play:false, sp:0, side:"E", pick:null, use:true, shoot:true, towers:false, range:false, bot:false, grp:"list", kind:"All", tab:"place" });
 const KEY = "mr-testroom-v1"; try{ let raw = null; try{ raw = sessionStorage.getItem(KEY); }catch(e){} TR.saved = JSON.parse(raw || localStorage.getItem(KEY) || "null"); if(TR.saved && TR.saved.mine) mine = TR.saved.mine; if(!TR.saved.v6){ delete mine.zv; delete mine.berserker; delete mine.zerk; } /* the tries before 12-26 morning are gone: she starts as live */ }catch(e){}
 if(!(TR.saved && TR.saved.sure)) mine.tower = Object.assign({ shape:1, ahead:166 }, mine.tower); // changes he already said yes to are on from the start and stay in his list
-const save = () => { const t = JSON.stringify({ mine, scene, slots, sure:1, v6:1 }); [() => sessionStorage, () => localStorage].forEach(g => { try{ g().setItem(KEY, t); }catch(e){} }); }; // twice: a reload right after a change can lose the localStorage one
+const save = () => { const t = JSON.stringify({ mine, scene, slots, sure:1, v6:1, v10:1, before }); [() => sessionStorage, () => localStorage].forEach(g => { try{ g().setItem(KEY, t); }catch(e){} }); }; // twice: a reload right after a change can lose the localStorage one
 addEventListener("pagehide", () => save());
 const base = (g, f) => SPECIAL[g] ? K0[f] : f === "mass" ? (M0[g] || 3) : D0[g][f];
 const val = (g, f) => mine[g] && mine[g][f] != null ? mine[g][f] : base(g, f);
@@ -25,8 +25,13 @@ function apply(){ for(const k in D0) for(const [f] of ROWS){ if(f === "mass"){ i
 const zero = () => { moved = {}; meter = { t:0, dP:0, dE:0, kn:0, far:0, who:"", wall:"" }; };
 /* ---- the scene: SET UP (time stands still, everything can be moved) and PLAY ---- */
 const HP = ["Full health", "Half health", "Endless health"], own = new Map(), INF = new Set();
-let slots = {}, drag0 = null, undo = [], drops = [], sel = null, drag = null, tray = null, spd = 1, newHp = 0, timer = 0;
-if(TR.saved){ if(Array.isArray(TR.saved.scene)) scene = TR.saved.scene.filter(e => e && CARDS[e.k]); if(TR.saved.slots) slots = TR.saved.slots; }
+let before = null, slots = {}, drag0 = null, undo = [], drops = [], sel = null, drag = null, tray = null, spd = 1, newHp = 0, timer = 0;
+if(TR.saved){ if(Array.isArray(TR.saved.scene)) scene = TR.saved.scene.filter(e => e && CARDS[e.k]); if(TR.saved.slots) slots = TR.saved.slots; before = TR.saved.before || null; }
+/* the fight he is tuning (12-27): both walk onto the right bridge and meet in the middle, she plays Muse's idea; always the same seed, so only the numbers change the outcome */
+const BRIDGE = () => [{ k:"giantskel", s:"E", x:422, y:390, hp:0 }, { k:"berserker", s:"P", x:422, y:456, hp:0 }];
+function bridgeFight(){ const old = {}; for(const g of ["berserker", "zv", "zerk", "giantskel"]) if(mine[g]) old[g] = mine[g]; if(scene.length || Object.keys(old).length) before = { scene:JSON.stringify(scene), old:JSON.stringify(old) };
+  const m = {}; for(const g in mine) if(!old[g]) m[g] = mine[g]; mine = Object.assign(m, JSON.parse(JSON.stringify(IDEA))); scene = BRIDGE(); drops = []; undo = []; TR.use = true; TR.shoot = true; TR.towers = TR.bot = false; TR.pick = null; TR.tab = "nums"; TR.grp = "berserker"; }
+function bringBack(){ const b = before; before = null; const m = {}; for(const g in mine) if(!["berserker", "zv", "zerk", "giantskel"].includes(g)) m[g] = mine[g]; mine = Object.assign(m, JSON.parse(b.old)); scene = JSON.parse(b.scene); drops = []; setUp(); }
 const alive = e => S.units.filter(u => u.hp > 0 && own.get(u.uid) === e);
 function fresh(){ window.__FORCE_SEED = seed; challengeCode = ""; difficulty = "easy"; mode = "ai"; mrTestMode = true; window.__mrMenuOpen = false; if(typeof mrPause !== "undefined" && mrPause.on) mrSetPaused(false); newMatch(); window.__FORCE_SEED = null; S.botManual = true; S.units.length = 0; own.clear(); INF.clear(); zero(); apply(); document.body.classList.toggle("troom", TR.room); }
 function put(e, still){ const c = CARDS[e.k]; if(!c) return; if(c.spell){ if(!still) castSpell(e.s, e.k, e.x, e.y); return; }
@@ -124,7 +129,7 @@ const KEYROWS = ["hp", "shield", "dmg", "atkSpd", "speed", "range", "mass", "spa
 const onField = () => { const q = [...new Set(scene.map(e => e.k).concat(S ? S.units.filter(u => u.hp > 0).map(u => u.key) : []))].filter(k => D0[k] && !CARDS[k].internal); return q.sort((a, b) => (b === "berserker") - (a === "berserker")); };
 const IDEA = { berserker:{ dmg:179, atkSpd:.2 }, zv:{ push:1 } }, isIdea = () => val("zv", "push") === 1 && val("berserker", "dmg") === 179 && val("berserker", "atkSpd") === .2 && val("berserker", "hp") === 1750 && !mine.zerk;
 function setZerk(o){ const m = {}; for(const q in mine) if(!["berserker", "zv", "zerk"].includes(q)) m[q] = mine[q]; mine = Object.assign(m, JSON.parse(JSON.stringify(o))); changed(); body(); }
-function body(){ const B = $$("trB"); B.textContent = ""; B.scrollTop = 0;
+let shown = ""; function body(){ const B = $$("trB"), y0 = shown === TR.tab + TR.grp ? B.scrollTop : 0; shown = TR.tab + TR.grp; B.textContent = ""; /* Again keeps the number he is changing in view */
   tools(); P.dataset.tab = TR.tab;
   if(TR.tab === "place"){
     B.append(line(btn("Blue", () => { TR.side = "P"; body(); }, TR.side === "P" && "blue", "trBlue"), btn("Red", () => { TR.side = "E"; body(); }, TR.side === "E" && "red", "trRed"), btn(HP[newHp], () => { newHp = (newHp + 1) % 3; body(); }, newHp > 0, "trHp"), btn(TR.kind === "All" ? "All cards" : TR.kind, () => { const q = ["All", "Troops", "Buildings", "Spells"]; TR.kind = q[(q.indexOf(TR.kind) + 1) % 4]; body(); }, TR.kind !== "All", "trKind")));
@@ -148,11 +153,12 @@ function body(){ const B = $$("trB"); B.textContent = ""; B.scrollTop = 0;
     B.append(line(g !== "list" && btn("Reset this one", () => { [g].concat(g === "berserker" ? ["zerk", "zv"] : []).forEach(q => { for(const f in mine[q] || {}) unset(q, f); }); changed(); body(); }), g === "list" && btn("Reset everything", () => { mine = { tower:{ shape:1, ahead:166 } }; changed(); body(); }), g === "list" && btn(TR.use ? "Playing: my numbers" : "Playing: live game", () => { TR.use = !TR.use; apply(); if(!TR.play) build(); body(); }, TR.use, "trUse")));
   } else {
     const tg = (n, k, f) => btn(n + ": " + (TR[k] ? "on" : "off"), () => { TR[k] = !TR[k]; if(f) f(); body(); }, TR[k]);
+    B.append(line(btn("Berserker against Giant Skeleton on the bridge", () => { bridgeFight(); setUp(); }, "go", "trBridge"))); if(before) B.append(line(btn("Bring back what I had before", bringBack, false, "trBefore")));
     B.append(line(tg("Towers shoot", "shoot"), tg("Endless tower health", "towers")), line(tg("Show tower reach", "range", () => { if(!TR.range) rangeShow = null; }), tg("Red bot plays", "bot")));
     B.append(el("p", { textContent:"My scenes: tap a lit number to load it" , id:"trSc" }), line(...[1, 2, 3, 4, 5].map(n => btn(String(n), () => { if(!slots[n]) return say("Slot " + n + " is empty. Use Save to fill it."); remember(); scene = JSON.parse(slots[n]); drops = []; setUp(); }, !!slots[n], "trSlot" + n))), line(btn("Save this scene", () => { const n = [1, 2, 3, 4, 5].find(q => !slots[q]) || 5; slots[n] = JSON.stringify(scene); save(); body(); say("Saved in slot " + n + "."); }, false, "trSave"), btn("Empty the slots", () => { slots = {}; save(); body(); })));
     B.append(line(btn("Real match with my numbers", () => { TR.room = false; TR.sp = 1; TR.use = true; difficulty = "chlg"; mode = "ai"; mrTestMode = true; document.body.classList.remove("troom"); rangeShow = null; newMatch(); apply(); setTimeout(fitArena, 30); })));
     const t = el("textarea", { id:"trT", readOnly:true }), name = "Copy my list for Claude"; t.value = report() || "No changes yet. Everything is as in the live game."; const c = btn(name, () => { t.focus(); t.select(); const ok = () => { c.textContent = "Copied. Paste it in the chat"; setTimeout(() => c.textContent = name, 3500); }; try{ navigator.clipboard.writeText(t.value).then(ok, () => { if(document.execCommand("copy")) ok(); else c.textContent = "Hold the text to copy it"; }); }catch(e){ c.textContent = "Hold the text to copy it"; } }); B.append(line(c), t);
-  } bar(); height(); }
+  } bar(); height(); B.scrollTop = y0; }
 for(const t of ["place", "nums", "more"]) $$("tab" + t).onclick = () => { if(t === "nums" && TR.tab !== "nums"){ const F = onField(); if(F.length && !F.includes(TR.grp)) TR.grp = F[0]; else if(!F.length) TR.grp = "list"; } TR.tab = t; body(); };
 back.onclick = () => { TR.room = true; const o = $$("endOverlay"); if(o) o.classList.remove("on"); setUp(); };
 /* ---- fingers: tap a troop to choose it, drag it to move it, tap an empty spot to place the chosen card ---- */
@@ -183,5 +189,6 @@ const ring = el("i", { id:"trR" }); L.append(ring);
   tl.style.display = drag && drag.on ? "none" : "flex"; const W = wrap.getBoundingClientRect(), w = tl.offsetWidth, h = tl.offsetHeight, half = Math.max(52, d) / 2 + 8, up = cy - half - h; tl.style.left = Math.max(W.left + 4, Math.min(W.right - w - 4, cx - w / 2)) + "px"; tl.style.top = (up > W.top + 40 ? up : cy + half) + "px"; })();
 addEventListener("resize", () => TR.room && height()); setInterval(() => { if(TR.room && TR.play) status(); }, 150);
 TR.api = { play, setUp, apply, body, toScreen, get scene(){ return scene; }, get sel(){ return sel; }, get meter(){ return meter; }, get drops(){ return drops; } };
+if(!(TR.saved && TR.saved.v10)) bridgeFight(); /* once; after that the room opens as he left it */
 apply(); setTimeout(setUp, 400);
 })();
