@@ -20,11 +20,14 @@ function flingApply(fq){
 ''')
 CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; rep('t:0.24, dur:0.24, rake:1', 't:%s, dur:%s, rake:1' % (CL, CL))
 rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){
-      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*1.5, (d - near) / 60)); d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
+      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*1.5, (d - near) / 60)); u._pvx = u._pvy = 0; d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''')
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;', 'var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;', 'if(Math.abs(u.kby) < cut) u.kby = 0;')
 rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(TR_K.push ? Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1) : (0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);')
+PAIR = '(sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30)'; PAIR2 = '(sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30)' # the three setup bugs of 12-26/27, as in tests/hit-speed-berserker.py
+rep('        if(skel641){ if(saSkel641){', '        if(sa.side !== sb.side){ if(%s) pushB = 0; else if(%s) pushA = 0; }\n        if(skel641){ if(saSkel641){' % (PAIR, PAIR2))
+rep('if(skel641 || hvy20){ slA64 = 0; slB64 = 0; }', 'if(skel641 || hvy20 || %s || %s){ slA64 = 0; slB64 = 0; }' % (PAIR, PAIR2))
 rep('nowT - v.lastFlingT < (small ? 0.7 : 1.4)', 'nowT - v.lastFlingT < (small ? (TR_K.gapS === 0.7 ? 0.7 : TR_K.gapS - 0.001) : (TR_K.gapL === 1.4 ? 1.4 : TR_K.gapL - 0.001))')
 rep('kx:(dx/dd)*p,', 'kx:(dx/dd)*p*TR_K.dist,')
 rep('ky:(dy/dd)*p + (att.side === "P" ? -39 : 39) * mfF', 'ky:((dy/dd)*p + (att.side === "P" ? -39 : 39) * mfF)*TR_K.dist')
