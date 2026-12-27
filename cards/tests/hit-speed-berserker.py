@@ -14,7 +14,7 @@ rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ 
   var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = v.slapN %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
-  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }
+  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.55; return; }
 ''' % (k,p,big))
 CL='Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1))'; rep('t:0.24, dur:0.24, rake:1','t:%s, dur:%s, rake:1' % (CL,CL)) # one slap, one whole claw
 rep('if(d <= rng && !riverBlock){','''if(u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){ /* she follows her own knock right up to him, so he can reach her as well */
@@ -23,7 +23,6 @@ rep('if(d <= rng && !riverBlock){','''if(u.key === "berserker" && !tgt.isTower &
 # the game brakes knocks under 60 px/s twice as hard and cuts them off under 6: that halved the small pushes on heavy troops. A slapped troop slides with the one normal brake, so it really moves the px asked for
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)','(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;','var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;','if(Math.abs(u.kby) < cut) u.kby = 0;')
-rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);','ag.rotate(Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1));') # WHACK: the victim rocks as it flies, as in the old files, no clean twirl
 # setup bug 12-26: the normal body contact shoved the one she slaps a second time, more or less depending on who stood on the field first (Giant Skeleton 97 px instead of 72). His share of that contact is dropped; hers stays, so a walking Golem or Giant still shoulders her back. setup-audit.js checks it
 rep('        if(skel641){ if(saSkel641){','        if(sa.side !== sb.side){ if(sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30) pushB = 0; else if(sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30) pushA = 0; }\n        if(skel641){ if(saSkel641){')
 # setup bug 12-27: touching enemies slide round each other; she follows him so closely that this ran all the time and turned the straight push sideways (Giant Skeleton 40 px, off the bridge into the river; the other versions 0 to 8). No slide between her and the one she slaps

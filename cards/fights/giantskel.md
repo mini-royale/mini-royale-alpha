@@ -1,4 +1,4 @@
-# Fight report (test room 15 · version 48)
+# Fight report (test room 16 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Giant Skeleton red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Muse's idea | Unit chaser | Unit chaser whack |
 |---|---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 3.30 | 4.02 | 4.02 | 4.25 |
-| Who is left | Berserker 1198 | Berserker 377 | Berserker 377 | Berserker 101 |
+| Fight ends after (s) | 3.30 | 4.30 | 4.02 | 4.25 |
+| Who is left | Berserker 1198 | Berserker 101 | Berserker 377 | Berserker 101 |
 | Slaps (WHACKs, live: big knocks) | 23 (3) | 16 (3) | 16 (0) | 16 (3) |
-| He flies per normal slap | 1 | 7.1 | 7 | 6.3 |
-| He flies per WHACK or big knock | 7.9 | 13.2 | - | 11.6 |
-| Out of her reach (s) | 0.00 | 0.00 | 0.00 | 0.60 |
-| Widest gap | 0 | 0 | 0 | 3.6 |
-| He hits her (times) | 2 | 3 | 3 | 4 |
-| Moved back in total | 7.3 | 125 | 108.8 | 107.2 |
+| He flies per normal slap | 1 | 6.3 | 7 | 6.3 |
+| He flies per WHACK or big knock | 7.9 | 12.6 | - | 11.6 |
+| Out of her reach (s) | 0.00 | 0.70 | 0.00 | 0.60 |
+| Widest gap | 0 | 4.6 | 0 | 3.6 |
+| He hits her (times) | 2 | 4 | 3 | 4 |
+| Moved back in total | 7.3 | 108.9 | 108.8 | 107.2 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,7 +31,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 11, 21 | 4, 8, 12 | - | 4, 8, 12 |
-| Spin lasts (s) | 0.55 | 0.45 | - | 0.55 |
+| Spin lasts (s) | 0.55 | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
@@ -113,30 +113,37 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  Giant Skeleton red hits Berserker OP blue for 276, 1474 left
 0.62  slap 2: Berserker OP blue hits Giant Skeleton red for 179, he has 2642 left, he flies 7.1 px
 0.82  slap 3: Berserker OP blue hits Giant Skeleton red for 179, he has 2463 left, he flies 7.1 px
-1.02  WHACK, slap 4: Berserker OP blue hits Giant Skeleton red for 179, he has 2284 left, he flies 13.2 px
-1.22  slap 5: Berserker OP blue hits Giant Skeleton red for 179, he has 2105 left, he flies 7.1 px
-1.42  slap 6: Berserker OP blue hits Giant Skeleton red for 179, he has 1926 left, he flies 7.1 px
-1.62  slap 7: Berserker OP blue hits Giant Skeleton red for 179, he has 1747 left, he flies 7.1 px
-1.68  tower, bomb or spell hits Berserker OP blue for 109, 1365 left
-1.82  WHACK, slap 8: Berserker OP blue hits Giant Skeleton red for 179, he has 1568 left, he flies 13.2 px
-1.82  Giant Skeleton red hits Berserker OP blue for 276, 1089 left
-2.02  slap 9: Berserker OP blue hits Giant Skeleton red for 179, he has 1389 left, he flies 7.1 px
-2.22  slap 10: Berserker OP blue hits Giant Skeleton red for 179, he has 1210 left, he flies 7.1 px
-2.42  slap 11: Berserker OP blue hits Giant Skeleton red for 179, he has 1031 left, he flies 7.1 px
-2.42  tower, bomb or spell hits Berserker OP blue for 109, 980 left
-2.62  WHACK, slap 12: Berserker OP blue hits Giant Skeleton red for 179, he has 852 left, he flies 13.2 px
-2.82  slap 13: Berserker OP blue hits Giant Skeleton red for 179, he has 673 left, he flies 7.1 px
-3.02  slap 14: Berserker OP blue hits Giant Skeleton red for 179, he has 494 left, he flies 7 px
-3.17  tower, bomb or spell hits Berserker OP blue for 109, 871 left
-3.17  Berserker OP blue is at half health: stands and charges up
-3.22  Giant Skeleton red hits Berserker OP blue for 276, 595 left
-3.95  tower, bomb or spell hits Berserker OP blue for 109, 486 left
-4.25  Berserker OP blue is ENRAGED
-4.30  slap 15 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 225 left, he flies 4 px
-4.43  slap 16 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 0 left, last hit
-4.43  Giant Skeleton red DIES
-4.72  tower, bomb or spell hits Berserker OP blue for 109, 377 left
-4.72  red Princess Tower is being hit, 2265 left
+1.02  WHACK, slap 4: Berserker OP blue hits Giant Skeleton red for 179, he has 2284 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
+1.10  gap opens: he is out of her reach, she has to run
+1.33  slap 5: Berserker OP blue hits Giant Skeleton red for 179, he has 2105 left, he flies 4.4 px
+1.33  gap closed: he is in reach again
+1.53  slap 6: Berserker OP blue hits Giant Skeleton red for 179, he has 1926 left, he flies 7.1 px
+1.73  slap 7: Berserker OP blue hits Giant Skeleton red for 179, he has 1747 left, he flies 7.1 px
+1.82  Giant Skeleton red hits Berserker OP blue for 276, 1198 left
+1.93  WHACK, slap 8: Berserker OP blue hits Giant Skeleton red for 179, he has 1568 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
+1.98  tower, bomb or spell hits Berserker OP blue for 109, 1089 left
+2.02  gap opens: he is out of her reach, she has to run
+2.25  slap 9: Berserker OP blue hits Giant Skeleton red for 179, he has 1389 left, he flies 4.4 px
+2.25  gap closed: he is in reach again
+2.45  slap 10: Berserker OP blue hits Giant Skeleton red for 179, he has 1210 left, he flies 7.1 px
+2.65  slap 11: Berserker OP blue hits Giant Skeleton red for 179, he has 1031 left, he flies 7.1 px
+2.75  tower, bomb or spell hits Berserker OP blue for 109, 980 left
+2.85  WHACK, slap 12: Berserker OP blue hits Giant Skeleton red for 179, he has 852 left, he flies 12.6 px and is 10 px away when she hits again, because he walks back
+2.93  gap opens: he is out of her reach, she has to run
+3.17  slap 13: Berserker OP blue hits Giant Skeleton red for 179, he has 673 left, he flies 4.6 px and is 4 px away when she hits again, because he walks back
+3.17  gap closed: he is in reach again
+3.25  Giant Skeleton red hits Berserker OP blue for 276, 704 left
+3.25  Berserker OP blue is at half health: stands and charges up
+3.50  tower, bomb or spell hits Berserker OP blue for 109, 595 left
+4.30  tower, bomb or spell hits Berserker OP blue for 109, 486 left
+4.33  Berserker OP blue is ENRAGED
+4.45  slap 14 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 404 left, he flies 6.9 px
+4.58  slap 15 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 135 left, he flies 6.9 px
+4.65  Giant Skeleton red hits Berserker OP blue for 276, 210 left
+4.72  slap 16 (enraged): Berserker OP blue hits Giant Skeleton red for 269, he has 0 left, last hit
+4.72  Giant Skeleton red DIES
+5.03  tower, bomb or spell hits Berserker OP blue for 109, 101 left
+5.12  red Princess Tower is being hit, 2265 left
 
 ## What happens, Unit chaser
 

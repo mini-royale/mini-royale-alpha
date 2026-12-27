@@ -1,4 +1,4 @@
-# Fight report (test room 15 · version 48)
+# Fight report (test room 16 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -17,7 +17,7 @@ Start: Baby Golem red at 422,390; Berserker OP blue at 422,456
 | Out of her reach (s) | 0.00 | 0.00 | 0.00 | 0.00 |
 | Widest gap | 0 | 0 | 0 | 0 |
 | He hits her (times) | 0 | 0 | 0 | 0 |
-| Moved back in total | -92.9 | 0.1 | -9.6 | 0.2 |
+| Moved back in total | -92.9 | 0.2 | -9.6 | 0.2 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,7 +31,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 11, 21, 28 | 4, 8, 12, 16, 20 | - | 4, 8, 12, 16, 20 |
-| Spin lasts (s) | 0.55 | 0.45 | - | 0.55 |
+| Spin lasts (s) | 0.55 | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
@@ -139,13 +139,13 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 3.02  slap 14: Berserker OP blue hits Baby Golem red for 179, he has 1750 left, he flies 4.6 px
 3.22  slap 15: Berserker OP blue hits Baby Golem red for 179, he has 1571 left, he flies 1.6 px
 3.42  WHACK, slap 16: Berserker OP blue hits Baby Golem red for 179, he has 1392 left, he flies 4.7 px and is 4.1 px away when she hits again, because he walks back
-3.62  slap 17: Berserker OP blue hits Baby Golem red for 179, he has 1213 left, he flies 2.3 px
-3.82  slap 18: Berserker OP blue hits Baby Golem red for 179, he has 1034 left, he flies 4.7 px
+3.62  slap 17: Berserker OP blue hits Baby Golem red for 179, he has 1213 left, he flies 2.4 px
+3.82  slap 18: Berserker OP blue hits Baby Golem red for 179, he has 1034 left, he flies 4.8 px
 4.02  slap 19: Berserker OP blue hits Baby Golem red for 179, he has 855 left, he flies 5 px
 4.22  WHACK, slap 20: Berserker OP blue hits Baby Golem red for 179, he has 676 left, he flies 5.6 px and is 5.1 px away when she hits again, because he walks back
-4.42  slap 21: Berserker OP blue hits Baby Golem red for 179, he has 497 left, he flies 1.7 px
+4.42  slap 21: Berserker OP blue hits Baby Golem red for 179, he has 497 left, he flies 1.6 px
 4.62  slap 22: Berserker OP blue hits Baby Golem red for 179, he has 318 left, he flies 1.7 px
-4.82  slap 23: Berserker OP blue hits Baby Golem red for 179, he has 139 left, he flies 1.8 px
+4.82  slap 23: Berserker OP blue hits Baby Golem red for 179, he has 139 left, he flies 1.7 px
 5.02  tower, bomb or spell hits Berserker OP blue for 259, 1491 left
 5.02  Golemite red #3 appears
 5.02  Golemite red #4 appears

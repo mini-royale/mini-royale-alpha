@@ -13,12 +13,12 @@ i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = {
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);', 'u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? (TR_K.push ? 0.665 : 0.7) : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(TR_K.push && u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n', '''function slapPush(att, v){ if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), big = TR_K.big > 1 && v.slapN % (att.enraged ? ev + 2 : ev) === 0, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), nth = v.slapN % (att.enraged ? ev + 2 : ev) === 0, big = nth && TR_K.big > 1, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:nth }; if(big) v.bigN = (v.bigN||0) + 1; /* the live spin on the same slap in every version; only a WHACK also flies farther */
   if(TR_K.list && v.targetRef === att && (v.cd||0) <= 0.3 && d <= Math.max(CARDS[v.key].range, (v.r||13) - 3) + (att.r||13)){ v.swing = S.tick + 24; v.swingU = att.uid; } /* he was swinging at her: that hit still lands */
   if(big && TR_K.beat && att.targetRef === v) att.plant = S.tick + Math.round(TR_K.beat * 60); /* she finishes the WHACK before she runs after him */
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
-  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = TR_K.list ? 0.55 : 0.45; return; }
+  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.55; return; }
 ''')
 rep('var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13);', 'var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13); if(TR_K.list && u.swing >= S.tick && u.swingU === tgt.uid && u.cd <= 0.31) rng += 40;')
 rep('o.hp>0 && (swR ? (o === tgt', 'o.hp>0 && (TR_K.list && o === tgt && u.swing >= S.tick && u.swingU === o.uid ? true : swR ? (o === tgt')
@@ -31,7 +31,6 @@ rep('if(d <= rng && !riverBlock){', '''if(TR_K.beat && u.key === "berserker" && 
     if(d <= rng && !riverBlock){''')
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;', 'var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;', 'if(Math.abs(u.kby) < cut) u.kby = 0;')
-rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(TR_K.push && !TR_K.list ? Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1) : (0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);')
 PAIR = '(sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30)'; PAIR2 = '(sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30)' # the three setup bugs of 12-26/27, as in tests/hit-speed-berserker.py
 rep('        if(skel641){ if(saSkel641){', '        if(sa.side !== sb.side){ if(%s) pushB = 0; else if(%s) pushA = 0; }\n        if(skel641){ if(saSkel641){' % (PAIR, PAIR2))
 rep('if(skel641 || hvy20){ slA64 = 0; slB64 = 0; }', 'if(skel641 || hvy20 || %s || %s){ slA64 = 0; slB64 = 0; }' % (PAIR, PAIR2))

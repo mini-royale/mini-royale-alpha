@@ -1,4 +1,4 @@
-# Fight report (test room 15 · version 48)
+# Fight report (test room 16 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Santa Giant red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Muse's idea | Unit chaser | Unit chaser whack |
 |---|---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 3.30 | 3.40 | 3.40 | 3.80 |
+| Fight ends after (s) | 3.30 | 3.80 | 3.40 | 3.80 |
 | Who is left | Berserker 1750 | Berserker 1532 | Berserker 1641 | Berserker 1532 |
 | Slaps (WHACKs, live: big knocks) | 23 (3) | 18 (4) | 18 (0) | 18 (4) |
 | He flies per normal slap | 2.7 | 2.7 | 3.3 | 2.7 |
 | He flies per WHACK or big knock | 6.2 | 9.5 | - | 9.5 |
-| Out of her reach (s) | 0.00 | 0.00 | 0.00 | 0.80 |
-| Widest gap | 0 | 0 | 0 | 2 |
+| Out of her reach (s) | 0.00 | 0.80 | 0.00 | 0.80 |
+| Widest gap | 0 | 2 | 0 | 2 |
 | He hits her (times) | 0 | 0 | 0 | 0 |
-| Moved back in total | -43.9 | 59.6 | 32.1 | 54.6 |
+| Moved back in total | -43.9 | 54.6 | 32.1 | 54.6 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,7 +31,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 11, 21 | 4, 8, 12, 16 | - | 4, 8, 12, 16 |
-| Spin lasts (s) | 0.55 | 0.45 | - | 0.55 |
+| Spin lasts (s) | 0.55 | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
@@ -111,24 +111,32 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  slap 1: Berserker OP blue hits Santa Giant red for 179, he has 2985 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
 0.62  slap 2: Berserker OP blue hits Santa Giant red for 179, he has 2806 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
 0.82  slap 3: Berserker OP blue hits Santa Giant red for 179, he has 2627 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-1.02  WHACK, slap 4: Berserker OP blue hits Santa Giant red for 179, he has 2448 left, he flies 9.5 px
-1.22  slap 5: Berserker OP blue hits Santa Giant red for 179, he has 2269 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-1.42  slap 6: Berserker OP blue hits Santa Giant red for 179, he has 2090 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-1.62  slap 7: Berserker OP blue hits Santa Giant red for 179, he has 1911 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-1.82  WHACK, slap 8: Berserker OP blue hits Santa Giant red for 179, he has 1732 left, he flies 9.5 px
-2.02  slap 9: Berserker OP blue hits Santa Giant red for 179, he has 1553 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-2.22  slap 10: Berserker OP blue hits Santa Giant red for 179, he has 1374 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-2.42  slap 11: Berserker OP blue hits Santa Giant red for 179, he has 1195 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-2.62  WHACK, slap 12: Berserker OP blue hits Santa Giant red for 179, he has 1016 left, he flies 9.5 px
-2.82  slap 13: Berserker OP blue hits Santa Giant red for 179, he has 837 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-3.02  slap 14: Berserker OP blue hits Santa Giant red for 179, he has 658 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-3.05  tower, bomb or spell hits Berserker OP blue for 109, 1641 left
-3.22  slap 15: Berserker OP blue hits Santa Giant red for 179, he has 479 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-3.42  WHACK, slap 16: Berserker OP blue hits Santa Giant red for 179, he has 300 left, he flies 9.5 px
-3.62  slap 17: Berserker OP blue hits Santa Giant red for 179, he has 121 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
-3.82  slap 18: Berserker OP blue hits Santa Giant red for 179, he has 0 left, last hit
-3.82  Santa Giant red DIES
-3.83  tower, bomb or spell hits Berserker OP blue for 109, 1532 left
+1.02  WHACK, slap 4: Berserker OP blue hits Santa Giant red for 179, he has 2448 left, he flies 9.5 px and is 8.2 px away when she hits again, because he walks back
+1.12  gap opens: he is out of her reach, she has to run
+1.32  slap 5: Berserker OP blue hits Santa Giant red for 179, he has 2269 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+1.32  gap closed: he is in reach again
+1.52  slap 6: Berserker OP blue hits Santa Giant red for 179, he has 2090 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+1.72  slap 7: Berserker OP blue hits Santa Giant red for 179, he has 1911 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+1.92  WHACK, slap 8: Berserker OP blue hits Santa Giant red for 179, he has 1732 left, he flies 9.5 px and is 8.2 px away when she hits again, because he walks back
+2.02  gap opens: he is out of her reach, she has to run
+2.22  slap 9: Berserker OP blue hits Santa Giant red for 179, he has 1553 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+2.22  gap closed: he is in reach again
+2.42  slap 10: Berserker OP blue hits Santa Giant red for 179, he has 1374 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+2.62  slap 11: Berserker OP blue hits Santa Giant red for 179, he has 1195 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+2.82  WHACK, slap 12: Berserker OP blue hits Santa Giant red for 179, he has 1016 left, he flies 9.5 px and is 8.2 px away when she hits again, because he walks back
+2.92  gap opens: he is out of her reach, she has to run
+3.12  slap 13: Berserker OP blue hits Santa Giant red for 179, he has 837 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+3.12  gap closed: he is in reach again
+3.32  slap 14: Berserker OP blue hits Santa Giant red for 179, he has 658 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+3.52  slap 15: Berserker OP blue hits Santa Giant red for 179, he has 479 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+3.65  tower, bomb or spell hits Berserker OP blue for 109, 1641 left
+3.72  WHACK, slap 16: Berserker OP blue hits Santa Giant red for 179, he has 300 left, he flies 9.5 px and is 8.2 px away when she hits again, because he walks back
+3.82  gap opens: he is out of her reach, she has to run
+4.02  slap 17: Berserker OP blue hits Santa Giant red for 179, he has 121 left, he flies 2.7 px and is 1.7 px away when she hits again, because he walks back
+4.02  gap closed: he is in reach again
+4.22  slap 18: Berserker OP blue hits Santa Giant red for 179, he has 0 left, last hit
+4.22  Santa Giant red DIES
+4.43  tower, bomb or spell hits Berserker OP blue for 109, 1532 left
 
 ## What happens, Unit chaser
 

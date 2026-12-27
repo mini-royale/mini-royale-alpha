@@ -1,4 +1,4 @@
-# Fight report (test room 15 · version 48)
+# Fight report (test room 16 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Valkyrie red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Muse's idea | Unit chaser | Unit chaser whack |
 |---|---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 2.00 | 1.60 | 1.60 | 2.10 |
-| Who is left | Berserker 1215 | Berserker 1106 | Berserker 1106 | Berserker 1106 |
+| Fight ends after (s) | 2.00 | 2.02 | 1.60 | 2.10 |
+| Who is left | Berserker 1215 | Berserker 997 | Berserker 1106 | Berserker 1106 |
 | Slaps (WHACKs, live: big knocks) | 12 (2) | 9 (2) | 9 (0) | 9 (2) |
 | He flies per normal slap | 1 | 14.3 | 11.9 | 11.9 |
-| He flies per WHACK or big knock | 32.7 | 21.4 | - | 24.3 |
-| Out of her reach (s) | 0.57 | 0.13 | 0.00 | 0.83 |
-| Widest gap | 9.8 | 0.9 | 0 | 20.2 |
+| He flies per WHACK or big knock | 32.7 | 25.2 | - | 24.3 |
+| Out of her reach (s) | 0.57 | 0.75 | 0.00 | 0.83 |
+| Widest gap | 9.8 | 25.7 | 0 | 20.2 |
 | He hits her (times) | 2 | 2 | 2 | 2 |
-| Moved back in total | 55.8 | 130.7 | 98.9 | 109.1 |
+| Moved back in total | 55.8 | 124.5 | 98.9 | 109.1 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,7 +31,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 10 | 4, 8 | - | 4, 8 |
-| Spin lasts (s) | - | 0.45 | - | 0.55 |
+| Spin lasts (s) | - | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
@@ -107,21 +107,21 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  Valkyrie red hits Berserker OP blue for 213, 1537 left
 0.62  slap 2: Berserker OP blue hits Valkyrie red for 179, he has 1182 left, he flies 14.3 px
 0.82  slap 3: Berserker OP blue hits Valkyrie red for 179, he has 1003 left, he flies 14.3 px
-1.02  WHACK, slap 4: Berserker OP blue hits Valkyrie red for 179, he has 824 left, he flies 26.4 px
-1.07  gap opens: he is out of her reach, she has to run
-1.15  gap closed: he is in reach again
-1.22  slap 5: Berserker OP blue hits Valkyrie red for 179, he has 645 left, he flies 14.3 px
+1.02  WHACK, slap 4: Berserker OP blue hits Valkyrie red for 179, he has 824 left, he flies 29.9 px and is 24 px away when she hits again, because he walks back
+1.05  gap opens: he is out of her reach, she has to run
 1.30  tower, bomb or spell hits Berserker OP blue for 109, 1428 left
-1.42  slap 6: Berserker OP blue hits Valkyrie red for 179, he has 466 left, he flies 14.3 px
-1.62  slap 7: Berserker OP blue hits Valkyrie red for 179, he has 287 left, he flies 14.3 px
-1.82  WHACK, slap 8: Berserker OP blue hits Valkyrie red for 179, he has 108 left, he flies 16.5 px
-1.87  gap opens: he is out of her reach, she has to run
-1.92  gap closed: he is in reach again
-1.95  Valkyrie red hits Berserker OP blue for 213, 1215 left
-1.98  tower, bomb or spell hits Berserker OP blue for 109, 1106 left
-2.02  slap 9: Berserker OP blue hits Valkyrie red for 179, he has 0 left, last hit
-2.02  Valkyrie red DIES
-2.33  red Princess Tower is being hit, 2355 left
+1.47  slap 5: Berserker OP blue hits Valkyrie red for 179, he has 645 left, he flies 14.3 px
+1.47  gap closed: he is in reach again
+1.67  slap 6: Berserker OP blue hits Valkyrie red for 179, he has 466 left, he flies 14.3 px
+1.87  slap 7: Berserker OP blue hits Valkyrie red for 179, he has 287 left, he flies 14.3 px
+1.93  Valkyrie red hits Berserker OP blue for 213, 1215 left
+2.02  tower, bomb or spell hits Berserker OP blue for 109, 1106 left
+2.07  WHACK, slap 8: Berserker OP blue hits Valkyrie red for 179, he has 108 left, he flies 20.6 px and is 14.3 px away when she hits again, because he walks back
+2.10  gap opens: he is out of her reach, she has to run
+2.43  slap 9: Berserker OP blue hits Valkyrie red for 179, he has 0 left, last hit
+2.43  Valkyrie red DIES
+2.73  tower, bomb or spell hits Berserker OP blue for 109, 997 left
+2.85  red Princess Tower is being hit, 2355 left
 
 ## What happens, Unit chaser
 

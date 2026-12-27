@@ -1,4 +1,4 @@
-# Fight report (test room 15 · version 48)
+# Fight report (test room 16 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Mini P.E.K.K.A red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Muse's idea | Unit chaser | Unit chaser whack |
 |---|---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 2.77 | 1.25 | 1.22 | 1.57 |
+| Fight ends after (s) | 2.77 | 1.48 | 1.22 | 1.57 |
 | Who is left | Berserker 227 | Berserker 934 | Berserker 934 | Berserker 934 |
 | Slaps (WHACKs, live: big knocks) | 9 (2) | 7 (1) | 7 (0) | 7 (1) |
 | He flies per normal slap | 1.4 | 17.8 | 17.9 | 17.8 |
-| He flies per WHACK or big knock | 40.5 | 36.5 | - | 38.9 |
-| Out of her reach (s) | 0.72 | 0.22 | 1.00 | 1.28 |
-| Widest gap | 18 | 5.6 | 3.5 | 38.1 |
+| He flies per WHACK or big knock | 40.5 | 38.9 | - | 38.9 |
+| Out of her reach (s) | 0.72 | 0.47 | 1.00 | 1.28 |
+| Widest gap | 18 | 34.7 | 3.5 | 38.1 |
 | He hits her (times) | 2 | 1 | 1 | 1 |
-| Moved back in total | 62.8 | 130.1 | 110.8 | 117.4 |
+| Moved back in total | 62.8 | 122.6 | 110.8 | 117.4 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -31,7 +31,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
 | WHACK or big knock on slap number | 1, 7 | 4 | - | 4 |
-| Spin lasts (s) | - | 0.45 | - | 0.55 |
+| Spin lasts (s) | - | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
 
@@ -108,16 +108,16 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  Mini P.E.K.K.A red hits Berserker OP blue for 598, 1152 left
 0.62  slap 2: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 835 left, he flies 17.8 px
 0.82  slap 3: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 656 left, he flies 17.8 px
-1.02  WHACK, slap 4: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 477 left, he flies 36.5 px
-1.05  gap opens: he is out of her reach, she has to run
+1.02  WHACK, slap 4: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 477 left, he flies 38.9 px and is 29.9 px away when she hits again, because he walks back
+1.03  gap opens: he is out of her reach, she has to run
 1.22  tower, bomb or spell hits Berserker OP blue for 109, 1043 left
-1.27  slap 5: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 298 left, he flies 17.8 px
-1.27  gap closed: he is in reach again
-1.47  slap 6: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 119 left, he flies 17.8 px
-1.67  slap 7: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 0 left, last hit
-1.67  Mini P.E.K.K.A red DIES
-1.87  tower, bomb or spell hits Berserker OP blue for 109, 934 left
-2.05  red Princess Tower is being hit, 2355 left
+1.50  slap 5: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 298 left, he flies 17.8 px
+1.50  gap closed: he is in reach again
+1.70  slap 6: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 119 left, he flies 17.8 px
+1.90  slap 7: Berserker OP blue hits Mini P.E.K.K.A red for 179, he has 0 left, last hit
+1.90  Mini P.E.K.K.A red DIES
+1.92  tower, bomb or spell hits Berserker OP blue for 109, 934 left
+2.37  red Princess Tower is being hit, 2355 left
 
 ## What happens, Unit chaser
 
