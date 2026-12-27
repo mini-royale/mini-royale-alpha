@@ -108,7 +108,7 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 2.82  slap 13: Berserker OP blue hits Giant red for 179, he has 948 left, he flies 2.7 px
 3.02  slap 14: Berserker OP blue hits Giant red for 179, he has 769 left, he flies 5.5 px
 3.22  slap 15: Berserker OP blue hits Giant red for 179, he has 590 left, he flies 5.6 px
-3.42  slap 16: Berserker OP blue hits Giant red for 179, he has 411 left, he flies 5.7 px
+3.42  slap 16: Berserker OP blue hits Giant red for 179, he has 411 left, he flies 5.8 px
 3.62  slap 17: Berserker OP blue hits Giant red for 179, he has 232 left, he flies 4.9 px
 3.82  slap 18: Berserker OP blue hits Giant red for 179, he has 53 left, he flies 4.5 px
 4.02  tower, bomb or spell hits Berserker OP blue for 109, 1641 left

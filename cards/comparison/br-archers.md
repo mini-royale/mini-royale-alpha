@@ -6,8 +6,8 @@ Start: archers red at 422,390 at 0 s; berserker blue at 422,456 when the first o
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|
 | Live now | - | 39.8 seen | 0.48 (0.36) | 18 (20) | 0.8 (0.8) | 83 (83)% | 1.0 (1.5) | 32 (32) | 0 (0) |
-| Unit chaser | 18.5 | none | 0.33 (0.13) | 5 (2) | 0.4 (0.3) | 89 (89)% | 1.0 (1.5) | 18 (17) | 0 (0) |
-| Unit chaser whack | 18.5 | 34.3 | 0.33 (0.13) | 5 (2) | 0.4 (0.3) | 89 (89)% | 1.0 (1.5) | 18 (17) | 0 (0) |
+| Unit chaser | 18.5 | none | 0.23 (0.16) | 3 (5) | 0.3 (0.4) | 89 (89)% | 2.0 (1.8) | 20 (17) | 0 (0) |
+| Unit chaser whack | 18.5 | 34.3 | 0.23 (0.16) | 3 (5) | 0.3 (0.4) | 89 (89)% | 2.0 (1.8) | 20 (17) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -36,34 +36,36 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 
 0.00  Archers (red) and 1 more dropped at 422,390
 0.00  Berserker (blue) dropped at 422,456
-0.47  Archers (red) hits Berserker (blue) for 190, 1560 left
-0.48  slap on Archers (red), 179, he slides 21.9 px, 73 left
-0.48  slap on Archers (red) 2, 179, he slides 21.9 px, 73 left
-0.83  slap on Archers (red), 179, 0 left
-0.83  Archers (red) DIES
-0.83  slap on Archers (red) 2, 179, 0 left
-0.83  Archers (red) 2 DIES
-1.12-1.80  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1342 left
-2.12-2.52  red right Princess Tower is hit 3 times, 1997 left
+0.45  slap on Archers (red), 179, he slides 20.2 px, 73 left
+0.45  slap on Archers (red) 2, 179, he slides 20.2 px, 73 left
+0.47  Archers (red) hits Berserker (blue) for 95, 1655 left
+0.48  Archers (red) 2 hits Berserker (blue) for 95, 1560 left
+0.72  slap on Archers (red), 179, 0 left
+0.72  Archers (red) DIES
+0.72  slap on Archers (red) 2, 179, 0 left
+0.72  Archers (red) 2 DIES
+1.12-1.78  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1342 left
+2.10-2.50  red right Princess Tower is hit 3 times, 1997 left
 2.55  a tower, bomb or spell hits Berserker (blue) for 109, 1233 left
-2.72-3.32  red right Princess Tower is hit 4 times, 1281 left
+2.70-3.30  red right Princess Tower is hit 4 times, 1281 left
 3.35  a tower, bomb or spell hits Berserker (blue) for 109, 1124 left
-3.52-3.92  red right Princess Tower is hit 3 times, 744 left
+3.50-3.90  red right Princess Tower is hit 3 times, 744 left
 
 ## Unit chaser whack
 
 0.00  Archers (red) and 1 more dropped at 422,390
 0.00  Berserker (blue) dropped at 422,456
-0.47  Archers (red) hits Berserker (blue) for 190, 1560 left
-0.48  slap on Archers (red), 179, he slides 21.9 px, 73 left
-0.48  slap on Archers (red) 2, 179, he slides 21.9 px, 73 left
-0.83  slap on Archers (red), 179, 0 left
-0.83  Archers (red) DIES
-0.83  slap on Archers (red) 2, 179, 0 left
-0.83  Archers (red) 2 DIES
-1.12-1.80  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1342 left
-2.12-2.52  red right Princess Tower is hit 3 times, 1997 left
+0.45  slap on Archers (red), 179, he slides 20.2 px, 73 left
+0.45  slap on Archers (red) 2, 179, he slides 20.2 px, 73 left
+0.47  Archers (red) hits Berserker (blue) for 95, 1655 left
+0.48  Archers (red) 2 hits Berserker (blue) for 95, 1560 left
+0.72  slap on Archers (red), 179, 0 left
+0.72  Archers (red) DIES
+0.72  slap on Archers (red) 2, 179, 0 left
+0.72  Archers (red) 2 DIES
+1.12-1.78  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1342 left
+2.10-2.50  red right Princess Tower is hit 3 times, 1997 left
 2.55  a tower, bomb or spell hits Berserker (blue) for 109, 1233 left
-2.72-3.32  red right Princess Tower is hit 4 times, 1281 left
+2.70-3.30  red right Princess Tower is hit 4 times, 1281 left
 3.35  a tower, bomb or spell hits Berserker (blue) for 109, 1124 left
-3.52-3.92  red right Princess Tower is hit 3 times, 744 left
+3.50-3.90  red right Princess Tower is hit 3 times, 744 left

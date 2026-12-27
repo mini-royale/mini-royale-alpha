@@ -32,6 +32,7 @@ rep('if(u.key === "berserker" || CARDS[u.key].building){ u.atkT = 0; return; }',
 CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; rep('t:0.24, dur:0.24, rake:1', 't:%s, dur:%s, rake:1' % (CL, CL))
 rep('    var swPh = (u.atkT>0 && u.atkDur>0) ? 1 - u.atkT/u.atkDur : -1;', '    var swPh = (u.atkT>0 && u.atkDur>0) ? 1 - u.atkT/u.atkDur : -1; if(TR_K.push && u.bigN && u.spinT > 0) swPh = -1; /* a started swing still lands while he spins, but the picture stays the spin */')
 rep('var whk = u.key==="giantskel" ? whackOf(u) : null;', 'var whk = u.key==="giantskel" && !(TR_K.push && u.bigN && u.spinT > 0) ? whackOf(u) : null;')
+rep('(u.targetRef.key === "princess" || (u._jt||0) >= 2 || u.jamGo > 0)', '(u.targetRef.key === "princess" || (TR_K.push && u.key === "berserker") || (u._jt||0) >= 2 || u.jamGo > 0)') # both on the planks: she steps over to him instead of waiting in the middle of the bridge
 rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && riverBlock && u.key === "berserker" && d <= rng && uCorr26 && tCorr26) riverBlock = false; /* both on the planks and in reach: she stood idle half a second when he was at the edge of the bridge */
     if(TR_K.beat && u.key === "berserker" && u.plant > S.tick && !tgt.isTower){ if(d > rng) return; }
     else if(TR_K.hug && TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){

@@ -6,11 +6,11 @@ Start: golem red at 422,330 at 0 s; minipekka red at 422,262 at 1 s; berserker b
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 0 (0) |
-| Unit chaser | 4.1 | none | 0.28 (0.45) | 3 (3) | 4.7 (4.8) | 32 (35)% | 1.0 (1.8) | -65 (-94) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.27 (0.87) | 2 (23) | 4.7 (5.3) | 20 (21)% | 2.0 (1.9) | 8 (-30) | 0 (0) |
+| Unit chaser | 4.1 | none | 0.28 (0.35) | 3 (3) | 4.7 (4.7) | 32 (25)% | 1.0 (1.9) | -65 (-110) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.27 (0.66) | 2 (23) | 4.7 (5.0) | 20 (6)% | 2.0 (2.0) | 8 (-45) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
-Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 9, he 3, open 0.
+Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 10, he 2, open 0.
 
 ## Live now
 
