@@ -174,3 +174,7 @@ r('        else if(D.SPX.old && c.spell && !c.stun && c.dmg >= 400){ /* Fireball
 r('if(sc[q] > sc[0] + (XO[q - 1].pk ? D.PKT.m : D.SPX.m) &&', 'if(sc[q] > sc[0] + (XO[q - 1].pk ? D.PKT.m : XO[q - 1].fz ? D.FRZ.m : D.SPX.m) &&')
 r("        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hX + SL, dl:SL }]", "        if(D.FRZ && XO.some(function(o){ return o.fz; })) hX = Math.max(hX, D.FRZ.h);\n        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hX + SL, dl:SL }]")
 r('var fzi = afford(function(k,c){ return c.spell && !!c.freeze; });', 'var fzi = D.FRZ && !D.FRZ.old ? -1 : afford(function(k,c){ return c.spell && !!c.freeze; });')
+
+# BAN17 test gene D.BAN = [keys]: the bot never casts these spells (what is a card worth as the bot plays it?). Not for a shipped bot. Absent = no change.
+r('if(ELIX()>=c.cost && pred(k,c)) return i; } return -1; }', 'if(ELIX()>=c.cost && !(D.BAN && D.BAN.indexOf(k) >= 0) && pred(k,c)) return i; } return -1; }')
+r('if(k === "mirror" || el0 < c.cost || (D.SPX.on', 'if(k === "mirror" || el0 < c.cost || (D.BAN && D.BAN.indexOf(k) >= 0) || (D.SPX.on')
