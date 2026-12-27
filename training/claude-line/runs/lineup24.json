@@ -1,0 +1,19 @@
+{
+ "champ": [
+  "P1",
+  "ga9p",
+  "CHLp",
+  "ga7hs",
+  "F6hs"
+ ],
+ "chlg": [
+  "R8b",
+  "R5s",
+  "R7s",
+  "R4s",
+  "R11"
+ ],
+ "bots": "runs/upper24.json (R8b: runs/r8b.json, the first three as live)",
+ "engine": "n29-m",
+ "status": "PROPOSAL, waits for the owner"
+}
