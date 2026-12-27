@@ -1,8 +1,9 @@
 // Clips are named <id>-<stamp>.mp4; the stamp covers the four builds, the recorder and the situation, so an old clip can never pass for a new one. Only missing stamps are filmed, clips that no situation uses any more are deleted. "--list" prints id=file.
 // film every situation in zerk-scenes.js with all versions in one picture, two wide: node zerk-film.js <folder with zk*.html> [ids]   -> <folder>/zclips/<id>.mp4
 const { spawn, execFileSync } = require("child_process"), fs = require("fs"), path = require("path"), S = process.argv[2] + "/", O = S + "zclips/", Z = require("./zerk-scenes.js");
-const V = [["Live now", "zkLIVE", "#ffffff"], ["Muse's idea", "zkNEW", "#7dffb0"], ["First Mini Royale Live", "zkN", "#8fd3ff"], ["Perfect (Nov 21)", "zkW", "#ffb3c0"]], H = [["Live now", "zkLIVE", "#ffffff"], ["No big slap", "zkH1", "#8fd3ff"], ["Muse: 1.9 times", "zkA", "#7dffb0"], ["3 times", "zkH3", "#ffb3c0"]];
-const crypto = require("crypto"), sha = x => crypto.createHash("sha1").update(x).digest("hex"), bh = {}, H1 = b => bh[b] = bh[b] || sha(fs.readFileSync(S + b + ".html")), REC = sha(fs.readFileSync(path.join(__dirname, "clip.js"))), four = z => z.set === "H" ? H : V;
+const NOV = "knight valkyrie giant musketeer minipekka pekka prince berserker".split(" "); // the real Nov 21 game where every troop of the clip existed, else its push in today's game, and the title says so
+const V = z => [["Live now", "zkLIVE", "#ffffff"], ["Muse's idea", "zkNEW", "#7dffb0"], ["First Live (copy)", "zkN", "#8fd3ff"], z.drops.every(d => NOV.includes(d[2])) ? ["Perfect: real old game", "zkR1121", "#ffb3c0"] : ["Perfect (copy)", "zkW", "#ffb3c0"]];
+const crypto = require("crypto"), sha = x => crypto.createHash("sha1").update(x).digest("hex"), bh = {}, H1 = b => bh[b] = bh[b] || sha(fs.readFileSync(S + b + ".html")), REC = sha(fs.readFileSync(path.join(__dirname, "clip.js"))), four = V;
 const stamp = z => sha(JSON.stringify([z.drops, z.rage, z.cy, z.foe, z.secs, four(z).map(v => [v[0], H1(v[1])]), REC])).slice(0, 8), file = z => `${z.id}-${stamp(z)}`;
 if(process.argv[3] === "--list"){ Z.forEach(z => console.log(z.id + "=" + file(z) + ".mp4" + (fs.existsSync(O + file(z) + ".mp4") ? "" : " MISSING"))); process.exit(); }
 const only = process.argv[3] && process.argv[3].split(","), jobs = [], left = {}; fs.mkdirSync(O, { recursive:true });
