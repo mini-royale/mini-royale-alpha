@@ -2,8 +2,9 @@
 import sys, subprocess, re
 src = sys.argv[1]
 if len(sys.argv) > 3: # training copy: teacher tools go in first
-    import shutil; shutil.copy(src, sys.argv[2]); q = subprocess.run(['patch', '-s', sys.argv[2], sys.argv[3]], capture_output=True, text=True); assert q.returncode == 0, q.stdout; src = sys.argv[2]
+    import shutil; shutil.copy(src, sys.argv[2]); q = subprocess.run(['patch', '-s', '-N', sys.argv[2], sys.argv[3]], capture_output=True, text=True); assert q.returncode == 0, q.stdout; src = sys.argv[2]
 s = open(src).read()
+if 'function spellGate(' not in s and 'function spellGate(' in open(sys.argv[1]).read(): sys.exit('the patch took bot code OUT of the base (already applied there?)') # 12-27: -m engines n24..n27 lost the Muse bots' learned spell and defense parts this way
 def r(a, b, n=1):
     global s; assert s.count(a) == n, (s.count(a), a[:100]); s = s.replace(a, b)
 # CARD1 the proposal net only knows the 37 old keys: indexOf = -1 sliced an empty embedding, so every score for a new card in hand was NaN. Unknown card -> closest old card (own keys win once the net is retrained).
