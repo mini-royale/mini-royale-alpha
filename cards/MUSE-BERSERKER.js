@@ -1,4 +1,5 @@
-/* THE BERSERKER, YOURS TO EDIT, MUSE. This one file is a whole version of her: "Muse's file" in the owner's test room.
+/* THE BERSERKER, YOURS TO EDIT, MUSE. As it stands it is exactly the test room's "Unit chaser whack" (cards/berserker-versions.js).
+   As soon as a number or the code changes it is a version of its own and shows up there as "Muse's file".
 
    HOW TO USE IT
    1. Change numbers in MUSE below. Change the code in slap() only if numbers are not enough.

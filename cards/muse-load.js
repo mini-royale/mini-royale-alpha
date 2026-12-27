@@ -1,5 +1,10 @@
 /* reads cards/MUSE-BERSERKER.js for the test room and for try-muse.js: checks it, and turns its plain names into the room's own. Never part of the live game */
 var MUSE_NOW = null;
+/* is it still exactly Unit chaser whack (numbers and code)? then it is no version of its own */
+function museSame(N){ var M = N.M, w = BZ.get("whack").set, k, s = N.slap ? N.slap.toString().replace(/\/\/.*$/gm, "").replace(/\s+/g, "") : "", h = 7; for(k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) | 0; if(N.slap && h !== MUSE_SLAP) return false;
+  if(M.health !== 1750 || M.damage !== w.berserker.dmg || M.secondsBetweenSlaps !== w.berserker.atkSpd || M.runSpeed !== 70 || M.whackEvery !== 4 || M.whackEveryEnraged !== 6 || M.whackTimesFarther !== 1.85 || M.spinSeconds !== 0.55 || M.finishSwingSeconds !== w.zv.beat || M.chaseSpeed !== w.zv.chase) return false;
+  for(k in CARDS) if(CARDS[k].hp > 0 && !CARDS[k].building && N.px(k) !== BZ.pushOf(k, MASS[k] || 3)) return false; return true; }
+var MUSE_SLAP = -1553965836; // the slap() code as delivered, without comments and spaces
 function museRead(M, slap){ var bad = [], lim = { health:[100, 9000], damage:[0, 2000], secondsBetweenSlaps:[.05, 3], runSpeed:[10, 250], whackEvery:[1, 50], whackEveryEnraged:[1, 50], whackTimesFarther:[1, 8], spinSeconds:[.05, 2], finishSwingSeconds:[0, 2], chaseSpeed:[0, 4] };
   if(!M || typeof M !== "object") return { bad:["there is no  var MUSE = { ... }  in it"] };
   for(var k in lim) if(typeof M[k] !== "number" || !isFinite(M[k])) bad.push(k + " is missing or not a number"); else if(M[k] < lim[k][0] || M[k] > lim[k][1]) bad.push(k + " must be between " + lim[k][0] + " and " + lim[k][1]);
