@@ -2,5 +2,5 @@
 const fs=require("fs"),R=__dirname+"/../runs/",[dir,sb,n,nz,bf,nm,set]=process.argv.slice(2),L=JSON.parse(fs.readFileSync(R+"decklib3.json")),X=L[set||"train"],P=JSON.parse(fs.readFileSync(R+"teacher/conf17/v.json")),D=R+"teacher/"+dir+"/",O=["CHLb","ga9hx","R1h","MUSEqx","P2","F6h","CHLp","MUSE7t"],V={[nm]:JSON.parse(fs.readFileSync(bf))},J=[];
 if(fs.existsSync(D+"jobs.json"))throw new Error(dir+" exists");fs.mkdirSync(D,{recursive:true});O.forEach(o=>V[o]=P[o]);const H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0};
 for(let i=0;i<n;i++){const s=+sb+i,o=O[i%8],d=X[H(s)%X.length];let e=X[H(s+7e6)%X.length];if(e===d)e=X[(H(s+7e6)+1)%X.length];const w=(i>>3)%2;for(const [a,b] of[[d,e],[e,d]])J.push({pair:nm+">"+o,seed:s,a:w?o:nm,b:w?nm:o,deckP:w?b:a,deckE:w?a:b})}
-for(let i=0;i<nz;i++){const s=+sb+500000+i,o=O[i%8],w=(i>>3)%2,a=X[H(s)%X.length],b=L.zerk[H(s+7e6)%L.zerk.length];J.push({pair:nm+">"+o,seed:s,a:w?o:nm,b:w?nm:o,deckP:w?b:a,deckE:w?a:b})}
+const Z=set==="test"?L.zerkTest:L.zerk;for(let i=0;i<nz;i++){const s=+sb+500000+i,o=O[i%8],w=(i>>3)%2,a=X[H(s)%X.length],b=Z[H(s+7e6)%Z.length];J.push({pair:nm+">"+o,seed:s,a:w?o:nm,b:w?nm:o,deckP:w?b:a,deckE:w?a:b})}
 fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(J.length,"games");
