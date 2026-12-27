@@ -178,3 +178,16 @@ r('var fzi = afford(function(k,c){ return c.spell && !!c.freeze; });', 'var fzi 
 # BAN17 test gene D.BAN = [keys]: the bot never casts these spells (what is a card worth as the bot plays it?). Not for a shipped bot. Absent = no change.
 r('if(ELIX()>=c.cost && pred(k,c)) return i; } return -1; }', 'if(ELIX()>=c.cost && !(D.BAN && D.BAN.indexOf(k) >= 0) && pred(k,c)) return i; } return -1; }')
 r('if(k === "mirror" || el0 < c.cost || (D.SPX.on', 'if(k === "mirror" || el0 < c.cost || (D.BAN && D.BAN.indexOf(k) >= 0) || (D.SPX.on')
+
+# SPA18 genes in D.SPX: all = 1: Lightning and Fireball (2: also Arrows and Zap) are only cast through the look-ahead and the old rules for them are off. (Old: Lightning, 6 elixir, was cast by the ZAP rule for 1.5 elixir of targets.) ep = extra price per elixir of any planned damage spell, on top of the margin m; chip = 0 drops "Rocket at a tower because there is elixir". Absent = no change.
+r('        else if(k === "freeze"){ if(D.FRZ){', """        else if(D.SPX.all && (k === "lightning" || k === "fireball" || (D.SPX.all > 1 && (k === "arrows" || k === "zap")))){
+          var sR = c.radius, sv = function(x, y){ var h = foesNR.filter(function(q){ return Math.hypot(q.x - x, q.y - y) <= sR; }); if(k === "lightning") h = h.sort(function(p, q){ return q.hp - p.hp || p.uid - q.uid; }).slice(0, 3); return h.reduce(function(a, q){ return a + uv(q) * Math.min(1, c.dmg / q.hp) * (q.hp <= c.dmg ? 1 : .6); }, 0); }, sP = [];
+          foesNR.forEach(function(o){ var q = ledX(o, k === "fireball" ? 1 : .3); sP.push(q); foesNR.forEach(function(u){ if(u.uid > o.uid && Math.hypot(u.x - o.x, u.y - o.y) < 1.8 * sR){ var w = ledX(u, k === "fireball" ? 1 : .3); sP.push([(q[0] + w[0]) / 2, (q[1] + w[1]) / 2]); } }); prT.forEach(function(t){ if(Math.hypot(t.x - q[0], t.y - q[1]) < 1.8 * sR) sP.push([(t.x + q[0]) / 2, (t.y + q[1]) / 2]); }); });
+          var s1 = null, s1v = 0; sP.slice(0, 60).forEach(function(q){ if(!kingSafe(q[0], q[1], sR)) return; var v = sv(q[0], q[1]) + (c.towerDmg && prT.some(function(t){ return Math.hypot(t.x - q[0], t.y - q[1]) <= sR + t.r; }) ? c.towerDmg / 250 : 0); if(v > s1v){ s1v = v; s1 = q; } }); if(s1 && s1v >= .6 * c.cost) addX(i, s1[0], s1[1], s1v);
+          prT.forEach(function(t){ if(c.towerDmg && t.hp <= c.towerDmg && kingSafe(t.x, t.y, sR)) addX(i, t.x, t.y, 9); }); }
+        else if(k === "freeze"){ if(D.FRZ){""")
+r('if(prT.length && el0 >= 8.5 && hot.danger < 40) addX(i, prT[0].x', 'if(prT.length && el0 >= 8.5 && hot.danger < 40 && D.SPX.chip !== 0) addX(i, prT[0].x')
+r('XO[q - 1].fz ? D.FRZ.m : D.SPX.m)', 'XO[q - 1].fz ? D.FRZ.m : D.SPX.m + (D.SPX.ep && CARDS[XO[q - 1].k].spell && CARDS[XO[q - 1].k].dmg ? D.SPX.ep * CARDS[XO[q - 1].k].cost : 0))')
+r('c.dmg>=400 && !(D.SPX && k === "rocket")', 'c.dmg>=400 && !(D.SPX && (k === "rocket" || D.SPX.all))')
+r('var zi = afford(function(k,c){ return c.spell && !!c.stun; });', 'var zi = afford(function(k,c){ return c.spell && !!c.stun && !(D.SPX && D.SPX.all && (k === "lightning" || D.SPX.all > 1)); });')
+r('var ai2 = afford(function(k,c){ return c.spell && c.dmg>0 && c.radius>=56 && !c.stun && !c.freeze; });', 'var ai2 = afford(function(k,c){ return c.spell && c.dmg>0 && c.radius>=56 && !c.stun && !c.freeze && !(D.SPX && D.SPX.all && (k === "fireball" || (D.SPX.all > 1 && k === "arrows"))); });')
