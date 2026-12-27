@@ -375,3 +375,5 @@
 12-26 huntc10 DONE (1,800 fresh, 0 faults) vs R9: G1x10 .485+-.037, G2x11 .522+-.035, G2x16 .517+-.034. No lower bound above .50 -> no hole found, R9 PASSES the exploiter check. (Limit: 72 bent copies of our own brains; no test of a human.)
 12-26 sw3 complete: 26,371 matches. runs/fka4.json = whole-board attack net on 25,932 of them: held out +.0165+-.0016 at R9's margins, +.0167+-.0017 at .02/.02 (15k matches gave .0161 / .0177 -> more matches add nothing again).
   gen18 changed before any game: arms R9, GA, GB only (no defense arm) and 200 games per rival instead of 100 (2,400 in all). Same rule. arm_score.py now keys games by seat too.
+12-27 gen18 DONE (n24-m, 2,400 games, 0 faults), minus R9 (.789) on the same games: GA -.001+-.020 | GB +.000+-.017, about half of the games changed. Bar +.03 missed, bounds tight -> whole-board attack net CLOSED (code stays, off). A better held-out score on 20 s branches (+.0165 vs +.0120) did not turn into wins. R9 stays; generations without a new best since R9: 1.
+  Note on "room" (+.048 / +.036): both noise runs share the foe's real hand, so part of it is hidden information a fair bot can never use.
