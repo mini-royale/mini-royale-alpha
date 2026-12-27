@@ -8,7 +8,7 @@ def rep(a, b):
 t = re.search(r"<title>[^<]*</title>", h).group(0)
 h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)
 rep(t, '<title>Mini Royale test room</title><meta name="claude:search" content="A test room for a browser card-battle game with two lanes and towers. A person taps the arena to place any card for either side, slows down or repeats the scene, and changes card and tower numbers with sliders while the game runs.">')
-i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:1, big:1.85, every:4 };\n' % ver + h[i:]
+i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:1, big:1.85, every:4, chase:1.5 };\n' % ver + h[i:]
 # his hit-speed idea, the same code as the recordings (tests/hit-speed-berserker.py), on as soon as push is above 0: push (1 = 72 px / weight a slap), wt (how much weight counts), big, every
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);', 'u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? (TR_K.push ? 0.665 : 0.7) : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(TR_K.push && u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
@@ -20,7 +20,7 @@ function flingApply(fq){
 ''')
 CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; rep('t:0.24, dur:0.24, rake:1', 't:%s, dur:%s, rake:1' % (CL, CL))
 rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){
-      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*1.5, (d - near) / 60)); u._pvx = u._pvy = 0; d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
+      var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*TR_K.chase, (d - near) / 60)); u._pvx = u._pvy = 0; d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''')
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;', 'var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;', 'if(Math.abs(u.kby) < cut) u.kby = 0;')
