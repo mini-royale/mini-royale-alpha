@@ -60,3 +60,6 @@ I asked what you have before I had read your "Balance test room" section; it ans
 
 ## Standing art wishes from the owner
 Only improve what exists. Barrel art is perfect, keep it. Mirror: the first one, floating shards with the ghost. Rage: he will think of a new idea himself, maybe glowing purple; do not start on it.
+
+## Fights as text: no video needed (12-27, the owner asked for this for you)
+Start with `cards/fights/README.md` on branch `claude/new-cards`: 8 troops against the Berserker on the bridge, in Live, your idea, Unit chaser and Unit chaser whack, all in one table. Then `<card>.md`: settings against what the game did, wanted against measured push, every slap, WHACK, gap and hit back with its time. The `.csv` files hold every single frame; open them only when a line in the `.md` looks wrong. For any other fight the owner taps More, "Copy the fight report" in his test room and pastes it to you.
