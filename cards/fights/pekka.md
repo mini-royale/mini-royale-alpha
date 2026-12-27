@@ -1,4 +1,4 @@
-# Fight report (test room 17 · version 48)
+# Fight report (test room 18 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -11,13 +11,13 @@ Start: P.E.K.K.A red at 422,390; Berserker OP blue at 422,456
 | First slap (s) | 0.42 | 0.42 | 0.42 | 0.42 |
 | Fight ends after (s) | 3.85 | 3.48 | 2.87 | 3.48 |
 | Who is left | P.E.K.K.A 246 | P.E.K.K.A 1111 | P.E.K.K.A 1739 | P.E.K.K.A 1111 |
-| Slaps (WHACKs, live: big knocks) | 21 (3) | 12 (3) | 10 (0) | 12 (3) |
+| Slaps (WHACKs, live: big knocks) | 21 (3) | 12 (2) | 10 (0) | 12 (2) |
 | He flies per normal slap | 0.7 | 4.8 | 5 | 4.8 |
 | He flies per WHACK or big knock | 2.3 | 8 | - | 8 |
-| Out of her reach (s) | 0.00 | 0.60 | 0.00 | 0.60 |
+| Out of her reach (s) | 0.00 | 0.55 | 0.00 | 0.55 |
 | Widest gap | 0 | 5.7 | 0 | 5.7 |
 | He hits her (times) | 3 | 2 | 2 | 2 |
-| Moved back in total | -3 | 61.7 | 48.6 | 61.7 |
+| Moved back in total | -3 | 57.9 | 48.6 | 57.9 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -30,7 +30,7 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Enraged measured | 201 | 269 | - | 269 |
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 | 0.20 |
-| WHACK or big knock on slap number | 1, 11, 15 | 4, 8, 12 | - | 4, 8, 12 |
+| WHACK or big knock on slap number | 1, 11, 15 | 4, 8 | - | 4, 8 |
 | Spin lasts (s) | 0.55 | 0.55 | - | 0.55 |
 
 ## Pure push, Muse's idea: wanted against measured
@@ -130,8 +130,7 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 3.48  Berserker OP blue is ENRAGED
 3.55  slap 10 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1649 left, he flies 4.8 px
 3.68  slap 11 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1380 left, he flies 4.8 px
-3.82  WHACK, slap 12 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1111 left, last hit
-3.85  gap opens: he is out of her reach, she has to run
+3.82  slap 12 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1111 left, last hit
 3.90  tower, bomb or spell hits Berserker OP blue for 109, 0 left
 3.90  Berserker OP blue DIES
 
@@ -176,7 +175,6 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 3.48  Berserker OP blue is ENRAGED
 3.55  slap 10 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1649 left, he flies 4.8 px
 3.68  slap 11 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1380 left, he flies 4.8 px
-3.82  WHACK, slap 12 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1111 left, last hit
-3.85  gap opens: he is out of her reach, she has to run
+3.82  slap 12 (enraged): Berserker OP blue hits P.E.K.K.A red for 269, he has 1111 left, last hit
 3.90  tower, bomb or spell hits Berserker OP blue for 109, 0 left
 3.90  Berserker OP blue DIES

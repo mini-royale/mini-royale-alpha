@@ -1,4 +1,4 @@
-# Fight report (test room 17 · version 48)
+# Fight report (test room 18 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -153,8 +153,6 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 5.02  Baby Golem red DIES
 5.22  Berserker OP blue hits Golemite red #3 for 179, 860 left
 5.22  Berserker OP blue hits Golemite red #4 for 179, 860 left
-5.42  Berserker OP blue hits Golemite red #3 for 179, 681 left
-5.42  Berserker OP blue hits Golemite red #4 for 179, 681 left
 5.43  Golemite red #4 hits Berserker OP blue for 84, 1407 left
 
 ## What happens, Unit chaser
@@ -225,6 +223,4 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 5.02  Baby Golem red DIES
 5.22  Berserker OP blue hits Golemite red #3 for 179, 860 left
 5.22  Berserker OP blue hits Golemite red #4 for 179, 860 left
-5.42  Berserker OP blue hits Golemite red #3 for 179, 681 left
-5.42  Berserker OP blue hits Golemite red #4 for 179, 681 left
 5.43  Golemite red #4 hits Berserker OP blue for 84, 1407 left

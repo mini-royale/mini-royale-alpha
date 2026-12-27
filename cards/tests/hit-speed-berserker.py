@@ -10,8 +10,8 @@ rep('dmg:134, range:16, atkSpd:0.14','dmg:%s, range:16, atkSpd:%s' % (dmg,slap))
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);','u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.665 : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){','o.lastHitT = S.tick; if(u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n','''function slapPush(att, v){ /* every slap knocks, the heavier the shorter; every 4th (raging 6th) is the big one with the spin. No stun, no lock break, his attack clock runs on */
-  if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = v.slapN %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
+  if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick; if(att.slapTk !== S.tick){ att.slapTk = S.tick; if(att.enraged && !att.slapR){ att.slapR = 1; att.slapC = 0; } att.slapC = (att.slapC||0) + 1; } /* her slaps count, as in the test room */
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), big = att.slapC %% (att.enraged ? 6 : 4) === 0, D = %s / Math.pow(MASS[v.key] || 3, %s) * (big ? %s : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.55; return; }
