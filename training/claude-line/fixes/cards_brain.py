@@ -191,3 +191,9 @@ r('XO[q - 1].fz ? D.FRZ.m : D.SPX.m)', 'XO[q - 1].fz ? D.FRZ.m : D.SPX.m + (D.SP
 r('c.dmg>=400 && !(D.SPX && k === "rocket")', 'c.dmg>=400 && !(D.SPX && (k === "rocket" || D.SPX.all))')
 r('var zi = afford(function(k,c){ return c.spell && !!c.stun; });', 'var zi = afford(function(k,c){ return c.spell && !!c.stun && !(D.SPX && D.SPX.all && (k === "lightning" || D.SPX.all > 1)); });')
 r('var ai2 = afford(function(k,c){ return c.spell && c.dmg>0 && c.radius>=56 && !c.stun && !c.freeze; });', 'var ai2 = afford(function(k,c){ return c.spell && c.dmg>0 && c.radius>=56 && !c.stun && !c.freeze && !(D.SPX && D.SPX.all && (k === "fireball" || (D.SPX.all > 1 && k === "arrows"))); });')
+
+# FKZ19 gene D.FKZ = {FKA, FKD}: these nets take over once the rival has SHOWN the Berserker (seenK: her first play is at least 22 ticks old; tracked info only). Absent = no change.
+r("if(D.FKA && valsL && ROLLING === 0 && !D.FKA.off){", "var fkA = D.FKZ && D.FKZ.FKA && seenK(\"berserker\") ? D.FKZ.FKA : D.FKA;\n    if(fkA && valsL && ROLLING === 0 && !fkA.off){")
+r("pickL = fkPick(D.FKA, pickL, 0, valsL, function(i){ return D.FKA.net.brd ? fkRowA(D.FKA.net.keys,", "pickL = fkPick(fkA, pickL, 0, valsL, function(i){ return fkA.net.brd ? fkRowA(fkA.net.keys,")
+r("if(D.FKD && cP.length > 1){ var Yf", "var fkD = D.FKZ && D.FKZ.FKD && seenK(\"berserker\") ? D.FKZ.FKD : D.FKD; if(fkD && cP.length > 1){ var Yf")
+r("b = fkPick(D.FKD, b, cP.findIndex(function(o){ return o[4] < 0; }), sc, function(i){ return fkRowD(D.FKD.net.keys,", "b = fkPick(fkD, b, cP.findIndex(function(o){ return o[4] < 0; }), sc, function(i){ return fkRowD(fkD.net.keys,")
