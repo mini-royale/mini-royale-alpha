@@ -8,28 +8,30 @@ def rep(a, b):
 t = re.search(r"<title>[^<]*</title>", h).group(0)
 h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)
 rep(t, '<title>Mini Royale test room</title><meta name="claude:search" content="A test room for a browser card-battle game with two lanes and towers. A person taps the arena to place any card for either side, slows down or repeats the scene, and changes card and tower numbers with sliders while the game runs.">')
-i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:1, big:1.85, every:4, chase:1.5, list:0 }, TR_W = {}; /* weight against her slaps, per card, filled by the room: push = 72 / weight. The normal weight (MASS) is not touched */\n' % ver + h[i:]
+i = h.index("var BUILD_VER"); h = h[:i] + 'var TR = { ver:"%s", sp:1 }, TR_K = { gapL:1.4, gapS:0.7, dist:1, shove:1, twirl:3, shape:0, ahead:178, side:245, tdmg:109, tcd:0.8, thp:2534, push:0, wt:1, big:1.85, every:4, chase:1.5, list:0, beat:0, hug:1 }, TR_W = {}; /* weight against her slaps, per card, filled by the room: push = 72 / weight. The normal weight (MASS) is not touched */\n' % ver + h[i:]
 # his hit-speed idea, the same code as the recordings (tests/hit-speed-berserker.py), on as soon as push is above 0: push (1 = 72 px / weight a slap), wt (how much weight counts), big, every
 rep('u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? 0.7 : 1);', 'u.cd = c.atkSpd * ((u.key==="berserker" && u.enraged) ? (TR_K.push ? 0.665 : 0.7) : 1);')
 rep('o.lastHitT = S.tick; if(c.knock && u.key==="berserker"){', 'o.lastHitT = S.tick; if(TR_K.push && u.key==="berserker"){ if(slapPush(u, o) && !launched) launched = o; } else if(c.knock && u.key==="berserker"){')
 rep('function flingApply(fq){\n  var v = fq.v;\n', '''function slapPush(att, v){ if(v.hp <= 0 || CARDS[v.key].building) return false; v.slapN = (v.slapN||0) + 1; v.slapT = S.tick;
-  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), big = v.slapN % (att.enraged ? ev + 2 : ev) === 0, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
+  var T = CARDS.berserker.atkSpd * (att.enraged ? 0.665 : 1), ev = Math.round(TR_K.every), big = TR_K.big > 1 && v.slapN % (att.enraged ? ev + 2 : ev) === 0, D = TR_K.push * 72 / Math.pow(TR_W[v.key] || MASS[v.key] || 3, TR_K.wt) * (big ? TR_K.big : 1), w = D * 7 / (1 - Math.exp(-7*T)), dx = v.x - att.x, dy = v.y - att.y, d = Math.hypot(dx, dy) || 1, q = { sp:1, v:v, kx:dx/d*w, ky:dy/d*w, twirl:big };
   if(TR_K.list && v.targetRef === att && (v.cd||0) <= 0.3 && d <= Math.max(CARDS[v.key].range, (v.r||13) - 3) + (att.r||13)){ v.swing = S.tick + 24; v.swingU = att.uid; } /* he was swinging at her: that hit still lands */
+  if(big && TR_K.beat && att.targetRef === v) att.plant = S.tick + Math.round(TR_K.beat * 60); /* she finishes the WHACK before she runs after him */
   if(FLING_Q) FLING_Q.push(q); else flingApply(q); return big; }
 function flingApply(fq){
-  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = 0.45; return; }
+  var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = TR_K.list ? 0.55 : 0.45; return; }
 ''')
 rep('var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13);', 'var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13); if(TR_K.list && u.swing >= S.tick && u.swingU === tgt.uid && u.cd <= 0.31) rng += 40;')
 rep('o.hp>0 && (swR ? (o === tgt', 'o.hp>0 && (TR_K.list && o === tgt && u.swing >= S.tick && u.swingU === o.uid ? true : swR ? (o === tgt')
 rep('(airP ? 12 : 52)', '(airP && !(TR_K.list && S.tick - (u.slapT||-99) < 30) ? 12 : 52)')
 rep('if(u.key === "berserker" || CARDS[u.key].building){ u.atkT = 0; return; }', 'if((u.key === "berserker" && !TR_K.list) || CARDS[u.key].building){ u.atkT = 0; return; }')
 CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; rep('t:0.24, dur:0.24, rake:1', 't:%s, dur:%s, rake:1' % (CL, CL))
-rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){
+rep('if(d <= rng && !riverBlock){', '''if(TR_K.beat && u.key === "berserker" && u.plant > S.tick && !tgt.isTower){ if(d > rng) return; }
+    else if(TR_K.hug && TR_K.push && u.key === "berserker" && !tgt.isTower && !CARDS[tgt.key].building && !riverBlock && d <= rng + 40 && (d <= rng || S.tick - (tgt.slapT||-99) < 30)){
       var near = Math.min(rng, Math.max(CARDS[tgt.key].range > 40 ? 16 : CARDS[tgt.key].range, (tgt.r||13) - 3) + (u.r||13)) - 1; if(d > near){ moveToward(u, tgt.x, tgt.y, Math.min(dt*TR_K.chase, (d - near) / 60)); u._pvx = u._pvy = 0; d = Math.hypot(tgt.x-u.x, tgt.y-u.y); if(d > rng) return; } }
     if(d <= rng && !riverBlock){''')
 rep('(Math.hypot(u.kbx||0,u.kby||0) <= 60 ? 14 : 7)*dt)', '(Math.hypot(u.kbx||0,u.kby||0) <= 60 && S.tick - (u.slapT||-99) > 30 ? 14 : 7)*dt)')
 rep('if(Math.abs(u.kbx) < 6) u.kbx = 0;', 'var cut = S.tick - (u.slapT||-99) > 30 ? 6 : 1; if(Math.abs(u.kbx) < cut) u.kbx = 0;'); rep('if(Math.abs(u.kby) < 6) u.kby = 0;', 'if(Math.abs(u.kby) < cut) u.kby = 0;')
-rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(TR_K.push ? Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1) : (0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);')
+rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'ag.rotate(TR_K.push && !TR_K.list ? Math.sin(u.spinT*22)*0.9*((u.kbx||0)>=0?1:-1) : (0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);')
 PAIR = '(sa.key === "berserker" && sa.targetRef === sb && S.tick - (sb.slapT||-99) <= 30)'; PAIR2 = '(sb.key === "berserker" && sb.targetRef === sa && S.tick - (sa.slapT||-99) <= 30)' # the three setup bugs of 12-26/27, as in tests/hit-speed-berserker.py
 rep('        if(skel641){ if(saSkel641){', '        if(sa.side !== sb.side){ if(%s) pushB = 0; else if(%s) pushA = 0; }\n        if(skel641){ if(saSkel641){' % (PAIR, PAIR2))
 rep('if(skel641 || hvy20){ slA64 = 0; slB64 = 0; }', 'if(skel641 || hvy20 || %s || %s){ slA64 = 0; slB64 = 0; }' % (PAIR, PAIR2))
