@@ -201,3 +201,8 @@ r("b = fkPick(D.FKD, b, cP.findIndex(function(o){ return o[4] < 0; }), sc, funct
 # CAP20 gene D.SPX.cap = most look-ahead steps per game tick for the spell planner: a bigger job is simulated in steps of 2 (3, ..) ticks, as PR.cap does. (R11 with 5 options ran 105-111 steps a tick, the live bots at most 71 -> 50 ms spikes.) Absent = no change.
 r("        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hX + SL, dl:SL }].concat(", "        var dtX = D.SPX.cap ? Math.max(1, Math.ceil((XO.length + 1) * (hX + SL) / SL / D.SPX.cap)) : 1, hS = Math.round((hX + SL) / dtX), dS = Math.round(SL / dtX);\n        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hS, dl:dS }].concat(")
 r("(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hX + SL, dl:SL }; })));", "(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hS, dl:dS }; }))); jobX.dt = dtX;")
+
+# ECO25 gene D.ECO = {el, est}: Elixir Collector goes down in quiet moments from `el` elixir on while the rival is counted at `est` or less (tracked count, no hidden data). (Old rule: 9+ elixir and nothing better to do = 13 plays in 64 matches, a dead card in hand.) Absent = no change.
+r("    if(D.SPX && ROLLING === 0 && SL > 0 && !emergency && ", """    if(D.ECO && ROLLING === 0 && !emergency && hot.danger < 10 && cold.danger < 10 && S.t > 70 && !S.ot && ELIX() >= D.ECO.el && EST() <= D.ECO.est && !foesNR.some(function(u){ return u.hp > 0 && Y(u.y) < 430; })){
+      var ecI = afford(function(k, c){ return !!c.pump; }); if(ecI >= 0 && PC(ecI, (MYT[0].hp <= MYT[1].hp ? 336 : 204), 168)) return; }
+    if(D.SPX && ROLLING === 0 && SL > 0 && !emergency && """)
