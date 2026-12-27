@@ -414,3 +414,4 @@
 12-27 rank24 (n29-m, 1,820, 365M, balanced decks): live P2, MUSE7t, MUSEq, F6h, ga7h, ga9h, R8b against runs/upper24.json (six with spell fixes + phone limits, R11). For the line-up proposal.
 12-27 rank24 DONE (1,820, 0 faults), Elo +-25..37: R11 +141, R4s +92, R6s +81, R7s +73, R5s +57, R8b +33 (live Challenger 5), F6hs -13, ga7hs -24, F6h -37, ga7h -52, ga9h -71, MUSE7t -83, P2 -90 (live Champion 5), MUSEq -108.
   PROPOSAL runs/lineup24.json: Champion 1-3 as live, 4 ga7hs, 5 F6hs; Challenger 1 R8b, 2 R5s, 3 R7s, 4 R4s, 5 R11. Replaces the 12-26 six-bot proposal. Waits for the owner; then test copy of 48, warm-up on the loading screen, seat_check, recheck on final 48.
+12-27 hunt11 (n29-m, seed 11, target R11, 3 generations, balanced train decks LIB=3): bases R11, owner-style OW1-OW5 with R11's nets and spell play, OW1 / OW2 as in hunt10. Best 3 -> huntc11, 600 fresh each: lower bound > .50 = a real hole and R11 keeps no seat claim until fixed.
