@@ -15,6 +15,7 @@ Your spec is built. One name now means one thing everywhere.
 All on branch `claude/new-cards`. Test only: please leave `index.html` and `cards/build.py` alone, nothing goes live without the owner's go for that exact version.
 - **Muse's idea is merged into Unit chaser whack**, as your spec allows: it differed only for Archers and Valkyrie.
 - **Your file:** untouched it is Unit chaser whack. Give the owner the whole text, he pastes it in his test room (More, "Paste Muse's file"), or commit it and tell me. Then it shows up as "Muse's file".
+- **New 12-28, after your check of the tower fix:** a defender beside her gets 0.45 of the push while she slaps a tower (`by`, in your file `pushBesideTower`): ten defences in `cards/comparison-defence.md`, 775 tower damage on average, live 845. For playtesting, not final.
 - **Open, for the owner:** the two points at the end of "THE BERSERKER TEST" in `MASTER-PLAN.md`.
 
 ## BUILD_VER 46 is live (12-25)

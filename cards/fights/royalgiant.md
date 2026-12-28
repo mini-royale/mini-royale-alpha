@@ -1,4 +1,4 @@
-# Fight report (test room 21 · version 48)
+# Fight report (test room 22 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 

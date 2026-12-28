@@ -1,6 +1,6 @@
 # The Berserker comparison
 
-Three versions, defined once in `cards/berserker-versions.js`: **Live now** (In the game today, for reference: 134 damage, almost 7 slaps a second, small nudges and a big knock now and then.) **Unit chaser** (179 damage, 5 slaps a second, 1750 health. Every slap pushes by the list and she runs after him. No WHACK, no spin.) **Unit chaser whack** (The same numbers and the same push. Every 4th slap (6th when enraged) is a WHACK: 1.85 times as far, he spins 0.55 s, she finishes her swing for 0.3 s before she runs.)
+Three versions, defined once in `cards/berserker-versions.js`: **Live now** (In the game today, for reference: 134 damage, almost 7 slaps a second, small nudges and a big knock now and then.) **Unit chaser** (179 damage, 5 slaps a second, 1750 health. Every slap pushes by the list and she runs after him. No WHACK, no spin. While she slaps a tower, a defender beside her gets 45% of the push.) **Unit chaser whack** (The same numbers and the same push. Every 4th slap (6th when enraged) is a WHACK: 1.85 times as far, he spins 0.55 s, she finishes her swing for 0.3 s before she runs. While she slaps a tower, a defender beside her gets 45% of the push and no WHACK.)
 
 Numbers, text and videos all come from the test room's own engine. One file per scene, with every hit. Test only, nothing here is live.
 
@@ -105,10 +105,10 @@ Wanted: A good answer: pushed back some, his bomb and the tower matter.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.8 seen | 6.8 seen | 0.00 (0.01) | 0 (0) | 3.8 (3.7) | 3 (10)% | 3.0 (2.8) | 7 (7) | 1206 (1217) |
-| Unit chaser | 7.2 | none | 0.17 (0.15) | 12 (11) | 4.0 (4.1) | 31 (31)% | 2.0 (2.0) | -10 (-8) | 2534 (2534) |
-| Unit chaser whack | 7.2 | 13.3 | 0.37 (0.38) | 11 (12) | 4.4 (4.5) | 31 (31)% | 2.0 (2.0) | -13 (-10) | 2534 (2534) |
+| Unit chaser | 7.2 | none | 0.00 (0.00) | 0 (0) | 3.6 (3.6) | 3 (7)% | 3.0 (3.0) | -20 (-17) | 895 (1029) |
+| Unit chaser whack | 7.2 | 13.3 | 0.37 (0.50) | 7 (7) | 3.5 (4.1) | 3 (6)% | 3.0 (2.9) | -19 (-59) | 895 (1029) |
 
-She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
+She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 9 / 3
 
 ### [Knight dropped up top to defend](top-knight.md)
 
@@ -117,8 +117,8 @@ Wanted: Tough enough to buy time.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.7 seen | 25.6 seen | 0.25 (0.29) | 8 (8) | 3.3 (3.1) | 34 (39)% | 3.0 (2.5) | 4 (4) | 1206 (1217) |
-| Unit chaser | 12.4 | none | 0.17 (0.16) | 20 (14) | 3.2 (3.1) | 53 (53)% | 1.0 (1.0) | 5 (5) | 2534 (2534) |
-| Unit chaser whack | 12.4 | 22.9 | 0.77 (0.71) | 23 (23) | 3.8 (3.8) | 53 (53)% | 1.0 (1.0) | 11 (10) | 2534 (2534) |
+| Unit chaser | 12.4 | none | 0.00 (0.00) | 0 (0) | 1.6 (1.6) | 66 (63)% | 1.0 (1.3) | 3 (6) | 1253 (999) |
+| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.56) | 23 (23) | 2.0 (2.2) | 59 (51)% | 1.0 (1.5) | 6 (8) | 1253 (999) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -155,8 +155,8 @@ Wanted: Tough enough to buy time.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.2 seen | 31.7 seen | 0.60 (0.60) | 10 (11) | 3.9 (3.5) | 32 (37)% | 2.0 (1.8) | 9 (12) | 1206 (1128) |
-| Unit chaser | 12.4 | none | 0.20 (0.14) | 9 (9) | 3.0 (3.0) | 50 (51)% | 1.0 (1.0) | 3 (8) | 2534 (2323) |
-| Unit chaser whack | 12.4 | 22.9 | 0.68 (0.68) | 22 (22) | 3.8 (3.7) | 50 (49)% | 1.0 (1.1) | 7 (12) | 2534 (2323) |
+| Unit chaser | 12.4 | none | 0.00 (0.01) | 0 (0) | 1.6 (1.6) | 63 (62)% | 1.0 (1.0) | 9 (12) | 537 (627) |
+| Unit chaser whack | 12.4 | 22.9 | 0.77 (0.71) | 22 (22) | 3.2 (2.7) | 26 (39)% | 2.0 (1.6) | 9 (13) | 537 (627) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 

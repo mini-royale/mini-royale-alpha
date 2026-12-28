@@ -22,6 +22,8 @@ var MUSE = {
     otherLight: 18               // not named above, weight below 5: Archers, Goblins, Barbarians, Mini P.E.K.K.A, Hog Rider
   },
 
+  pushBesideTower: 0.45,         // while she slaps a tower: how much of the push a defender beside her gets (0 to 1), and no WHACK for him
+
   whackEvery: 4,                 // every 4th slap of hers is a WHACK
   whackEveryEnraged: 6,
   whackTimesFarther: 1.85,       // 1 = no WHACK at all
