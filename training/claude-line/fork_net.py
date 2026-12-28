@@ -30,6 +30,21 @@ for d in DS:
                             tm,tf=b['tm'],b['tf']
                             if fl:tm=[tm[1],tm[0],tm[2]];tf=[tf[1],tf[0],tf[2]]
                             r=r+[x['t']/10800,x['el']/10,x['est']/10,(540-s[0] if fl else s[0])/540,s[1]/820]+a+[v/2534 for v in tm+tf]+g4+hk+cd
+                    elif KIND=='S': # spell planner: board seen from the aimed lane, card, spot, what stands there; no cast = lane of the best cast
+                        b=x['b'];hold=x['xy'][q]==0;s=next(v for v in [x['xy'][q]]+x['xy'] if v);fl=s[0]>=270;g4=[0.]*(4*NK);cd=[0.]*NK;hk=[0.]*NK;a=[0.]*4;n=[0.]*6
+                        for u in b['u']:
+                            w=(0 if u[1] else 2)+(0 if (u[2]>=270)==fl else 1);a[w]=max(a[w],(u[3] if u[1] else 820-u[3])/820)
+                            if u[0] in KI:g4[w*NK+KI[u[0]]]+=u[4]/1000
+                            if not hold:
+                                ds=math.hypot(u[2]-s[0],u[3]-s[1]);z=0 if u[1] else 3
+                                if ds<60:n[z]+=u[4]/1000;n[z+1]+=.2
+                                if ds<120:n[z+2]+=u[4]/1000
+                        for h in b['h']:
+                            if h in KI:hk[KI[h]]=1.
+                        if not hold and x['k'][q] in KI:cd[KI[x['k'][q]]]=1.
+                        tm,tf=b['tm'],b['tf']
+                        if fl:tm=[tm[1],tm[0],tm[2]];tf=[tf[1],tf[0],tf[2]]
+                        r=[x['t']/10800,x['el']/10,x['est']/10,float(hold),0 if hold else (540-s[0] if fl else s[0])/540,0 if hold else s[1]/820]+n+a+[v/2534 for v in tm+tf]+g4+hk+cd
                     else:
                         o=x['o'][q];fl=x['ax']>=270;xo=(540-o[1] if fl else o[1])/540;hk=[0.]*NK
                         if o[0]:hk[KI[o[0]]]=1.
@@ -50,7 +65,7 @@ for d in DS:
                                 if h in KI:hh[KI[h]]=1.
                             r=r+a+g4+hh
                     X.append(np.array(r,'f'));Y.append(p[q]-p[0]);DI.append(di);GI.append(gi);VAL.append((x['val'][q]-x['val'][0])/(1 if KIND=='A' else 500));HOLD.append(x['k'][q].startswith('hold'))
-                SRC.append(DS.index(d));ZK.append(any(u[0]=='berserker' and not u[1] for u in (x['b']['u'] if KIND=='A' else x['u'])) if (KIND=='D' or 'b' in x) else False)
+                SRC.append(DS.index(d));ZK.append(any(u[0]=='berserker' and not u[1] for u in (x['b']['u'] if KIND!='D' else x['u'])) if (KIND=='D' or 'b' in x) else False)
                 di+=1
 X=np.stack(X);Y=np.array(Y,'f');DI=np.array(DI);GI=np.array(GI);VAL=np.clip(np.array(VAL,'f'),-6,6)
 first=np.r_[True,DI[1:]!=DI[:-1]];st=np.where(first)[0];ND=len(st);ln=np.diff(np.r_[st,len(DI)]);M=ln.max();ix=np.full((ND,M),-1)
@@ -84,9 +99,13 @@ if os.environ.get('OLD'): # held-out comparison with a net already in use (it mu
     v=torch.tensor(a.astype('f'))[J];v=v-v[:,:1]+W0['o'];v[:,0]=0;PN=P;P=v.masked_fill(~m,-1e9)
     for mar,hm in((0,0),(.01,.05),(0,9)):print('OLD NET margin play %.2f hold %.2f |'%(mar,hm),pol(torch.tensor(float(mar)),torch.tensor(float(hm))))
     _z('OLD');P=PN
+if KIND=='S': # split by what the bot itself chose
+    pk=HD[:,0].numpy()
+    for nm,Sx in(('own pick = cast',~pk),('own pick = no cast',pk)):
+        for w in((0,0),(.005,.005),(.01,.01)):print(nm,w,pol(torch.tensor(float(w[0])),torch.tensor(float(w[1])),Sx))
 n=fit(np.arange(ND));R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
 W={'nIn':X.shape[1],'h':HID,'mu':R(torch.tensor(mu)),'sd':R(torch.tensor(sd)),'l':R(n.l.weight*.1),'w1':R(n.a.weight),'b1':R(n.a.bias),'w2':R(n.b.weight),'k':n.k.item(),'o':n.o.item()}
-if KIND=='D' or BRD:W['keys']=KEYS
+if KIND!='A' or BRD:W['keys']=KEYS
 if BRD:W['brd']=1
 json.dump(W,open(out,'w'))
 with torch.no_grad():json.dump({'x':X[ix[:4,:3]].tolist(),'v':VAL[ix[:4,:3]].tolist(),'p':n(np.arange(4))[:,:3].tolist()},open(out+'.check','w'))

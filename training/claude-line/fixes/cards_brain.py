@@ -240,3 +240,17 @@ r("    var top = ranked[0], pp0 = placeFor(top.c);", """    if(D.RF && D.RF.d &&
         u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:oR }), bR = 0;
       vR.forEach(function(v, i){ if(v > (bR ? vR[bR] : vR[0] + D.PROP.m / 500)) bR = i; }); if(oR[bR][4] < 0) return false; mem.lastDefKey = oR[bR][0]; return PC(oR[bR][4], oR[bR][1], oR[bR][2]); }
     var top = ranked[0], pp0 = placeFor(top.c);""")
+# FKS32 gene D.SPX.fk = {net, m, hm}: correction net for the spell planner, learned from real branches (tools/fork_rec.js KINDS=S, fork_net.py S). It sees the board the way the player does (foe troops after 22 ticks, no burrowed ones) and may swap the planner's pick for another cast (margin m) or for no cast (margin hm). Absent = no change.
+r("function propScore(N, x){", """function fkRowS(K, b, t, el, est, o, ref){ /* b = {h, tm, tf, u:[[key, mine, x, y, hp]]} own frame; o = [key, x, y] or null = no cast; ref = spot whose lane counts */
+  var z = function(n){ var a = []; while(n--) a.push(0); return a; }, s = o || ref, fl = s[1] >= 270, N = K.length, g = z(4 * N), hk = z(N), cd = z(N), a = [0, 0, 0, 0], n = [0, 0, 0, 0, 0, 0], j;
+  b.u.forEach(function(u){ var w = (u[1] ? 0 : 2) + ((u[2] >= 270) === fl ? 0 : 1); a[w] = Math.max(a[w], (u[1] ? u[3] : 820 - u[3]) / 820); j = K.indexOf(u[0]); if(j >= 0) g[w * N + j] += u[4] / 1000;
+    if(o){ var dx = u[2] - s[1], dy = u[3] - s[2], d2 = dx * dx + dy * dy, q = u[1] ? 0 : 3; if(d2 < 3600){ n[q] += u[4] / 1000; n[q + 1] += .2; } if(d2 < 14400) n[q + 2] += u[4] / 1000; } });
+  b.h.forEach(function(h){ j = K.indexOf(h); if(j >= 0) hk[j] = 1; }); if(o && (j = K.indexOf(o[0])) >= 0) cd[j] = 1;
+  var f = function(q){ q = fl ? [q[1], q[0], q[2]] : q; return q.map(function(v){ return v / 2534; }); };
+  return [t / 10800, el / 10, est / 10, o ? 0 : 1, o ? (fl ? 540 - s[1] : s[1]) / 540 : 0, o ? s[2] / 820 : 0].concat(n, a, f(b.tm), f(b.tf), g, hk, cd); }
+function propScore(N, x){""")
+r("&& (!b || sc[q] > sc[b])) b = q; if(b) doX(XO[b - 1]); } };", """&& (!b || sc[q] > sc[b])) b = q;
+          if(D.SPX.fk && !XO.some(function(o){ return o.i2 != null; })){ var Fs = D.SPX.fk, tS = function(t){ return Math.round(Math.max(0, t.hp)); }, bS = { h:HAND.slice(), tm:(side==="E"?S.towersE:S.towersP).map(tS), tf:(side==="E"?S.towersP:S.towersE).map(tS), u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (!u.burrowed && (u.born||0) <= S.tick - 22)); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }) };
+            var eS = Math.round(ELIX()*10)/10, fS = Math.round(EST()*10)/10, oS = function(q){ var o = XO[q - 1]; return [o.k, Math.round(o.x), Math.round(Y(o.y))]; }, rS = oS(b || 1), b0S = b, wS = function(q){ return fkScore(Fs.net, fkRowS(Fs.net.keys, bS, S.tick, eS, fS, q ? oS(q) : null, rS), (sc[q] - sc[b0S]) / 500); }, s0S = wS(b), vS = 0;
+            for(var qS = 0; qS <= XO.length; qS++) if(qS !== b0S){ var dS2 = wS(qS) - s0S + Fs.net.o - (qS ? Fs.m : Fs.hm); if(dS2 > vS){ vS = dS2; b = qS; } } }
+          if(b) doX(XO[b - 1]); } };""")
