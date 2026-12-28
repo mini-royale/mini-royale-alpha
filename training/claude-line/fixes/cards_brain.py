@@ -221,3 +221,8 @@ r('HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost) return; var s
 r('if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)', 'if(!c.spell && !c.building && !(D.BAN && D.BAN.indexOf(k) >= 0) && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)')
 r('if(qi !== i && q !== "mirror" && !d.spell', 'if(qi !== i && q !== "mirror" && !(D.BAN && D.BAN.indexOf(q) >= 0) && !d.spell')
 r('if(!c.spell && !c.building && c.cost <= ELIX() && c.hp > lkH)', 'if(!c.spell && !c.building && !(D.BAN && D.BAN.indexOf(k) >= 0) && c.cost <= ELIX() && c.hp > lkH)')
+
+# SPW30 genes in D.SPX: w = {..} changes evaluation weights for the spell planner only (w.cnt 1 = a group's body counts as its share of the card, not as a whole card, so Barbarians or Goblins no longer make Lightning look cheap); pr = {card: price per elixir} instead of ep. Absent = no change.
+r("        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hS, dl:dS }]", "        var wX = D.SPX.w ? Object.assign({}, D.W || LA_W, D.SPX.w) : D.W || LA_W;\n        var jobX = laJob(side, D, [{ fn:null, W:wX, h:hS, dl:dS }]")
+r("(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hS, dl:dS }", "(Y(1) < Y(2) ? -22 : 22)); }, W:wX, h:hS, dl:dS }")
+r("(D.SPX.ep && CARDS[XO[q - 1].k].spell && CARDS[XO[q - 1].k].dmg ? D.SPX.ep * CARDS[XO[q - 1].k].cost : 0)", "(D.SPX.ep && CARDS[XO[q - 1].k].spell && CARDS[XO[q - 1].k].dmg ? (D.SPX.pr && D.SPX.pr[XO[q - 1].k] != null ? D.SPX.pr[XO[q - 1].k] : D.SPX.ep) * CARDS[XO[q - 1].k].cost : 0)")
