@@ -1,0 +1,6 @@
+// atk_count.js <dir> <games>: attack moments of R11 per match (hook __fkH, n37-f), by the elixir before the play, and all its plays by who decided
+const fs=require("fs"),{setup,duel,addVariants}=require("../pool.js"),[d,n]=process.argv.slice(2),D=__dirname+"/../runs/teacher/"+d+"/",env=setup();addVariants(env,JSON.parse(fs.readFileSync(D+"v.json")));
+env.run(`window.__ac=[];window.__pl=[];window.__fkH=function(side,rows,pick,vals,LC){__ac.push([side,S.tick,side==="E"?S.elixirE:S.elixirP]);return pick;};var _pc=playCard;playCard=function(side,i,x,y){var e=side==="E"?S.elixirE:S.elixirP,r=_pc.apply(null,arguments);if(r!==false&&ROLLING===0)__pl.push([side,S.tick,e]);return r;}`);
+let g=0,a=0,p=0,A=[0,0,0],P=[0,0,0];const b=e=>e<4.5?0:e<8?1:2;
+JSON.parse(fs.readFileSync(D+"jobs.json")).slice(-n).forEach(j=>{const s=j.a==="R11"?"P":"E";env.run("__ac.length=0;__pl.length=0");duel(env,j.seed,j.a,j.b,j.deckP,j.deckE);const q=JSON.parse(env.run("JSON.stringify([__ac,__pl])"));g++;q[0].filter(v=>v[0]===s).forEach(v=>{a++;A[b(v[2])]++});q[1].filter(v=>v[0]===s).forEach(v=>{p++;P[b(v[2])]++})});
+console.log(g,"matches; attack moments a match",(a/g).toFixed(2),"by elixir <4.5/4.5-8/8+",A.map(v=>(v/g).toFixed(2)).join(" "),"| all plays a match",(p/g).toFixed(1),"by elixir",P.map(v=>(v/g).toFixed(1)).join(" "));
