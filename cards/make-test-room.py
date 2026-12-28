@@ -74,7 +74,7 @@ rep('if(S.tick - (u.wetAt||-999) < 180) go26 = bxT26;', 'if(!TR_K.old && S.tick 
 rep('  u.x = Math.max(Math.min(24, px27)', '  if(TR_K.old){ u.x = Math.max(24, Math.min(AW-24, u.x)); u.y = Math.max(10, Math.min(AH-10, u.y)); } else u.x = Math.max(Math.min(24, px27)'); rep(' u.y = Math.max(Math.min(10, py27)', ' if(!TR_K.old) u.y = Math.max(Math.min(10, py27)')
 rep('{ var wx26 = u26.x;', '{ if(TR_K.old){ u26.x = Math.max(24, Math.min(AW-24, u26.x)); return; } var wx26 = u26.x;')
 rep('var drawXU = u.x < 24 || u.x > AW-24 ?', 'var drawXU = !TR_K.old && (u.x < 24 || u.x > AW-24) ?')
-SC = __import__("subprocess").check_output(["node", "-e", "console.log(JSON.stringify(require(process.argv[1]).map(z => ({ id:z.id, group:z.group, title:z.title, drops:z.drops }))))", os.path.join(HERE, "tests/zerk-scenes.js")], text=True).strip()
+SC = __import__("subprocess").check_output(["node", "-e", "const f = (p, now) => require(p).filter(z => !now || z.film).map(z => ({ id:z.id, now, group:(now ? 'Videos now: ' : 'Archive videos: ') + z.group, title:z.title, drops:z.drops })); console.log(JSON.stringify(f(process.argv[1], 1).concat(f(process.argv[2], 0))))", os.path.join(HERE, "comparison-scenes.js"), os.path.join(HERE, "tests/zerk-scenes.js")], text=True).strip()
 rep('simAcc += dt * (', 'simAcc += dt * TR.sp * (')
 j = "var ARCHIVE = " + SC + ";\nvar MUSE_FILE = " + json.dumps(open(os.path.join(HERE, "MUSE-BERSERKER.js"), encoding="utf8").read()).replace("</", "<\\/") + ";\n" + open(os.path.join(HERE, "test-room.js"), encoding="utf8").read(); assert "</script" not in j
 k = h.rindex("</body>"); h = h if ENGINE else h[:k] + "<script>\n" + j + "</script>\n" + h[k:]
