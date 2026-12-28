@@ -1,0 +1,4 @@
+// mk_rt.js <dir> <seed> <pairs>: teacher ceiling games: R11 (taught) against R11b, two train decks each way round, sides alternate, so an untaught bot scores exactly .5 on average
+const fs=require("fs"),[d,s0,n]=process.argv.slice(2),L=JSON.parse(fs.readFileSync(__dirname+"/../runs/decklib3.json")).train,D=__dirname+"/../runs/teacher/"+d;let r=+s0;const u=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296};for(let i=0;i<50;i++)u();
+const dk=x=>Array.isArray(x)?x:x.deck||x.d||x.cards,J=[];for(let i=0;i<+n;i++){const A=dk(L[Math.floor(u()*L.length)]),B=dk(L[Math.floor(u()*L.length)]),t=i%2;for(const [x,y] of [[A,B],[B,A]])J.push(t?{pair:"rt",seed:+s0+i,a:"R11b",b:"R11",deckP:y,deckE:x}:{pair:"rt",seed:+s0+i,a:"R11",b:"R11b",deckP:x,deckE:y})}
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"/jobs.json",JSON.stringify(J));fs.copyFileSync(__dirname+"/../runs/teacher/fkw1/v.json",D+"/v.json");console.log(J.length,JSON.stringify(J[0]));
