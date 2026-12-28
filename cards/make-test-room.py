@@ -21,7 +21,7 @@ rep('function flingApply(fq){\n  var v = fq.v;\n', '''function slapPush(att, v){
 function flingApply(fq){
   var v = fq.v; if(fq.sp){ v.kbx = fq.kx; v.kby = fq.ky; v.pushedT = Math.max(v.pushedT||0, 0.1); if(fq.twirl) v.spinT = TR_K.list === 3 && MUSE_NOW ? MUSE_NOW.M.spinSeconds : 0.55; return; }
 ''')
-rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', 'var spD = TR_K.list === 3 && MUSE_NOW ? MUSE_NOW.M.spinSeconds : 0.55; ag.rotate((spD-Math.min(spD,u.spinT))/spD*Math.PI*2*dirU);')
+rep('ag.rotate((0.55-Math.min(0.55,u.spinT))/0.55*Math.PI*2*dirU);', '{ var spD = TR_K.list === 3 && MUSE_NOW ? MUSE_NOW.M.spinSeconds : 0.55; ag.rotate((spD-Math.min(spD,u.spinT))/spD*Math.PI*2*dirU); }')
 rep('function moveToward(u, tx, ty, dt){\n', 'function moveToward(u, tx, ty, dt){\n  if(TR_K.push && u.bigN && u.spinT > 0) return; /* WHACKED: he stays where he was thrown until the spin is over, he does not walk back in the air. He still hits */\n')
 rep('var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13);', 'var rng = Math.max(c.range, (u.r||13) - 3) + (tgt.r||13); if(TR_K.list && u.swing >= S.tick && u.swingU === tgt.uid && u.cd <= 0.31) rng += 40;')
 rep('o.hp>0 && (swR ? (o === tgt', 'o.hp>0 && (TR_K.list && o === tgt && u.swing >= S.tick && u.swingU === o.uid ? true : swR ? (o === tgt')
@@ -31,7 +31,12 @@ rep('(airP ? 12 : 52)', '(airP && !(TR_K.list && S.tick - (u.slapT||-99) < 30) ?
 rep('if(u.key === "berserker" || CARDS[u.key].building){ u.atkT = 0; return; }', 'if((u.key === "berserker" && !TR_K.list) || CARDS[u.key].building){ u.atkT = 0; return; }')
 CL = '(TR_K.push ? Math.min(0.24, c.atkSpd * (u.enraged ? 0.665 : 1)) : 0.24)'; rep('t:0.24, dur:0.24, rake:1', 't:%s, dur:%s, rake:1' % (CL, CL))
 rep('    var swPh = (u.atkT>0 && u.atkDur>0) ? 1 - u.atkT/u.atkDur : -1;', '    var swPh = (u.atkT>0 && u.atkDur>0) ? 1 - u.atkT/u.atkDur : -1; if(TR_K.push && u.bigN && u.spinT > 0) swPh = -1; /* a started swing still lands while he spins, but the picture stays the spin */')
-rep('var whk = u.key==="giantskel" ? whackOf(u) : null;', 'var whk = u.key==="giantskel" && !(TR_K.push && u.bigN && u.spinT > 0) ? whackOf(u) : null;')
+rep('var whk = u.key==="giantskel" ? whackOf(u) : null;', 'var spun = whackSpin(u), whk = u.key==="giantskel" && !spun ? whackOf(u) : null; if(spun){ if(SPIN_POSE[u.uid] && SPIN_POSE[u.uid].left) ag.scale(-1, 1); } else if(SPIN_POSE[u.uid]) SPIN_POSE[u.uid].left = !!(whk && whk.left);')
+# picture only: thrown by a WHACK he keeps the pose and the side he had when she hit him, until he lands; before, his own swing changed both in the middle of the spin
+rep('function frameForUnit(u){\n', '''var SPIN_POSE = {}; function whackSpin(u){ return !!(TR_K.push && u.bigN && u.spinT > 0); }
+function frameForUnit(u){ if(!u) return 0; var o = SPIN_POSE[u.uid]; if(whackSpin(u) && o && o.key === u.key) return o.f; var f = frameForUnit0(u); if(u.uid != null){ if(!o || o.key !== u.key) o = SPIN_POSE[u.uid] = { key:u.key, left:false }; o.f = f; } return f; }
+function frameForUnit0(u){\n''')
+rep('        if(u.charging) sqU *= 1 + 0.15*zChgP;\n      } else if(u.atkT>0){', '        if(u.charging) sqU *= 1 + 0.15*zChgP;\n      } else if(u.atkT>0 && !spun){')
 rep('(u.targetRef.key === "princess" || (u._jt||0) >= 2 || u.jamGo > 0)', '(u.targetRef.key === "princess" || (TR_K.push && u.key === "berserker") || (u._jt||0) >= 2 || u.jamGo > 0)') # both on the planks: she steps over to him instead of waiting in the middle of the bridge
 rep('if(d <= rng && !riverBlock){', '''if(TR_K.push && riverBlock && u.key === "berserker" && d <= rng && uCorr26 && tCorr26) riverBlock = false; /* both on the planks and in reach: she stood idle half a second when he was at the edge of the bridge */
     if(TR_K.beat && u.key === "berserker" && u.plant > S.tick && !tgt.isTower){ if(d > rng) return; }
