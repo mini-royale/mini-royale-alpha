@@ -9,10 +9,10 @@ Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s.
 
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 3.4 | 8.0 | 11.9 | 0% | 40 | 6 | 2.6 | 9.3 | 0.18 | 1 | 1608 | 0 |
-| Muse's idea (state of 12-26) | 3.4 | 8.0 | 10.9 | 0% | 30 | 5 | 4.9 | 6.2 | 0.02 | 2 | 538 | 0 |
-| First Live (historical copy) | 3.1 | 8.0 | 10.7 | 0% | 37 | 6 | 3.5 | 23.4 | 0.92 | 2 | 1165 | 0 |
-| Perfect (historical copy) | 3.1 | 7.8 | 10.1 | 0% | 41 | 6 | 2.9 | 9.9 | 0.17 | 2 | 0 | 0 |
+| Live now | 3.4 | 8.0 | 11.9 | 0% | 40 | 6 | 3.0 | 13.0 | 0.18 | 1 | 1608 | 0 |
+| Muse's idea (state of 12-26) | 3.4 | 8.0 | 10.9 | 0% | 30 | 5 | 6.0 | 6.2 | 0.02 | 2 | 538 | 0 |
+| First Live (historical copy) | 3.1 | 8.0 | 10.7 | 0% | 37 | 6 | 3.5 | 28.8 | 0.92 | 2 | 1165 | 0 |
+| Perfect (historical copy) | 3.1 | 7.8 | 10.1 | 0% | 41 | 6 | 3.3 | 14.0 | 0.17 | 2 | 0 | 0 |
 
 ## Live now
 
@@ -47,18 +47,18 @@ Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s.
 8.42  Golemite (red) 2 hits Berserker (blue) for 84, 644 left
 8.67  a tower, bomb or spell hits Berserker (blue) for 109, 535 left
 9.10  Berserker (blue) is ENRAGED
-9.18  WHACK on Golemite (red), 201 enraged, he flies 0 px, 838 left
+9.18  WHACK on Golemite (red), 201 enraged, he flies 25.6 px, 838 left
 9.18  WHACK on Golemite (red) 2, 201 enraged, he flies 26.4 px, 838 left
 9.40  slap on Golemite (red) 2, 201 enraged, he slides 0.8 px, 637 left
 9.45  Golemite (red) is in the river
 9.47  a tower, bomb or spell hits Berserker (blue) for 109, 426 left
 9.50  slap on Golemite (red) 2, 201 enraged, he slides 1.4 px, 436 left
-9.60  slap on Golemite (red), 201 enraged, he slides 0 px, 637 left
+9.60  slap on Golemite (red), 201 enraged, he slides 4.7 px, 637 left
 9.60  slap on Golemite (red) 2, 201 enraged, he slides 0.2 px, 235 left
-9.70  slap on Golemite (red), 201 enraged, he slides 0 px, 436 left
+9.70  slap on Golemite (red), 201 enraged, he slides 5.8 px, 436 left
 9.70  slap on Golemite (red) 2, 201 enraged, he slides 0.5 px, 34 left
 9.80  a tower, bomb or spell hits Berserker (blue) for 99, 327 left
-9.80  slap on Golemite (red), 201 enraged, he slides 0 px, 235 left
+9.80  slap on Golemite (red), 201 enraged, he slides 1.7 px, 235 left
 9.80  slap on Golemite (red) 2, 201 enraged, 0 left
 9.80  Golemite (red) 2 DIES
 9.90  WHACK on Golemite (red), 201 enraged, he flies 25.4 px, 34 left
@@ -104,9 +104,9 @@ Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s.
 8.37  Golemite (red) 2 hits Berserker (blue) for 84, 644 left
 8.58  a tower, bomb or spell hits Berserker (blue) for 109, 535 left
 9.05  Berserker (blue) is ENRAGED
-9.18  slap on Golemite (red), 269 enraged, he slides 0 px, 770 left
+9.18  slap on Golemite (red), 269 enraged, he slides 11.5 px, 770 left
 9.18  slap on Golemite (red) 2, 269 enraged, he slides 11.5 px, 770 left
-9.32  slap on Golemite (red), 269 enraged, he slides 0 px, 501 left
+9.32  slap on Golemite (red), 269 enraged, he slides 16.1 px, 501 left
 9.32  slap on Golemite (red) 2, 269 enraged, he slides 11.5 px, 501 left
 9.38  a tower, bomb or spell hits Berserker (blue) for 109, 426 left
 9.45  slap on Golemite (red) 2, 269 enraged, he slides 11.4 px, 232 left
@@ -158,7 +158,7 @@ Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s.
 8.33  a tower, bomb or spell hits Berserker (blue) for 109, 669 left
 8.45  Golemite (red) 2 hits Berserker (blue) for 84, 585 left
 8.63  Berserker (blue) is ENRAGED
-8.73  WHACK on Golemite (red), 233 enraged, he flies 0 px, 806 left
+8.73  WHACK on Golemite (red), 233 enraged, he flies 38.1 px, 806 left
 8.73  WHACK on Golemite (red) 2, 233 enraged, he flies 26.8 px, 806 left
 8.93-9.05  2 slaps on Golemite (red) 2, 233 enraged each, he slides 2 px each, 340 left
 9.15  a tower, bomb or spell hits Berserker (blue) for 109, 476 left
@@ -215,12 +215,12 @@ Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s.
 8.90  Berserker (blue) is ENRAGED
 8.98  WHACK on Golemite (red) 2, 201 enraged, he flies 26.7 px, 838 left
 9.13  Golemite (red) hits Berserker (blue) for 84, 411 left
-9.17  WHACK on Golemite (red), 201 enraged, he flies 0 px, 838 left
+9.17  WHACK on Golemite (red), 201 enraged, he flies 24.6 px, 838 left
 9.17  slap on Golemite (red) 2, 201 enraged, he slides 6.2 px, 637 left
 9.28  a tower, bomb or spell hits Berserker (blue) for 109, 302 left
-9.33  slap on Golemite (red), 201 enraged, he slides 0 px, 637 left
+9.33  slap on Golemite (red), 201 enraged, he slides 7.3 px, 637 left
 9.33  slap on Golemite (red) 2, 201 enraged, he slides 0.8 px, 436 left
-9.43  slap on Golemite (red), 201 enraged, he slides 0 px, 436 left
+9.43  slap on Golemite (red), 201 enraged, he slides 4.5 px, 436 left
 9.43-9.53  2 slaps on Golemite (red) 2, 201 enraged each, he slides 0.1 px each, 34 left
 9.63  a tower, bomb or spell hits Berserker (blue) for 99, 203 left
 9.63  slap on Golemite (red) 2, 201 enraged, 0 left

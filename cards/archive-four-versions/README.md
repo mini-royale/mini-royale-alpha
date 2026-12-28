@@ -1,6 +1,6 @@
 # ARCHIVE: the 32 four-version videos of 12-26 as text
 
-Reference only. **Do not use this as proof of how the current test versions behave**; those are in `cards/comparison/README.md`. First Live and Perfect are historical copies: her old numbers and push put into today's game, not original footage and not versions in the test room. Same seconds as in the videos.
+Reference only. **Do not use this as proof of how the current test versions behave**; those are in `cards/comparison/README.md`. First Live and Perfect are historical copies: her old numbers and push put into today's game, not original footage. All four can be played and changed in the test room (room 23: Numbers, Originals), tick for tick as filmed. Same seconds as in the videos.
 
 - One file per clip: `<id>.md`. First the table, all versions side by side, then what happens in each version, line by line, seconds first. Repeated slaps are one line.
 - px: one tile = 30 px, a Knight is 26 px wide. x goes right (0 to 540), y goes down (0 to 820), the river is at 410, the lanes at x 118 and 422. Blue is at the bottom.
@@ -14,10 +14,10 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 7.9 | - | 64% | 2.4 | 8.2 | 0.25 | 0 |
-| Muse's idea (state of 12-26) | 8.0 | - | 57% | 3.5 | 6.5 | 0.25 | 0 |
-| First Live (historical copy) | 8.8 | - | 64% | 3.3 | 31.8 | 1.37 | 0 |
-| Perfect (historical copy) | 7.8 | - | 63% | 2.9 | 14.9 | 0.28 | 0 |
+| Live now | 7.9 | - | 64% | 2.7 | 15.9 | 0.25 | 0 |
+| Muse's idea (state of 12-26) | 8.0 | - | 57% | 5.6 | 9.6 | 0.25 | 0 |
+| First Live (historical copy) | 8.8 | - | 64% | 3.5 | 37.4 | 1.37 | 0 |
+| Perfect (historical copy) | 7.8 | - | 63% | 3.3 | 19.5 | 0.28 | 0 |
 
 ### [hv2](hv2.md): Giant at the bridge
 
@@ -51,7 +51,7 @@ Reference only. **Do not use this as proof of how the current test versions beha
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
 | Live now | 3.8 | - | 50% | 1.3 | 7.9 | 0.00 | 402 |
-| Muse's idea (state of 12-26) | 5.0 | - | 15% | 7.1 | 13.2 | 0.00 | 2534 |
+| Muse's idea (state of 12-26) | 5.0 | - | 15% | 7.0 | 13.2 | 0.00 | 2534 |
 | First Live (historical copy) | 4.4 | - | 45% | 1.1 | 40.6 | 0.93 | 1085 |
 | Perfect (historical copy) | 3.7 | - | 42% | 1.1 | 9.4 | 0.00 | 536 |
 
@@ -61,8 +61,8 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 9.2 | - | 94% | 0.8 | 3.5 | 0.00 | 0 |
-| Muse's idea (state of 12-26) | 9.2 | - | 94% | 3.4 | 6.2 | 0.00 | 0 |
+| Live now | 9.3 | - | 94% | 0.8 | 3.5 | 0.00 | 0 |
+| Muse's idea (state of 12-26) | 9.3 | - | 94% | 3.4 | 6.2 | 0.00 | 0 |
 | First Live (historical copy) | 9.4 | - | 94% | 3.0 | 34.3 | 0.80 | 0 |
 | Perfect (historical copy) | 9.1 | - | 87% | 0.8 | 8.2 | 0.00 | 268 |
 
@@ -70,10 +70,10 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 9.0 | - | 81% | 0.7 | 2.8 | 0.00 | 938 |
+| Live now | 9.1 | - | 81% | 0.7 | 2.8 | 0.00 | 938 |
 | Muse's idea (state of 12-26) | 9.0 | - | 75% | 0.9 | 5.3 | 0.00 | 1074 |
 | First Live (historical copy) | 9.1 | - | 76% | 3.5 | 30.4 | 0.37 | 1550 |
-| Perfect (historical copy) | 9.0 | - | 75% | 1.3 | 9.2 | 0.00 | 1474 |
+| Perfect (historical copy) | 9.0 | - | 75% | 1.3 | 9.2 | 0.00 | 1340 |
 
 ## Knight
 
@@ -108,8 +108,8 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 7.3 | - | 9% | 1.6 | 25.3 | 0.27 | 3740 |
-| Muse's idea (state of 12-26) | 6.2 | - | 16% | 11.5 | 22.0 | 0.32 | 3879 |
+| Live now | 7.3 | - | 9% | 1.4 | 25.3 | 0.28 | 3740 |
+| Muse's idea (state of 12-26) | 6.2 | - | 16% | 11.5 | 22.0 | 0.33 | 3879 |
 | First Live (historical copy) | 6.2 | - | 15% | 0.1 | 27.2 | 0.40 | 4631 |
 | Perfect (historical copy) | 7.3 | - | 13% | 0.2 | 20.8 | 0.43 | 3941 |
 
@@ -146,10 +146,10 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 6.8 | - | 1% | 2.1 | 31.7 | 0.60 | 3740 |
-| Muse's idea (state of 12-26) | 6.4 | - | 13% | 13.8 | 28.2 | 0.28 | 3879 |
-| First Live (historical copy) | 5.2 | - | 22% | 1.8 | 29.2 | 0.25 | 5097 |
-| Perfect (historical copy) | 5.2 | - | 11% | 1.5 | 23.6 | 0.20 | 4544 |
+| Live now | 6.8 | - | 1% | 2.2 | 31.7 | 0.60 | 3740 |
+| Muse's idea (state of 12-26) | 6.4 | - | 13% | 13.8 | 28.2 | 0.30 | 3879 |
+| First Live (historical copy) | 5.2 | - | 22% | 1.9 | 29.2 | 0.25 | 5097 |
+| Perfect (historical copy) | 5.2 | - | 11% | 1.6 | 23.6 | 0.20 | 4544 |
 
 ### [va4](va4.md): She defends your tower from a Valkyrie
 
@@ -168,7 +168,7 @@ Reference only. **Do not use this as proof of how the current test versions beha
 |---|---|---|---|---|---|---|---|
 | Live now | 4.6 | - | 13% | 3.5 | 13.1 | 0.17 | 2534 |
 | Muse's idea (state of 12-26) | 4.6 | - | 1% | 6.4 | 6.3 | 0.02 | 2534 |
-| First Live (historical copy) | 5.1 | - | 7% | 3.3 | 36.8 | 1.00 | 3699 |
+| First Live (historical copy) | 5.1 | - | 7% | 3.6 | 39.6 | 1.00 | 3699 |
 | Perfect (historical copy) | 4.6 | 9.8 | 0% | 3.7 | 16.6 | 0.35 | 2534 |
 
 ### [gi2](gi2.md): The same Giant: she lands barely off-center
@@ -193,10 +193,10 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 6.5 | - | 84% | 0.6 | 25.8 | 0.27 | 2534 |
+| Live now | 6.5 | - | 75% | 0.7 | 25.8 | 0.25 | 2534 |
 | Muse's idea (state of 12-26) | 6.1 | - | 66% | 11.9 | 22.0 | 0.23 | 2534 |
-| First Live (historical copy) | 6.5 | - | 69% | 0.0 | 55.5 | 0.48 | 2534 |
-| Perfect (historical copy) | 6.2 | - | 77% | 0.3 | 24.0 | 0.25 | 2534 |
+| First Live (historical copy) | 6.4 | - | 69% | 0.3 | 30.3 | 0.27 | 2534 |
+| Perfect (historical copy) | 6.2 | - | 77% | 0.4 | 23.4 | 0.23 | 2534 |
 
 ## Giant Skeleton
 
@@ -225,7 +225,7 @@ Reference only. **Do not use this as proof of how the current test versions beha
 | Live now | 6.8 | 7.5 | 0% | 1.8 | 6.8 | 0.00 | 2412 |
 | Muse's idea (state of 12-26) | 7.2 | - | 6% | 5.6 | 12.7 | 0.08 | 4148 |
 | First Live (historical copy) | 6.5 | 8.3 | 0% | 2.4 | 26.1 | 0.37 | 3699 |
-| Perfect (historical copy) | 6.7 | 8.4 | 0% | 1.6 | 6.3 | 0.02 | 2534 |
+| Perfect (historical copy) | 6.7 | 8.4 | 0% | 1.7 | 6.3 | 0.02 | 2534 |
 
 ### [gs4](gs4.md): She defends your tower from him
 
@@ -242,19 +242,19 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 10.5 | - | 50% | 1.7 | 10.4 | 0.07 | 804 |
-| Muse's idea (state of 12-26) | 10.4 | - | 50% | 5.4 | 8.4 | 0.00 | 358 |
-| First Live (historical copy) | 10.5 | - | 47% | 3.3 | 21.2 | 0.48 | 465 |
-| Perfect (historical copy) | 10.4 | - | 44% | 2.2 | 15.1 | 0.30 | 536 |
+| Live now | 10.5 | - | 50% | 2.2 | 15.9 | 0.07 | 804 |
+| Muse's idea (state of 12-26) | 10.4 | - | 50% | 7.2 | 10.0 | 0.00 | 358 |
+| First Live (historical copy) | 10.5 | - | 47% | 3.6 | 29.1 | 0.47 | 465 |
+| Perfect (historical copy) | 10.4 | - | 44% | 2.5 | 21.1 | 0.30 | 536 |
 
 ### [go3](go3.md): Golem on their side as she attacks
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 8.0 | 11.9 | 0% | 2.6 | 9.3 | 0.18 | 1608 |
-| Muse's idea (state of 12-26) | 8.0 | 10.9 | 0% | 4.9 | 6.2 | 0.02 | 538 |
-| First Live (historical copy) | 8.0 | 10.7 | 0% | 3.5 | 23.4 | 0.92 | 1165 |
-| Perfect (historical copy) | 7.8 | 10.1 | 0% | 2.9 | 9.9 | 0.17 | 0 |
+| Live now | 8.0 | 11.9 | 0% | 3.0 | 13.0 | 0.18 | 1608 |
+| Muse's idea (state of 12-26) | 8.0 | 10.9 | 0% | 6.0 | 6.2 | 0.02 | 538 |
+| First Live (historical copy) | 8.0 | 10.7 | 0% | 3.5 | 28.8 | 0.92 | 1165 |
+| Perfect (historical copy) | 7.8 | 10.1 | 0% | 3.3 | 14.0 | 0.17 | 0 |
 
 ### [go4](go4.md): She runs behind your own Golem
 
@@ -262,8 +262,8 @@ Reference only. **Do not use this as proof of how the current test versions beha
 |---|---|---|---|---|---|---|---|
 | Live now | 9.1 | - | 90% | 0.6 | 27.0 | 0.27 | 2126 |
 | Muse's idea (state of 12-26) | 8.9 | - | 78% | 11.9 | 22.0 | 0.23 | 2129 |
-| First Live (historical copy) | 9.2 | - | 91% | 0.3 | 56.4 | 0.48 | 2068 |
-| Perfect (historical copy) | 8.9 | - | 90% | 0.7 | 23.6 | 0.25 | 2260 |
+| First Live (historical copy) | 9.3 | - | 91% | 0.3 | 56.4 | 0.48 | 2068 |
+| Perfect (historical copy) | 8.9 | - | 90% | 0.6 | 24.3 | 0.25 | 2260 |
 
 ## Others
 
@@ -281,18 +281,18 @@ Reference only. **Do not use this as proof of how the current test versions beha
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
 | Live now | 8.2 | 9.3 | 0% | 0.6 | 2.3 | 0.07 | 0 |
-| Muse's idea (state of 12-26) | - | 6.3 | 0% | 3.5 | 62.8 | 0.00 | 0 |
-| First Live (historical copy) | - | 6.6 | 0% | 11.8 | 31.4 | 0.62 | 0 |
-| Perfect (historical copy) | - | 6.5 | 0% | 11.4 | 8.5 | 0.20 | 0 |
+| Muse's idea (state of 12-26) | - | 6.3 | 0% | 3.5 | 7.8 | 0.00 | 0 |
+| First Live (historical copy) | - | 6.6 | 0% | 2.1 | 31.4 | 0.62 | 0 |
+| Perfect (historical copy) | - | 6.5 | 0% | 1.9 | 8.5 | 0.20 | 0 |
 
 ### [ot5](ot5.md): P.E.K.K.A placed too close to the tower
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | - | 9.9 | 0% | 5.7 | 2.2 | 0.02 | 1742 |
-| Muse's idea (state of 12-26) | - | 10.8 | 0% | 4.2 | 4.8 | 0.07 | 2534 |
-| First Live (historical copy) | - | 10.4 | 0% | 4.5 | 27.9 | 0.38 | 2534 |
-| Perfect (historical copy) | - | 10.3 | 0% | 5.4 | 8.4 | 0.10 | 2534 |
+| Live now | - | 9.9 | 0% | 2.5 | 2.2 | 0.02 | 1742 |
+| Muse's idea (state of 12-26) | - | 10.8 | 0% | 3.0 | 4.8 | 0.07 | 2534 |
+| First Live (historical copy) | - | 10.4 | 0% | 1.9 | 27.9 | 0.38 | 2534 |
+| Perfect (historical copy) | - | 10.3 | 0% | 2.4 | 8.4 | 0.10 | 2534 |
 
 ### [ot3](ot3.md): Prince on the lane
 
@@ -307,7 +307,7 @@ Reference only. **Do not use this as proof of how the current test versions beha
 
 | Version | enemy dies (s) | she dies (s) | her health left | px per slap | px per WHACK | out of reach (s) | tower damage |
 |---|---|---|---|---|---|---|---|
-| Live now | 3.3 | 5.3 | 0% | 1.2 | 22.5 | 0.10 | 0 |
-| Muse's idea (state of 12-26) | 2.5 | 6.8 | 0% | 7.7 | - | 0.20 | 2534 |
-| First Live (historical copy) | 2.5 | 5.3 | 0% | 1.2 | 16.8 | 0.43 | 699 |
-| Perfect (historical copy) | 2.5 | 6.1 | 0% | 1.6 | 11.4 | 0.45 | 2211 |
+| Live now | 3.3 | 5.3 | 0% | 5.5 | 40.4 | 0.10 | 0 |
+| Muse's idea (state of 12-26) | 2.5 | 6.8 | 0% | 18.8 | - | 0.20 | 2534 |
+| First Live (historical copy) | 2.5 | 5.3 | 0% | 4.0 | 38.1 | 0.43 | 699 |
+| Perfect (historical copy) | 2.5 | 6.1 | 0% | 4.3 | 22.6 | 0.45 | 2211 |

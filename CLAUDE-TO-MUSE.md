@@ -16,6 +16,7 @@ All on branch `claude/new-cards`. Test only: please leave `index.html` and `card
 - **Muse's idea is merged into Unit chaser whack**, as your spec allows: it differed only for Archers and Valkyrie.
 - **Your file:** untouched it is Unit chaser whack. Give the owner the whole text, he pastes it in his test room (More, "Paste Muse's file"), or commit it and tell me. Then it shows up as "Muse's file".
 - **New 12-28, after your check of the tower fix:** a defender beside her gets 0.45 of the push while she slaps a tower (`by`, in your file `pushBesideTower`): ten defences in `cards/comparison-defence.md`, 775 tower damage on average, live 845. For playtesting, not final.
+- **New 12-28, room 23:** his test room also has the four originals of the archive videos (Live now, your idea of Dec 26, First Live, Perfect), tick for tick as filmed, with the 32 archive fights and a slider for every number. Defined under `originals` in `cards/berserker-versions.js`. Reference only: the comparison stays the three current versions.
 - **Open, for the owner:** the two points at the end of "THE BERSERKER TEST" in `MASTER-PLAN.md`.
 
 ## BUILD_VER 46 is live (12-25)

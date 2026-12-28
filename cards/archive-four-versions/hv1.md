@@ -10,10 +10,10 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 4.0 | 7.9 | - | 64% | 37 | 7 | 2.4 | 8.2 | 0.25 | 2 | 0 | 0 |
-| Muse's idea (state of 12-26) | 4.0 | 8.0 | - | 57% | 28 | 6 | 3.5 | 6.5 | 0.25 | 1 | 0 | 0 |
-| First Live (historical copy) | 3.9 | 8.8 | - | 64% | 31 | 6 | 3.3 | 31.8 | 1.37 | 2 | 0 | 0 |
-| Perfect (historical copy) | 3.9 | 7.8 | - | 63% | 38 | 7 | 2.9 | 14.9 | 0.28 | 2 | 0 | 0 |
+| Live now | 4.0 | 7.9 | - | 64% | 37 | 7 | 2.7 | 15.9 | 0.25 | 2 | 0 | 0 |
+| Muse's idea (state of 12-26) | 4.0 | 8.0 | - | 57% | 28 | 6 | 5.6 | 9.6 | 0.25 | 1 | 0 | 0 |
+| First Live (historical copy) | 3.9 | 8.8 | - | 64% | 31 | 6 | 3.5 | 37.4 | 1.37 | 2 | 0 | 0 |
+| Perfect (historical copy) | 3.9 | 7.8 | - | 63% | 38 | 7 | 3.3 | 19.5 | 0.28 | 2 | 0 | 0 |
 
 ## Live now
 
@@ -38,21 +38,21 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 7.87  a tower, bomb or spell hits Berserker (blue) for 259, 1491 left
 7.87  Golemite (red) comes out
 7.87  Golemite (red) 2 comes out
-8.02  WHACK on Golemite (red), 134, he flies 0 px, 905 left
+8.02  WHACK on Golemite (red), 134, he flies 35.2 px, 905 left
 8.02  WHACK on Golemite (red) 2, 134, he flies 28.1 px, 905 left
-8.33  slap on Golemite (red), 134, he slides 0 px, 771 left
+8.33  slap on Golemite (red), 134, he slides 1.9 px, 771 left
 8.33  slap on Golemite (red) 2, 134, he slides 1.9 px, 771 left
 8.45  Golemite (red) 2 hits Berserker (blue) for 84, 1407 left
-8.48  slap on Golemite (red), 134, he slides 0 px, 637 left
+8.48  slap on Golemite (red), 134, he slides 4.9 px, 637 left
 8.48  slap on Golemite (red) 2, 134, he slides 0.3 px, 637 left
 8.55  a tower, bomb or spell hits Golemite (red) for 109, 528 left
 8.63-8.78  2 slaps on Golemite (red) 2, 134 each, he slides 0.3 px each, 369 left
 8.93  WHACK on Golemite (red) 2, 134, he flies 25.3 px, 235 left
-9.13  slap on Golemite (red), 134, he slides 0 px, 394 left
+9.13  slap on Golemite (red), 134, he slides 2.6 px, 394 left
 9.13  slap on Golemite (red) 2, 134, he slides 3.1 px, 101 left
 9.25  Golemite (red) hits Berserker (blue) for 84, 1323 left
 9.28  a tower, bomb or spell hits Berserker (blue) for 99, 1224 left
-9.28  WHACK on Golemite (red), 134, he flies 0 px, 260 left
+9.28  WHACK on Golemite (red), 134, he flies 25.9 px, 260 left
 9.28  slap on Golemite (red) 2, 134, 0 left
 9.28  Golemite (red) 2 DIES
 9.37  a tower, bomb or spell hits Golemite (red) for 109, 151 left
@@ -88,16 +88,16 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 7.97  a tower, bomb or spell hits Berserker (blue) for 259, 1491 left
 7.97  Golemite (red) comes out
 7.97  Golemite (red) 2 comes out
-8.17  slap on Golemite (red), 179, he slides 0 px, 860 left
+8.17  slap on Golemite (red), 179, he slides 12.5 px, 860 left
 8.17  slap on Golemite (red) 2, 179, he slides 12 px, 860 left
-8.37  slap on Golemite (red), 179, he slides 0 px, 681 left
+8.37  slap on Golemite (red), 179, he slides 12.2 px, 681 left
 8.37  slap on Golemite (red) 2, 179, he slides 11.8 px, 681 left
 8.42  Golemite (red) hits Berserker (blue) for 84, 1407 left
-8.57  slap on Golemite (red), 179, he slides 0 px, 502 left
+8.57  slap on Golemite (red), 179, he slides 11.9 px, 502 left
 8.57  slap on Golemite (red) 2, 179, he slides 11 px, 502 left
-8.77  WHACK on Golemite (red), 179, he flies 0 px, 323 left
+8.77  WHACK on Golemite (red), 179, he flies 22 px, 323 left
 8.77  WHACK on Golemite (red) 2, 179, he flies 21.5 px, 323 left
-8.97  slap on Golemite (red), 179, he slides 0 px, 144 left
+8.97  slap on Golemite (red), 179, he slides 11.9 px, 144 left
 8.97  slap on Golemite (red) 2, 179, he slides 10.1 px, 144 left
 9.05  she could not reach Golemite (red) for 0.25 s and is there again
 9.17  a tower, bomb or spell hits Berserker (blue) for 99, 1308 left
@@ -133,14 +133,14 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 8.83  a tower, bomb or spell hits Berserker (blue) for 259, 1541 left
 8.83  Golemite (red) comes out
 8.83  Golemite (red) 2 comes out
-9.00  WHACK on Golemite (red), 155, he flies 0 px, 884 left
+9.00  WHACK on Golemite (red), 155, he flies 34.1 px, 884 left
 9.00  WHACK on Golemite (red) 2, 155, he flies 27.3 px, 884 left
 9.02  a tower, bomb or spell hits Berserker (blue) for 109, 1432 left
-9.27  slap on Golemite (red), 155, he slides 0 px, 729 left
+9.27  slap on Golemite (red), 155, he slides 6 px, 729 left
 9.27-9.43  2 slaps on Golemite (red) 2, 155 each, he slides 1.3 px each, 574 left
 9.47  Golemite (red) 2 hits Berserker (blue) for 84, 1348 left
 9.60  slap on Golemite (red) 2, 155, he slides 0 px, 419 left
-9.77  WHACK on Golemite (red) 2, 155, he flies 45.3 px, 264 left
+9.77  WHACK on Golemite (red) 2, 155, he flies 49.9 px, 264 left
 9.78  a tower, bomb or spell hits Berserker (blue) for 109, 1239 left
 9.95  Golemite (red) hits Berserker (blue) for 84, 1155 left
 9.97  slap on Golemite (red), 155, he slides 1 px, 574 left
@@ -170,23 +170,23 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 7.78  a tower, bomb or spell hits Berserker (blue) for 259, 1451 left
 7.78  Golemite (red) comes out
 7.78  Golemite (red) 2 comes out
-7.93  WHACK on Golemite (red), 134, he flies 0 px, 905 left
+7.93  WHACK on Golemite (red), 134, he flies 37.1 px, 905 left
 7.93  WHACK on Golemite (red) 2, 134, he flies 29.1 px, 905 left
-8.22  slap on Golemite (red), 134, he slides 0 px, 771 left
+8.22  slap on Golemite (red), 134, he slides 5.9 px, 771 left
 8.22-8.37  2 slaps on Golemite (red) 2, 134 each, he slides 1.4 px each, 637 left
 8.42  Golemite (red) 2 hits Berserker (blue) for 84, 1367 left
 8.52  slap on Golemite (red) 2, 134, he slides 0 px, 503 left
 8.58  a tower, bomb or spell hits Golemite (red) for 109, 662 left
 8.67  slap on Golemite (red) 2, 134, he slides 0 px, 369 left
 8.82  WHACK on Golemite (red) 2, 134, he flies 29.9 px, 235 left
-9.03  slap on Golemite (red), 134, he slides 0 px, 528 left
-9.03  slap on Golemite (red) 2, 134, he slides 9.2 px, 101 left
+9.03  slap on Golemite (red), 134, he slides 0.6 px, 528 left
+9.03  slap on Golemite (red) 2, 134, he slides 10.8 px, 101 left
 9.07  Golemite (red) hits Berserker (blue) for 84, 1283 left
 9.18  slap on Golemite (red), 134, he slides 0 px, 394 left
 9.33  WHACK on Golemite (red), 134, he flies 26.7 px, 260 left
 9.38  a tower, bomb or spell hits Golemite (red) for 109, 151 left
 9.53  a tower, bomb or spell hits Berserker (blue) for 99, 1184 left
-9.53  slap on Golemite (red), 134, he slides 0 px, 17 left
+9.53  slap on Golemite (red), 134, he slides 5 px, 17 left
 9.53  slap on Golemite (red) 2, 134, 0 left
 9.53  Golemite (red) 2 DIES
 9.65  she could not reach Golemite (red) for 0.10 s and is there again

@@ -11,30 +11,30 @@ Start: golem blue at 422,400 at 0 s; berserker blue at 422,520 at 2.5 s; knight 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 7.6 | 9.1 | - | 90% | 10 | 1 | 0.6 | 27.0 | 0.27 | 1 | 2126 | 0 |
 | Muse's idea (state of 12-26) | 7.5 | 8.9 | - | 78% | 8 | 2 | 11.9 | 22.0 | 0.23 | 1 | 2129 | 0 |
-| First Live (historical copy) | 7.5 | 9.2 | - | 91% | 9 | 1 | 0.3 | 56.4 | 0.48 | 1 | 2068 | 0 |
-| Perfect (historical copy) | 7.5 | 8.9 | - | 90% | 10 | 1 | 0.7 | 23.6 | 0.25 | 1 | 2260 | 0 |
+| First Live (historical copy) | 7.6 | 9.3 | - | 91% | 9 | 1 | 0.3 | 56.4 | 0.48 | 1 | 2068 | 0 |
+| Perfect (historical copy) | 7.5 | 8.9 | - | 90% | 10 | 1 | 0.6 | 24.3 | 0.25 | 1 | 2260 | 0 |
 
 ## Live now
 
 0.00  Baby Golem (blue) dropped at 422,400
-2.50  Berserker (blue) dropped at 422,520
+2.52  Berserker (blue) dropped at 422,520
 3.02  Baby Golem (blue) has landed and starts
 3.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 4147 left
-4.00  Knight (red) dropped at 422,250
+4.02  Knight (red) dropped at 422,250
 4.18  a tower, bomb or spell hits Baby Golem (blue) for 109, 4038 left
-4.88  Knight (red) hits Baby Golem (blue) for 167, 3871 left
+4.90  Knight (red) hits Baby Golem (blue) for 167, 3871 left
 4.93-5.70  a tower, bomb or spell hits Baby Golem (blue) 2 times for 109, 3653 left
-5.98  Knight (red) hits Baby Golem (blue) for 167, 3486 left
+6.00  Knight (red) hits Baby Golem (blue) for 167, 3486 left
 6.45  a tower, bomb or spell hits Baby Golem (blue) for 109, 3377 left
-7.08  Knight (red) hits Baby Golem (blue) for 167, 3210 left
 7.08  red right Princess Tower is hit, 2275 left
+7.10  Knight (red) hits Baby Golem (blue) for 167, 3210 left
 7.23  a tower, bomb or spell hits Baby Golem (blue) for 109, 3101 left
 7.27  a tower, bomb or spell hits Knight (red) for 134, 1316 left
-7.60-7.90  3 slaps on Knight (red), 134 each, he slides 0.5 px each, 914 left
+7.60-7.90  3 slaps on Knight (red), 134 each, he slides 0.6 px each, 914 left
 8.03  a tower, bomb or spell hits Baby Golem (blue) for 109, 2992 left
-8.05  slap on Knight (red), 134, he slides 0.3 px, 780 left
-8.18  Knight (red) hits Berserker (blue) for 167, 1583 left
-8.20-8.50  3 slaps on Knight (red), 134 each, he slides 0.5 px each, 378 left
+8.05-8.20  2 slaps on Knight (red), 134 each, he slides 0.4 px each, 646 left
+8.22  Knight (red) hits Berserker (blue) for 167, 1583 left
+8.35-8.50  2 slaps on Knight (red), 134 each, he slides 0.4 px each, 378 left
 8.65  WHACK on Knight (red), 134, he flies 27 px, 244 left
 8.83  a tower, bomb or spell hits Baby Golem (blue) for 109, 2883 left
 8.93  she could not reach Knight (red) for 0.27 s and is there again
@@ -49,17 +49,17 @@ Start: golem blue at 422,400 at 0 s; berserker blue at 422,520 at 2.5 s; knight 
 ## Muse's idea (state of 12-26)
 
 0.00  Baby Golem (blue) dropped at 422,400
-2.50  Berserker (blue) dropped at 422,520
+2.52  Berserker (blue) dropped at 422,520
 3.02  Baby Golem (blue) has landed and starts
 3.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 4147 left
-4.00  Knight (red) dropped at 422,250
+4.02  Knight (red) dropped at 422,250
 4.18  a tower, bomb or spell hits Baby Golem (blue) for 109, 4038 left
-4.88  Knight (red) hits Baby Golem (blue) for 167, 3871 left
+4.90  Knight (red) hits Baby Golem (blue) for 167, 3871 left
 4.93-5.70  a tower, bomb or spell hits Baby Golem (blue) 2 times for 109, 3653 left
-5.98  Knight (red) hits Baby Golem (blue) for 167, 3486 left
+6.00  Knight (red) hits Baby Golem (blue) for 167, 3486 left
 6.45  a tower, bomb or spell hits Baby Golem (blue) for 109, 3377 left
-7.08  Knight (red) hits Baby Golem (blue) for 167, 3210 left
 7.08  red right Princess Tower is hit, 2275 left
+7.10  Knight (red) hits Baby Golem (blue) for 167, 3210 left
 7.23  a tower, bomb or spell hits Baby Golem (blue) for 109, 3101 left
 7.27  a tower, bomb or spell hits Knight (red) for 179, 1271 left
 7.47-7.67  2 slaps on Knight (red), 179 each, he slides 11.9 px each, 913 left
@@ -67,7 +67,7 @@ Start: golem blue at 422,400 at 0 s; berserker blue at 422,520 at 2.5 s; knight 
 8.00  she could not reach Knight (red) for 0.12 s and is there again
 8.03  a tower, bomb or spell hits Baby Golem (blue) for 109, 2992 left
 8.07  slap on Knight (red), 179, he slides 11.9 px, 555 left
-8.18  Knight (red) hits Berserker (blue) for 167, 1583 left
+8.20  Knight (red) hits Berserker (blue) for 167, 1583 left
 8.27-8.47  2 slaps on Knight (red), 179 each, he slides 11.9 px each, 197 left
 8.67  WHACK on Knight (red), 179, he flies 22 px, 18 left
 8.80  a tower, bomb or spell hits Berserker (blue) for 109, 1474 left
@@ -86,64 +86,64 @@ Start: golem blue at 422,400 at 0 s; berserker blue at 422,520 at 2.5 s; knight 
 ## First Live (historical copy)
 
 0.00  Baby Golem (blue) dropped at 422,400
-2.50  Berserker (blue) dropped at 422,520
+2.52  Berserker (blue) dropped at 422,520
 3.02  Baby Golem (blue) has landed and starts
 3.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 4147 left
-4.00  Knight (red) dropped at 422,250
+4.02  Knight (red) dropped at 422,250
 4.18  a tower, bomb or spell hits Baby Golem (blue) for 109, 4038 left
 4.88  Knight (red) hits Baby Golem (blue) for 167, 3871 left
 4.93-5.70  a tower, bomb or spell hits Baby Golem (blue) 2 times for 109, 3653 left
 5.98  Knight (red) hits Baby Golem (blue) for 167, 3486 left
 6.45  a tower, bomb or spell hits Baby Golem (blue) for 109, 3377 left
 7.08  Knight (red) hits Baby Golem (blue) for 167, 3210 left
-7.08  red right Princess Tower is hit, 2275 left
-7.22  a tower, bomb or spell hits Knight (red) for 155, 1295 left
+7.10  red right Princess Tower is hit, 2275 left
 7.23  a tower, bomb or spell hits Baby Golem (blue) for 109, 3101 left
-7.55-7.88  3 slaps on Knight (red), 155 each, he slides 0.3 px each, 830 left
+7.23  a tower, bomb or spell hits Knight (red) for 155, 1295 left
+7.57-7.90  3 slaps on Knight (red), 155 each, he slides 0.2 px each, 830 left
 8.03  a tower, bomb or spell hits Baby Golem (blue) for 109, 2992 left
-8.05-8.22  2 slaps on Knight (red), 155 each, he slides 0 px each, 520 left
+8.07-8.23  2 slaps on Knight (red), 155 each, he slides 0 px each, 520 left
 8.30  Knight (red) hits Berserker (blue) for 167, 1633 left
-8.38  slap on Knight (red), 155, he slides 0 px, 365 left
-8.55  WHACK on Knight (red), 155, he flies 56.4 px, 210 left
+8.40  slap on Knight (red), 155, he slides 0 px, 365 left
+8.57  WHACK on Knight (red), 155, he flies 56.4 px, 210 left
 8.83  a tower, bomb or spell hits Baby Golem (blue) for 109, 2883 left
-9.05  she could not reach Knight (red) for 0.48 s and is there again
-9.07-9.23  2 slaps on Knight (red), 155 each, he slides 1.4 px each, 0 left
-9.23  Knight (red) DIES
-9.40-9.60  red right Princess Tower is hit 3 times, 1706 left
+9.07  she could not reach Knight (red) for 0.48 s and is there again
+9.08-9.25  2 slaps on Knight (red), 155 each, he slides 1.4 px each, 0 left
+9.25  Knight (red) DIES
+9.42-9.62  red right Princess Tower is hit 3 times, 1706 left
 9.63  a tower, bomb or spell hits Baby Golem (blue) for 109, 2774 left
-9.73-10.40  red right Princess Tower is hit 5 times, 931 left
+9.75-10.42  red right Princess Tower is hit 5 times, 931 left
 10.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 2665 left
-10.57-10.90  red right Princess Tower is hit 3 times, 466 left
+10.58-10.92  red right Princess Tower is hit 3 times, 466 left
 
 ## Perfect (historical copy)
 
 0.00  Baby Golem (blue) dropped at 422,400
-2.50  Berserker (blue) dropped at 422,520
+2.52  Berserker (blue) dropped at 422,520
 3.02  Baby Golem (blue) has landed and starts
 3.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 4147 left
-4.00  Knight (red) dropped at 422,250
+4.02  Knight (red) dropped at 422,250
 4.18  a tower, bomb or spell hits Baby Golem (blue) for 109, 4038 left
 4.88  Knight (red) hits Baby Golem (blue) for 167, 3871 left
 4.93-5.70  a tower, bomb or spell hits Baby Golem (blue) 2 times for 109, 3653 left
 5.98  Knight (red) hits Baby Golem (blue) for 167, 3486 left
 6.45  a tower, bomb or spell hits Baby Golem (blue) for 109, 3377 left
 7.08  Knight (red) hits Baby Golem (blue) for 167, 3210 left
-7.08  red right Princess Tower is hit, 2275 left
-7.22  a tower, bomb or spell hits Knight (red) for 134, 1316 left
+7.10  red right Princess Tower is hit, 2275 left
 7.23  a tower, bomb or spell hits Baby Golem (blue) for 109, 3101 left
-7.48-7.93  4 slaps on Knight (red), 134 each, he slides 0.6 px each, 780 left
+7.23  a tower, bomb or spell hits Knight (red) for 134, 1316 left
+7.50-7.95  4 slaps on Knight (red), 134 each, he slides 0.5 px each, 780 left
 8.03  a tower, bomb or spell hits Baby Golem (blue) for 109, 2992 left
-8.08-8.23  2 slaps on Knight (red), 134 each, he slides 0 px each, 512 left
+8.10-8.25  2 slaps on Knight (red), 134 each, he slides 0 px each, 512 left
 8.30  Knight (red) hits Berserker (blue) for 167, 1543 left
-8.38  slap on Knight (red), 134, he slides 0 px, 378 left
-8.53  WHACK on Knight (red), 134, he flies 23.6 px, 244 left
-8.75  she could not reach Knight (red) for 0.20 s and is there again
-8.77  slap on Knight (red), 134, he slides 3 px, 110 left
+8.40  slap on Knight (red), 134, he slides 0 px, 378 left
+8.55  WHACK on Knight (red), 134, he flies 24.3 px, 244 left
+8.78  she could not reach Knight (red) for 0.22 s and is there again
+8.80  slap on Knight (red), 134, he slides 2.4 px, 110 left
 8.83  a tower, bomb or spell hits Baby Golem (blue) for 109, 2883 left
-8.92  slap on Knight (red), 134, 0 left
-8.92  Knight (red) DIES
-9.07-9.60  red right Princess Tower is hit 5 times, 1480 left
+8.95  slap on Knight (red), 134, 0 left
+8.95  Knight (red) DIES
+9.10-9.62  red right Princess Tower is hit 5 times, 1480 left
 9.63  a tower, bomb or spell hits Baby Golem (blue) for 109, 2774 left
-9.67-10.42  red right Princess Tower is hit 6 times, 676 left
+9.70-10.30  red right Princess Tower is hit 5 times, 810 left
 10.43  a tower, bomb or spell hits Baby Golem (blue) for 109, 2665 left
-10.57-10.87  red right Princess Tower is hit 3 times, 274 left
+10.45-10.90  red right Princess Tower is hit 4 times, 274 left

@@ -11,7 +11,7 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 0.9 | 3.8 | - | 50% | 20 | 3 | 1.3 | 7.9 | 0.00 | 2 | 402 | 0 |
-| Muse's idea (state of 12-26) | 0.9 | 5.0 | - | 15% | 16 | 3 | 7.1 | 13.2 | 0.00 | 3 | 2534 | 0 |
+| Muse's idea (state of 12-26) | 0.9 | 5.0 | - | 15% | 16 | 3 | 7.0 | 13.2 | 0.00 | 3 | 2534 | 0 |
 | First Live (historical copy) | 0.8 | 4.4 | - | 45% | 19 | 3 | 1.1 | 40.6 | 0.93 | 2 | 1085 | 0 |
 | Perfect (historical copy) | 0.8 | 3.7 | - | 42% | 20 | 3 | 1.1 | 9.4 | 0.00 | 2 | 536 | 0 |
 
@@ -60,7 +60,7 @@ Measured over 12 drops: Average of 12 drops, from her first slap until he dies. 
 3.10  WHACK on Giant Skeleton (red), 179, he flies 13.2 px, 634 left
 3.30-3.50  2 slaps on Giant Skeleton (red), 179 each, he slides 7.1 px each, 276 left
 3.55  a tower, bomb or spell hits Berserker (blue) for 109, 980 left
-3.70  slap on Giant Skeleton (red), 179, he slides 6.2 px, 97 left
+3.70  slap on Giant Skeleton (red), 179, he slides 6.1 px, 97 left
 3.82  Giant Skeleton (red) hits Berserker (blue) for 276, 704 left
 3.82  Berserker (blue) is at half health, stands and charges up
 4.30  a tower, bomb or spell hits Berserker (blue) for 109, 595 left

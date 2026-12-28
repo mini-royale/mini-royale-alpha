@@ -10,9 +10,9 @@ Start: berserker blue at 118,645 at 0 s; pekka red at 142,350 at 1 s.
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 4.2 | 8.2 | 9.3 | 0% | 23 | 3 | 0.6 | 2.3 | 0.07 | 2 | 0 | 0 |
-| Muse's idea (state of 12-26) | 4.2 | - | 6.3 | 0% | 6 | 2 | 3.5 | 62.8 | 0.00 | 2 | 0 | 0 |
-| First Live (historical copy) | 3.9 | - | 6.6 | 0% | 13 | 2 | 11.8 | 31.4 | 0.62 | 2 | 0 | 0 |
-| Perfect (historical copy) | 3.9 | - | 6.5 | 0% | 13 | 2 | 11.4 | 8.5 | 0.20 | 2 | 0 | 0 |
+| Muse's idea (state of 12-26) | 4.2 | - | 6.3 | 0% | 6 | 2 | 3.5 | 7.8 | 0.00 | 2 | 0 | 0 |
+| First Live (historical copy) | 3.9 | - | 6.6 | 0% | 13 | 2 | 2.1 | 31.4 | 0.62 | 2 | 0 | 0 |
+| Perfect (historical copy) | 3.9 | - | 6.5 | 0% | 13 | 2 | 1.9 | 8.5 | 0.20 | 2 | 0 | 0 |
 
 ## Live now
 
@@ -48,7 +48,7 @@ Start: berserker blue at 118,645 at 0 s; pekka red at 142,350 at 1 s.
 5.02  Berserker (blue) is at half health, stands and charges up
 5.78  a tower, bomb or spell hits Berserker (blue) for 109, 742 left
 6.10  Berserker (blue) is ENRAGED
-6.23  WHACK on P.E.K.K.A (red), 269 enraged, he flies 118.8 px, 2365 left
+6.23  WHACK on P.E.K.K.A (red), 269 enraged, he flies 8.8 px, 2365 left
 6.27  P.E.K.K.A (red) hits Berserker (blue) for 790, 0 left
 6.27  Berserker (blue) DIES
 9.42-10.93  a tower, bomb or spell hits P.E.K.K.A (red) 3 times for 109, 2038 left
@@ -71,7 +71,7 @@ Start: berserker blue at 118,645 at 0 s; pekka red at 142,350 at 1 s.
 5.73  WHACK on P.E.K.K.A (red), 233 enraged, he flies 29.5 px, 2366 left
 5.90  a tower, bomb or spell hits Berserker (blue) for 109, 683 left
 5.95  she could not reach P.E.K.K.A (red) for 0.20 s and is there again
-5.97-6.55  6 slaps on P.E.K.K.A (red), 233 enraged each, he slides 21.2 px each, 968 left
+5.97-6.55  6 slaps on P.E.K.K.A (red), 233 enraged each, he slides 3.3 px each, 968 left
 6.58  P.E.K.K.A (red) hits Berserker (blue) for 790, 0 left
 6.58  Berserker (blue) DIES
 10.88  a tower, bomb or spell hits P.E.K.K.A (red) for 109, 859 left
@@ -93,7 +93,7 @@ Start: berserker blue at 118,645 at 0 s; pekka red at 142,350 at 1 s.
 5.73  WHACK on P.E.K.K.A (red), 201 enraged, he flies 7.5 px, 2658 left
 5.85  slap on P.E.K.K.A (red), 201 enraged, he slides 0.9 px, 2457 left
 5.93  a tower, bomb or spell hits Berserker (blue) for 109, 593 left
-5.95-6.45  6 slaps on P.E.K.K.A (red), 201 enraged each, he slides 20 px each, 1251 left
+5.95-6.45  6 slaps on P.E.K.K.A (red), 201 enraged each, he slides 2.5 px each, 1251 left
 6.48  P.E.K.K.A (red) hits Berserker (blue) for 790, 0 left
 6.48  Berserker (blue) DIES
 9.47-10.98  a tower, bomb or spell hits P.E.K.K.A (red) 3 times for 109, 924 left

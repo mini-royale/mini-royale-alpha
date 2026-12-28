@@ -11,7 +11,7 @@ Start: giant red at 118,406 at 0 s; musketeer red at 118,336 at 0 s; berserker b
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.6 | 4.6 | - | 13% | 25 | 5 | 3.5 | 13.1 | 0.17 | 6 | 2534 | 0 |
 | Muse's idea (state of 12-26) | 1.6 | 4.6 | - | 1% | 19 | 3 | 6.4 | 6.3 | 0.02 | 6 | 2534 | 0 |
-| First Live (historical copy) | 1.6 | 5.1 | - | 7% | 21 | 3 | 3.3 | 36.8 | 1.00 | 4 | 3699 | 0 |
+| First Live (historical copy) | 1.6 | 5.1 | - | 7% | 21 | 3 | 3.6 | 39.6 | 1.00 | 4 | 3699 | 0 |
 | Perfect (historical copy) | 1.6 | 4.6 | 9.8 | 0% | 25 | 5 | 3.7 | 16.6 | 0.35 | 6 | 2534 | 0 |
 
 ## Live now
@@ -115,8 +115,8 @@ Start: giant red at 118,406 at 0 s; musketeer red at 118,336 at 0 s; berserker b
 4.35  WHACK on Giant (red), 155, he flies 57.5 px, 250 left
 4.65  Musketeer (red) hits Berserker (blue) for 181, 1076 left
 4.72  Giant (red) is in the river
-4.97  slap on Giant (red), 155, he slides 0 px, 95 left
-4.97  WHACK on Musketeer (red), 155, he flies 25.2 px, 443 left
+4.97  slap on Giant (red), 155, he slides 4.5 px, 95 left
+4.97  WHACK on Musketeer (red), 155, he flies 36.3 px, 443 left
 5.13  slap on Giant (red), 155, 0 left
 5.13  Giant (red) DIES
 5.45  slap on Musketeer (red), 155, he slides 0.2 px, 288 left

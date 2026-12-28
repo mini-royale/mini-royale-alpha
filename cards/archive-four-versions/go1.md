@@ -9,17 +9,17 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 7.0 | 10.5 | - | 50% | 32 | 5 | 1.7 | 10.4 | 0.07 | 1 | 804 | 259 |
-| Muse's idea (state of 12-26) | 7.0 | 10.4 | - | 50% | 24 | 5 | 5.4 | 8.4 | 0.00 | 1 | 358 | 259 |
-| First Live (historical copy) | 6.9 | 10.5 | - | 47% | 28 | 5 | 3.3 | 21.2 | 0.48 | 2 | 465 | 0 |
-| Perfect (historical copy) | 6.9 | 10.4 | - | 44% | 34 | 6 | 2.2 | 15.1 | 0.30 | 2 | 536 | 259 |
+| Live now | 7.0 | 10.5 | - | 50% | 32 | 5 | 2.2 | 15.9 | 0.07 | 1 | 804 | 259 |
+| Muse's idea (state of 12-26) | 7.0 | 10.4 | - | 50% | 24 | 5 | 7.2 | 10.0 | 0.00 | 1 | 358 | 259 |
+| First Live (historical copy) | 7.0 | 10.5 | - | 47% | 28 | 5 | 3.6 | 29.1 | 0.47 | 2 | 465 | 0 |
+| Perfect (historical copy) | 7.0 | 10.4 | - | 44% | 34 | 6 | 2.5 | 21.1 | 0.30 | 2 | 536 | 259 |
 
 ## Live now
 
 0.00  Baby Golem (red) dropped at 118,385
 3.02  Baby Golem (red) has landed and starts
 4.60-5.35  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 4038 left
-6.00  Berserker (blue) dropped at 140,610
+6.02  Berserker (blue) dropped at 140,610
 6.10-6.87  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 3820 left
 7.05  WHACK on Baby Golem (red), 134, he flies 2.4 px, 3686 left
 7.20-7.50  3 slaps on Baby Golem (red), 134 each, he slides 3.1 px each, 3284 left
@@ -41,16 +41,16 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 10.50  a tower, bomb or spell hits Berserker (blue) for 259, 1491 left
 10.50  Golemite (red) comes out
 10.50  Golemite (red) 2 comes out
-10.65  WHACK on Golemite (red), 134, he flies 0 px, 905 left
-10.65  WHACK on Golemite (red) 2, 134, he flies 26.9 px, 905 left
+10.65  WHACK on Golemite (red), 134, he flies 32.9 px, 905 left
+10.65  WHACK on Golemite (red) 2, 134, he flies 27 px, 905 left
 10.80  a tower, bomb or spell hits Golemite (red) for 109, 796 left
-10.95  slap on Golemite (red), 134, he slides 0 px, 662 left
+10.95  slap on Golemite (red), 134, he slides 2.4 px, 662 left
 10.95  slap on Golemite (red) 2, 134, he slides 2.5 px, 771 left
 11.08  Golemite (red) 2 hits Berserker (blue) for 84, 1407 left
-11.10  slap on Golemite (red), 134, he slides 0 px, 528 left
+11.10  slap on Golemite (red), 134, he slides 2.2 px, 528 left
 11.10  slap on Golemite (red) 2, 134, he slides 0.5 px, 637 left
 11.17  Musketeer (blue) hits Golemite (red) for 181, 347 left
-11.25  slap on Golemite (red), 134, he slides 0 px, 213 left
+11.25  slap on Golemite (red), 134, he slides 7.5 px, 213 left
 11.25-11.40  2 slaps on Golemite (red) 2, 134 each, he slides 0.3 px each, 369 left
 11.55  WHACK on Golemite (red) 2, 134, he flies 24.6 px, 235 left
 11.62  a tower, bomb or spell hits Golemite (red) for 109, 104 left
@@ -71,7 +71,7 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 0.00  Baby Golem (red) dropped at 118,385
 3.02  Baby Golem (red) has landed and starts
 4.60-5.35  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 4038 left
-6.00  Berserker (blue) dropped at 140,610
+6.02  Berserker (blue) dropped at 140,610
 6.10-6.87  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 3820 left
 7.05-7.45  3 slaps on Baby Golem (red), 179 each, he slides 3.3 px each, 3283 left
 7.63  a tower, bomb or spell hits Baby Golem (red) for 109, 3174 left
@@ -82,9 +82,9 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 8.65-9.05  3 slaps on Baby Golem (red), 179 each, he slides 6.4 px each, 1633 left
 9.20  a tower, bomb or spell hits Baby Golem (red) for 109, 1524 left
 9.25  WHACK on Baby Golem (red), 179, he flies 8.2 px, 1345 left
-9.45  slap on Baby Golem (red), 179, he slides 4.8 px, 1166 left
+9.45  slap on Baby Golem (red), 179, he slides 5 px, 1166 left
 9.50  Musketeer (blue) dropped at 118,660
-9.53  blue left Princess Tower is hit, 2275 left
+9.55  blue left Princess Tower is hit, 2275 left
 9.65-9.85  2 slaps on Baby Golem (red), 179 each, he slides 4 px each, 808 left
 10.00  a tower, bomb or spell hits Baby Golem (red) for 109, 699 left
 10.05  WHACK on Baby Golem (red), 360, he flies 7.3 px, 339 left
@@ -93,16 +93,16 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 10.45  a tower, bomb or spell hits Berserker (blue) for 259, 1491 left
 10.45  Golemite (red) comes out
 10.45  Golemite (red) 2 comes out
-10.65  slap on Golemite (red), 179, he slides 0 px, 860 left
+10.65  slap on Golemite (red), 179, he slides 13.8 px, 860 left
 10.65  slap on Golemite (red) 2, 179, he slides 11.9 px, 860 left
 10.80  a tower, bomb or spell hits Golemite (red) for 109, 751 left
-10.85  slap on Golemite (red), 179, he slides 0 px, 572 left
+10.85  slap on Golemite (red), 179, he slides 11.7 px, 572 left
 10.85  slap on Golemite (red) 2, 179, he slides 12.1 px, 681 left
 10.90  Golemite (red) 2 hits Berserker (blue) for 84, 1407 left
-11.05  slap on Golemite (red), 179, he slides 0 px, 393 left
+11.05  slap on Golemite (red), 179, he slides 10.9 px, 393 left
 11.05  slap on Golemite (red) 2, 179, he slides 11.9 px, 502 left
 11.17  Musketeer (blue) hits Golemite (red) for 181, 212 left
-11.25  WHACK on Golemite (red), 179, he flies 0 px, 33 left
+11.25  WHACK on Golemite (red), 179, he flies 9.5 px, 33 left
 11.25  WHACK on Golemite (red) 2, 179, he flies 22 px, 323 left
 11.45  a tower, bomb or spell hits Berserker (blue) for 99, 1308 left
 11.45  slap on Golemite (red), 179, 0 left
@@ -121,43 +121,43 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 0.00  Baby Golem (red) dropped at 118,385
 3.02  Baby Golem (red) has landed and starts
 4.60-5.35  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 4038 left
-6.00  Berserker (blue) dropped at 140,610
+6.02  Berserker (blue) dropped at 140,610
 6.10-6.87  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 3820 left
-6.93  WHACK on Baby Golem (red), 155, he flies 30.1 px, 3665 left
-7.22  she could not reach Baby Golem (red) for 0.27 s and is there again
-7.23-7.57  3 slaps on Baby Golem (red), 155 each, he slides 3.6 px each, 3200 left
+6.95  WHACK on Baby Golem (red), 155, he flies 30 px, 3665 left
+7.22  she could not reach Baby Golem (red) for 0.25 s and is there again
+7.23-7.57  3 slaps on Baby Golem (red), 155 each, he slides 3.5 px each, 3200 left
 7.70  a tower, bomb or spell hits Baby Golem (red) for 109, 3091 left
 7.73-8.23  4 slaps on Baby Golem (red), 155 each, he slides 4.5 px each, 2471 left
-8.40  WHACK on Baby Golem (red), 155, he flies 26 px, 2316 left
+8.40  WHACK on Baby Golem (red), 155, he flies 26.1 px, 2316 left
 8.45  a tower, bomb or spell hits Baby Golem (red) for 109, 2207 left
 8.62-9.12  4 slaps on Baby Golem (red), 155 each, he slides 4.1 px each, 1587 left
 9.25  a tower, bomb or spell hits Baby Golem (red) for 109, 1478 left
 9.28-9.45  2 slaps on Baby Golem (red), 155 each, he slides 4.5 px each, 1168 left
 9.50  Musketeer (blue) dropped at 118,660
 9.62-9.78  2 slaps on Baby Golem (red), 155 each, he slides 4.5 px each, 858 left
-9.95  WHACK on Baby Golem (red), 155, he flies 23.1 px, 703 left
+9.95  WHACK on Baby Golem (red), 155, he flies 23.2 px, 703 left
 10.02  a tower, bomb or spell hits Baby Golem (red) for 109, 594 left
 10.08  Musketeer (blue) hits Baby Golem (red) for 181, 413 left
 10.13  she could not reach Baby Golem (red) for 0.13 s and is there again
-10.17-10.50  3 slaps on Baby Golem (red), 155 each, he slides 4.8 px each, 0 left
+10.17-10.50  3 slaps on Baby Golem (red), 155 each, he slides 4.7 px each, 0 left
 10.50  Baby Golem (red) DIES
 10.50  a tower, bomb or spell hits Berserker (blue) for 259, 1541 left
 10.50  Golemite (red) comes out
 10.50  Golemite (red) 2 comes out
-10.67  WHACK on Golemite (red), 155, he flies 0 px, 884 left
+10.67  WHACK on Golemite (red), 155, he flies 30.3 px, 884 left
 10.67  WHACK on Golemite (red) 2, 155, he flies 20.3 px, 884 left
 10.80  a tower, bomb or spell hits Golemite (red) for 109, 775 left
-10.88  slap on Golemite (red), 155, he slides 0 px, 620 left
+10.88  slap on Golemite (red), 155, he slides 4.3 px, 620 left
 10.88-11.05  2 slaps on Golemite (red) 2, 155 each, he slides 0.9 px each, 574 left
 11.07  Golemite (red) 2 hits Berserker (blue) for 84, 1457 left
 11.17  Musketeer (blue) hits Golemite (red) for 181, 439 left
 11.22  slap on Golemite (red) 2, 155, he slides 0 px, 419 left
-11.38  WHACK on Golemite (red), 155, he flies 0 px, 284 left
+11.38  WHACK on Golemite (red), 155, he flies 25.4 px, 284 left
 11.38  WHACK on Golemite (red) 2, 155, he flies 48.6 px, 264 left
 11.65  a tower, bomb or spell hits Golemite (red) for 109, 175 left
-11.85  slap on Golemite (red), 155, he slides 0 px, 20 left
+11.85  slap on Golemite (red), 155, he slides 1.3 px, 20 left
 11.85  slap on Golemite (red) 2, 155, he slides 2.6 px, 109 left
-11.95  Golemite (red) hits Berserker (blue) for 84, 1373 left
+11.93  Golemite (red) hits Berserker (blue) for 84, 1373 left
 12.02  a tower, bomb or spell hits Berserker (blue) for 198, 1175 left
 12.02  slap on Golemite (red), 155, 0 left
 12.02  Golemite (red) DIES
@@ -173,51 +173,49 @@ Start: golem red at 118,385 at 0 s; berserker blue at 140,610 at 6 s; musketeer 
 0.00  Baby Golem (red) dropped at 118,385
 3.02  Baby Golem (red) has landed and starts
 4.60-5.35  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 4038 left
-6.00  Berserker (blue) dropped at 140,610
+6.02  Berserker (blue) dropped at 140,610
 6.10-6.87  a tower, bomb or spell hits Baby Golem (red) 2 times for 109, 3820 left
-6.93  WHACK on Baby Golem (red), 134, he flies 7.1 px, 3686 left
-7.08-7.53  4 slaps on Baby Golem (red), 134 each, he slides 3.3 px each, 3150 left
+6.95  WHACK on Baby Golem (red), 134, he flies 7.1 px, 3686 left
+7.10-7.55  4 slaps on Baby Golem (red), 134 each, he slides 3.3 px each, 3150 left
 7.65  a tower, bomb or spell hits Baby Golem (red) for 109, 3041 left
-7.68-8.28  5 slaps on Baby Golem (red), 134 each, he slides 4 px each, 2371 left
+7.70-8.30  5 slaps on Baby Golem (red), 134 each, he slides 4 px each, 2371 left
 8.40  a tower, bomb or spell hits Baby Golem (red) for 109, 2262 left
-8.43  WHACK on Baby Golem (red), 134, he flies 7.8 px, 2128 left
-8.58-9.03  4 slaps on Baby Golem (red), 134 each, he slides 3.8 px each, 1592 left
+8.45  WHACK on Baby Golem (red), 134, he flies 7.8 px, 2128 left
+8.60-9.05  4 slaps on Baby Golem (red), 134 each, he slides 3.7 px each, 1592 left
 9.15  blue left Princess Tower is hit, 2275 left
-9.18  slap on Baby Golem (red), 134, he slides 0 px, 1458 left
-9.20  a tower, bomb or spell hits Baby Golem (red) for 109, 1349 left
-9.33-9.48  2 slaps on Baby Golem (red), 134 each, he slides 0 px each, 1081 left
+9.20-9.50  3 slaps on Baby Golem (red), 134 each, he slides 0 px each, 1081 left
 9.50  Musketeer (blue) dropped at 118,660
-9.63-9.78  2 slaps on Baby Golem (red), 134 each, he slides 0 px each, 813 left
-9.93  WHACK on Baby Golem (red), 134, he flies 9.5 px, 679 left
+9.65-9.80  2 slaps on Baby Golem (red), 134 each, he slides 0 px each, 813 left
+9.95  WHACK on Baby Golem (red), 134, he flies 9.6 px, 679 left
 10.00  a tower, bomb or spell hits Baby Golem (red) for 109, 570 left
 10.07  Musketeer (blue) hits Baby Golem (red) for 181, 389 left
-10.10-10.42  3 slaps on Baby Golem (red), 134 each, he slides 1.5 px each, 0 left
+10.12-10.42  3 slaps on Baby Golem (red), 134 each, he slides 1.5 px each, 0 left
 10.42  Baby Golem (red) DIES
 10.42  a tower, bomb or spell hits Berserker (blue) for 259, 1451 left
 10.42  Golemite (red) comes out
 10.42  Golemite (red) 2 comes out
-10.57  WHACK on Golemite (red), 134, he flies 0 px, 905 left
-10.57  WHACK on Golemite (red) 2, 134, he flies 26.7 px, 905 left
+10.57  WHACK on Golemite (red), 134, he flies 42.2 px, 905 left
+10.57  WHACK on Golemite (red) 2, 134, he flies 26.8 px, 905 left
 10.80  a tower, bomb or spell hits Golemite (red) for 109, 796 left
 10.83-10.98  2 slaps on Golemite (red) 2, 134 each, he slides 1.1 px each, 637 left
-11.02  Golemite (red) 2 hits Berserker (blue) for 84, 1367 left
+11.03  Golemite (red) 2 hits Berserker (blue) for 84, 1367 left
 11.13  slap on Golemite (red) 2, 134, he slides 0 px, 503 left
 11.17  Musketeer (blue) hits Golemite (red) for 181, 615 left
 11.28  slap on Golemite (red) 2, 134, he slides 0 px, 369 left
-11.43  WHACK on Golemite (red) 2, 134, he flies 26.6 px, 235 left
-11.62  slap on Golemite (red), 243, he slides 0 px, 372 left
-11.62  slap on Golemite (red) 2, 134, he slides 6.1 px, 101 left
+11.43  WHACK on Golemite (red) 2, 134, he flies 26.7 px, 235 left
+11.62  slap on Golemite (red), 243, he slides 2.6 px, 372 left
+11.62  slap on Golemite (red) 2, 134, he slides 6.9 px, 101 left
 11.72  Golemite (red) hits Berserker (blue) for 84, 1283 left
 11.77  WHACK on Golemite (red), 134, he flies 27.8 px, 238 left
 11.97  a tower, bomb or spell hits Berserker (blue) for 99, 1184 left
-11.97  slap on Golemite (red), 134, he slides 0 px, 104 left
+11.97  slap on Golemite (red), 134, he slides 5.3 px, 104 left
 11.97  slap on Golemite (red) 2, 134, 0 left
 11.97  Golemite (red) 2 DIES
 12.10  she could not reach Golemite (red) for 0.12 s and is there again
 12.12  a tower, bomb or spell hits Berserker (blue) for 99, 1085 left
 12.12  slap on Golemite (red), 134, 0 left
 12.12  Golemite (red) DIES
-14.05-14.70  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 867 left
+14.03-14.70  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 867 left
 14.95-15.40  red left Princess Tower is hit 4 times, 1998 left
 15.45  a tower, bomb or spell hits Berserker (blue) for 109, 758 left
 15.45  Berserker (blue) is at half health, stands and charges up

@@ -18,7 +18,7 @@ for g in ["On the bridge", "In a match"]:
 A = lst("tests/zerk-film.js", S, "--list"); c = []
 for z in json.loads(node("-e", "console.log(JSON.stringify(require('./tests/zerk-scenes.js')))")):
     shutil.copy(f"{S}/zclips/{A[z['id']]}", out); c.append(dict(id=A[z["id"]][:-4], title=z["title"], look="", four=1, cols=2, rows=2, w=540, h=746))
-D.append(dict(id="archive", name="Archive", note=1, intro="Archive, for reference only. First Live and Perfect are historical copies: her old numbers put into today's game, not original footage and not versions in the test room. Muse's idea is the state of December 26: rocking instead of the spin, no wait after a WHACK. Do not judge the current test versions by these videos.", clips=c))
+D.append(dict(id="archive", name="Archive", note=1, intro="Archive, for reference only. First Live and Perfect are historical copies: her old numbers put into today's game, not original footage. All four can be played and changed in the test room (Numbers, Originals). Muse's idea is the state of December 26: rocking instead of the spin, no wait after a WHACK. Do not judge the current test versions by these videos.", clips=c))
 h = open(here + "/clips-page.html", encoding="utf8").read(); assert h.count("/*DATA*/[]") == 1
 h = h.replace("<!--VERSIONS-->", "".join(f'<div><h3 style="color:{q}">{e(v["name"])}</h3><p>{e(v["what"])}</p></div>' for v, q in zip(V, ["#ffffff", "#8fd3ff", "#7dffb0"])))
 h = h.replace("<!--PUSH-->", "<tr><th>Troop</th><th>Wanted</th><th>Slap</th><th>WHACK</th></tr>" + "".join(f"<tr><td>{e(r[0])}</td><td>{r[1]}</td><td>{r[4]}</td><td>{r[5]}</td></tr>" for r in N["push"]))

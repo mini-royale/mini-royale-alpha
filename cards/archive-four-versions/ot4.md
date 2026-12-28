@@ -9,42 +9,42 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 
 | Version | first slap (s) | enemy dies (s) | she dies (s) | her health left | slaps | WHACKs | px per slap | px per WHACK | out of reach (s) | times hit by troops | tower damage by her side | damage her own side's towers took |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 1.9 | 3.3 | 5.3 | 0% | 12 | 6 | 1.2 | 22.5 | 0.10 | 5 | 0 | 0 |
-| Muse's idea (state of 12-26) | 1.9 | 2.5 | 6.8 | 0% | 8 | 0 | 7.7 | - | 0.20 | 3 | 2534 | 0 |
-| First Live (historical copy) | 1.8 | 2.5 | 5.3 | 0% | 11 | 2 | 1.2 | 16.8 | 0.43 | 5 | 699 | 0 |
-| Perfect (historical copy) | 1.8 | 2.5 | 6.1 | 0% | 10 | 3 | 1.6 | 11.4 | 0.45 | 5 | 2211 | 0 |
+| Live now | 1.9 | 3.3 | 5.3 | 0% | 12 | 6 | 5.5 | 40.4 | 0.10 | 5 | 0 | 0 |
+| Muse's idea (state of 12-26) | 1.9 | 2.5 | 6.8 | 0% | 8 | 0 | 18.8 | - | 0.20 | 3 | 2534 | 0 |
+| First Live (historical copy) | 1.8 | 2.5 | 5.3 | 0% | 11 | 2 | 4.0 | 38.1 | 0.43 | 5 | 699 | 0 |
+| Perfect (historical copy) | 1.8 | 2.5 | 6.1 | 0% | 10 | 3 | 4.3 | 22.6 | 0.45 | 5 | 2211 | 0 |
 
 ## Live now
 
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.70  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
-1.95  WHACK on Barbarians (red), 134, he flies 0 px, 502 left
-1.95  WHACK on Barbarians (red) 2, 134, he flies 41.8 px, 502 left
-2.17  WHACK on Barbarians (red) 3, 134, he flies 0 px, 502 left
+1.95  WHACK on Barbarians (red), 134, he flies 40.2 px, 502 left
+1.95  WHACK on Barbarians (red) 2, 134, he flies 48.1 px, 502 left
+2.17  WHACK on Barbarians (red) 3, 134, he flies 40.8 px, 502 left
 2.17  WHACK on Barbarians (red) 4, 134, he flies 45.9 px, 502 left
 2.42  a tower, bomb or spell hits Berserker (blue) for 109, 1532 left
-2.47  slap on Barbarians (red) 2, 134, he slides 0 px, 368 left
-2.47  WHACK on Barbarians (red) 5, 134, he flies 29.8 px, 502 left
+2.47  slap on Barbarians (red) 2, 134, he slides 2.8 px, 368 left
+2.47  WHACK on Barbarians (red) 5, 134, he flies 41.5 px, 502 left
 2.57  Barbarians (red) 2 hits Berserker (blue) for 192, 1340 left
-2.62  slap on Barbarians (red), 134, he slides 0 px, 368 left
+2.62  slap on Barbarians (red), 134, he slides 5.8 px, 368 left
 2.62  slap on Barbarians (red) 2, 134, he slides 0.8 px, 234 left
-2.77  WHACK on Barbarians (red), 134, he flies 0 px, 234 left
-2.77  WHACK on Barbarians (red) 2, 134, he flies 0 px, 100 left
+2.77  WHACK on Barbarians (red), 134, he flies 38.6 px, 234 left
+2.77  WHACK on Barbarians (red) 2, 134, he flies 45 px, 100 left
 2.77  slap on Barbarians (red) 4, 134, he slides 5.4 px, 368 left
-2.93  slap on Barbarians (red) 3, 134, he slides 0 px, 368 left
-2.93  WHACK on Barbarians (red) 4, 134, he flies 38.4 px, 234 left
-3.17  WHACK on Barbarians (red) 3, 134, he flies 28.6 px, 234 left
+2.93  slap on Barbarians (red) 3, 134, he slides 10.5 px, 368 left
+2.93  WHACK on Barbarians (red) 4, 134, he flies 40.5 px, 234 left
+3.17  WHACK on Barbarians (red) 3, 134, he flies 38.6 px, 234 left
 3.20  a tower, bomb or spell hits Berserker (blue) for 109, 1231 left
 3.32  slap on Barbarians (red) 2, 134, 0 left
 3.32  Barbarians (red) 2 DIES
 3.32  slap on Barbarians (red) 5, 134, he slides 2.3 px, 368 left
 3.40  Barbarians (red) 5 hits Berserker (blue) for 192, 1039 left
-3.47  WHACK on Barbarians (red) 5, 134, he flies 38.2 px, 234 left
+3.47  WHACK on Barbarians (red) 5, 134, he flies 39.1 px, 234 left
 3.72  Barbarians (red) hits Berserker (blue) for 192, 847 left
 3.72  Berserker (blue) is at half health, stands and charges up
-3.72  WHACK on Barbarians (red), 134, he flies 0 px, 100 left
-3.72  slap on Barbarians (red) 3, 134, he slides 0 px, 100 left
+3.72  WHACK on Barbarians (red), 134, he flies 37.8 px, 100 left
+3.72  slap on Barbarians (red) 3, 134, he slides 10.8 px, 100 left
 3.72  WHACK on Barbarians (red) 4, 134, he flies 44.8 px, 100 left
 3.73  a tower, bomb or spell hits Berserker (blue) for 109, 738 left
 3.98  Barbarians (red) 3 hits Berserker (blue) for 192, 546 left
@@ -69,23 +69,23 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.70  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
-1.95  slap on Barbarians (red), 179, he slides 0 px, 457 left
+1.95  slap on Barbarians (red), 179, he slides 17.8 px, 457 left
 1.95  slap on Barbarians (red) 2, 179, he slides 17.8 px, 457 left
 2.07  Barbarians (red) 2 hits Berserker (blue) for 192, 1449 left
-2.15  slap on Barbarians (red), 179, he slides 0 px, 278 left
-2.15  slap on Barbarians (red) 2, 179, he slides 0 px, 278 left
-2.15  slap on Barbarians (red) 3, 179, he slides 0 px, 457 left
+2.15  slap on Barbarians (red), 179, he slides 18.8 px, 278 left
+2.15  slap on Barbarians (red) 2, 179, he slides 18 px, 278 left
+2.15  slap on Barbarians (red) 3, 179, he slides 19.4 px, 457 left
 2.15  slap on Barbarians (red) 4, 179, he slides 19.7 px, 457 left
-2.35  slap on Barbarians (red) 2, 179, he slides 0 px, 99 left
-2.35  slap on Barbarians (red) 4, 179, he slides 0 px, 278 left
+2.35  slap on Barbarians (red) 2, 179, he slides 17.8 px, 99 left
+2.35  slap on Barbarians (red) 4, 179, he slides 17.8 px, 278 left
 2.35  slap on Barbarians (red) 5, 179, he slides 24.4 px, 457 left
 2.42  a tower, bomb or spell hits Berserker (blue) for 109, 1340 left
-2.55  slap on Barbarians (red), 179, he slides 0 px, 99 left
+2.55  slap on Barbarians (red), 179, he slides 18.5 px, 99 left
 2.55  slap on Barbarians (red) 2, 179, 0 left
 2.55  Barbarians (red) 2 DIES
-2.55  slap on Barbarians (red) 3, 179, he slides 0 px, 278 left
-2.55  slap on Barbarians (red) 4, 179, he slides 0 px, 99 left
-2.55  slap on Barbarians (red) 5, 179, he slides 17.8 px, 278 left
+2.55  slap on Barbarians (red) 3, 179, he slides 17.8 px, 278 left
+2.55  slap on Barbarians (red) 4, 179, he slides 18.5 px, 99 left
+2.55  slap on Barbarians (red) 5, 179, he slides 18.5 px, 278 left
 2.65  Barbarians (red) 3 hits Berserker (blue) for 192, 1148 left
 2.75  slap on Barbarians (red) 3, 179, he slides 17.8 px, 99 left
 2.95  slap on Barbarians (red), 179, 0 left
@@ -117,27 +117,27 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.52  a tower, bomb or spell hits Berserker (blue) for 109, 1691 left
-1.78  WHACK on Barbarians (red), 155, he flies 0 px, 481 left
+1.78  WHACK on Barbarians (red), 155, he flies 27.9 px, 481 left
 1.78  WHACK on Barbarians (red) 2, 155, he flies 25.9 px, 481 left
-1.98  slap on Barbarians (red) 2, 155, he slides 0 px, 326 left
-1.98  WHACK on Barbarians (red) 3, 155, he flies 0 px, 481 left
+1.98  slap on Barbarians (red) 2, 155, he slides 3.1 px, 326 left
+1.98  WHACK on Barbarians (red) 3, 155, he flies 33 px, 481 left
 1.98  WHACK on Barbarians (red) 4, 155, he flies 25.3 px, 481 left
-2.15  slap on Barbarians (red) 2, 155, he slides 0 px, 171 left
+2.15  slap on Barbarians (red) 2, 155, he slides 0.7 px, 171 left
 2.15  slap on Barbarians (red) 4, 155, he slides 4.8 px, 326 left
 2.17  Barbarians (red) 2 hits Berserker (blue) for 192, 1499 left
 2.22  a tower, bomb or spell hits Berserker (blue) for 109, 1390 left
-2.32  slap on Barbarians (red), 155, he slides 0 px, 326 left
+2.32  slap on Barbarians (red), 155, he slides 7.6 px, 326 left
 2.32  slap on Barbarians (red) 2, 155, he slides 0 px, 16 left
-2.48  slap on Barbarians (red), 155, he slides 0 px, 171 left
+2.48  slap on Barbarians (red), 155, he slides 3.4 px, 171 left
 2.48  slap on Barbarians (red) 2, 155, 0 left
 2.48  Barbarians (red) 2 DIES
-2.48  slap on Barbarians (red) 4, 155, he slides 0 px, 171 left
-2.48  WHACK on Barbarians (red) 5, 155, he flies 25.4 px, 481 left
+2.48  slap on Barbarians (red) 4, 155, he slides 7.7 px, 171 left
+2.48  WHACK on Barbarians (red) 5, 155, he flies 31.6 px, 481 left
 2.57  Barbarians (red) hits Berserker (blue) for 192, 1198 left
-2.65  WHACK on Barbarians (red), 155, he flies 0 px, 16 left
+2.65  WHACK on Barbarians (red), 155, he flies 49.2 px, 16 left
 2.65  slap on Barbarians (red) 4, 155, he slides 5.1 px, 16 left
 2.75  Barbarians (red) 4 hits Berserker (blue) for 192, 1006 left
-2.82  slap on Barbarians (red) 3, 155, he slides 0 px, 326 left
+2.82  slap on Barbarians (red) 3, 155, he slides 6 px, 326 left
 2.82  slap on Barbarians (red) 4, 155, 0 left
 2.82  Barbarians (red) 4 DIES
 2.95  Barbarians (red) 3 hits Berserker (blue) for 192, 814 left
@@ -146,7 +146,7 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 3.55  Berserker (blue) is ENRAGED
 3.57  slap on Barbarians (red), 233 enraged, 0 left
 3.57  Barbarians (red) DIES
-3.57  WHACK on Barbarians (red) 3, 233 enraged, he flies 0 px, 93 left
+3.57  WHACK on Barbarians (red) 3, 233 enraged, he flies 54.3 px, 93 left
 3.57  WHACK on Barbarians (red) 5, 233 enraged, he flies 57.8 px, 248 left
 3.82  a tower, bomb or spell hits Berserker (blue) for 109, 596 left
 3.95  she could not reach Barbarians (red) 3 for 0.37 s and is there again
@@ -167,30 +167,30 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.52  a tower, bomb or spell hits Berserker (blue) for 109, 1601 left
-1.78  WHACK on Barbarians (red), 134, he flies 0 px, 502 left
+1.78  WHACK on Barbarians (red), 134, he flies 22.4 px, 502 left
 1.78  WHACK on Barbarians (red) 2, 134, he flies 20.8 px, 502 left
-2.00  slap on Barbarians (red) 2, 134, he slides 0 px, 368 left
-2.00  WHACK on Barbarians (red) 3, 134, he flies 0 px, 502 left
-2.00  WHACK on Barbarians (red) 4, 134, he flies 19.7 px, 502 left
+2.00  slap on Barbarians (red) 2, 134, he slides 3.4 px, 368 left
+2.00  WHACK on Barbarians (red) 3, 134, he flies 28.3 px, 502 left
+2.00  WHACK on Barbarians (red) 4, 134, he flies 24.5 px, 502 left
 2.13  Barbarians (red) 2 hits Berserker (blue) for 192, 1409 left
 2.15  slap on Barbarians (red) 2, 134, he slides 0.4 px, 234 left
 2.23  a tower, bomb or spell hits Berserker (blue) for 109, 1300 left
-2.30  slap on Barbarians (red), 134, he slides 0 px, 368 left
+2.30  slap on Barbarians (red), 134, he slides 6.8 px, 368 left
 2.30  slap on Barbarians (red) 2, 134, he slides 0 px, 100 left
-2.45  slap on Barbarians (red), 134, he slides 0 px, 234 left
+2.45  slap on Barbarians (red), 134, he slides 2.6 px, 234 left
 2.45  slap on Barbarians (red) 2, 134, 0 left
 2.45  Barbarians (red) 2 DIES
 2.52  Barbarians (red) hits Berserker (blue) for 192, 1108 left
-2.60  WHACK on Barbarians (red), 134, he flies 0 px, 100 left
-2.60  slap on Barbarians (red) 4, 134, he slides 0 px, 368 left
-2.60  WHACK on Barbarians (red) 5, 134, he flies 18.7 px, 502 left
+2.60  WHACK on Barbarians (red), 134, he flies 18.6 px, 100 left
+2.60  slap on Barbarians (red) 4, 134, he slides 6.8 px, 368 left
+2.60  WHACK on Barbarians (red) 5, 134, he flies 24.6 px, 502 left
 2.75  slap on Barbarians (red), 134, 0 left
 2.75  Barbarians (red) DIES
 2.75  WHACK on Barbarians (red) 4, 134, he flies 23.4 px, 234 left
 2.97  she could not reach Barbarians (red) 4 for 0.20 s and is there again
-2.98  slap on Barbarians (red) 3, 134, he slides 0 px, 368 left
-2.98  slap on Barbarians (red) 4, 134, he slides 0 px, 100 left
-2.98  slap on Barbarians (red) 5, 134, he slides 13.9 px, 368 left
+2.98  slap on Barbarians (red) 3, 134, he slides 3.4 px, 368 left
+2.98  slap on Barbarians (red) 4, 134, he slides 3.4 px, 100 left
+2.98  slap on Barbarians (red) 5, 134, he slides 12 px, 368 left
 3.03  a tower, bomb or spell hits Berserker (blue) for 109, 999 left
 3.07  Barbarians (red) 3 hits Berserker (blue) for 192, 807 left
 3.07  Berserker (blue) is at half health, stands and charges up
@@ -198,7 +198,7 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s.
 3.70  Barbarians (red) 5 hits Berserker (blue) for 192, 423 left
 3.80  a tower, bomb or spell hits Berserker (blue) for 109, 314 left
 4.17  Berserker (blue) is ENRAGED
-4.22  WHACK on Barbarians (red) 3, 201 enraged, he flies 0 px, 167 left
+4.22  WHACK on Barbarians (red) 3, 201 enraged, he flies 20.6 px, 167 left
 4.22  slap on Barbarians (red) 4, 201 enraged, 0 left
 4.22  Barbarians (red) 4 DIES
 4.22  WHACK on Barbarians (red) 5, 201 enraged, he flies 19.9 px, 167 left
