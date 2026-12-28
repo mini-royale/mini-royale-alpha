@@ -226,3 +226,17 @@ r('if(!c.spell && !c.building && c.cost <= ELIX() && c.hp > lkH)', 'if(!c.spell 
 r("        var jobX = laJob(side, D, [{ fn:null, W:D.W || LA_W, h:hS, dl:dS }]", "        var wX = D.SPX.w ? Object.assign({}, D.W || LA_W, D.SPX.w) : D.W || LA_W;\n        var jobX = laJob(side, D, [{ fn:null, W:wX, h:hS, dl:dS }]")
 r("(Y(1) < Y(2) ? -22 : 22)); }, W:D.W || LA_W, h:hS, dl:dS }", "(Y(1) < Y(2) ? -22 : 22)); }, W:wX, h:hS, dl:dS }")
 r("(D.SPX.ep && CARDS[XO[q - 1].k].spell && CARDS[XO[q - 1].k].dmg ? D.SPX.ep * CARDS[XO[q - 1].k].cost : 0)", "(D.SPX.ep && CARDS[XO[q - 1].k].spell && CARDS[XO[q - 1].k].dmg ? (D.SPX.pr && D.SPX.pr[XO[q - 1].k] != null ? D.SPX.pr[XO[q - 1].k] : D.SPX.ep) * CARDS[XO[q - 1].k].cost : 0)")
+
+# REAL31 gene D.RF = {a, s, d}: the bots inside the look-ahead play more like the real ones (both sides, as FM self gives the foe this profile). a = 1: the learned attack net (FKA, with its one-second hold) also steers plays in the imagined seconds; s = 1: Fireball, Arrows and Zap are cast there by the simple rules (with SPX.all nobody cast any damage spell in the imagination); d = 1: the defense answer there is the option net's pick (PROP.net, net RF.net if given; one look every .7 s) instead of the first rule answer. Nothing changes outside the look-ahead. Absent = no change.
+r("if(fkA && valsL && ROLLING === 0 && !fkA.off)", "if(fkA && valsL && (ROLLING === 0 || (D.RF && D.RF.a)) && !fkA.off)")
+r("    var fi = afford(function(k,c){ return c.spell && c.dmg>=400 && !(D.SPX && (k === \"rocket\" || D.SPX.all)); });", "    var spA = D.SPX && D.RF && D.RF.s && ROLLING > 0 ? 0 : D.SPX && D.SPX.all; /* spell rules inside the look-ahead */\n    var fi = afford(function(k,c){ return c.spell && c.dmg>=400 && !(D.SPX && (k === \"rocket\" || (k === \"lightning\" && D.SPX.all) || spA)); });")
+r('!(D.SPX && D.SPX.all && (k === "lightning" || D.SPX.all > 1))', '!(D.SPX && D.SPX.all && (k === "lightning" || spA > 1))')
+r('!(D.SPX && D.SPX.all && (k === "fireball" || (D.SPX.all > 1 && k === "arrows")))', '!(D.SPX && D.SPX.all && (k === "fireball" || (spA > 1 && k === "arrows")))')
+r("    var top = ranked[0], pp0 = placeFor(top.c);", """    if(D.RF && D.RF.d && ROLLING > 0 && D.PROP && brain >= 3){ if(S.elapsed < (mem._rfH || -9)) return false; mem._rfH = S.elapsed + .7;
+      var lnR = P.ax < 270 ? 118 : 422, oR = [], twR = function(t){ return Math.round(Math.max(0, t.hp)); };
+      ranked.forEach(function(r){ var p0 = placeFor(r.c); oR.push([r.k, Math.round(p0[0]), Math.round(p0[1]), "ans", r.i]); if(r.c.spell) return; [[lnR, 300], [270, 290], [lnR, 190]].forEach(function(q){ if(HYP(q[0] - p0[0], q[1] - p0[1]) > 45) oR.push([r.k, q[0], q[1], "ans", r.i]); }); });
+      oR.push([null, 0, 0, "hold", -1]);
+      var vR = propScore(D.RF.net || D.PROP.net, { ax:P.ax, el:Math.round(ELIX()*10)/10, es:Math.round(EST()*10)/10, ot:S.ot?1:0, t:S.tick, h:HAND, tm:(side==="E"?S.towersE:S.towersP).map(twR), tf:(side==="E"?S.towersP:S.towersE).map(twR), lx:Math.round(P.leadX), ly:Math.round(P.leadYB), dg:Math.round(A.danger),
+        u:S.units.filter(function(u){ return u.hp > 0 && (u.side === side || (u.born||0) <= S.tick - 22); }).map(function(u){ return [u.key, u.side===side?1:0, Math.round(u.x), Math.round(Y(u.y)), Math.round(u.hp)]; }), o:oR }), bR = 0;
+      vR.forEach(function(v, i){ if(v > (bR ? vR[bR] : vR[0] + D.PROP.m / 500)) bR = i; }); if(oR[bR][4] < 0) return false; mem.lastDefKey = oR[bR][0]; return PC(oR[bR][4], oR[bR][1], oR[bR][2]); }
+    var top = ranked[0], pp0 = placeFor(top.c);""")
