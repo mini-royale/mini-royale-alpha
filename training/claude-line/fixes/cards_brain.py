@@ -215,3 +215,9 @@ r("if(PR.min == null || q[0] - vP[0] > PR.min) kP.push(q[1]); });", """if(PR.min
 # SPOT28 gene D.PROP.sp = 1: the two spots of SPOT25 are ordinary options of the defense menu for every troop and building, so the option net rates them and they must earn their place among the k. Needs a net trained on them (prop4). Absent = no change.
 r("        oP.push([null, 0, 0, \"hold\", -1]); HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX()", """        if(PR.sp) ranked.forEach(function(r){ if(r.c.spell || r.c.miner) return; [[lnP, 110], [270, 190]].forEach(function(p){ if(!oP.some(function(z){ return z[4] === r.i && Math.hypot(z[1] - p[0], z[2] - p[1]) < 45; })) oP.push([r.k, p[0], p[1], "ans", r.i]); }); });
         oP.push([null, 0, 0, "hold", -1]); HAND.forEach(function(k, i){ var c = CARDS[k]; if(!c.spell && !c.building && ELIX()""")
+
+# BAN29 test gene D.BAN now holds for troops and buildings too (defense menu, race play, two-card pushes, anti-leak play). Not for a shipped bot. Absent = no change.
+r('HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost) return; var sc = defScore(', 'HAND.forEach(function(k,i){ var c=CARDS[k]; if(ELIX() < c.cost || (D.BAN && D.BAN.indexOf(k) >= 0)) return; var sc = defScore(')
+r('if(!c.spell && !c.building && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)', 'if(!c.spell && !c.building && !(D.BAN && D.BAN.indexOf(k) >= 0) && ELIX() >= c.cost && (c.buildingsOnly || c.hp >= 1100)')
+r('if(qi !== i && q !== "mirror" && !d.spell', 'if(qi !== i && q !== "mirror" && !(D.BAN && D.BAN.indexOf(q) >= 0) && !d.spell')
+r('if(!c.spell && !c.building && c.cost <= ELIX() && c.hp > lkH)', 'if(!c.spell && !c.building && !(D.BAN && D.BAN.indexOf(k) >= 0) && c.cost <= ELIX() && c.hp > lkH)')

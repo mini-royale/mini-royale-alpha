@@ -1,0 +1,6 @@
+// mk_ban2.js <dir> <seed> <seeds>: what is every card worth as R11 plays it? R11 (balanced train deck) plays a game, then the same game once per card of its deck with that card never played (gene BAN; engine n34-m). Rivals in turn. Score with ban2_score.py.
+const fs=require("fs"),R=__dirname+"/../runs/",[dir,sb,n]=process.argv.slice(2),B=JSON.parse(fs.readFileSync(R+"r11.json")),P=JSON.parse(fs.readFileSync(R+"teacher/conf17/v.json")),X=JSON.parse(fs.readFileSync(R+"decklib3.json")).train,O=["CHLb","ga9hx","F6h","P2"],V={R11:B},J=[],D=R+"teacher/"+dir+"/";
+if(fs.existsSync(D+"jobs.json"))throw new Error(dir+" exists");O.forEach(o=>V[o]=P[o]);[...new Set(X.flat())].forEach(c=>{if(c!=="mirror")V["N_"+c]={...B,BAN:[c]}});
+const H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0};
+for(let i=0;i<+n;i++){const s=+sb+i,d=X[i%X.length],e=X[H(s+7e6)%X.length],o=O[(i+Math.floor(i/X.length))%4],w=H(s)%2;for(const k of["R11",...d.filter(c=>c!=="mirror").map(c=>"N_"+c)])J.push({pair:k+">"+o,seed:s,a:w?o:k,b:w?k:o,deckP:w?e:d,deckE:w?d:e})}
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(J.length,"games");
