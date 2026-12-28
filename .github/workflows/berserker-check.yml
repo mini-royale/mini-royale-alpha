@@ -10,7 +10,7 @@ jobs:
           node-version: 20
       - name: Knight Giant Skeleton PEKKA comparison
         run: |
-          python3 cards/build.py index.html /tmp/build.html
+          pip install pillow && python3 cards/build.py index.html /tmp/build.html
           ls cards/comparison-scenes*.js
           node cards/comparison.js /tmp/build.html cards/comparison-scenes.js cards/comparison-scenes2.js cards/comparison-scenes3.js | tee /tmp/out.txt
           echo NUMBERSJSON
