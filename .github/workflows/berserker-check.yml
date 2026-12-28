@@ -1,5 +1,6 @@
 name: berserker-check
 on: [push, workflow_dispatch]
+permissions: {contents: write}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -11,13 +12,19 @@ jobs:
       - name: Knight Giant Skeleton PEKKA comparison
         run: |
           pip install pillow && python3 cards/build.py index.html /tmp/build.html
-          ls cards/comparison-scenes*.js
           node cards/comparison.js /tmp/build.html cards/comparison-scenes.js cards/comparison-scenes2.js cards/comparison-scenes3.js | tee /tmp/out.txt
           echo NUMBERSJSON
           cat cards/comparison/numbers.json
-          python3 cards/make-test-room.py index.html /tmp/room.html
+          python3 cards/make-test-room.py index.html /tmp/room.html 23
           grep -c "Blue (my team)" /tmp/room.html
-          grep -c "side:\"P\"" /tmp/room.html
+          grep -c 'side:"P"' /tmp/room.html
+      - name: Commit regenerated comparison reports
+        run: |
+          git config user.name "berserker-check"
+          git config user.email "berserker-check@users.noreply.github.com"
+          git add cards/comparison
+          git diff --cached --quiet || git commit -m "Regenerate Berserker comparison reports after Unit chaser WHACK fix [skip ci]"
+          git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
