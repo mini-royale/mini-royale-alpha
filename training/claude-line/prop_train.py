@@ -34,6 +34,9 @@ class Net(nn.Module):
         rel = uf[:, None, :, :2] - of[:, :, None, :2]; pr = torch.cat([ue[:, None].expand(n, b, a, -1), oe[:, :, None].expand(n, b, a, -1), rel], -1); q = (torch.relu(s.uo(pr)) * w[:, None, :, None]).sum(2) / 8
         return s.o2(torch.relu(s.o1(torch.cat([st[:, None].expand(n, b, -1), q, oe], -1))))[..., 0]
 tr, te = np.where(~HO)[0], np.where(HO)[0]; NW = torch.tensor(NW); print('held-out decisions with a new card', NW[te].sum().item()); net = Net(); print('weights', sum(p.numel() for p in net.parameters())); opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-3); STEPS = EP * (len(tr) // 256); sch = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=STEPS + 1)
+import os
+def load(f):  # WARM=<net.json>: start from this net; its own held-out score is printed first (the bar to beat)
+    W0 = json.load(open(f)); assert W0['k'] == K; net.load_state_dict({n: torch.tensor(W0[n.replace('.weight', 'w').replace('.bias', 'b')]).reshape(p.shape) for n, p in net.named_parameters()})
 def pred(ix):
     net.eval()
     with torch.no_grad(): r = torch.cat([net(uk[i], uf[i], ok[i], of[i], G[i]) for i in np.array_split(ix, len(ix) // 1024 + 1)])
@@ -46,6 +49,7 @@ def rnd():  # same check with RANDOM options: what the noisy max gives for free
     print('  RANDOM baseline: usual+1 checked %.3f | usual+2 checked %.3f' % (a.mean(), b.mean()), flush=True)
 rnd()
 best = -9; st = 0
+if os.environ.get('WARM'): load(os.environ['WARM']); print('START NET on the same held-out games:'); ev()
 for ep in range(EP):
     for i in np.array_split(np.random.permutation(tr), len(tr) // 256):
         if st >= STEPS: break
