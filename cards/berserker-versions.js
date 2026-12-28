@@ -8,13 +8,13 @@ var BZ = {
   weightOf:function(k, mass){ return 72 / this.pushOf(k, mass); }, // push = 72 / weight: light 4, Knight 6, Giant Skeleton 10.3, Giant 12, P.E.K.K.A 14.4, Golem 18
 
   /* by: while she slaps a tower or building, whoever only stands beside her gets this much of the push, and no WHACK. 1 = all of it (defenders came 1.5 s too late and the tower fell), 0 = none (defenders became better than in live).
-     .45 = about live over ten defences: 775 tower damage against 845 (cards/comparison-defence.md); .5 gives 933, so small steps matter. A first pick for playtesting, not a final balance number */
+     Owner fix 12-28: by:0 in both added versions - only the primary troop she is slapping is pushed; tower/building slaps do not shove defenders beside her and splash victims are not pushed (splash damage unchanged). The earlier .45 was a first pick for playtesting, not owner-approved */
   versions:[
     { id:"live", name:"Live now", what:"In the game today, for reference: 134 damage, almost 7 slaps a second, small nudges and a big knock now and then.", set:{} },
-    { id:"chaser", name:"Unit chaser", what:"179 damage, 5 slaps a second, 1750 health. Every slap pushes by the list and she runs after him. No WHACK, no spin. While she slaps a tower, a defender beside her gets 45% of the push.",
-      set:{ berserker:{ dmg:179, atkSpd:.2 }, zv:{ push:1, chase:1, list:1, big:1, by:.45 } } },
+    { id:"chaser", name:"Unit chaser", what:"179 damage (268 enraged), 5 slaps a second (7.5 enraged), 1750 health, enrage at 875. Every slap pushes the primary troop by the list (light 18, Knight/Valkyrie 12, Giant Skeleton 7 at 3000 health, Giant/Royal Giant 6, P.E.K.K.A 5, Golem 4) and she chases with no finish beat (beat 0). Every 4th slap (6th enraged) is a WHACK: 1.85 times as far, he spins 0.55 s. Tower/building slaps do not shove defenders (by:0); splash damage unchanged, splash victims not pushed.",
+      set:{ berserker:{ hp:1750, dmg:179, atkSpd:.2 }, giantskel:{ hp:3000 }, zv:{ push:1, chase:1, list:1, big:1.85, every:4, spin:.55, beat:0, by:0 } } },
     { id:"whack", name:"Unit chaser whack", what:"The same numbers and the same push. Every 4th slap (6th when enraged) is a WHACK: 1.85 times as far, he spins 0.55 s, she finishes her swing for 0.3 s before she runs. While she slaps a tower, a defender beside her gets 45% of the push and no WHACK.",
-      set:{ berserker:{ dmg:179, atkSpd:.2 }, zv:{ push:1, chase:1, list:1, beat:.3, by:.45 } } }
+      set:{ berserker:{ hp:1750, dmg:179, atkSpd:.2 }, giantskel:{ hp:3000 }, zv:{ push:1, chase:1, list:1, big:1.85, every:4, spin:.55, beat:.3, by:0 } } }
   ],
   /* THE ORIGINALS: the four versions of the archive videos of 12-26, played with the code that was filmed (owner 12-28: "original versions labeled ... frame by frame the way it is in the archive"). Reference only, a list of its own: reports and comparison videos keep the three above.
      old = the game rules of build 47, on which they were filmed; kn = whose big knock (1 First Live, 2 Perfect); the rest are plain numbers, all with a slider in the test room. tests/originals.js proves them against the filmed builds */
@@ -33,6 +33,6 @@ var BZ = {
   /* sets a version straight in the engine, for builds without the test room (videos, text) */
   use:function(id){ var s = this.get(id).set, d = { push:0, wt:1, big:1.85, every:4, chase:1.5, list:0, beat:0, hug:1, by:1, shape:1, ahead:166, shove:1, twirl:3, old:0, kn:0, stun:1, rnd:0, run:.863, runR:1.2381, ring:1, dash:1, wind:1.1, rock:0, spin:.55, per:0, air:0 }, b = s.berserker || {}, k; for(k in d) TR_K[k] = d[k]; for(k in s.zv || {}) TR_K[k] = s.zv[k]; for(k in s.zerk || {}) TR_K[k] = s.zerk[k];
     if(TR_K.old){ TR_K.shape = 0; TR_K.ahead = 178; } CARDS.barbarians.hp = TR_K.old ? 636 : 598; CARDS.tombstone.spawnCd = TR_K.old ? 3.8 : 4;
-    CARDS.berserker.dmg = b.dmg || 134; CARDS.berserker.atkSpd = b.atkSpd ? b.atkSpd - (TR_K.kn ? 0 : .001) : .14; CARDS.berserker.hp = b.hp || 1750; for(k in CARDS) if(CARDS[k].hp > 0) TR_W[k] = TR_K.kn === 2 ? this.perfectWeight[k] || 3 : TR_K.push && !TR_K.list ? MASS[k] || 3 : this.weightOf(k, MASS[k] || 3); }
+    CARDS.berserker.dmg = b.dmg || 134; CARDS.berserker.atkSpd = b.atkSpd ? b.atkSpd - (TR_K.kn ? 0 : .001) : .14; CARDS.berserker.hp = b.hp || 1750; CARDS.giantskel.hp = (s.giantskel && s.giantskel.hp) || 3193; for(k in CARDS) if(CARDS[k].hp > 0) TR_W[k] = TR_K.kn === 2 ? this.perfectWeight[k] || 3 : TR_K.push && !TR_K.list ? MASS[k] || 3 : this.weightOf(k, MASS[k] || 3); }
 };
 if(typeof module !== "undefined" && module.exports) module.exports = BZ;
