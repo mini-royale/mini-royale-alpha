@@ -3,11 +3,11 @@
 Wanted: Chased and bounced, and the Valkyrie hits back.
 Start: valkyrie red at 422,390 at 0 s; berserker blue at 422,456 when the first one has landed. There is a video, same seconds.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 1 seen | 32.7 seen | 0.57 (0.57) | 10 (10) | 2.0 (2.0) | 76 (76)% | 2.0 (2.0) | 56 (56) | 0 (0) |
-| Unit chaser | 12.4 | none | 0.00 (0.00) | 0 (0) | 1.6 (1.6) | 69 (69)% | 2.0 (2.0) | 98 (96) | 0 (0) |
-| Unit chaser whack | 12.4 | 22.9 | 1.07 (1.07) | 22 (22) | 2.3 (2.3) | 63 (63)% | 2.0 (2.0) | 131 (128) | 0 (0) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 1 seen | 32.7 seen | 0.57 (0.57) | 10 (10) | 2.0 (2.0) | 76 (76)% | 2.0 (2.0) | 56 (56) | 75 (74) | 0 (0) |
+| Unit chaser | 0 | none | 0.40 (0.36) | 2 (3) | 1.6 (1.6) | 82 (82)% | 1.0 (1.0) | 121 (119) | 117 (118) | 0 (0) |
+| Unit chaser whack | 0 | 0 | 1.07 (1.07) | 22 (22) | 2.3 (2.3) | 63 (63)% | 2.0 (2.0) | 131 (128) | 129 (129) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -37,18 +37,21 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 0.00  Berserker (blue) dropped at 422,456
 0.42  slap on Valkyrie (red), 179, he slides 11.9 px, 1361 left
 0.42  Valkyrie (red) hits Berserker (blue) for 213, 1537 left
-0.62-1.42  5 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 466 left
+0.62-0.82  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 1003 left
+1.02  WHACK on Valkyrie (red), 179, he flies 22.9 px, 824 left
+1.23  slap on Valkyrie (red), 179, he slides 11.9 px, 645 left
+1.23  she could not reach Valkyrie (red) for 0.17 s and is there again
 1.42  a tower, bomb or spell hits Berserker (blue) for 109, 1428 left
-1.62-1.82  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 108 left
-1.93  Valkyrie (red) hits Berserker (blue) for 213, 1215 left
-2.02  slap on Valkyrie (red), 179, 0 left
-2.02  Valkyrie (red) DIES
-2.13  a tower, bomb or spell hits Berserker (blue) for 109, 1106 left
-2.70  red right Princess Tower is hit, 2355 left
-2.85  a tower, bomb or spell hits Berserker (blue) for 109, 997 left
-2.90-3.50  red right Princess Tower is hit 4 times, 1639 left
-3.65  a tower, bomb or spell hits Berserker (blue) for 109, 888 left
-3.70-3.90  red right Princess Tower is hit 2 times, 1281 left
+1.43-1.63  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 287 left
+1.83  WHACK on Valkyrie (red), 179, he flies 22.9 px, 108 left
+2.05  slap on Valkyrie (red), 179, 0 left
+2.05  Valkyrie (red) DIES
+2.12  a tower, bomb or spell hits Berserker (blue) for 109, 1319 left
+2.53-2.73  red right Princess Tower is hit 2 times, 2176 left
+2.85  a tower, bomb or spell hits Berserker (blue) for 109, 1210 left
+2.93-3.53  red right Princess Tower is hit 4 times, 1460 left
+3.65  a tower, bomb or spell hits Berserker (blue) for 109, 1101 left
+3.73-3.93  red right Princess Tower is hit 2 times, 1102 left
 
 ## Unit chaser whack
 

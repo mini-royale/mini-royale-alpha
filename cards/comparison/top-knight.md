@@ -3,11 +3,11 @@
 Wanted: Tough enough to buy time.
 Start: berserker blue at 118,520 at 0 s; knight red at 205,225 at 1.6 s. There is a video, same seconds.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 1.7 seen | 25.6 seen | 0.25 (0.29) | 8 (8) | 3.3 (3.1) | 34 (39)% | 3.0 (2.5) | 4 (4) | 1206 (1217) |
-| Unit chaser | 12.4 | none | 0.00 (0.00) | 0 (0) | 1.6 (1.6) | 66 (63)% | 1.0 (1.3) | 3 (6) | 1253 (999) |
-| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.56) | 23 (23) | 2.0 (2.2) | 59 (51)% | 1.0 (1.5) | 6 (8) | 1253 (999) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 1.7 seen | 25.6 seen | 0.25 (0.29) | 8 (8) | 3.3 (3.1) | 34 (39)% | 3.0 (2.5) | 4 (4) | 65 (74) | 1206 (1217) |
+| Unit chaser | 0 | none | 0.30 (0.30) | 5 (5) | 1.7 (2.6) | 56 (28)% | 2.0 (2.8) | 13 (12) | 95 (100) | 537 (462) |
+| Unit chaser whack | 0 | 0 | 0.55 (0.55) | 23 (23) | 3.1 (2.9) | 22 (24)% | 3.0 (2.9) | 12 (11) | 98 (100) | 537 (462) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -55,35 +55,34 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Knight (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Knight (red), 179, he slides 1.6 px, 1271 left
+2.98  slap on Knight (red), 179, he slides 8.5 px, 1271 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Knight (red), 179, he slides 1.6 px, 1092 left
+3.18  slap on Knight (red), 179, he slides 2.3 px, 1092 left
 3.18  red left Princess Tower is hit, 1997 left
 3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
-3.38  slap on Knight (red), 179, he slides 1.6 px, 913 left
-3.38  red left Princess Tower is hit, 1818 left
-3.58  slap on Knight (red), 179, he slides 1.6 px, 734 left
-3.58  red left Princess Tower is hit, 1639 left
-3.78  slap on Knight (red), 179, he slides 1.6 px, 555 left
-3.78  red left Princess Tower is hit, 1460 left
-3.98  slap on Knight (red), 179, he slides 4.6 px, 376 left
-3.98  red left Princess Tower is hit, 1281 left
-4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1314 left
-4.05  Knight (red) hits Berserker (blue) for 167, 1147 left
-4.18-4.58  3 slaps on Knight (red), 179 each, he slides 11.9 px each, 0 left
-4.58  Knight (red) DIES
-4.78  red left Princess Tower is hit, 1102 left
-4.83  a tower, bomb or spell hits Berserker (blue) for 109, 1038 left
-4.98-5.58  red left Princess Tower is hit 4 times, 386 left
-5.63  a tower, bomb or spell hits Berserker (blue) for 109, 929 left
-5.78-6.18  red left Princess Tower is hit 3 times, 0 left
-6.98  a tower, bomb or spell hits Berserker (blue) for 109, 820 left
-6.98  Berserker (blue) is at half health, stands and charges up
-7.18-7.95  a tower, bomb or spell hits Berserker (blue) 3 times for 109, 493 left
-8.07  Berserker (blue) is ENRAGED
-8.57-8.70  red King Tower is hit 2 times, 3472 left
-8.72-8.83  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 275 left
-8.83-8.97  red King Tower is hit 2 times, 2936 left
+3.25  Knight (red) hits Berserker (blue) for 167, 1256 left
+3.38-3.78  3 slaps on Knight (red), 179 each, he slides 11.9 px each, 555 left
+3.98  WHACK on Knight (red), 179, he flies 24.9 px, 376 left
+4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1147 left
+4.25  slap on Knight (red), 179, he slides 11.9 px, 197 left
+4.25  she could not reach Knight (red) for 0.25 s and is there again
+4.45  slap on Knight (red), 179, he slides 11.9 px, 18 left
+4.55  Knight (red) hits Berserker (blue) for 167, 980 left
+4.65  slap on Knight (red), 179, 0 left
+4.65  Knight (red) DIES
+4.72  a tower, bomb or spell hits Berserker (blue) for 109, 871 left
+4.72  Berserker (blue) is at half health, stands and charges up
+4.87-5.67  a tower, bomb or spell hits Berserker (blue) 3 times for 109, 544 left
+5.80  Berserker (blue) is ENRAGED
+6.12-6.25  red left Princess Tower is hit 2 times, 1461 left
+6.28  a tower, bomb or spell hits Berserker (blue) for 109, 435 left
+6.38  red left Princess Tower is hit, 1193 left
+6.43  a tower, bomb or spell hits Berserker (blue) for 109, 326 left
+6.52-7.05  red left Princess Tower is hit 5 times, 0 left
+7.48-7.68  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 108 left
+7.90-8.30  red King Tower is hit 4 times, 2936 left
+8.33  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
+8.33  Berserker (blue) DIES
 
 ## Unit chaser whack
 
@@ -91,34 +90,32 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Knight (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Knight (red), 179, he slides 1.6 px, 1271 left
+2.98  slap on Knight (red), 179, he slides 8.5 px, 1271 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Knight (red), 179, he slides 1.6 px, 1092 left
+3.18  slap on Knight (red), 179, he slides 2.3 px, 1092 left
 3.18  red left Princess Tower is hit, 1997 left
 3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
-3.38  slap on Knight (red), 179, he slides 1.6 px, 913 left
-3.38  red left Princess Tower is hit, 1818 left
-3.58  slap on Knight (red), 179, he slides 1.6 px, 734 left
-3.58  red left Princess Tower is hit, 1639 left
-3.78  slap on Knight (red), 179, he slides 1.6 px, 555 left
-3.78  red left Princess Tower is hit, 1460 left
-3.98  slap on Knight (red), 179, he slides 4.6 px, 376 left
-3.98  red left Princess Tower is hit, 1281 left
-4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1314 left
-4.05  Knight (red) hits Berserker (blue) for 167, 1147 left
-4.18  slap on Knight (red), 179, he slides 11.9 px, 197 left
-4.38  WHACK on Knight (red), 179, he flies 28.9 px, 18 left
-4.83  a tower, bomb or spell hits Berserker (blue) for 109, 1038 left
-4.95  she could not reach Knight (red) for 0.55 s and is there again
-4.97  slap on Knight (red), 179, 0 left
-4.97  Knight (red) DIES
-5.17-5.57  red left Princess Tower is hit 3 times, 744 left
-5.63  a tower, bomb or spell hits Berserker (blue) for 109, 929 left
-5.77-6.37  red left Princess Tower is hit 4 times, 28 left
-6.43  a tower, bomb or spell hits Berserker (blue) for 109, 820 left
-6.43  Berserker (blue) is at half health, stands and charges up
-7.23  a tower, bomb or spell hits Berserker (blue) for 109, 711 left
-7.52  Berserker (blue) is ENRAGED
-7.65  red left Princess Tower is hit, 0 left
-8.22-8.40  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 493 left
-8.63-8.90  red King Tower is hit 3 times, 3204 left
+3.25  Knight (red) hits Berserker (blue) for 167, 1256 left
+3.38-3.78  3 slaps on Knight (red), 179 each, he slides 11.9 px each, 555 left
+3.98  WHACK on Knight (red), 179, he flies 28.9 px, 376 left
+4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1147 left
+4.55  she could not reach Knight (red) for 0.55 s and is there again
+4.57  slap on Knight (red), 179, he slides 11.9 px, 197 left
+4.67  Knight (red) hits Berserker (blue) for 167, 980 left
+4.77  slap on Knight (red), 179, he slides 10.7 px, 18 left
+4.85  a tower, bomb or spell hits Berserker (blue) for 109, 871 left
+4.85  Berserker (blue) is at half health, stands and charges up
+5.00-5.75  a tower, bomb or spell hits Berserker (blue) 3 times for 109, 544 left
+5.77  Knight (red) hits Berserker (blue) for 167, 377 left
+5.93  Berserker (blue) is ENRAGED
+6.05  slap on Knight (red), 268 enraged, 0 left
+6.05  Knight (red) DIES
+6.40  red left Princess Tower is hit, 1729 left
+6.43  a tower, bomb or spell hits Berserker (blue) for 109, 268 left
+6.53  red left Princess Tower is hit, 1461 left
+6.57  a tower, bomb or spell hits Berserker (blue) for 109, 159 left
+6.67-7.20  red left Princess Tower is hit 5 times, 121 left
+7.23  a tower, bomb or spell hits Berserker (blue) for 109, 50 left
+7.33  red left Princess Tower is hit, 0 left
+7.77  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
+7.77  Berserker (blue) DIES

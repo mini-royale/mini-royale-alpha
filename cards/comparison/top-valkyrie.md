@@ -3,11 +3,11 @@
 Wanted: Tough enough to buy time.
 Start: berserker blue at 118,520 at 0 s; valkyrie red at 205,225 at 1.6 s. No video.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 2.2 seen | 31.7 seen | 0.60 (0.60) | 10 (11) | 3.9 (3.5) | 32 (37)% | 2.0 (1.8) | 9 (12) | 1206 (1128) |
-| Unit chaser | 12.4 | none | 0.00 (0.01) | 0 (0) | 1.6 (1.6) | 63 (62)% | 1.0 (1.0) | 9 (12) | 537 (627) |
-| Unit chaser whack | 12.4 | 22.9 | 0.77 (0.71) | 22 (22) | 3.2 (2.7) | 26 (39)% | 2.0 (1.6) | 9 (13) | 537 (627) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 2.2 seen | 31.7 seen | 0.60 (0.60) | 10 (11) | 3.9 (3.5) | 32 (37)% | 2.0 (1.8) | 9 (12) | 113 (109) | 1206 (1128) |
+| Unit chaser | 0 | none | 0.30 (0.32) | 4 (4) | 1.6 (1.9) | 57 (50)% | 1.0 (1.3) | 12 (16) | 102 (102) | 358 (358) |
+| Unit chaser whack | 0 | 0 | 0.53 (0.53) | 22 (22) | 3.0 (3.0) | 26 (26)% | 2.0 (2.0) | 10 (15) | 106 (105) | 358 (358) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -57,30 +57,34 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Valkyrie (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Valkyrie (red), 179, he slides 2.3 px, 1361 left
+2.98  slap on Valkyrie (red), 179, he slides 6.8 px, 1361 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Valkyrie (red), 179, he slides 2.3 px, 1182 left
-3.18  red left Princess Tower is hit, 1997 left
-3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
-3.38  slap on Valkyrie (red), 179, he slides 11.9 px, 1003 left
-3.52  Valkyrie (red) hits Berserker (blue) for 213, 1210 left
-3.58-3.98  3 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 466 left
+3.13  Valkyrie (red) hits Berserker (blue) for 213, 1319 left
+3.18  slap on Valkyrie (red), 179, he slides 11.9 px, 1182 left
+3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1210 left
+3.38-3.58  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 824 left
+3.78  WHACK on Valkyrie (red), 179, he flies 23.6 px, 645 left
+4.02  slap on Valkyrie (red), 179, he slides 11.9 px, 466 left
 4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1101 left
-4.18-4.58  3 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 0 left
-4.58  Valkyrie (red) DIES
-4.78-4.85  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 883 left
-5.02-5.62  red left Princess Tower is hit 4 times, 1281 left
-5.63  a tower, bomb or spell hits Berserker (blue) for 109, 774 left
-5.63  Berserker (blue) is at half health, stands and charges up
-6.43  a tower, bomb or spell hits Berserker (blue) for 109, 665 left
-6.72  Berserker (blue) is ENRAGED
-6.85-7.12  red left Princess Tower is hit 3 times, 477 left
-7.23  a tower, bomb or spell hits Berserker (blue) for 109, 556 left
-7.25-7.38  red left Princess Tower is hit 2 times, 0 left
-7.85-8.05  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 338 left
-8.27-8.67  red King Tower is hit 4 times, 2936 left
-8.70-8.77  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 120 left
-8.80-8.93  red King Tower is hit 2 times, 2400 left
+4.12  she could not reach Valkyrie (red) for 0.30 s and is there again
+4.22-4.42  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 108 left
+4.52  a tower, bomb or spell hits Berserker (blue) for 109, 992 left
+4.62  slap on Valkyrie (red), 179, 0 left
+4.62  Valkyrie (red) DIES
+4.88  a tower, bomb or spell hits Berserker (blue) for 109, 883 left
+5.27  red left Princess Tower is hit, 1997 left
+5.28  a tower, bomb or spell hits Berserker (blue) for 109, 774 left
+5.28  Berserker (blue) is at half health, stands and charges up
+5.63  a tower, bomb or spell hits Berserker (blue) for 109, 665 left
+6.37  Berserker (blue) is ENRAGED
+6.43  a tower, bomb or spell hits Berserker (blue) for 109, 556 left
+6.50-7.17  red left Princess Tower is hit 6 times, 389 left
+7.23  a tower, bomb or spell hits Berserker (blue) for 109, 447 left
+7.30-7.43  red left Princess Tower is hit 2 times, 0 left
+7.85-8.05  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 229 left
+8.28-8.68  red King Tower is hit 4 times, 2936 left
+8.72-8.77  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 11 left
+8.82-8.95  red King Tower is hit 2 times, 2400 left
 
 ## Unit chaser whack
 
@@ -88,30 +92,29 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Valkyrie (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Valkyrie (red), 179, he slides 2.3 px, 1361 left
+2.98  slap on Valkyrie (red), 179, he slides 6.8 px, 1361 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Valkyrie (red), 179, he slides 2.3 px, 1182 left
-3.18  red left Princess Tower is hit, 1997 left
-3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
-3.38  slap on Valkyrie (red), 179, he slides 11.9 px, 1003 left
-3.52  Valkyrie (red) hits Berserker (blue) for 213, 1210 left
-3.58  WHACK on Valkyrie (red), 179, he flies 28.9 px, 824 left
+3.13  Valkyrie (red) hits Berserker (blue) for 213, 1319 left
+3.18  slap on Valkyrie (red), 179, he slides 11.9 px, 1182 left
+3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1210 left
+3.38-3.58  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 824 left
+3.78  WHACK on Valkyrie (red), 179, he flies 28.9 px, 645 left
 4.03  a tower, bomb or spell hits Berserker (blue) for 109, 1101 left
-4.15  she could not reach Valkyrie (red) for 0.53 s and is there again
-4.17-4.57  3 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 287 left
-4.77  WHACK on Valkyrie (red), 179, he flies 28.9 px, 108 left
-4.87-4.93  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 883 left
-5.03  Valkyrie (red) hits Berserker (blue) for 213, 670 left
-5.03  Berserker (blue) is at half health, stands and charges up
-5.67-5.70  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 452 left
-6.13  Berserker (blue) is ENRAGED
-6.13  slap on Valkyrie (red), 268 enraged, 0 left
-6.13  Valkyrie (red) DIES
-6.43  a tower, bomb or spell hits Berserker (blue) for 109, 343 left
-6.47  red left Princess Tower is hit, 1729 left
-6.50  a tower, bomb or spell hits Berserker (blue) for 109, 234 left
-6.60-7.13  red left Princess Tower is hit 5 times, 389 left
+4.35  she could not reach Valkyrie (red) for 0.53 s and is there again
+4.37-4.57  2 slaps on Valkyrie (red), 179 each, he slides 11.9 px each, 287 left
+4.65  Valkyrie (red) hits Berserker (blue) for 213, 888 left
+4.77  slap on Valkyrie (red), 179, he slides 10.7 px, 108 left
+4.78  a tower, bomb or spell hits Berserker (blue) for 109, 779 left
+4.78  Berserker (blue) is at half health, stands and charges up
+4.88-5.68  a tower, bomb or spell hits Berserker (blue) 3 times for 109, 452 left
+5.87  Berserker (blue) is ENRAGED
+6.00  slap on Valkyrie (red), 268 enraged, 0 left
+6.00  Valkyrie (red) DIES
+6.32  a tower, bomb or spell hits Berserker (blue) for 109, 343 left
+6.42  red left Princess Tower is hit, 1908 left
+6.43  a tower, bomb or spell hits Berserker (blue) for 109, 234 left
+6.55-7.22  red left Princess Tower is hit 6 times, 300 left
 7.23  a tower, bomb or spell hits Berserker (blue) for 109, 125 left
-7.27-7.40  red left Princess Tower is hit 2 times, 0 left
-7.87-8.07  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 0 left
-8.07  Berserker (blue) DIES
+7.35-7.48  red left Princess Tower is hit 2 times, 0 left
+7.92-8.13  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 0 left
+8.13  Berserker (blue) DIES

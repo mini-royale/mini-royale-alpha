@@ -3,11 +3,11 @@
 Wanted: Barely pushed at all.
 Start: golem red at 422,390 at 0 s; berserker blue at 422,456 when the first one has landed. There is a video, same seconds.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 2.7 seen | 15.6 seen | 0.00 (0.19) | 0 (6) | 4.3 (4.3) | 85 (85)% | 1.0 (1.3) | -92 (-90) | 0 (0) |
-| Unit chaser | 4.1 | none | 0.40 (0.27) | 5 (16) | 4.6 (4.6) | 85 (85)% | 1.0 (1.3) | -9 (-11) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.17 (0.61) | 1 (10) | 4.6 (4.6) | 73 (73)% | 1.0 (1.0) | 57 (44) | 0 (0) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 2.7 seen | 15.6 seen | 0.00 (0.19) | 0 (6) | 4.3 (4.3) | 85 (85)% | 1.0 (1.3) | -92 (-90) | 218 (215) | 0 (0) |
+| Unit chaser | 0 | none | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 212 (224) | 0 (0) |
+| Unit chaser whack | 0 | 0 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 214 (225) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -58,32 +58,42 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 0.00  Baby Golem (red) dropped at 422,390
 3.02  Baby Golem (red) has landed and starts
 3.02  Berserker (blue) dropped at 422,456
-3.43-8.03  24 slaps on Baby Golem (red), 179 each, he slides 1.7 px each, 0 left
+3.43-3.83  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3719 left
+4.03  WHACK on Baby Golem (red), 179, he flies 7.3 px, 3540 left
+4.23-4.63  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 3003 left
+4.83  WHACK on Baby Golem (red), 179, he flies 7.3 px, 2824 left
+5.03-5.43  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 2287 left
+5.63  WHACK on Baby Golem (red), 179, he flies 7.3 px, 2108 left
+5.83-6.23  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 1571 left
+6.43  WHACK on Baby Golem (red), 179, he flies 7.3 px, 1392 left
+6.63-7.03  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 855 left
+7.13  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
+7.23  WHACK on Baby Golem (red), 179, he flies 7.3 px, 676 left
+7.43-7.83  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 139 left
+7.92  a tower, bomb or spell hits Berserker (blue) for 109, 1532 left
+8.03  slap on Baby Golem (red), 179, 0 left
 8.03  Baby Golem (red) DIES
-8.03  a tower, bomb or spell hits Berserker (blue) for 259, 1491 left
+8.03  a tower, bomb or spell hits Berserker (blue) for 259, 1273 left
 8.03  Golemite (red) comes out
 8.03  Golemite (red) 2 comes out
-8.23  slap on Golemite (red), 179, he slides 11.9 px, 860 left
-8.23  slap on Golemite (red) 2, 179, he slides 13.5 px, 860 left
-8.43  slap on Golemite (red), 179, he slides 11.3 px, 681 left
-8.43  slap on Golemite (red) 2, 179, he slides 7.4 px, 681 left
-8.45  Golemite (red) hits Berserker (blue) for 84, 1407 left
-8.63  slap on Golemite (red), 179, he slides 11.4 px, 502 left
-8.63  slap on Golemite (red) 2, 179, he slides 8.4 px, 502 left
-8.83  slap on Golemite (red), 179, he slides 11 px, 323 left
-8.83  slap on Golemite (red) 2, 179, he slides 9.4 px, 323 left
-8.83  Golemite (red) 2 is in the river
-9.08  slap on Golemite (red), 179, he slides 11.9 px, 144 left
-9.08  she could not reach Golemite (red) for 0.20 s and is there again
-9.28  a tower, bomb or spell hits Berserker (blue) for 99, 1308 left
-9.28  slap on Golemite (red), 179, 0 left
-9.28  Golemite (red) DIES
-9.28  slap on Golemite (red) 2, 179, he slides 11.5 px, 144 left
-9.33  a tower, bomb or spell hits Berserker (blue) for 109, 1199 left
-9.50  she could not reach Golemite (red) 2 for 0.20 s and is there again
-9.52  a tower, bomb or spell hits Berserker (blue) for 99, 1100 left
-9.52  slap on Golemite (red) 2, 179, 0 left
-9.52  Golemite (red) 2 DIES
+8.23  slap on Golemite (red), 179, he slides 0 px, 860 left
+8.23  WHACK on Golemite (red) 2, 179, he flies 35.2 px, 860 left
+8.43  slap on Golemite (red), 179, he slides 11.9 px, 681 left
+8.45  Golemite (red) hits Berserker (blue) for 84, 1189 left
+8.63  slap on Golemite (red), 179, he slides 11.9 px, 502 left
+8.72  a tower, bomb or spell hits Berserker (blue) for 109, 1080 left
+8.83  slap on Golemite (red), 179, he slides 11.9 px, 323 left
+8.83  slap on Golemite (red) 2, 179, he slides 0.8 px, 681 left
+9.03  WHACK on Golemite (red), 179, he flies 28.9 px, 144 left
+9.03  slap on Golemite (red) 2, 179, he slides 1 px, 502 left
+9.08  Golemite (red) 2 hits Berserker (blue) for 84, 996 left
+9.23-9.43  2 slaps on Golemite (red) 2, 179 each, he slides 11.9 px each, 144 left
+9.45-9.63  a tower, bomb or spell hits Berserker (blue) 2 times for 198, 689 left
+9.63  Berserker (blue) is at half health, stands and charges up
+9.63  slap on Golemite (red), 179, 0 left
+9.63  Golemite (red) DIES
+9.63  slap on Golemite (red) 2, 179, 0 left
+9.63  Golemite (red) 2 DIES
 
 ## Unit chaser whack
 
@@ -108,18 +118,22 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.03  a tower, bomb or spell hits Berserker (blue) for 259, 1273 left
 8.03  Golemite (red) comes out
 8.03  Golemite (red) 2 comes out
-8.23  WHACK on Golemite (red), 179, he flies 29.9 px, 860 left
-8.23  WHACK on Golemite (red) 2, 179, he flies 29.8 px, 860 left
-8.45  Golemite (red) 2 hits Berserker (blue) for 168, 1105 left
-8.75  a tower, bomb or spell hits Berserker (blue) for 109, 996 left
-8.82  slap on Golemite (red), 179, he slides 10.9 px, 681 left
-8.82  slap on Golemite (red) 2, 179, he slides 11.9 px, 681 left
-9.02  slap on Golemite (red), 179, he slides 10.9 px, 502 left
-9.02  slap on Golemite (red) 2, 179, he slides 11.9 px, 502 left
-9.22  slap on Golemite (red), 179, he slides 10.9 px, 323 left
-9.22  slap on Golemite (red) 2, 179, he slides 11.9 px, 323 left
-9.42  WHACK on Golemite (red) 2, 179, he flies 23.3 px, 144 left
-9.45-9.93  a tower, bomb or spell hits Berserker (blue) 2 times for 99, 788 left
-9.93  Berserker (blue) is at half health, stands and charges up
-9.93  slap on Golemite (red) 2, 179, 0 left
-9.93  Golemite (red) 2 DIES
+8.23  slap on Golemite (red), 179, he slides 0 px, 860 left
+8.23  WHACK on Golemite (red) 2, 179, he flies 35.4 px, 860 left
+8.43  slap on Golemite (red), 179, he slides 10.9 px, 681 left
+8.45  Golemite (red) hits Berserker (blue) for 84, 1189 left
+8.60  she could not reach Golemite (red) for 0.12 s and is there again
+8.63  slap on Golemite (red), 179, he slides 11.9 px, 502 left
+8.75  a tower, bomb or spell hits Berserker (blue) for 109, 1080 left
+8.83  slap on Golemite (red), 179, he slides 11.9 px, 323 left
+8.83  slap on Golemite (red) 2, 179, he slides 1.3 px, 681 left
+9.03  WHACK on Golemite (red), 179, he flies 28.9 px, 144 left
+9.03  slap on Golemite (red) 2, 179, he slides 4.5 px, 502 left
+9.20  Golemite (red) 2 hits Berserker (blue) for 84, 996 left
+9.23-9.43  2 slaps on Golemite (red) 2, 179 each, he slides 11.4 px each, 144 left
+9.48-9.63  a tower, bomb or spell hits Berserker (blue) 2 times for 198, 689 left
+9.63  Berserker (blue) is at half health, stands and charges up
+9.63  slap on Golemite (red), 179, 0 left
+9.63  Golemite (red) DIES
+9.63  slap on Golemite (red) 2, 179, 0 left
+9.63  Golemite (red) 2 DIES

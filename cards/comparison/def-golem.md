@@ -3,11 +3,11 @@
 Wanted: The other direction: she does not carry him to the tower.
 Start: golem red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s. No video.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 3 seen | 11.8 seen | 0.10 (0.05) | 11 (9) | 4.7 (4.7) | 42 (48)% | 2.0 (1.4) | -102 (-101) | 0 (0) |
-| Unit chaser | 4.1 | none | 0.00 (0.03) | 0 (9) | 4.6 (4.6) | 48 (45)% | 1.0 (1.8) | -91 (-85) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.13 (0.13) | 8 (8) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 0 (0) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 3 seen | 11.8 seen | 0.10 (0.05) | 11 (9) | 4.7 (4.7) | 42 (48)% | 2.0 (1.4) | -102 (-101) | 185 (200) | 0 (0) |
+| Unit chaser | 0 | none | 0.00 (0.00) | 0 (0) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 124 (126) | 0 (0) |
+| Unit chaser whack | 0 | 0 | 0.10 (0.10) | 1 (1) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 122 (125) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -70,41 +70,48 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 3.20  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
 3.35-3.75  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3719 left
 3.92  a tower, bomb or spell hits Berserker (blue) for 109, 1532 left
-3.95-4.55  4 slaps on Baby Golem (red), 179 each, he slides 2.4 px each, 3003 left
-4.73  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
-4.75-5.35  4 slaps on Baby Golem (red), 179 each, he slides 4.1 px each, 2287 left
-5.52  a tower, bomb or spell hits Berserker (blue) for 109, 1314 left
-5.55-6.15  4 slaps on Baby Golem (red), 179 each, he slides 4.9 px each, 1571 left
-6.32  a tower, bomb or spell hits Berserker (blue) for 109, 1205 left
-6.35-6.95  4 slaps on Baby Golem (red), 179 each, he slides 6.6 px each, 855 left
-7.13  a tower, bomb or spell hits Berserker (blue) for 109, 1096 left
-7.15-7.95  5 slaps on Baby Golem (red), 179 each, he slides 8 px each, 0 left
+3.95  WHACK on Baby Golem (red), 179, he flies 7.3 px, 3540 left
+4.15-4.55  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 3003 left
+4.70  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
+4.75  WHACK on Baby Golem (red), 179, he flies 7.3 px, 2824 left
+4.95-5.35  3 slaps on Baby Golem (red), 179 each, he slides 3 px each, 2287 left
+5.48  a tower, bomb or spell hits Berserker (blue) for 109, 1314 left
+5.55  WHACK on Baby Golem (red), 179, he flies 7.3 px, 2108 left
+5.75-6.15  3 slaps on Baby Golem (red), 179 each, he slides 3.1 px each, 1571 left
+6.27  a tower, bomb or spell hits Berserker (blue) for 109, 1205 left
+6.35  WHACK on Baby Golem (red), 179, he flies 5.1 px, 1392 left
+6.55-6.95  3 slaps on Baby Golem (red), 179 each, he slides 2.7 px each, 855 left
+7.05  a tower, bomb or spell hits Berserker (blue) for 109, 1096 left
+7.15  WHACK on Baby Golem (red), 179, he flies 7.3 px, 676 left
+7.35-7.75  3 slaps on Baby Golem (red), 179 each, he slides 3.3 px each, 139 left
+7.85  a tower, bomb or spell hits Berserker (blue) for 109, 987 left
+7.95  slap on Baby Golem (red), 179, 0 left
 7.95  Baby Golem (red) DIES
-7.95  a tower, bomb or spell hits Berserker (blue) for 259, 837 left
+7.95  a tower, bomb or spell hits Berserker (blue) for 259, 728 left
 7.95  Berserker (blue) is at half health, stands and charges up
 7.95  Golemite (red) comes out
 7.95  Golemite (red) 2 comes out
-7.97-8.77  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 619 left
+8.37  Golemite (red) hits Berserker (blue) for 84, 644 left
+8.65  a tower, bomb or spell hits Berserker (blue) for 109, 535 left
 9.05  Berserker (blue) is ENRAGED
-9.12  Golemite (red) hits Berserker (blue) for 84, 535 left
 9.18  slap on Golemite (red), 268 enraged, he slides 11.5 px, 771 left
-9.18  slap on Golemite (red) 2, 268 enraged, he slides 11.7 px, 771 left
+9.18  slap on Golemite (red) 2, 268 enraged, he slides 1.6 px, 771 left
 9.32  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
-9.32  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 503 left
-9.45  slap on Golemite (red), 268 enraged, he slides 11.5 px, 235 left
-9.45  slap on Golemite (red) 2, 268 enraged, he slides 15.1 px, 235 left
-9.58  a tower, bomb or spell hits Berserker (blue) for 208, 327 left
+9.32  slap on Golemite (red) 2, 268 enraged, he slides 1 px, 503 left
+9.37  Golemite (red) 2 hits Berserker (blue) for 84, 451 left
+9.45  a tower, bomb or spell hits Berserker (blue) for 109, 342 left
+9.45  slap on Golemite (red), 268 enraged, he slides 2.4 px, 235 left
+9.45  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 235 left
+9.58  a tower, bomb or spell hits Berserker (blue) for 198, 144 left
 9.58  slap on Golemite (red), 268 enraged, 0 left
 9.58  Golemite (red) DIES
-9.72  a tower, bomb or spell hits Berserker (blue) for 99, 228 left
-9.72  slap on Golemite (red) 2, 268 enraged, 0 left
-9.72  Golemite (red) 2 DIES
-10.33  a tower, bomb or spell hits Berserker (blue) for 109, 119 left
-10.72-10.98  red left Princess Tower is hit 3 times, 1730 left
-11.03  a tower, bomb or spell hits Berserker (blue) for 109, 10 left
-11.12-11.78  red left Princess Tower is hit 6 times, 122 left
-11.83  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
-11.83  Berserker (blue) DIES
+9.58  slap on Golemite (red) 2, 268 enraged, 0 left
+9.58  Golemite (red) 2 DIES
+9.82-10.22  red left Princess Tower is hit 4 times, 1462 left
+10.23  a tower, bomb or spell hits Berserker (blue) for 109, 35 left
+10.35-11.02  red left Princess Tower is hit 6 times, 0 left
+11.03  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
+11.03  Berserker (blue) DIES
 
 ## Unit chaser whack
 
@@ -139,21 +146,20 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.65  a tower, bomb or spell hits Berserker (blue) for 109, 535 left
 9.05  Berserker (blue) is ENRAGED
 9.18  slap on Golemite (red), 268 enraged, he slides 11.5 px, 771 left
-9.18  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 771 left
+9.18  slap on Golemite (red) 2, 268 enraged, he slides 1.1 px, 771 left
 9.32  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
-9.32  slap on Golemite (red) 2, 268 enraged, he slides 15 px, 503 left
-9.45  a tower, bomb or spell hits Berserker (blue) for 109, 426 left
-9.45  slap on Golemite (red), 268 enraged, he slides 11.5 px, 235 left
-9.58  a tower, bomb or spell hits Berserker (blue) for 99, 327 left
+9.32  slap on Golemite (red) 2, 268 enraged, he slides 1 px, 503 left
+9.37  Golemite (red) 2 hits Berserker (blue) for 84, 451 left
+9.45  a tower, bomb or spell hits Berserker (blue) for 109, 342 left
+9.45  slap on Golemite (red), 268 enraged, he slides 2.4 px, 235 left
+9.45  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 235 left
+9.58  a tower, bomb or spell hits Berserker (blue) for 198, 144 left
 9.58  slap on Golemite (red), 268 enraged, 0 left
 9.58  Golemite (red) DIES
-9.58  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 235 left
-9.67  Golemite (red) 2 hits Berserker (blue) for 84, 243 left
-9.72  a tower, bomb or spell hits Berserker (blue) for 99, 144 left
-9.72  slap on Golemite (red) 2, 268 enraged, 0 left
-9.72  Golemite (red) 2 DIES
-10.03-10.17  red left Princess Tower is hit 2 times, 1998 left
+9.58  slap on Golemite (red) 2, 268 enraged, 0 left
+9.58  Golemite (red) 2 DIES
+9.82-10.22  red left Princess Tower is hit 4 times, 1462 left
 10.23  a tower, bomb or spell hits Berserker (blue) for 109, 35 left
-10.30-10.97  red left Princess Tower is hit 6 times, 390 left
+10.35-11.02  red left Princess Tower is hit 6 times, 0 left
 11.03  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
 11.03  Berserker (blue) DIES

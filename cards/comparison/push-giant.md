@@ -3,11 +3,11 @@
 Wanted: Barely pushed, the push can build.
 Start: giant red at 422,330 at 0 s; musketeer red at 422,262 at 1 s; berserker blue at 422,540 at 2 s. No video.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 3.6 seen | 12.6 seen | 0.32 (0.30) | 13 (13) | 3.2 (3.1) | 69 (69)% | 6.0 (6.0) | -68 (-67) | 0 (0) |
-| Unit chaser | 6.2 | none | 0.03 (0.05) | 3 (2) | 3.6 (3.6) | 59 (59)% | 6.0 (6.0) | 31 (27) | 0 (0) |
-| Unit chaser whack | 6.2 | 11.4 | 1.03 (1.04) | 5 (6) | 5.1 (5.1) | 30 (30)% | 6.0 (5.2) | 62 (39) | 0 (0) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 3.6 seen | 12.6 seen | 0.32 (0.30) | 13 (13) | 3.2 (3.1) | 69 (69)% | 6.0 (6.0) | -68 (-67) | 131 (130) | 0 (0) |
+| Unit chaser | 0 | none | 0.00 (0.00) | 0 (0) | 4.5 (4.0) | 30 (45)% | 5.0 (3.8) | 68 (53) | 123 (115) | 0 (0) |
+| Unit chaser whack | 0 | 0 | 1.03 (1.03) | 5 (5) | 5.1 (5.1) | 30 (36)% | 6.0 (4.6) | 62 (42) | 124 (118) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -57,32 +57,36 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 2.02  Berserker (blue) dropped at 422,540
 2.98  slap on Giant (red), 179, he slides 2.7 px, 3096 left
 3.08  Musketeer (red) hits Berserker (blue) for 181, 1569 left
-3.18-3.98  5 slaps on Giant (red), 179 each, he slides 2.7 px each, 2201 left
-4.17  Musketeer (red) hits Berserker (blue) for 181, 1388 left
-4.18-5.18  6 slaps on Giant (red), 179 each, he slides 2.7 px each, 1127 left
-5.25  Musketeer (red) hits Berserker (blue) for 181, 1207 left
-5.38-6.18  5 slaps on Giant (red), 179 each, he slides 2.7 px each, 232 left
-6.33  Musketeer (red) hits Berserker (blue) for 181, 1026 left
-6.38-6.58  2 slaps on Giant (red), 179 each, he slides 2.7 px each, 0 left
-6.58  Giant (red) DIES
-7.08  slap on Musketeer (red), 179, he slides 11.9 px, 419 left
-7.23  a tower, bomb or spell hits Berserker (blue) for 109, 917 left
-7.28  slap on Musketeer (red), 179, he slides 15.6 px, 240 left
-7.38  Musketeer (red) hits Berserker (blue) for 181, 736 left
-7.38  Berserker (blue) is at half health, stands and charges up
-7.97  a tower, bomb or spell hits Berserker (blue) for 109, 627 left
-8.47  Berserker (blue) is ENRAGED
-8.48  Musketeer (red) hits Berserker (blue) for 181, 446 left
-8.57  slap on Musketeer (red), 268 enraged, 0 left
-8.57  Musketeer (red) DIES
-8.77  a tower, bomb or spell hits Berserker (blue) for 109, 337 left
-9.15-9.42  red right Princess Tower is hit 3 times, 1730 left
-9.47  a tower, bomb or spell hits Berserker (blue) for 109, 228 left
-9.55-10.22  red right Princess Tower is hit 6 times, 122 left
-10.27  a tower, bomb or spell hits Berserker (blue) for 109, 119 left
-10.35  red right Princess Tower is hit, 0 left
-11.20-11.48  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 0 left
-11.48  Berserker (blue) DIES
+3.18-3.38  2 slaps on Giant (red), 179 each, he slides 2.7 px each, 2738 left
+3.58  WHACK on Giant (red), 179, he flies 11 px, 2559 left
+3.78-3.98  2 slaps on Giant (red), 179 each, he slides 5.7 px each, 2201 left
+4.13  Musketeer (red) hits Berserker (blue) for 181, 1388 left
+4.18  slap on Giant (red), 179, he slides 2.7 px, 2022 left
+4.38  WHACK on Giant (red), 179, he flies 11 px, 1843 left
+4.58-4.98  3 slaps on Giant (red), 179 each, he slides 4.6 px each, 1306 left
+5.18  WHACK on Giant (red), 179, he flies 10.8 px, 1127 left
+5.22  Musketeer (red) hits Berserker (blue) for 181, 1207 left
+5.38-5.58  2 slaps on Giant (red), 179 each, he slides 5.5 px each, 769 left
+5.62  a tower, bomb or spell hits Berserker (blue) for 109, 1098 left
+5.78  slap on Giant (red), 179, he slides 2.7 px, 590 left
+5.98  WHACK on Giant (red), 179, he flies 10.8 px, 411 left
+6.18  slap on Giant (red), 179, he slides 7 px, 232 left
+6.32  Musketeer (red) hits Berserker (blue) for 181, 917 left
+6.38  a tower, bomb or spell hits Berserker (blue) for 109, 808 left
+6.38  Berserker (blue) is at half health, stands and charges up
+7.18  a tower, bomb or spell hits Berserker (blue) for 109, 699 left
+7.43  Musketeer (red) hits Berserker (blue) for 181, 518 left
+7.47  slap on Giant (red), 268 enraged, 0 left
+7.47  Giant (red) DIES
+7.47  Berserker (blue) is ENRAGED
+7.62-7.88  3 slaps on Musketeer (red), 268 enraged each, he slides 11.5 px each, 0 left
+7.88  Musketeer (red) DIES
+7.88  a tower, bomb or spell hits Berserker (blue) for 109, 409 left
+8.12-8.52  red right Princess Tower is hit 4 times, 1462 left
+8.65  a tower, bomb or spell hits Berserker (blue) for 109, 300 left
+8.65-9.32  red right Princess Tower is hit 6 times, 0 left
+9.45-10.45  a tower, bomb or spell hits Berserker (blue) 3 times for 109, 0 left
+10.45  Berserker (blue) DIES
 
 ## Unit chaser whack
 

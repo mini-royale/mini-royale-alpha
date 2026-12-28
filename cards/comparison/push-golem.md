@@ -3,14 +3,14 @@
 Wanted: He is barely pushed, so the push can build behind him.
 Start: golem red at 422,330 at 0 s; minipekka red at 422,262 at 1 s; berserker blue at 422,540 at 2 s. There is a video, same seconds.
 
-| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | he is moved back (px) | tower damage by then |
-|---|---|---|---|---|---|---|---|---|---|
-| Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 0 (0) |
-| Unit chaser | 4.1 | none | 0.28 (0.35) | 3 (3) | 4.7 (4.7) | 32 (25)% | 1.0 (1.9) | -65 (-110) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.27 (0.66) | 2 (23) | 4.7 (5.0) | 20 (6)% | 2.0 (2.0) | 8 (-45) | 0 (0) |
+| Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 255 (284) | 0 (0) |
+| Unit chaser | 0 | none | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 224 (208) | 0 (0) |
+| Unit chaser whack | 0 | 0 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 277 (231) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
-Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 10, he 2, open 0.
+Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
 
 ## Live now
 
@@ -81,49 +81,47 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 3.47  she could not reach Mini P.E.K.K.A (red) for 0.15 s and is there again
 3.48  slap on Mini P.E.K.K.A (red), 179, he slides 15.4 px, 835 left
 3.63  she could not reach Mini P.E.K.K.A (red) for 0.12 s and is there again
-3.68  slap on Baby Golem (red), 179, he slides 0.6 px, 4077 left
+3.68  slap on Baby Golem (red), 179, he slides 4.2 px, 4077 left
 3.68  slap on Mini P.E.K.K.A (red), 179, he slides 12.6 px, 656 left
 3.70  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 1152 left
-3.88  slap on Baby Golem (red), 179, he slides 0.7 px, 3898 left
-3.88  slap on Mini P.E.K.K.A (red), 179, he slides 17.9 px, 477 left
+3.88  slap on Baby Golem (red), 179, he slides 5.4 px, 3898 left
+3.88  WHACK on Mini P.E.K.K.A (red), 179, he flies 46.4 px, 477 left
 4.07  a tower, bomb or spell hits Berserker (blue) for 109, 1043 left
-4.08  slap on Baby Golem (red), 179, he slides 1.6 px, 3719 left
-4.08  slap on Mini P.E.K.K.A (red), 179, he slides 22.4 px, 298 left
-4.28-4.68  3 slaps on Baby Golem (red), 179 each, he slides 1.8 px each, 3182 left
-4.85  a tower, bomb or spell hits Berserker (blue) for 109, 934 left
-4.88-5.48  4 slaps on Baby Golem (red), 179 each, he slides 5.1 px each, 2466 left
-5.67  a tower, bomb or spell hits Berserker (blue) for 109, 825 left
-5.67  Berserker (blue) is at half health, stands and charges up
-6.75  Berserker (blue) is ENRAGED
-6.77-7.97  10 slaps on Baby Golem (red), 268 enraged each, he slides 2.3 px each, 0 left
+4.08-4.48  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3361 left
+4.68  WHACK on Baby Golem (red), 179, he flies 7.1 px, 3182 left
+4.87  a tower, bomb or spell hits Berserker (blue) for 109, 934 left
+4.88-5.28  3 slaps on Baby Golem (red), 179 each, he slides 2.9 px each, 2645 left
+5.48  WHACK on Baby Golem (red), 179, he flies 8.3 px, 2466 left
+5.65  a tower, bomb or spell hits Berserker (blue) for 109, 825 left
+5.65  Berserker (blue) is at half health, stands and charges up
+6.43  a tower, bomb or spell hits Berserker (blue) for 109, 716 left
+6.73  Berserker (blue) is ENRAGED
+6.77-7.17  4 slaps on Baby Golem (red), 268 enraged each, he slides 1.5 px each, 1394 left
+7.27  a tower, bomb or spell hits Berserker (blue) for 109, 607 left
+7.30  slap on Baby Golem (red), 268 enraged, he slides 1.5 px, 1126 left
+7.43  WHACK on Baby Golem (red), 268 enraged, he flies 6.8 px, 858 left
+7.57-7.97  4 slaps on Baby Golem (red), 268 enraged each, he slides 3.5 px each, 0 left
 7.97  Baby Golem (red) DIES
-7.97  a tower, bomb or spell hits Berserker (blue) for 259, 566 left
+7.97  a tower, bomb or spell hits Berserker (blue) for 259, 348 left
 7.97  Golemite (red) comes out
 7.97  Golemite (red) 2 comes out
-8.10  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 24.6 px, 30 left
-8.10  slap on Golemite (red), 268 enraged, he slides 14 px, 771 left
-8.10  slap on Golemite (red) 2, 268 enraged, he slides 10.5 px, 771 left
-8.23  slap on Golemite (red), 268 enraged, he slides 15 px, 503 left
-8.23  slap on Golemite (red) 2, 268 enraged, he slides 10.5 px, 503 left
-8.33  Golemite (red) is in the river
-8.37  slap on Golemite (red), 268 enraged, he slides 14.2 px, 235 left
-8.37  slap on Golemite (red) 2, 268 enraged, he slides 12.1 px, 235 left
-8.42  Golemite (red) 2 is in the river
-8.50  slap on Mini P.E.K.K.A (red), 268 enraged, 0 left
-8.50  Mini P.E.K.K.A (red) DIES
-8.50  a tower, bomb or spell hits Berserker (blue) for 198, 368 left
-8.50  slap on Golemite (red), 268 enraged, 0 left
-8.50  Golemite (red) DIES
-8.50  slap on Golemite (red) 2, 268 enraged, 0 left
-8.50  Golemite (red) 2 DIES
-8.97  a tower, bomb or spell hits Berserker (blue) for 109, 259 left
-9.57  red right Princess Tower is hit, 2266 left
-9.58  a tower, bomb or spell hits Berserker (blue) for 109, 150 left
-9.70-10.37  red right Princess Tower is hit 6 times, 658 left
-10.38  a tower, bomb or spell hits Berserker (blue) for 109, 41 left
-10.50-10.77  red right Princess Tower is hit 3 times, 0 left
-11.57  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
-11.57  Berserker (blue) DIES
+8.05  a tower, bomb or spell hits Berserker (blue) for 109, 239 left
+8.10  slap on Golemite (red), 268 enraged, he slides 0 px, 771 left
+8.10  slap on Golemite (red) 2, 268 enraged, he slides 14.8 px, 771 left
+8.23  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 6.7 px, 209 left
+8.23  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
+8.23  slap on Golemite (red) 2, 268 enraged, he slides 9.1 px, 503 left
+8.37  slap on Mini P.E.K.K.A (red), 268 enraged, 0 left
+8.37  Mini P.E.K.K.A (red) DIES
+8.37  WHACK on Golemite (red), 268 enraged, he flies 24.1 px, 235 left
+8.37  slap on Golemite (red) 2, 268 enraged, he slides 1.9 px, 235 left
+8.38  Golemite (red) 2 hits Berserker (blue) for 84, 155 left
+8.52  a tower, bomb or spell hits Berserker (blue) for 198, 0 left
+8.52  Berserker (blue) DIES
+8.52  slap on Golemite (red), 268 enraged, 0 left
+8.52  Golemite (red) DIES
+8.52  slap on Golemite (red) 2, 268 enraged, 0 left
+8.52  Golemite (red) 2 DIES
 
 ## Unit chaser whack
 
@@ -135,38 +133,40 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 3.47  she could not reach Mini P.E.K.K.A (red) for 0.15 s and is there again
 3.48  slap on Mini P.E.K.K.A (red), 179, he slides 15.4 px, 835 left
 3.63  she could not reach Mini P.E.K.K.A (red) for 0.12 s and is there again
-3.68  slap on Baby Golem (red), 179, he slides 0.6 px, 4077 left
+3.68  slap on Baby Golem (red), 179, he slides 4.2 px, 4077 left
 3.68  slap on Mini P.E.K.K.A (red), 179, he slides 12.6 px, 656 left
 3.70  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 1152 left
-3.88  WHACK on Baby Golem (red), 179, he flies 10.3 px, 3898 left
-3.88  WHACK on Mini P.E.K.K.A (red), 179, he flies 52.4 px, 477 left
+3.88  slap on Baby Golem (red), 179, he slides 5.5 px, 3898 left
+3.88  WHACK on Mini P.E.K.K.A (red), 179, he flies 46.4 px, 477 left
 4.07  a tower, bomb or spell hits Berserker (blue) for 109, 1043 left
-4.28-4.68  3 slaps on Baby Golem (red), 179 each, he slides 2.5 px each, 3361 left
-4.82  a tower, bomb or spell hits Berserker (blue) for 109, 934 left
-4.88  WHACK on Baby Golem (red), 179, he flies 6.9 px, 3182 left
-5.08-5.48  3 slaps on Baby Golem (red), 179 each, he slides 7 px each, 2645 left
-5.60  a tower, bomb or spell hits Berserker (blue) for 109, 825 left
-5.60  Berserker (blue) is at half health, stands and charges up
-6.43  a tower, bomb or spell hits Berserker (blue) for 109, 716 left
-6.68  Berserker (blue) is ENRAGED
-6.77-7.17  4 slaps on Baby Golem (red), 268 enraged each, he slides 1.5 px each, 1573 left
+4.08-4.48  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3361 left
+4.68  WHACK on Baby Golem (red), 179, he flies 7.1 px, 3182 left
+4.87  a tower, bomb or spell hits Berserker (blue) for 109, 934 left
+4.88-5.28  3 slaps on Baby Golem (red), 179 each, he slides 2.9 px each, 2645 left
+5.48  WHACK on Baby Golem (red), 179, he flies 8.3 px, 2466 left
+5.65  a tower, bomb or spell hits Berserker (blue) for 109, 825 left
+5.65  Berserker (blue) is at half health, stands and charges up
+6.45  a tower, bomb or spell hits Berserker (blue) for 109, 716 left
+6.73  Berserker (blue) is ENRAGED
+6.77-7.17  4 slaps on Baby Golem (red), 268 enraged each, he slides 1.5 px each, 1394 left
 7.27  a tower, bomb or spell hits Berserker (blue) for 109, 607 left
-7.30  slap on Baby Golem (red), 268 enraged, he slides 1.5 px, 1305 left
-7.43  WHACK on Baby Golem (red), 268 enraged, he flies 6.8 px, 1037 left
+7.30  slap on Baby Golem (red), 268 enraged, he slides 1.5 px, 1126 left
+7.43  WHACK on Baby Golem (red), 268 enraged, he flies 6.8 px, 858 left
 7.57-8.00  4 slaps on Baby Golem (red), 268 enraged each, he slides 3.7 px each, 0 left
 8.00  Baby Golem (red) DIES
 8.00  a tower, bomb or spell hits Berserker (blue) for 259, 348 left
 8.00  Golemite (red) comes out
 8.00  Golemite (red) 2 comes out
 8.05  a tower, bomb or spell hits Berserker (blue) for 109, 239 left
-8.13  slap on Golemite (red), 268 enraged, he slides 13.1 px, 771 left
-8.13  slap on Golemite (red) 2, 268 enraged, he slides 11.5 px, 771 left
-8.27  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 35.1 px, 209 left
-8.27  slap on Golemite (red), 268 enraged, he slides 12.8 px, 503 left
-8.27  slap on Golemite (red) 2, 268 enraged, he slides 11.7 px, 503 left
-8.40  WHACK on Golemite (red), 268 enraged, he flies 36.1 px, 235 left
-8.40  WHACK on Golemite (red) 2, 268 enraged, he flies 36.1 px, 235 left
-8.42  Golemite (red) 2 hits Berserker (blue) for 168, 71 left
-8.78  a tower, bomb or spell hits Berserker (blue) for 109, 0 left
-8.78  Berserker (blue) DIES
-11.33  a tower, bomb or spell hits Mini P.E.K.K.A (red) for 109, 100 left
+8.13  slap on Golemite (red), 268 enraged, he slides 0 px, 771 left
+8.13  slap on Golemite (red) 2, 268 enraged, he slides 14.9 px, 771 left
+8.27  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
+8.27  slap on Golemite (red) 2, 268 enraged, he slides 9.6 px, 503 left
+8.40  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 39.4 px, 209 left
+8.40  WHACK on Golemite (red), 268 enraged, he flies 36.6 px, 235 left
+8.40  slap on Golemite (red) 2, 268 enraged, he slides 8.8 px, 235 left
+8.42  Golemite (red) 2 hits Berserker (blue) for 84, 155 left
+8.50  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 0 left
+8.50  Berserker (blue) DIES
+10.47-11.18  a tower, bomb or spell hits Mini P.E.K.K.A (red) 2 times for 109, 0 left
+11.18  Mini P.E.K.K.A (red) DIES
