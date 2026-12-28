@@ -1,0 +1,28 @@
+name: berserker-check
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Knight Giant Skeleton PEKKA comparison
+        run: |
+          python3 cards/build.py index.html /tmp/build.html
+          ls cards/comparison-scenes*.js
+          node cards/comparison.js /tmp/build.html cards/comparison-scenes.js cards/comparison-scenes2.js cards/comparison-scenes3.js | tee /tmp/out.txt
+          echo NUMBERSJSON
+          cat cards/comparison/numbers.json
+          python3 cards/make-test-room.py index.html /tmp/room.html
+          grep -c "Blue (my team)" /tmp/room.html
+          grep -c "side:\"P\"" /tmp/room.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: berserker-check
+          path: |
+            /tmp/out.txt
+            cards/comparison/numbers.json
+            cards/comparison/*.md
