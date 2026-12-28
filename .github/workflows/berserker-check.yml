@@ -12,7 +12,7 @@ jobs:
       - name: Knight Giant Skeleton PEKKA comparison
         run: |
           pip install pillow && python3 cards/build.py index.html /tmp/build.html
-          python3 cards/make-test-room.py /tmp/build.html /tmp/engine.html 23 --engine && node cards/comparison.js /tmp/engine.html cards/comparison-scenes.js cards/comparison-scenes2.js cards/comparison-scenes3.js | tee /tmp/out.txt
+          python3 cards/make-test-room.py /tmp/build.html /tmp/engine.html 23 --engine && node cards/comparison.js /tmp/engine.html | tee /tmp/out.txt
           echo NUMBERSJSON
           cat cards/comparison/numbers.json
           python3 cards/make-test-room.py /tmp/build.html /tmp/room.html 23
