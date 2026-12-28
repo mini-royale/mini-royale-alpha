@@ -6,8 +6,8 @@ Start: valkyrie red at 422,390 at 0 s; berserker blue at 422,456 when the first 
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1 seen | 32.7 seen | 0.57 (0.57) | 10 (10) | 2.0 (2.0) | 76 (76)% | 2.0 (2.0) | 56 (56) | 75 (74) | 0 (0) |
-| Unit chaser | 0 | none | 0.40 (0.36) | 2 (3) | 1.6 (1.6) | 82 (82)% | 1.0 (1.0) | 121 (119) | 117 (118) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 1.07 (1.07) | 22 (22) | 2.3 (2.3) | 63 (63)% | 2.0 (2.0) | 131 (128) | 129 (129) | 0 (0) |
+| Unit chaser | 12.4 | 22.9 | 0.40 (0.36) | 2 (3) | 1.6 (1.6) | 82 (82)% | 1.0 (1.0) | 121 (119) | 117 (118) | 0 (0) |
+| Unit chaser whack | 12.4 | 22.9 | 1.07 (1.07) | 22 (22) | 2.3 (2.3) | 63 (63)% | 2.0 (2.0) | 131 (128) | 129 (129) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

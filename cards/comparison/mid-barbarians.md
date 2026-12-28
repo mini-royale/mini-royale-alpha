@@ -6,8 +6,8 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s. The
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.5 seen | 41.3 seen | 0.07 (0.08) | 6 (8) | 2.7 (2.7) | 20 (11)% | 5.0 (5.2) | 27 (11) | 434 (453) | 0 (0) |
-| Unit chaser | 0 | none | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
+| Unit chaser | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
+| Unit chaser whack | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

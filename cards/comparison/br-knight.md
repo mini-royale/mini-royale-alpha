@@ -6,8 +6,8 @@ Start: knight red at 422,390 at 0 s; berserker blue at 422,456 when the first on
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 0.8 seen | 27.2 seen | 0.47 (0.51) | 7 (7) | 1.8 (1.8) | 81 (81)% | 2.0 (2.0) | 48 (48) | 61 (62) | 0 (0) |
-| Unit chaser | 0 | none | 0.43 (0.44) | 3 (4) | 1.7 (1.7) | 68 (71)% | 2.0 (2.0) | 123 (121) | 120 (120) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 1.10 (1.10) | 23 (23) | 2.4 (2.4) | 68 (68)% | 2.0 (2.0) | 130 (127) | 129 (129) | 0 (0) |
+| Unit chaser | 12.4 | 22.9 | 0.43 (0.44) | 3 (4) | 1.7 (1.7) | 68 (71)% | 2.0 (2.0) | 123 (121) | 120 (120) | 0 (0) |
+| Unit chaser whack | 12.4 | 22.9 | 1.10 (1.10) | 23 (23) | 2.4 (2.4) | 68 (68)% | 2.0 (2.0) | 130 (127) | 129 (129) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

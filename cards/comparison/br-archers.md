@@ -6,8 +6,8 @@ Start: archers red at 422,390 at 0 s; berserker blue at 422,456 when the first o
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | - | 39.8 seen | 0.48 (0.36) | 18 (20) | 0.8 (0.8) | 83 (83)% | 1.0 (1.5) | 32 (32) | 80 (80) | 0 (0) |
-| Unit chaser | 0 | none | 0.17 (0.08) | 3 (1) | 0.2 (0.2) | 89 (89)% | 2.0 (1.8) | 17 (9) | 18 (18) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 0.17 (0.08) | 3 (1) | 0.2 (0.2) | 89 (89)% | 2.0 (1.8) | 17 (9) | 18 (18) | 0 (0) |
+| Unit chaser | 18.5 | 34.3 | 0.17 (0.08) | 3 (1) | 0.2 (0.2) | 89 (89)% | 2.0 (1.8) | 17 (9) | 18 (18) | 0 (0) |
+| Unit chaser whack | 18.5 | 34.3 | 0.17 (0.08) | 3 (1) | 0.2 (0.2) | 89 (89)% | 2.0 (1.8) | 17 (9) | 18 (18) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

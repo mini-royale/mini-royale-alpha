@@ -6,8 +6,8 @@ Start: golem red at 422,330 at 0 s; minipekka red at 422,262 at 1 s; berserker b
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 255 (284) | 0 (0) |
-| Unit chaser | 0 | none | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 224 (208) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 277 (231) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 224 (208) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 277 (231) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

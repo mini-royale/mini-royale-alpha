@@ -6,8 +6,8 @@ Start: giant red at 118,300 at 0 s; berserker blue at 118,520 at 1.4 s. No video
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.9 seen | 2.3 seen | 0.00 (0.00) | 0 (0) | 3.4 (3.5) | 100 (100)% | 0.0 (0.0) | -64 (-66) | 64 (66) | 0 (0) |
-| Unit chaser | 0 | none | 0.00 (0.00) | 0 (0) | 3.6 (3.6) | 75 (76)% | 0.0 (0.0) | 100 (86) | 105 (106) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 1.07 (1.07) | 5 (5) | 4.3 (4.3) | 75 (75)% | 0.0 (0.0) | 95 (79) | 105 (107) | 0 (0) |
+| Unit chaser | 6.2 | 11.4 | 0.00 (0.00) | 0 (0) | 3.6 (3.6) | 75 (76)% | 0.0 (0.0) | 100 (86) | 105 (106) | 0 (0) |
+| Unit chaser whack | 6.2 | 11.4 | 1.07 (1.07) | 5 (5) | 4.3 (4.3) | 75 (75)% | 0.0 (0.0) | 95 (79) | 105 (107) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

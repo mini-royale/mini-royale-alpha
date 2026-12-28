@@ -6,8 +6,8 @@ Start: golem red at 422,390 at 0 s; berserker blue at 422,456 when the first one
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.7 seen | 15.6 seen | 0.00 (0.19) | 0 (6) | 4.3 (4.3) | 85 (85)% | 1.0 (1.3) | -92 (-90) | 218 (215) | 0 (0) |
-| Unit chaser | 0 | none | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 212 (224) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 214 (225) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 212 (224) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 214 (225) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.

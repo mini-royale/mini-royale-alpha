@@ -6,8 +6,8 @@ Start: berserker blue at 118,645 at 0 s; pekka red at 142,350 at 1 s. No video.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 0.6 seen | 2.3 seen | 0.07 (0.05) | 0 (0) | 4.1 (4.1) | 10 (10)% | 2.0 (2.0) | -1 (-0) | 18 (19) | 0 (0) |
-| Unit chaser | 0 | none | 0.03 (0.00) | 0 (0) | 2.1 (2.1) | 0 (0)% | 2.0 (2.0) | -121 (-131) | 39 (40) | 0 (0) |
-| Unit chaser whack | 0 | 0 | 0.38 (0.16) | 8 (5) | 2.1 (2.1) | 0 (0)% | 2.0 (2.0) | -127 (-134) | 33 (41) | 0 (0) |
+| Unit chaser | 5.2 | 9.5 | 0.03 (0.00) | 0 (0) | 2.1 (2.1) | 0 (0)% | 2.0 (2.0) | -121 (-131) | 39 (40) | 0 (0) |
+| Unit chaser whack | 5.2 | 9.5 | 0.38 (0.16) | 8 (5) | 2.1 (2.1) | 0 (0)% | 2.0 (2.0) | -127 (-134) | 33 (41) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 0, he 12, open 0; Unit chaser whack: she 0, he 12, open 0.
