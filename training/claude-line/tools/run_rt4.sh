@@ -1,0 +1,2 @@
+# run_rt4.sh <b|h>: which part of rt1's knowledge paid (one 2 h slice, resumes): b = true rival brain (R11), fair hand | h = true hand and state, wrong brain (CHLb)
+cd "$(dirname "$0")/.."; export R1=2 TM=.01; if [ $1 = b ]; then export FAIRT=1 SIMFOE=R11; else export FAIRT=2 SIMFOE=CHLb; fi; timeout 6900 bash tools/run_rt.sh rt4$1; pkill -f "teacher/rt4$1/jobs.json"; python3 tools/rt_read.py rt4$1
