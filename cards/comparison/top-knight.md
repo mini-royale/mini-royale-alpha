@@ -6,8 +6,8 @@ Start: berserker blue at 118,520 at 0 s; knight red at 205,225 at 1.6 s. There i
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.7 seen | 25.6 seen | 0.25 (0.29) | 8 (8) | 3.3 (3.1) | 34 (39)% | 3.0 (2.5) | 4 (4) | 65 (74) | 1206 (1217) |
-| Unit chaser | 12.4 | 22.9 | 0.30 (0.30) | 5 (5) | 1.7 (2.6) | 56 (28)% | 2.0 (2.8) | 13 (12) | 95 (100) | 537 (462) |
-| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.55) | 23 (23) | 3.1 (2.9) | 22 (24)% | 3.0 (2.9) | 12 (11) | 98 (100) | 537 (462) |
+| Unit chaser | 12.4 | 22.9 | 0.30 (0.30) | 5 (5) | 1.7 (2.6) | 56 (28)% | 2.0 (2.8) | 13 (12) | 84 (92) | 537 (462) |
+| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.55) | 23 (23) | 3.1 (2.9) | 22 (24)% | 3.0 (2.9) | 12 (11) | 87 (91) | 537 (462) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -55,9 +55,9 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Knight (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Knight (red), 179, he slides 8.5 px, 1271 left
+2.98  slap on Knight (red), 179, 1271 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Knight (red), 179, he slides 2.3 px, 1092 left
+3.18  slap on Knight (red), 179, 1092 left
 3.18  red left Princess Tower is hit, 1997 left
 3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
 3.25  Knight (red) hits Berserker (blue) for 167, 1256 left
@@ -90,9 +90,9 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 1.62  Knight (red) dropped at 205,225
 1.80-2.47  a tower, bomb or spell hits Berserker (blue) 2 times for 109, 1532 left
 2.78  red left Princess Tower is hit, 2355 left
-2.98  slap on Knight (red), 179, he slides 8.5 px, 1271 left
+2.98  slap on Knight (red), 179, 1271 left
 2.98  red left Princess Tower is hit, 2176 left
-3.18  slap on Knight (red), 179, he slides 2.3 px, 1092 left
+3.18  slap on Knight (red), 179, 1092 left
 3.18  red left Princess Tower is hit, 1997 left
 3.23  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
 3.25  Knight (red) hits Berserker (blue) for 167, 1256 left

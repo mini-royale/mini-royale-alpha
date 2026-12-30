@@ -6,8 +6,8 @@ Start: berserker blue at 118,480 at 0 s; giantskel red at 185,285 at 2.4 s. Ther
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.8 seen | 6.8 seen | 0.00 (0.01) | 0 (0) | 3.8 (3.7) | 3 (10)% | 3.0 (2.8) | 7 (7) | 50 (52) | 1206 (1217) |
-| Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 3.4 (4.4) | 3 (2)% | 3.0 (3.0) | -20 (-85) | 96 (104) | 895 (910) |
-| Unit chaser whack | 7.2 | 13.3 | 0.30 (0.30) | 7 (7) | 3.5 (3.5) | 9 (5)% | 3.0 (3.0) | -19 (-32) | 96 (97) | 895 (910) |
+| Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 3.4 (4.4) | 3 (2)% | 3.0 (3.0) | -20 (-85) | 89 (95) | 895 (910) |
+| Unit chaser whack | 7.2 | 13.3 | 0.30 (0.30) | 7 (7) | 3.5 (3.5) | 9 (5)% | 3.0 (3.0) | -19 (-32) | 89 (87) | 895 (910) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 7, he 5, open 0; Unit chaser whack: she 11, he 1, open 0.
@@ -60,7 +60,7 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 7, he 5, ope
 2.55-2.75  red left Princess Tower is hit 2 times, 1997 left
 2.80  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
 2.95  red left Princess Tower is hit, 1818 left
-3.15  slap on Giant Skeleton (red), 179, he slides 6.7 px, 2821 left
+3.15  slap on Giant Skeleton (red), 179, 2821 left
 3.15  red left Princess Tower is hit, 1639 left
 3.33  Giant Skeleton (red) hits Berserker (blue) for 276, 1147 left
 3.35-3.55  2 slaps on Giant Skeleton (red), 179 each, he slides 6.9 px each, 2463 left
@@ -94,7 +94,7 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 7, he 5, ope
 2.55-2.75  red left Princess Tower is hit 2 times, 1997 left
 2.80  a tower, bomb or spell hits Berserker (blue) for 109, 1423 left
 2.95  red left Princess Tower is hit, 1818 left
-3.15  slap on Giant Skeleton (red), 179, he slides 6.7 px, 2821 left
+3.15  slap on Giant Skeleton (red), 179, 2821 left
 3.15  red left Princess Tower is hit, 1639 left
 3.33  Giant Skeleton (red) hits Berserker (blue) for 276, 1147 left
 3.35-3.55  2 slaps on Giant Skeleton (red), 179 each, he slides 6.9 px each, 2463 left

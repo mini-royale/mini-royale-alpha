@@ -6,8 +6,8 @@ Start: golem red at 422,330 at 0 s; minipekka red at 422,262 at 1 s; berserker b
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 255 (284) | 0 (0) |
-| Unit chaser | 4.1 | 7.6 | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 224 (208) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 277 (231) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 196 (186) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 210 (202) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -81,10 +81,10 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 3.47  she could not reach Mini P.E.K.K.A (red) for 0.15 s and is there again
 3.48  slap on Mini P.E.K.K.A (red), 179, he slides 15.4 px, 835 left
 3.63  she could not reach Mini P.E.K.K.A (red) for 0.12 s and is there again
-3.68  slap on Baby Golem (red), 179, he slides 4.2 px, 4077 left
+3.68  slap on Baby Golem (red), 179, 4077 left
 3.68  slap on Mini P.E.K.K.A (red), 179, he slides 12.6 px, 656 left
 3.70  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 1152 left
-3.88  slap on Baby Golem (red), 179, he slides 5.4 px, 3898 left
+3.88  slap on Baby Golem (red), 179, 3898 left
 3.88  WHACK on Mini P.E.K.K.A (red), 179, he flies 46.4 px, 477 left
 4.07  a tower, bomb or spell hits Berserker (blue) for 109, 1043 left
 4.08-4.48  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3361 left
@@ -106,15 +106,15 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 7.97  Golemite (red) comes out
 7.97  Golemite (red) 2 comes out
 8.05  a tower, bomb or spell hits Berserker (blue) for 109, 239 left
-8.10  slap on Golemite (red), 268 enraged, he slides 0 px, 771 left
+8.10  slap on Golemite (red), 268 enraged, 771 left
 8.10  slap on Golemite (red) 2, 268 enraged, he slides 14.8 px, 771 left
-8.23  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 6.7 px, 209 left
+8.23  slap on Mini P.E.K.K.A (red), 268 enraged, 209 left
 8.23  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
-8.23  slap on Golemite (red) 2, 268 enraged, he slides 9.1 px, 503 left
+8.23  slap on Golemite (red) 2, 268 enraged, 503 left
 8.37  slap on Mini P.E.K.K.A (red), 268 enraged, 0 left
 8.37  Mini P.E.K.K.A (red) DIES
 8.37  WHACK on Golemite (red), 268 enraged, he flies 24.1 px, 235 left
-8.37  slap on Golemite (red) 2, 268 enraged, he slides 1.9 px, 235 left
+8.37  slap on Golemite (red) 2, 268 enraged, 235 left
 8.38  Golemite (red) 2 hits Berserker (blue) for 84, 155 left
 8.52  a tower, bomb or spell hits Berserker (blue) for 198, 0 left
 8.52  Berserker (blue) DIES
@@ -133,10 +133,10 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 3.47  she could not reach Mini P.E.K.K.A (red) for 0.15 s and is there again
 3.48  slap on Mini P.E.K.K.A (red), 179, he slides 15.4 px, 835 left
 3.63  she could not reach Mini P.E.K.K.A (red) for 0.12 s and is there again
-3.68  slap on Baby Golem (red), 179, he slides 4.2 px, 4077 left
+3.68  slap on Baby Golem (red), 179, 4077 left
 3.68  slap on Mini P.E.K.K.A (red), 179, he slides 12.6 px, 656 left
 3.70  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 1152 left
-3.88  slap on Baby Golem (red), 179, he slides 5.5 px, 3898 left
+3.88  slap on Baby Golem (red), 179, 3898 left
 3.88  WHACK on Mini P.E.K.K.A (red), 179, he flies 46.4 px, 477 left
 4.07  a tower, bomb or spell hits Berserker (blue) for 109, 1043 left
 4.08-4.48  3 slaps on Baby Golem (red), 179 each, he slides 1.5 px each, 3361 left
@@ -158,13 +158,13 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.00  Golemite (red) comes out
 8.00  Golemite (red) 2 comes out
 8.05  a tower, bomb or spell hits Berserker (blue) for 109, 239 left
-8.13  slap on Golemite (red), 268 enraged, he slides 0 px, 771 left
+8.13  slap on Golemite (red), 268 enraged, 771 left
 8.13  slap on Golemite (red) 2, 268 enraged, he slides 14.9 px, 771 left
 8.27  slap on Golemite (red), 268 enraged, he slides 11.5 px, 503 left
-8.27  slap on Golemite (red) 2, 268 enraged, he slides 9.6 px, 503 left
-8.40  slap on Mini P.E.K.K.A (red), 268 enraged, he slides 39.4 px, 209 left
+8.27  slap on Golemite (red) 2, 268 enraged, 503 left
+8.40  slap on Mini P.E.K.K.A (red), 268 enraged, 209 left
 8.40  WHACK on Golemite (red), 268 enraged, he flies 36.6 px, 235 left
-8.40  slap on Golemite (red) 2, 268 enraged, he slides 8.8 px, 235 left
+8.40  slap on Golemite (red) 2, 268 enraged, 235 left
 8.42  Golemite (red) 2 hits Berserker (blue) for 84, 155 left
 8.50  Mini P.E.K.K.A (red) hits Berserker (blue) for 598, 0 left
 8.50  Berserker (blue) DIES

@@ -6,8 +6,8 @@ Start: golem red at 422,390 at 0 s; berserker blue at 422,456 when the first one
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.7 seen | 15.6 seen | 0.00 (0.19) | 0 (6) | 4.3 (4.3) | 85 (85)% | 1.0 (1.3) | -92 (-90) | 218 (215) | 0 (0) |
-| Unit chaser | 4.1 | 7.6 | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 212 (224) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 214 (225) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 210 (219) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 208 (216) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -76,16 +76,16 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.03  a tower, bomb or spell hits Berserker (blue) for 259, 1273 left
 8.03  Golemite (red) comes out
 8.03  Golemite (red) 2 comes out
-8.23  slap on Golemite (red), 179, he slides 0 px, 860 left
+8.23  slap on Golemite (red), 179, 860 left
 8.23  WHACK on Golemite (red) 2, 179, he flies 35.2 px, 860 left
 8.43  slap on Golemite (red), 179, he slides 11.9 px, 681 left
 8.45  Golemite (red) hits Berserker (blue) for 84, 1189 left
 8.63  slap on Golemite (red), 179, he slides 11.9 px, 502 left
 8.72  a tower, bomb or spell hits Berserker (blue) for 109, 1080 left
 8.83  slap on Golemite (red), 179, he slides 11.9 px, 323 left
-8.83  slap on Golemite (red) 2, 179, he slides 0.8 px, 681 left
+8.83  slap on Golemite (red) 2, 179, 681 left
 9.03  WHACK on Golemite (red), 179, he flies 28.9 px, 144 left
-9.03  slap on Golemite (red) 2, 179, he slides 1 px, 502 left
+9.03  slap on Golemite (red) 2, 179, 502 left
 9.08  Golemite (red) 2 hits Berserker (blue) for 84, 996 left
 9.23-9.43  2 slaps on Golemite (red) 2, 179 each, he slides 11.9 px each, 144 left
 9.45-9.63  a tower, bomb or spell hits Berserker (blue) 2 times for 198, 689 left
@@ -118,7 +118,7 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.03  a tower, bomb or spell hits Berserker (blue) for 259, 1273 left
 8.03  Golemite (red) comes out
 8.03  Golemite (red) 2 comes out
-8.23  slap on Golemite (red), 179, he slides 0 px, 860 left
+8.23  slap on Golemite (red), 179, 860 left
 8.23  WHACK on Golemite (red) 2, 179, he flies 35.4 px, 860 left
 8.43  slap on Golemite (red), 179, he slides 10.9 px, 681 left
 8.45  Golemite (red) hits Berserker (blue) for 84, 1189 left
@@ -126,9 +126,9 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 8.63  slap on Golemite (red), 179, he slides 11.9 px, 502 left
 8.75  a tower, bomb or spell hits Berserker (blue) for 109, 1080 left
 8.83  slap on Golemite (red), 179, he slides 11.9 px, 323 left
-8.83  slap on Golemite (red) 2, 179, he slides 1.3 px, 681 left
+8.83  slap on Golemite (red) 2, 179, 681 left
 9.03  WHACK on Golemite (red), 179, he flies 28.9 px, 144 left
-9.03  slap on Golemite (red) 2, 179, he slides 4.5 px, 502 left
+9.03  slap on Golemite (red) 2, 179, 502 left
 9.20  Golemite (red) 2 hits Berserker (blue) for 84, 996 left
 9.23-9.43  2 slaps on Golemite (red) 2, 179 each, he slides 11.4 px each, 144 left
 9.48-9.63  a tower, bomb or spell hits Berserker (blue) 2 times for 198, 689 left

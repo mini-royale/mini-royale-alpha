@@ -37,7 +37,7 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 0.00  Archers (red) and 1 more dropped at 422,390
 0.00  Berserker (blue) dropped at 422,456
 0.45  slap on Archers (red), 179, he slides 17.8 px, 73 left
-0.45  slap on Archers (red) 2, 179, he slides 0 px, 73 left
+0.45  slap on Archers (red) 2, 179, 73 left
 0.47  Archers (red) hits Berserker (blue) for 95, 1655 left
 0.48  Archers (red) 2 hits Berserker (blue) for 95, 1560 left
 0.65  slap on Archers (red), 179, 0 left
@@ -56,7 +56,7 @@ Who wins those 12: Live now: she 12, he 0, open 0; Unit chaser: she 12, he 0, op
 0.00  Archers (red) and 1 more dropped at 422,390
 0.00  Berserker (blue) dropped at 422,456
 0.45  slap on Archers (red), 179, he slides 17.8 px, 73 left
-0.45  slap on Archers (red) 2, 179, he slides 0 px, 73 left
+0.45  slap on Archers (red) 2, 179, 73 left
 0.47  Archers (red) hits Berserker (blue) for 95, 1655 left
 0.48  Archers (red) 2 hits Berserker (blue) for 95, 1560 left
 0.65  slap on Archers (red), 179, 0 left

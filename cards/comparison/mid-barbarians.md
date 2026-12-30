@@ -6,8 +6,8 @@ Start: berserker blue at 118,520 at 0 s; barbarians red at 236,295 at 0.8 s. The
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.5 seen | 41.3 seen | 0.07 (0.08) | 6 (8) | 2.7 (2.7) | 20 (11)% | 5.0 (5.2) | 27 (11) | 434 (453) | 0 (0) |
-| Unit chaser | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
-| Unit chaser whack | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
+| Unit chaser | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 74 (74) | 0 (0) |
+| Unit chaser whack | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 74 (74) | 0 (0) |
 
 First number: this fight, the one in the video. In brackets: the average of 12 fights with the drops moved a little.
 Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, open 0; Unit chaser whack: she 12, he 0, open 0.
@@ -65,17 +65,17 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.80  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
-1.95  slap on Barbarians (red), 179, he slides 4.7 px, 419 left
+1.95  slap on Barbarians (red), 179, 419 left
 1.95  slap on Barbarians (red) 2, 179, he slides 17.8 px, 419 left
 2.07  Barbarians (red) hits Berserker (blue) for 192, 1449 left
 2.15  slap on Barbarians (red), 179, he slides 17.9 px, 240 left
-2.15  slap on Barbarians (red) 2, 179, he slides 2.9 px, 240 left
-2.15  slap on Barbarians (red) 4, 179, he slides 7.2 px, 419 left
+2.15  slap on Barbarians (red) 2, 179, 240 left
+2.15  slap on Barbarians (red) 4, 179, 419 left
 2.28  Barbarians (red) 2 hits Berserker (blue) for 192, 1257 left
 2.30  Barbarians (red) 4 hits Berserker (blue) for 192, 1065 left
-2.35  slap on Barbarians (red), 179, he slides 3.9 px, 61 left
-2.35  slap on Barbarians (red) 2, 179, he slides 0.8 px, 61 left
-2.35  slap on Barbarians (red) 3, 179, he slides 7.2 px, 419 left
+2.35  slap on Barbarians (red), 179, 61 left
+2.35  slap on Barbarians (red) 2, 179, 61 left
+2.35  slap on Barbarians (red) 3, 179, 419 left
 2.35  slap on Barbarians (red) 4, 179, he slides 21.3 px, 240 left
 2.55  Barbarians (red) 3 hits Berserker (blue) for 301, 764 left
 2.55  Berserker (blue) is at half health, stands and charges up
@@ -83,7 +83,7 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 2.55  Barbarians (red) DIES
 2.55  slap on Barbarians (red) 2, 179, 0 left
 2.55  Barbarians (red) 2 DIES
-2.55  slap on Barbarians (red) 3, 179, he slides 0 px, 240 left
+2.55  slap on Barbarians (red) 3, 179, 240 left
 3.35  a tower, bomb or spell hits Berserker (blue) for 109, 655 left
 3.65  Berserker (blue) is ENRAGED
 3.70  Barbarians (red) 4 hits Berserker (blue) for 192, 463 left
@@ -91,7 +91,7 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 3.78  Barbarians (red) 3 DIES
 3.78  slap on Barbarians (red) 4, 268 enraged, 0 left
 3.78  Barbarians (red) 4 DIES
-3.78  slap on Barbarians (red) 5, 268 enraged, he slides 0.8 px, 330 left
+3.78  slap on Barbarians (red) 5, 268 enraged, 330 left
 3.82  Barbarians (red) 5 hits Berserker (blue) for 192, 271 left
 3.92-4.05  2 slaps on Barbarians (red) 5, 268 enraged each, he slides 17.3 px each, 0 left
 4.05  Barbarians (red) 5 DIES
@@ -107,17 +107,17 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 0.00  Berserker (blue) dropped at 118,520
 0.80  Barbarians (red) and 4 more dropped at 236,295
 1.80  a tower, bomb or spell hits Berserker (blue) for 109, 1641 left
-1.95  slap on Barbarians (red), 179, he slides 4.7 px, 419 left
+1.95  slap on Barbarians (red), 179, 419 left
 1.95  slap on Barbarians (red) 2, 179, he slides 17.8 px, 419 left
 2.07  Barbarians (red) hits Berserker (blue) for 192, 1449 left
 2.15  slap on Barbarians (red), 179, he slides 17.9 px, 240 left
-2.15  slap on Barbarians (red) 2, 179, he slides 2.9 px, 240 left
-2.15  slap on Barbarians (red) 4, 179, he slides 7.2 px, 419 left
+2.15  slap on Barbarians (red) 2, 179, 240 left
+2.15  slap on Barbarians (red) 4, 179, 419 left
 2.28  Barbarians (red) 2 hits Berserker (blue) for 192, 1257 left
 2.30  Barbarians (red) 4 hits Berserker (blue) for 192, 1065 left
-2.35  slap on Barbarians (red), 179, he slides 3.9 px, 61 left
-2.35  slap on Barbarians (red) 2, 179, he slides 0.8 px, 61 left
-2.35  slap on Barbarians (red) 3, 179, he slides 7.2 px, 419 left
+2.35  slap on Barbarians (red), 179, 61 left
+2.35  slap on Barbarians (red) 2, 179, 61 left
+2.35  slap on Barbarians (red) 3, 179, 419 left
 2.35  slap on Barbarians (red) 4, 179, he slides 21.3 px, 240 left
 2.55  Barbarians (red) 3 hits Berserker (blue) for 301, 764 left
 2.55  Berserker (blue) is at half health, stands and charges up
@@ -125,7 +125,7 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 2.55  Barbarians (red) DIES
 2.55  slap on Barbarians (red) 2, 179, 0 left
 2.55  Barbarians (red) 2 DIES
-2.55  slap on Barbarians (red) 3, 179, he slides 0 px, 240 left
+2.55  slap on Barbarians (red) 3, 179, 240 left
 3.35  a tower, bomb or spell hits Berserker (blue) for 109, 655 left
 3.65  Berserker (blue) is ENRAGED
 3.70  Barbarians (red) 4 hits Berserker (blue) for 192, 463 left
@@ -133,7 +133,7 @@ Who wins those 12: Live now: she 11, he 1, open 0; Unit chaser: she 12, he 0, op
 3.78  Barbarians (red) 3 DIES
 3.78  slap on Barbarians (red) 4, 268 enraged, 0 left
 3.78  Barbarians (red) 4 DIES
-3.78  slap on Barbarians (red) 5, 268 enraged, he slides 0.8 px, 330 left
+3.78  slap on Barbarians (red) 5, 268 enraged, 330 left
 3.82  Barbarians (red) 5 hits Berserker (blue) for 192, 271 left
 3.92-4.05  2 slaps on Barbarians (red) 5, 268 enraged each, he slides 17.3 px each, 0 left
 4.05  Barbarians (red) 5 DIES

@@ -91,8 +91,8 @@ Wanted: Barely pushed at all.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.7 seen | 15.6 seen | 0.00 (0.19) | 0 (6) | 4.3 (4.3) | 85 (85)% | 1.0 (1.3) | -92 (-90) | 218 (215) | 0 (0) |
-| Unit chaser | 4.1 | 7.6 | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 212 (224) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 214 (225) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.02 (0.02) | 1 (1) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 210 (219) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.30 (0.31) | 3 (4) | 4.6 (4.6) | 73 (73)% | 2.0 (2.0) | 57 (44) | 208 (216) | 0 (0) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -105,8 +105,8 @@ Wanted: A good answer: pushed back some, his bomb and the tower matter.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.8 seen | 6.8 seen | 0.00 (0.01) | 0 (0) | 3.8 (3.7) | 3 (10)% | 3.0 (2.8) | 7 (7) | 50 (52) | 1206 (1217) |
-| Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 3.4 (4.4) | 3 (2)% | 3.0 (3.0) | -20 (-85) | 96 (104) | 895 (910) |
-| Unit chaser whack | 7.2 | 13.3 | 0.30 (0.30) | 7 (7) | 3.5 (3.5) | 9 (5)% | 3.0 (3.0) | -19 (-32) | 96 (97) | 895 (910) |
+| Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 3.4 (4.4) | 3 (2)% | 3.0 (3.0) | -20 (-85) | 89 (95) | 895 (910) |
+| Unit chaser whack | 7.2 | 13.3 | 0.30 (0.30) | 7 (7) | 3.5 (3.5) | 9 (5)% | 3.0 (3.0) | -19 (-32) | 89 (87) | 895 (910) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 7 / 5, Unit chaser whack 11 / 1
 
@@ -117,8 +117,8 @@ Wanted: Tough enough to buy time.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 1.7 seen | 25.6 seen | 0.25 (0.29) | 8 (8) | 3.3 (3.1) | 34 (39)% | 3.0 (2.5) | 4 (4) | 65 (74) | 1206 (1217) |
-| Unit chaser | 12.4 | 22.9 | 0.30 (0.30) | 5 (5) | 1.7 (2.6) | 56 (28)% | 2.0 (2.8) | 13 (12) | 95 (100) | 537 (462) |
-| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.55) | 23 (23) | 3.1 (2.9) | 22 (24)% | 3.0 (2.9) | 12 (11) | 98 (100) | 537 (462) |
+| Unit chaser | 12.4 | 22.9 | 0.30 (0.30) | 5 (5) | 1.7 (2.6) | 56 (28)% | 2.0 (2.8) | 13 (12) | 84 (92) | 537 (462) |
+| Unit chaser whack | 12.4 | 22.9 | 0.55 (0.55) | 23 (23) | 3.1 (2.9) | 22 (24)% | 3.0 (2.9) | 12 (11) | 87 (91) | 537 (462) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -129,8 +129,8 @@ Wanted: He is barely pushed, so the push can build behind him.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.1 seen | 16.9 seen | 0.50 (0.69) | 19 (18) | 5.4 (5.4) | 45 (47)% | 3.0 (3.0) | -104 (-108) | 255 (284) | 0 (0) |
-| Unit chaser | 4.1 | 7.6 | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 224 (208) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 277 (231) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.40 (0.38) | 4 (4) | 4.7 (4.6) | 20 (10)% | 2.0 (1.8) | 2 (-30) | 196 (186) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.28 (0.61) | 5 (16) | 4.7 (4.7) | 20 (10)% | 3.0 (1.8) | 3 (-28) | 210 (202) | 0 (0) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -141,8 +141,8 @@ Wanted: Light troops fly and get chased, but not across the arena.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3.5 seen | 41.3 seen | 0.07 (0.08) | 6 (8) | 2.7 (2.7) | 20 (11)% | 5.0 (5.2) | 27 (11) | 434 (453) | 0 (0) |
-| Unit chaser | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
-| Unit chaser whack | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 102 (109) | 0 (0) |
+| Unit chaser | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 74 (74) | 0 (0) |
+| Unit chaser whack | 18.5 | 34.3 | 0.10 (0.12) | 1 (2) | 2.1 (2.1) | 15 (14)% | 6.0 (5.9) | -4 (-6) | 74 (74) | 0 (0) |
 
 She wins / he wins, of 12: Live now 11 / 1, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -155,8 +155,8 @@ Wanted: Tough enough to buy time.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 2.2 seen | 31.7 seen | 0.60 (0.60) | 10 (11) | 3.9 (3.5) | 32 (37)% | 2.0 (1.8) | 9 (12) | 113 (109) | 1206 (1128) |
-| Unit chaser | 12.4 | 22.9 | 0.30 (0.32) | 4 (4) | 1.6 (1.9) | 57 (50)% | 1.0 (1.3) | 12 (16) | 102 (102) | 358 (358) |
-| Unit chaser whack | 12.4 | 22.9 | 0.53 (0.53) | 22 (22) | 3.0 (3.0) | 26 (26)% | 2.0 (2.0) | 10 (15) | 106 (105) | 358 (358) |
+| Unit chaser | 12.4 | 22.9 | 0.30 (0.32) | 4 (4) | 1.6 (1.9) | 57 (50)% | 1.0 (1.3) | 12 (16) | 95 (95) | 358 (358) |
+| Unit chaser whack | 12.4 | 22.9 | 0.53 (0.53) | 22 (22) | 3.0 (3.0) | 26 (26)% | 2.0 (2.0) | 10 (15) | 99 (98) | 358 (358) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
@@ -167,8 +167,8 @@ Wanted: The other direction: she does not carry him to the tower.
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Live now | 3 seen | 11.8 seen | 0.10 (0.05) | 11 (9) | 4.7 (4.7) | 42 (48)% | 2.0 (1.4) | -102 (-101) | 185 (200) | 0 (0) |
-| Unit chaser | 4.1 | 7.6 | 0.00 (0.00) | 0 (0) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 124 (126) | 0 (0) |
-| Unit chaser whack | 4.1 | 7.6 | 0.10 (0.10) | 1 (1) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 122 (125) | 0 (0) |
+| Unit chaser | 4.1 | 7.6 | 0.00 (0.00) | 0 (0) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 119 (121) | 0 (0) |
+| Unit chaser whack | 4.1 | 7.6 | 0.10 (0.10) | 1 (1) | 4.6 (4.6) | 42 (42)% | 2.0 (2.0) | 32 (36) | 118 (121) | 0 (0) |
 
 She wins / he wins, of 12: Live now 12 / 0, Unit chaser 12 / 0, Unit chaser whack 12 / 0
 
