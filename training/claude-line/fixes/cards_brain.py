@@ -274,3 +274,19 @@ function rollout(side, prof, playFn, W, horizon){""")
 r("restoreState(j.base); j.i = 0; j.dead = false;", "restoreState(sp.base || j.base); j.i = 0; j.dead = false; if(sp.init) sp.init();")
 r("if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : evalFor(j.side, sp.W);", "if(j.i >= sp.h || j.dead) sc = j.dead ? -1e18 : sp.sc ? sp.sc() : evalFor(j.side, sp.W);")
 r("if(D.dHold && cP[b][4] < 0) (side === \"E\" ? S.aiMem : S.aiMemP)._pH = S.elapsed; doP(cP[b]); } };", "var endP = function(b){ if(D.dHold && cP[b][4] < 0) (side === \"E\" ? S.aiMem : S.aiMemP)._pH = S.elapsed; doP(cP[b]); }; if(D.PLY && cP.length > 1) plyLook(side, D, D.PLY, cP, b, sc, endP); else endP(b); } };")
+
+# PLY42 (12-30) genes D.PLY.s / .a: "play it out" also decides spells and free attacks. s = 1: when the spell planner wants to cast, that cast, no cast and its next best casts are played on like the defense options (a tower-finishing cast goes at once); while the bot thinks, the aim follows the troop it was aimed at (plyAim: same shift in the play-outs and in the real cast). a = 1: the same for a free attack play against holding (then a second of rest) and the next best attacks. sk / ak = most options (default k). Absent = no change.
+r("function plyLook(side, prof, G, cP, b, sc, done){", """function plyAnch(side, x, y, k){ var a = null, bd = 3600, t; if(S.towersP.concat(S.towersE).some(function(q){ return Math.abs(q.x - x) < 3 && Math.abs(q.y - y) < 3; })) return null;
+  S.units.forEach(function(u){ if(u.hp <= 0 || u.burrowed || (u.side !== side && (u.born||0) > S.tick - 22)) return; t = (u.x - x) * (u.x - x) + (u.y - y) * (u.y - y); if(t < bd){ bd = t; a = u; } }); return a && [a.uid, a.x, k === "log" ? null : a.y]; } /* the Log keeps its row: it must start on the own half */
+function plyAim(side, x, y, a){ if(!a) return [x, y]; var u = S.units.filter(function(q){ return q.uid === a[0] && q.hp > 0; })[0]; if(!u) return [x, y]; var nx = Math.max(12, Math.min(528, Math.round(x + u.x - a[1]))), ny = Math.max(12, Math.min(AH - 12, Math.round(a[2] == null ? y : y + u.y - a[2])));
+  return (side === "E" ? S.towersP : S.towersE).some(function(t){ return t.king && t.hp > 0 && !t.active && HYP(t.x - nx, t.y - ny) <= 125 + t.r; }) ? [x, y] : [nx, ny]; }
+function plyLook(side, prof, G, cP, b, sc, done){""")
+r("playCard(side, c[4], c[1], side === \"E\" ? c[2] : AH - c[2]); }, sc:function(){ return plyWin", "var w = side === \"E\" ? c[2] : AH - c[2], p = c[5] ? plyAim(side, c[1], w, c[5]) : [c[1], w]; playCard(side, c[4], p[0], p[1]); }, sc:function(){ return plyWin")
+r("          if(b) doX(XO[b - 1]); } };", """          if(b && D.PLY && D.PLY.s && XO[b - 1].v < 9 && !XO.some(function(o){ return o.i2 != null; })){ laStat(side, "plyS"); var cS = [[null, 0, 0, "hold", -1]].concat(XO.map(function(o){ return [o.k, o.x, Y(o.y), "spell", o.i, CARDS[o.k].spell && !CARDS[o.k].building ? plyAnch(side, o.x, o.y, realKey(o.k, side)) : null]; }));
+            plyLook(side, D, D.PLY.sk ? Object.assign({}, D.PLY, { k:D.PLY.sk }) : D.PLY, cS, b, sc, function(z){ if(z !== b) laStat(side, z ? "plySo" : "plySn"); if(z){ var o = XO[z - 1], p = plyAim(side, o.x, o.y, cS[z][5]); doX(Object.assign({}, o, { x:p[0], y:p[1] })); } }); }
+          else if(b) doX(XO[b - 1]); } };""")
+r("    if(pickL === 0) return;\n    var ccL = LC[pickL-1];\n", """    if(pickL === 0) return;
+    if(D.PLY && D.PLY.a && ROLLING === 0 && SL > 0 && valsL){ laStat(side, "plyA"); plyLook(side, D, D.PLY.ak ? Object.assign({}, D.PLY, { k:D.PLY.ak }) : D.PLY, [[null, 0, 0, "hold", -1]].concat(LC.map(function(c){ return [HAND[c.i], c.x, c.y, "atk", c.i]; })), pickL, valsL, function(z){ if(z !== pickL) laStat(side, z ? "plyAo" : "plyAn"); if(!z){ mem._fkH = S.elapsed + 1; return; }
+        var c = LC[z - 1]; if(c.kind === "support") mem.lastSupportT = S.elapsed; if(c.kind === "conv") mem.lastConvT = S.elapsed; PC(c.i, c.x, c.y); }); return; }
+    var ccL = LC[pickL-1];
+""")
