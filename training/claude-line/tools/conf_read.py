@@ -10,4 +10,5 @@ def s(d):
 print('games',n,'faults',bad)
 for nm,S in(('all 8',None),('usual',{'CHLb','ga9hx','R1h','MUSEqx'}),('unseen',{'P2','F6h','CHLp','MUSE7t'})):
   K=[k for k in Q[B] if k in Q[A] and(S is None or k[0] in S)];print(nm,'%.3f vs %.3f'%(a([a(Q[A][k]) for k in K]),a([a(Q[B][k]) for k in K])),s([a(Q[A][k])-a(Q[B][k]) for k in K]))
-for o in(B,'G2x18','G1x18','G2x7'):print(A,'vs',o,'over even',s([a(v)-.5 for k,v in Q[A].items() if k[0]==o]))
+for o in(B,'G2x18','G1x18','G2x7','G2x8','G1x15'):
+ if any(k[0]==o for k in Q[A]):print(A,'vs',o,'over even',s([a(v)-.5 for k,v in Q[A].items() if k[0]==o]))
