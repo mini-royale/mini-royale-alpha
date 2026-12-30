@@ -1,0 +1,4 @@
+// same_eng.js <engine> <bot.json> <first> <games>: whole matches over all deck lists (Berserker lists too); one line per game with a running hash of the full state every 60 ticks. Two engines are the same game if the outputs are the same file.
+const fs=require("fs"),C=__dirname+"/../",P=require(C+"pool.js"),[E,B,a,n]=process.argv.slice(2),bot=JSON.parse(fs.readFileSync(B)),D=JSON.parse(fs.readFileSync(C+"runs/decklib3.json")),L=[].concat(D.train,D.test,D.zerk,D.zerkTest),A=P.setup(E);P.addVariants(A,{A:bot,B:bot});
+let h=0;A.g.__hk=x=>{h=(Math.imul(h,31)+(typeof x==="number"?x:parseInt(x,16)))|0};A.run("(function(){var s=step;step=function(){var r=s.apply(this,arguments);if(ROLLING===0&&S&&S.tick%60===0)__hk(stateHash());return r}})()");
+for(let i=+a;i<+a+ +n;i++){h=0;const q=P.duel(A,88e6+i,"A","B",L[(i*7)%L.length],L[(i*11+200)%L.length]);console.log(i,q.winner,q.ticks,h,A.run("stateHash()"))}
