@@ -5,7 +5,7 @@ eng, S, out = sys.argv[1:4]; here = os.path.dirname(os.path.abspath(__file__)); 
 node = lambda *a: subprocess.run(["node", *a], cwd=here, capture_output=True, text=True, check=True).stdout
 lst = lambda *a: (lambda q: (_ for _ in ()).throw(SystemExit("film first:\n" + q)) if "MISSING" in q else dict(l.split("=") for l in q.split()))(node(*a))
 F = lst("film-comparison.js", eng, S, "--list"); N = json.load(open(here + "/comparison/numbers.json", encoding="utf8")); V = json.loads(node("-e", "console.log(JSON.stringify(require('./berserker-versions.js').versions))")); e = html.escape
-pick = [(1, "Push, plain slap"), (2, "Push, WHACK"), (3, "She cannot reach him (s)"), (4, "Widest gap"), (5, "Fight time (s)"), (6, "Her health at the end"), (7, "His hits on her"), (8, "Moved back"), (9, "Tower damage by then")]
+pick = [(1, "Push, plain slap"), (2, "Push, WHACK"), (3, "She cannot reach him (s)"), (4, "Widest gap"), (5, "Fight time (s)"), (6, "Her health at the end"), (7, "His hits on her"), (8, "Moved back in the end"), (9, "All pushes together"), (10, "Tower damage by then")]
 num = lambda c: str(c).replace(" seen", "*"); one = lambda c: num(c).split(" (")[0] + ("%" if str(c).endswith("%") and "(" in str(c) else "")
 D = []
 for g in ["On the bridge", "In a match"]:

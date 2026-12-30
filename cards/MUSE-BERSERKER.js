@@ -22,7 +22,7 @@ var MUSE = {
     otherLight: 18               // not named above, weight below 5: Archers, Goblins, Barbarians, Mini P.E.K.K.A, Hog Rider
   },
 
-  pushBesideTower: 0.45,         // while she slaps a tower: how much of the push a defender beside her gets (0 to 1), and no WHACK for him
+  pushBesideTower: 0,            // while she slaps a tower: how much of the push a defender beside her gets (0 to 1). 0 = none, he only takes the damage (your rule of 12-28)
 
   whackEvery: 4,                 // every 4th slap of hers is a WHACK
   whackEveryEnraged: 6,
@@ -32,7 +32,7 @@ var MUSE = {
   chaseSpeed: 1                  // how fast she follows a pushed troop, times her run speed
 };
 
-/* What happens to him on every slap. Called once for every troop a slap touches; the damage is already done.
+/* What happens to him on every slap. Called for the troop she is slapping, not for the others the slap touches (your rule of 12-28); the damage is already done.
    her, him: troops. Useful: .x .y .hp .key .side .enraged .targetRef .cd (seconds until his next hit)
    K: the numbers above as the game uses them. K.slapSeconds = time until her next slap, K.push = px for him
    Give back what should happen: { px, away:[dx,dy], whack:true/false }. Give back null for no push */

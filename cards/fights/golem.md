@@ -1,4 +1,4 @@
-# Fight report (test room 22 · version 48)
+# Fight report (test room 25 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -10,14 +10,14 @@ Start: Baby Golem red at 422,390; Berserker OP blue at 422,456
 |---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 |
 | Fight ends after (s) | 4.35 | 4.60 | 4.60 |
-| Who is left | Berserker 1491 | Berserker 1407 | Berserker 1105 |
-| Slaps (WHACKs, live: big knocks) | 30 (4) | 24 (0) | 24 (5) |
-| He flies per normal slap | 3.1 | 1.7 | 2.8 |
-| He flies per WHACK or big knock | 3.3 | - | 7.3 |
+| Who is left | Berserker 1491 | Berserker 1189 | Berserker 1189 |
+| Slaps (WHACKs, live: big knocks) | 30 (4) | 24 (5) | 24 (5) |
+| He flies per normal slap | 3.1 | 2.8 | 2.8 |
+| He flies per WHACK or big knock | 3.3 | 7.3 | 7.3 |
 | Out of her reach (s) | 0.00 | 0.00 | 0.17 |
 | Widest gap | 0 | 0 | 0.6 |
 | He hits her (times) | 0 | 0 | 0 |
-| Moved back in total | -92.9 | -9.6 | 56.7 |
+| Moved back in total | -92.9 | 56.7 | 56.7 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -30,8 +30,8 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Enraged measured | - | - | - |
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 |
-| WHACK or big knock on slap number | 1, 11, 21, 28 | - | 4, 8, 12, 16, 20 |
-| Spin lasts (s) | 0.55 | - | 0.55 |
+| WHACK or big knock on slap number | 1, 11, 21, 28 | 4, 8, 12, 16, 20 | 4, 8, 12, 16, 20 |
+| Spin lasts (s) | 0.55 | 0.55 | 0.55 |
 
 ## Pure push, Unit chaser: wanted against measured
 
@@ -39,14 +39,14 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 
 | Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
 |---|---|---|---|---|---|---|---|
-| Archers | 18 | 4 | 18 | 18.5 | - | - | OK |
-| Knight | 12 | 6 | 12 | 12.4 | - | - | OK |
-| Valkyrie | 12 | 6 | 12 | 12.4 | - | - | OK |
-| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | - | - | OK |
-| Royal Giant (Santa Giant) | 6 | 12 | 6 | 6.2 | - | - | OK |
-| Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
-| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | - | - | OK |
-| Baby Golem (proxy for Golem) | 4 | 18 | 4 | 4.1 | - | - | OK |
+| Archers | 18 | 4 | 18 | 18.5 | 33.3 | 34.3 | OK |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Royal Giant (Santa Giant) | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (proxy for Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## Pure push, Unit chaser whack: wanted against measured
 
@@ -111,27 +111,29 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  slap 1: Berserker OP blue hits Baby Golem red for 179, he has 4077 left, he flies 1.5 px
 0.62  slap 2: Berserker OP blue hits Baby Golem red for 179, he has 3898 left, he flies 1.5 px
 0.82  slap 3: Berserker OP blue hits Baby Golem red for 179, he has 3719 left, he flies 1.5 px
-1.02  slap 4: Berserker OP blue hits Baby Golem red for 179, he has 3540 left, he flies 1.5 px
-1.22  slap 5: Berserker OP blue hits Baby Golem red for 179, he has 3361 left, he flies 0.9 px and is 0.4 px away when she hits again, because he walks back
-1.42  slap 6: Berserker OP blue hits Baby Golem red for 179, he has 3182 left, he flies 1.3 px
-1.62  slap 7: Berserker OP blue hits Baby Golem red for 179, he has 3003 left, he flies 0.2 px
-1.82  slap 8: Berserker OP blue hits Baby Golem red for 179, he has 2824 left, he flies 1 px
-2.02  slap 9: Berserker OP blue hits Baby Golem red for 179, he has 2645 left, he flies 1.5 px
-2.22  slap 10: Berserker OP blue hits Baby Golem red for 179, he has 2466 left, he flies 0.9 px
-2.42  slap 11: Berserker OP blue hits Baby Golem red for 179, he has 2287 left, he flies 2.1 px
-2.62  slap 12: Berserker OP blue hits Baby Golem red for 179, he has 2108 left, he flies 0.2 px
-2.82  slap 13: Berserker OP blue hits Baby Golem red for 179, he has 1929 left, he flies 1 px
-3.02  slap 14: Berserker OP blue hits Baby Golem red for 179, he has 1750 left, he flies 1.5 px
-3.22  slap 15: Berserker OP blue hits Baby Golem red for 179, he has 1571 left, he flies 0.9 px
-3.42  slap 16: Berserker OP blue hits Baby Golem red for 179, he has 1392 left, he flies 2.6 px
-3.62  slap 17: Berserker OP blue hits Baby Golem red for 179, he has 1213 left, he flies 0.4 px
-3.82  slap 18: Berserker OP blue hits Baby Golem red for 179, he has 1034 left, he flies 1 px
+1.02  WHACK, slap 4: Berserker OP blue hits Baby Golem red for 179, he has 3540 left, he flies 7.3 px
+1.22  slap 5: Berserker OP blue hits Baby Golem red for 179, he has 3361 left, he flies 4 px
+1.42  slap 6: Berserker OP blue hits Baby Golem red for 179, he has 3182 left, he flies 3.6 px and is 2.6 px away when she hits again, because he walks back
+1.62  slap 7: Berserker OP blue hits Baby Golem red for 179, he has 3003 left, he flies 1.5 px
+1.82  WHACK, slap 8: Berserker OP blue hits Baby Golem red for 179, he has 2824 left, he flies 7.3 px
+2.02  slap 9: Berserker OP blue hits Baby Golem red for 179, he has 2645 left, he flies 4 px
+2.22  slap 10: Berserker OP blue hits Baby Golem red for 179, he has 2466 left, he flies 3.6 px and is 2.6 px away when she hits again, because he walks back
+2.42  slap 11: Berserker OP blue hits Baby Golem red for 179, he has 2287 left, he flies 1.5 px
+2.62  WHACK, slap 12: Berserker OP blue hits Baby Golem red for 179, he has 2108 left, he flies 7.3 px
+2.82  slap 13: Berserker OP blue hits Baby Golem red for 179, he has 1929 left, he flies 4 px
+3.02  slap 14: Berserker OP blue hits Baby Golem red for 179, he has 1750 left, he flies 3.6 px and is 2.6 px away when she hits again, because he walks back
+3.22  slap 15: Berserker OP blue hits Baby Golem red for 179, he has 1571 left, he flies 1.5 px
+3.42  WHACK, slap 16: Berserker OP blue hits Baby Golem red for 179, he has 1392 left, he flies 7.3 px
+3.62  slap 17: Berserker OP blue hits Baby Golem red for 179, he has 1213 left, he flies 4 px
+3.82  slap 18: Berserker OP blue hits Baby Golem red for 179, he has 1034 left, he flies 3.6 px and is 2.6 px away when she hits again, because he walks back
 4.02  slap 19: Berserker OP blue hits Baby Golem red for 179, he has 855 left, he flies 1.5 px
-4.22  slap 20: Berserker OP blue hits Baby Golem red for 179, he has 676 left, he flies 1.3 px
-4.42  slap 21: Berserker OP blue hits Baby Golem red for 179, he has 497 left, he flies 5.3 px
-4.62  slap 22: Berserker OP blue hits Baby Golem red for 179, he has 318 left, he flies 5.7 px
-4.82  slap 23: Berserker OP blue hits Baby Golem red for 179, he has 139 left, he flies 4.1 px and is 3.4 px away when she hits again, because he walks back
-5.02  tower, bomb or spell hits Berserker OP blue for 259, 1491 left
+4.12  tower, bomb or spell hits Berserker OP blue for 109, 1641 left
+4.22  WHACK, slap 20: Berserker OP blue hits Baby Golem red for 179, he has 676 left, he flies 7.3 px
+4.42  slap 21: Berserker OP blue hits Baby Golem red for 179, he has 497 left, he flies 4 px
+4.62  slap 22: Berserker OP blue hits Baby Golem red for 179, he has 318 left, he flies 3.6 px and is 2.6 px away when she hits again, because he walks back
+4.82  slap 23: Berserker OP blue hits Baby Golem red for 179, he has 139 left, he flies 1.5 px
+4.90  tower, bomb or spell hits Berserker OP blue for 109, 1532 left
+5.02  tower, bomb or spell hits Berserker OP blue for 259, 1273 left
 5.02  Golemite red #3 appears
 5.02  Golemite red #4 appears
 5.02  slap 24: Berserker OP blue hits Baby Golem red for 179, he has 0 left, last hit
@@ -139,8 +141,7 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 5.22  Berserker OP blue hits Golemite red #3 for 179, 860 left
 5.22  Berserker OP blue hits Golemite red #4 for 179, 860 left
 5.42  Berserker OP blue hits Golemite red #3 for 179, 681 left
-5.42  Berserker OP blue hits Golemite red #4 for 179, 681 left
-5.43  Golemite red #3 hits Berserker OP blue for 84, 1407 left
+5.43  Golemite red #3 hits Berserker OP blue for 84, 1189 left
 
 ## What happens, Unit chaser whack
 
@@ -186,4 +187,5 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 5.02  Baby Golem red DIES
 5.22  Berserker OP blue hits Golemite red #3 for 179, 860 left
 5.22  Berserker OP blue hits Golemite red #4 for 179, 860 left
-5.43  Golemite red #4 hits Berserker OP blue for 168, 1105 left
+5.42  Berserker OP blue hits Golemite red #3 for 179, 681 left
+5.43  Golemite red #3 hits Berserker OP blue for 84, 1189 left

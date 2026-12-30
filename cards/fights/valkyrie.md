@@ -1,4 +1,4 @@
-# Fight report (test room 22 · version 48)
+# Fight report (test room 25 · version 48)
 
 Real engine, same seed, same start in every version. 60 frames a second. Distances in px, one tile = 30 px. x goes right (0 to 540), y goes down (0 to 820), the river is at 410; blue is at the bottom.
 
@@ -9,15 +9,15 @@ Start: Valkyrie red at 422,390; Berserker OP blue at 422,456
 |  | Live now | Unit chaser | Unit chaser whack |
 |---|---|---|---|
 | First slap (s) | 0.42 | 0.42 | 0.42 |
-| Fight ends after (s) | 2.00 | 1.60 | 2.33 |
-| Who is left | Berserker 1215 | Berserker 1106 | Berserker 997 |
-| Slaps (WHACKs, live: big knocks) | 12 (2) | 9 (0) | 9 (2) |
+| Fight ends after (s) | 2.00 | 1.63 | 2.33 |
+| Who is left | Berserker 1215 | Berserker 1319 | Berserker 997 |
+| Slaps (WHACKs, live: big knocks) | 12 (2) | 9 (2) | 9 (2) |
 | He flies per normal slap | 1 | 11.9 | 11.9 |
-| He flies per WHACK or big knock | 32.7 | - | 28.9 |
-| Out of her reach (s) | 0.57 | 0.00 | 1.07 |
-| Widest gap | 9.8 | 0 | 21.8 |
-| He hits her (times) | 2 | 2 | 2 |
-| Moved back in total | 55.8 | 98.9 | 130.3 |
+| He flies per WHACK or big knock | 32.7 | 22.9 | 28.9 |
+| Out of her reach (s) | 0.57 | 0.40 | 1.07 |
+| Widest gap | 9.8 | 2.4 | 21.8 |
+| He hits her (times) | 2 | 1 | 2 |
+| Moved back in total | 55.8 | 121.5 | 130.3 |
 
 He flies = the farthest he gets before her next hit. Moved back = where he dies against where the first slap hit him; between slaps he also walks towards her.
 
@@ -30,8 +30,8 @@ He flies = the farthest he gets before her next hit. Moved back = where he dies 
 | Enraged measured | - | - | - |
 | Seconds between slaps: set | 0.14 | 0.20 | 0.20 |
 | measured (middle) | 0.15 | 0.20 | 0.20 |
-| WHACK or big knock on slap number | 1, 10 | - | 4, 8 |
-| Spin lasts (s) | - | - | 0.55 |
+| WHACK or big knock on slap number | 1, 10 | 4, 8 | 4, 8 |
+| Spin lasts (s) | - | 0.55 | 0.55 |
 
 ## Pure push, Unit chaser: wanted against measured
 
@@ -39,14 +39,14 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 
 | Card | owner's list | weight | slap wanted | slap measured | WHACK wanted | WHACK measured |  |
 |---|---|---|---|---|---|---|---|
-| Archers | 18 | 4 | 18 | 18.5 | - | - | OK |
-| Knight | 12 | 6 | 12 | 12.4 | - | - | OK |
-| Valkyrie | 12 | 6 | 12 | 12.4 | - | - | OK |
-| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | - | - | OK |
-| Royal Giant (Santa Giant) | 6 | 12 | 6 | 6.2 | - | - | OK |
-| Giant | 6 | 12 | 6 | 6.2 | - | - | OK |
-| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | - | - | OK |
-| Baby Golem (proxy for Golem) | 4 | 18 | 4 | 4.1 | - | - | OK |
+| Archers | 18 | 4 | 18 | 18.5 | 33.3 | 34.3 | OK |
+| Knight | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Valkyrie | 12 | 6 | 12 | 12.4 | 22.2 | 22.9 | OK |
+| Giant Skeleton | 7 | 10.3 | 7 | 7.2 | 13 | 13.3 | OK |
+| Royal Giant (Santa Giant) | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| Giant | 6 | 12 | 6 | 6.2 | 11.1 | 11.4 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5 | 5.2 | 9.3 | 9.5 | OK |
+| Baby Golem (proxy for Golem) | 4 | 18 | 4 | 4.1 | 7.4 | 7.6 | OK |
 
 ## Pure push, Unit chaser whack: wanted against measured
 
@@ -92,16 +92,21 @@ He stands still and nobody walks: px from the slap to the moment of her next one
 0.42  Valkyrie red hits Berserker OP blue for 213, 1537 left
 0.62  slap 2: Berserker OP blue hits Valkyrie red for 179, he has 1182 left, he flies 11.9 px
 0.82  slap 3: Berserker OP blue hits Valkyrie red for 179, he has 1003 left, he flies 11.9 px
-1.02  slap 4: Berserker OP blue hits Valkyrie red for 179, he has 824 left, he flies 11.9 px
-1.22  slap 5: Berserker OP blue hits Valkyrie red for 179, he has 645 left, he flies 11.9 px
-1.42  slap 6: Berserker OP blue hits Valkyrie red for 179, he has 466 left, he flies 11.9 px
+1.02  WHACK, slap 4: Berserker OP blue hits Valkyrie red for 179, he has 824 left, he flies 22.9 px
+1.07  gap opens: he is out of her reach, she has to run
+1.23  slap 5: Berserker OP blue hits Valkyrie red for 179, he has 645 left, he flies 11.9 px
+1.23  gap closed: he is in reach again
+1.25  gap opens: he is out of her reach, she has to run
+1.32  gap closed: he is in reach again
 1.42  tower, bomb or spell hits Berserker OP blue for 109, 1428 left
-1.62  slap 7: Berserker OP blue hits Valkyrie red for 179, he has 287 left, he flies 11.9 px
-1.82  slap 8: Berserker OP blue hits Valkyrie red for 179, he has 108 left, he flies 11.9 px
-1.93  Valkyrie red hits Berserker OP blue for 213, 1215 left
-2.02  slap 9: Berserker OP blue hits Valkyrie red for 179, he has 0 left, last hit
-2.02  Valkyrie red DIES
-2.13  tower, bomb or spell hits Berserker OP blue for 109, 1106 left
+1.43  slap 6: Berserker OP blue hits Valkyrie red for 179, he has 466 left, he flies 11.9 px
+1.63  slap 7: Berserker OP blue hits Valkyrie red for 179, he has 287 left, he flies 11.9 px
+1.83  WHACK, slap 8: Berserker OP blue hits Valkyrie red for 179, he has 108 left, he flies 22.9 px
+1.88  gap opens: he is out of her reach, she has to run
+2.05  slap 9: Berserker OP blue hits Valkyrie red for 179, he has 0 left, last hit
+2.05  Valkyrie red DIES
+2.12  tower, bomb or spell hits Berserker OP blue for 109, 1319 left
+2.53  red Princess Tower is being hit, 2355 left
 
 ## What happens, Unit chaser whack
 

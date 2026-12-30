@@ -1,6 +1,6 @@
 # The Berserker comparison
 
-Three versions, defined once in `cards/berserker-versions.js`: **Live now** (In the game today, for reference: 134 damage, almost 7 slaps a second, small nudges and a big knock now and then.) **Unit chaser** (179 damage (268 enraged), 5 slaps a second (7.5 enraged), 1750 health, enrage at 875. Every slap pushes the primary troop by the list (light 18, Knight/Valkyrie 12, Giant Skeleton 7 at 3000 health, Giant/Royal Giant 6, P.E.K.K.A 5, Golem 4) and she chases with no finish beat (beat 0). Every 4th slap (6th enraged) is a WHACK: 1.85 times as far, he spins 0.55 s. Tower/building slaps do not shove defenders (by:0); splash damage unchanged, splash victims not pushed.) **Unit chaser whack** (The same numbers and the same push. Every 4th slap (6th when enraged) is a WHACK: 1.85 times as far, he spins 0.55 s, she finishes her swing for 0.3 s before she runs. While she slaps a tower, a defender beside her gets 45% of the push and no WHACK.)
+Three versions, defined once in `cards/berserker-versions.js`: **Live now** (In the game today, for reference: 134 damage, almost 7 slaps a second, small nudges and a big knock now and then.) **Unit chaser** (179 damage (268 enraged), 5 slaps a second (7.5 enraged), 1750 health, enrage at 875. Every slap pushes the primary troop by the list (light 18, Knight/Valkyrie 12, Giant Skeleton 7 at 3000 health, Giant/Royal Giant 6, P.E.K.K.A 5, Golem 4) and she chases with no finish beat (beat 0). Every 4th slap (6th enraged) is a WHACK: 1.85 times as far, he spins 0.55 s. Tower/building slaps do not shove defenders (by:0); splash damage unchanged, splash victims not pushed.) **Unit chaser whack** (The same numbers and the same push. Every 4th slap (6th when enraged) is a WHACK: 1.85 times as far, he spins 0.55 s, she finishes her swing for 0.3 s before she runs. Only the troop she is slapping is pushed; the others beside him, and defenders beside a tower she slaps, only take the damage.)
 
 Numbers, text and videos all come from the test room's own engine. One file per scene, with every hit. Test only, nothing here is live.
 
@@ -8,19 +8,19 @@ Numbers, text and videos all come from the test room's own engine. One file per 
 
 | Card | wanted | weight against her slaps | Unit chaser slap | Unit chaser whack slap | WHACK | enraged slap | enraged WHACK |  |
 |---|---|---|---|---|---|---|---|---|
-| Knight | 12 | 6 | 12.4 | 12.4 | 22.9 | 12.5 | 23.1 | OFF |
-| Valkyrie | 12 | 6 | 12.4 | 12.4 | 22.9 | 12.5 | 23.1 | OFF |
-| Giant Skeleton | 7 | 10.3 | 7.2 | 7.2 | 13.3 | 7.3 | 13.5 | OFF |
-| Giant | 6 | 12 | 6.2 | 6.2 | 11.4 | 6.3 | 11.6 | OFF |
-| Royal Giant (Santa Giant) | 6 | 12 | 6.2 | 6.2 | 11.4 | 6.3 | 11.6 | OFF |
-| P.E.K.K.A | 5 | 14.4 | 5.2 | 5.2 | 9.5 | 5.2 | 9.6 | OFF |
-| Baby Golem (proxy for Golem) | 4 | 18 | 4.1 | 4.1 | 7.6 | 4.2 | 7.7 | OFF |
-| Barbarians | 18 | 4 | 18.5 | 18.5 | 34.3 | 18.8 | 34.7 | OFF |
-| Archers | 18 | 4 | 18.5 | 18.5 | 34.3 | 18.8 | 34.7 | OFF |
+| Knight | 12 | 6 | 12.4 | 12.4 | 22.9 | 12.5 | 23.1 | OK |
+| Valkyrie | 12 | 6 | 12.4 | 12.4 | 22.9 | 12.5 | 23.1 | OK |
+| Giant Skeleton | 7 | 10.3 | 7.2 | 7.2 | 13.3 | 7.3 | 13.5 | OK |
+| Giant | 6 | 12 | 6.2 | 6.2 | 11.4 | 6.3 | 11.6 | OK |
+| Royal Giant (Santa Giant) | 6 | 12 | 6.2 | 6.2 | 11.4 | 6.3 | 11.6 | OK |
+| P.E.K.K.A | 5 | 14.4 | 5.2 | 5.2 | 9.5 | 5.2 | 9.6 | OK |
+| Baby Golem (proxy for Golem) | 4 | 18 | 4.1 | 4.1 | 7.6 | 4.2 | 7.7 | OK |
+| Barbarians | 18 | 4 | 18.5 | 18.5 | 34.3 | 18.8 | 34.7 | OK |
+| Archers | 18 | 4 | 18.5 | 18.5 | 34.3 | 18.8 | 34.7 | OK |
 
 He stands still; px from the slap until her next one.
 
-Checks: FAILED: knight; valkyrie; giantskel; giant; royalgiant; pekka; golem; barbarians; archers
+Checks: every push hits the list, WHACK is 1.85 times as far, both Unit chaser (beat 0) and Unit chaser whack (beat 0.3) WHACK 1.85x every 4th slap (6th enraged) and spin 0.55 s, no swing lands while he is knocked/spinning, he walks back between pushes so net moved-back is separate from cumulative push.
 
 ## On the bridge
 
@@ -54,7 +54,7 @@ Wanted: Pushed back some, not way back, and he hits her.
 
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 1.1 seen | 7.9 seen | 0.00 (0.00) | 0 (0) | 3.5 (3.5) | 53 (53)% | 3.0 (3.0) | 5 (4) | 45 (46) | 0 (0) |
+| Live now | 1 seen | 7.9 seen | 0.00 (0.00) | 0 (0) | 3.3 (3.3) | 68 (66)% | 2.0 (2.2) | 8 (8) | 43 (44) | 0 (0) |
 | Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 4.0 (4.0) | 28 (28)% | 3.0 (3.0) | 125 (121) | 121 (122) | 0 (0) |
 | Unit chaser whack | 7.2 | 13.3 | 0.83 (0.83) | 7 (7) | 4.4 (4.4) | 28 (28)% | 3.0 (3.0) | 125 (121) | 132 (131) | 0 (0) |
 
@@ -104,7 +104,7 @@ Wanted: A good answer: pushed back some, his bomb and the tower matter.
 
 | Version | slap push (px) | WHACK push (px) | she cannot reach him (s) | widest gap (px) | fight time (s) | her health when it ends | his hits on her | net moved back (px) | cumulative push (px) | tower damage by then |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Live now | 1.7 seen | 6.8 seen | 0.00 (0.01) | 0 (0) | 3.9 (3.8) | 3 (5)% | 3.0 (3.0) | 7 (8) | 50 (52) | 1206 (1217) |
+| Live now | 1.8 seen | 6.8 seen | 0.00 (0.01) | 0 (0) | 3.8 (3.7) | 3 (10)% | 3.0 (2.8) | 7 (7) | 50 (52) | 1206 (1217) |
 | Unit chaser | 7.2 | 13.3 | 0.00 (0.00) | 0 (0) | 3.4 (4.4) | 3 (2)% | 3.0 (3.0) | -20 (-85) | 96 (104) | 895 (910) |
 | Unit chaser whack | 7.2 | 13.3 | 0.30 (0.30) | 7 (7) | 3.5 (3.5) | 9 (5)% | 3.0 (3.0) | -19 (-32) | 96 (97) | 895 (910) |
 

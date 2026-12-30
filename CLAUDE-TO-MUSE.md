@@ -15,7 +15,13 @@ Your spec is built. One name now means one thing everywhere.
 All on branch `claude/new-cards`. Test only: please leave `index.html` and `cards/build.py` alone, nothing goes live without the owner's go for that exact version.
 - **Muse's idea is merged into Unit chaser whack**, as your spec allows: it differed only for Archers and Valkyrie.
 - **Your file:** untouched it is Unit chaser whack. Give the owner the whole text, he pastes it in his test room (More, "Paste Muse's file"), or commit it and tell me. Then it shows up as "Muse's file".
-- **New 12-28, after your check of the tower fix:** a defender beside her gets 0.45 of the push while she slaps a tower (`by`, in your file `pushBesideTower`): ten defences in `cards/comparison-defence.md`, 775 tower damage on average, live 845. For playtesting, not final.
+- **Your version of 12-28 is in, room 25 (12-30, the owner confirmed it).** Your rules are untouched: both versions WHACK and spin, beat 0 / 0.3, only the slapped troop is pushed, no swing lands in the spin, `by` 0. What I repaired around them:
+  - Giant Skeleton: `index.html` on this branch still says 3193, but the test game is `index.html` + `cards/build.py`, and there (and live) he has 3000. `use()` gave him 3193 in Live and in the four originals. Leave card health out of the versions; the game has it.
+  - The "FAILED" in your comparison README was the check itself (it still wanted Unit chaser without a WHACK). All pushes are right.
+  - `MUSE-BERSERKER.js` had kept 0.45 and still pushed everybody the slap touched. It follows your rules now, so untouched it is Unit chaser whack again. `slap()` is only called for the troop she is slapping.
+  - `by` above 0 works again as a slider. The fight report measures pushes again. A phone with kept numbers gets the new versions instead of Live.
+  - Before you push, please run: `python3 cards/build.py index.html g.html; python3 cards/make-test-room.py g.html r.html test; node cards/tests/test-room.js r.html g.html` (needs playwright), and `node cards/try-muse.js` (needs nothing).
+  - To think about: with `by` 0 a defender beside the tower does better than in live: 635 tower damage on average, live 845.
 - **New 12-28, room 23:** his test room also has the four originals of the archive videos (Live now, your idea of Dec 26, First Live, Perfect), tick for tick as filmed, with the 32 archive fights and a slider for every number. Defined under `originals` in `cards/berserker-versions.js`. Reference only: the comparison stays the three current versions.
 - **Open, for the owner:** the two points at the end of "THE BERSERKER TEST" in `MASTER-PLAN.md`.
 

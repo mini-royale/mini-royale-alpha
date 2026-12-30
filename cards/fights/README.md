@@ -11,13 +11,13 @@ Distances in px, one tile = 30 px. Test versions only, the live game is `Live no
 
 | Against | Live now | Unit chaser | Unit chaser whack |
 |---|---|---|---|
-| [giantskel](giantskel.md) | 3.30 / 1198 / 0.00 / 2 | 4.02 / 377 / 0.00 / 3 | 4.28 / 101 / 0.70 / 4 |
-| [golem](golem.md) | 4.35 / 1491 / 0.00 / 0 | 4.60 / 1407 / 0.00 / 0 | 4.60 / 1105 / 0.17 / 0 |
-| [knight](knight.md) | 1.77 / 1307 / 0.47 / 2 | 1.60 / 1198 / 0.00 / 2 | 2.37 / 1089 / 1.10 / 2 |
-| [giant](giant.md) | 3.30 / 1750 / 0.00 / 0 | 3.60 / 1641 / 0.00 / 0 | 4.27 / 1314 / 1.07 / 0 |
-| [royalgiant](royalgiant.md) | 3.30 / 1750 / 0.00 / 0 | 3.40 / 1641 / 0.00 / 0 | 4.07 / 1314 / 1.07 / 0 |
-| [pekka](pekka.md) | 3.85 / dead / 0.00 / 3 | 2.87 / dead / 0.00 / 2 | 3.03 / dead / 0.67 / 2 |
-| [valkyrie](valkyrie.md) | 2.00 / 1215 / 0.57 / 2 | 1.60 / 1106 / 0.00 / 2 | 2.33 / 997 / 1.07 / 2 |
-| [minipekka](minipekka.md) | 2.77 / 227 / 0.72 / 2 | 1.22 / 934 / 1.00 / 1 | 1.68 / 934 / 1.33 / 1 |
+| [giantskel](giantskel.md) | 3.30 / 1198 / 0.00 / 2 | 4.02 / 377 / 0.00 / 3 | 4.42 / 377 / 0.83 / 3 |
+| [golem](golem.md) | 4.35 / 1491 / 0.00 / 0 | 4.60 / 1189 / 0.00 / 0 | 4.60 / 1189 / 0.17 / 0 |
+| [knight](knight.md) | 1.77 / 1307 / 0.47 / 2 | 1.70 / 1198 / 0.43 / 2 | 2.37 / 1089 / 1.10 / 2 |
+| [giant](giant.md) | 3.30 / 1750 / 0.00 / 0 | 3.60 / 1423 / 0.00 / 0 | 4.27 / 1314 / 1.07 / 0 |
+| [royalgiant](royalgiant.md) | 3.30 / 1750 / 0.00 / 0 | 3.40 / 1423 / 0.00 / 0 | 4.07 / 1314 / 1.07 / 0 |
+| [pekka](pekka.md) | 3.85 / dead / 0.00 / 3 | 2.58 / dead / 0.00 / 2 | 3.02 / dead / 0.67 / 2 |
+| [valkyrie](valkyrie.md) | 2.00 / 1215 / 0.57 / 2 | 1.63 / 1319 / 0.40 / 1 | 2.33 / 997 / 1.07 / 2 |
+| [minipekka](minipekka.md) | 2.77 / 227 / 0.72 / 2 | 1.48 / 934 / 1.23 / 1 | 1.68 / 934 / 1.33 / 1 |
 
 Frames: `<card>.live-now.csv`, `<card>.unit-chaser.csv`, `<card>.unit-chaser-whack.csv`
