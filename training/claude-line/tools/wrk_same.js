@@ -1,0 +1,7 @@
+// wrk_same.js <engine.html> <bot.json> <games>: whole matches, play-outs done by two pretend workers (separate engines, plain data only, answers arriving at random ticks or never) against the same matches worked out in the page: final states must be equal.
+const fs=require("fs"),C=__dirname+"/../",P=require(C+"pool.js"),[E,B,n]=process.argv.slice(2),bot=JSON.parse(fs.readFileSync(B)),L=JSON.parse(fs.readFileSync(C+"runs/decklib3.json")).train,A=P.setup(E),W=[P.setup(E),P.setup(E)];P.addVariants(A,{A:bot,B:bot});
+let r=1;const rnd=()=>(r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296,box=[];let late=.03;
+W.forEach(w=>{w.q=[]});const fake=W.map((w,i)=>({postMessage(m){const s=JSON.parse(JSON.stringify(m));w.g.plyTake(w.run("("+JSON.stringify(s)+")"),x=>box.push([Math.floor(rnd()*30),JSON.parse(JSON.stringify(x))]));while(w.g.plyWork());}}));
+A.g.__tick=()=>{for(let i=box.length-1;i>=0;i--)if(--box[i][0]<0){const x=box.splice(i,1)[0][1];if(rnd()>late)A.g.plyGot(x)}};A.run("(function(){var s=step;step=function(){if(ROLLING===0)__tick();return s.apply(this,arguments)}})()");
+let ok=0;for(let i=0;i<+n;i++){const go=on=>{A.g.PLYW.w=on?fake:[];fake.forEach(f=>delete f._prof);A.g.PLYW.ok=on?2:0;box.length=0;const q=P.duel(A,86e6+i,"A","B",L[(i*5)%L.length],L[(i*9+2)%L.length]);return [q.winner,q.hpP,q.hpE,q.ticks,A.run("stateHash()")].join()},a=go(0),b=go(1);ok+=a===b;if(a!==b)console.log("DIFFERENT",i,a,b)}
+const p=A.g.PLYW;console.log("same",ok,"of",n,"| jobs sent",p.sent,"steps done by the page",p.own,"at the last tick",p.late);
