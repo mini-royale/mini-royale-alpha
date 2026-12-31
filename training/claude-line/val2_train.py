@@ -21,17 +21,17 @@ for f in sorted(glob.glob(D + '/g.?')):
                 us = [(KI[u[0]] + (0 if u[1] == me else NK), u[2] / 540, (u[3] if me else 820 - u[3]) / 820, u[4] / 1000) for u in s[9] if u[0] in KI][:MU]
                 views.append((gl, us))
             for q, (gl, us) in enumerate(views):
-                k = np.full(MU, 2 * NK); x = np.zeros((MU, 3), 'f')
+                k = np.full(MU, 2 * NK, 'i2'); x = np.zeros((MU, 3), 'f')
                 for j, u in enumerate(us): k[j] = u[0]; x[j] = u[1:]
-                B.append(gl); UK.append(k); UF.append(x)
+                B.append(np.array(gl, 'f')); UK.append(k); UF.append(x)
             Y.append(g['w']); EV.append(s[8]); HO.append(gi % 5 == 4); GID.append(gi); TM.append(s[0])
         gi += 1
-N = len(Y); T = torch.tensor; G = T(np.array(B, 'f')).view(N, 2, -1); UK = T(np.array(UK)).view(N, 2, MU); UF = T(np.array(UF)).view(N, 2, MU, 3); Y = T(np.array(Y, 'f')); EV = T(np.array(EV, 'f')) / 1000; TM = np.array(TM); HO = np.array(HO); tr, te = np.where(~HO)[0], np.where(HO)[0]; print(gi, 'games', N, 'boards', len(te), 'held out')
+N = len(Y); T = torch.tensor; G = torch.from_numpy(np.stack(B)).view(N, 2, -1); B = 0; UK = torch.from_numpy(np.stack(UK)).view(N, 2, MU); UF = torch.from_numpy(np.stack(UF)).view(N, 2, MU, 3); Y = T(np.array(Y, 'f')); EV = T(np.array(EV, 'f')) / 1000; TM = np.array(TM); HO = np.array(HO); tr, te = np.where(~HO)[0], np.where(HO)[0]; print(gi, 'games', N, 'boards', len(te), 'held out')
 bce = nn.functional.binary_cross_entropy_with_logits
 class Net(nn.Module):
     def __init__(s, e=16, h=48, c=48):
         super().__init__(); s.ue = nn.Embedding(2 * NK + 1, e, padding_idx=2 * NK); s.u1 = nn.Linear(e + 3 + 0, h); s.g1 = nn.Linear(G.shape[2] + h, c); s.o = nn.Linear(c, 1)
-    def one(s, k, x, g): w = (k < 2 * NK).float()[..., None]; z = (torch.relu(s.u1(torch.cat([s.ue(k), x], -1))) * w).sum(1) / 8; return s.o(torch.relu(s.g1(torch.cat([g, z], -1))))[:, 0]
+    def one(s, k, x, g): w = (k < 2 * NK).float()[..., None]; z = (torch.relu(s.u1(torch.cat([s.ue(k.int()), x], -1))) * w).sum(1) / 8; return s.o(torch.relu(s.g1(torch.cat([g, z], -1))))[:, 0]
     def forward(s, i): return s.one(UK[i, 0], UF[i, 0], G[i, 0]) - s.one(UK[i, 1], UF[i, 1], G[i, 1])
 def fit_lin(X):  # logistic baseline
     w = torch.zeros(X.shape[1], requires_grad=True); o = torch.optim.LBFGS([w], max_iter=200)
