@@ -1,0 +1,25 @@
+3614 of 4232 faults 0
+ 8 0.809 +-0.061 strong 0.688 bal 0.925 model 0.89 new     barbarians barbhut zap tombstone minionhorde witch skelarmy arrows | +0.44* +0.36* +0.40* +0.25* +0.31*
+10 0.790 +-0.064 strong 0.679 bal 0.899 model 0.83 new     goblinhut skelarmy zap xbow princess minionhorde speargobs arrows | +0.42* +0.34* +0.37* +0.22* +0.28*
+18 0.790 +-0.064 strong 0.615 bal 0.962 model 0.75 new     log balloon minions skelarmy princess tombstone barbhut zap | +0.43* +0.34* +0.37* +0.22* +0.29*
+20 0.777 +-0.065 strong 0.649 bal 0.900 model 0.73 new     zap tombstone princess witch xbow skelarmy skeletons prince | +0.41* +0.32* +0.36* +0.21* +0.27*
+15 0.752 +-0.068 strong 0.588 bal 0.922 model 0.79 new     babydrag tombstone barbhut minions speargobs barbarians darkprince zap | +0.40* +0.30* +0.35* +0.20* +0.27*
+16 0.732 +-0.069 strong 0.519 bal 0.938 model 0.77 new     goblinhut minions arrows witch skeletons barbarians xbow zap | +0.36* +0.28* +0.32* +0.17* +0.23*
+17 0.732 +-0.069 strong 0.525 bal 0.948 model 0.77 new     barbarians speargobs witch goblinhut fireball tombstone zap prince | +0.37* +0.29* +0.32* +0.18* +0.23*
+22 0.720 +-0.070 strong 0.603 bal 0.835 model 0.69 new     princess zap barbhut darkprince goblinhut valkyrie mirror speargobs | +0.35* +0.27* +0.30* +0.15 +0.22*
+11 0.707 +-0.071 strong 0.475 bal 0.948 model 0.81 new     minionhorde barbhut zap skeletons xbow minions skelarmy darkprince | +0.36* +0.26* +0.30* +0.15 +0.23*
+ 9 0.694 +-0.072 strong 0.512 bal 0.883 model 0.84 new     zap skeletons goblinhut barbarians darkprince princess tombstone minionhorde | +0.34* +0.25* +0.28* +0.14 +0.20*
+13 0.694 +-0.072 strong 0.500 bal 0.896 model 0.83 new     knight zap skelarmy cannon speargobs tombstone barbarians princess | +0.33* +0.25* +0.28* +0.14 +0.19*
+12 0.669 +-0.074 strong 0.338 bal 0.988 model 0.78 new     speargobs mirror barbarians minionhorde xbow zap minipekka tombstone | +0.30* +0.21* +0.25* +0.10 +0.17*
+21 0.637 +-0.075 strong 0.438 bal 0.844 model 0.70 new     xbow zap witch tombstone darkprince giantskel arrows speargobs | +0.27* +0.19* +0.23* +0.08 +0.14
+19 0.635 +-0.076 strong 0.412 bal 0.868 model 0.73 new     arrows goblinhut minions tombstone mirror knight speargobs zap | +0.27* +0.19* +0.23* +0.08 +0.14
+14 0.631 +-0.075 strong 0.436 bal 0.823 model 0.81 new     skelarmy zap witch goblinhut minipekka tombstone minions darkprince | +0.26* +0.17* +0.21* +0.07 +0.13
+ 3 0.557 +-0.077 strong 0.338 bal 0.782 model 0.58 live4   balloon giantskel witch barbarians babydrag tombstone poison zap |
+ 6 0.548 +-0.078 strong 0.192 bal 0.899 model 0.58 cup47b  arrows barbarians barbhut minipekka poison prince skeletons witch | +0.18* +0.10 +0.13* -0.02 +0.05
+ 5 0.544 +-0.078 strong 0.185 bal 0.922 model 0.69 cup47b  arrows barbarians barbhut fireball minipekka prince skelarmy witch | +0.18* +0.10 +0.13* -0.01 +0.05
+ 4 0.503 +-0.078 strong 0.221 bal 0.775 model 0.50 live5   golem witch minions barbarians musketeer tombstone poison zap |
+ 7 0.449 +-0.078 strong 0.087 bal 0.821 model 0.49 cup47b  hog minions minipekka princess rage skelarmy speargobs tombstone | +0.08 -0.01 +0.04 -0.11 -0.05
+ 1 0.443 +-0.077 strong 0.111 bal 0.792 model 0.45 live2   barbarians minipekka wizard skelarmy log lightning knight minions |
+ 2 0.420 +-0.077 strong 0.077 bal 0.759 model 0.39 live3   hog log minions minipekka skeletons darkprince speargobs tombstone |
+ 0 0.369 +-0.075 strong 0.026 bal 0.700 model 0.37 live1   hog rage minions minipekka skelarmy valkyrie speargobs tombstone |
+forecast against result: corr 0.91
