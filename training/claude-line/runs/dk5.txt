@@ -1,0 +1,101 @@
+4320 of 4320 faults 0
+F6h  all         90 boards live 0.567 new 0.560 gain -0.007+-0.055 | new minus best live, worst new deck -0.16
+F6h  own         30 boards live 0.447 new 0.471 gain +0.025+-0.093 | new minus best live, worst new deck -0.13
+F6h  bal         30 boards live 0.800 new 0.779 gain -0.021+-0.071 | new minus best live, worst new deck -0.17
+F6h  strong      30 boards live 0.453 new 0.429 gain -0.025+-0.117 | new minus best live, worst new deck -0.27
+F6h  owner-style   31 boards live 0.419 new 0.461 gain +0.041+-0.110 | new minus best live, worst new deck -0.10
+F6h  CHLb        16 boards live 0.713 new 0.585 gain -0.128+-0.097 | new minus best live, worst new deck -0.38
+F6h  G2x7         7 boards live 0.143 new 0.143 gain -0.000+-0.041 | new minus best live, worst new deck -0.29
+F6h  MUSE7t       4 boards live 0.900 new 0.679 gain -0.221+-0.270 | new minus best live, worst new deck -0.50
+F6h  MUSEqx       7 boards live 0.743 new 0.796 gain +0.053+-0.234 | new minus best live, worst new deck -0.29
+F6h  OW1         17 boards live 0.518 new 0.529 gain +0.012+-0.166 | new minus best live, worst new deck -0.18
+F6h  OW5n        14 boards live 0.300 new 0.378 gain +0.078+-0.132 | new minus best live, worst new deck -0.07
+F6h  P2           9 boards live 0.711 new 0.667 gain -0.044+-0.142 | new minus best live, worst new deck -0.33
+F6h  R1h         16 boards live 0.650 new 0.714 gain +0.064+-0.107 | new minus best live, worst new deck -0.25
+   F6h 0.544 live1 hog rage minions minipekka skelarmy valkyrie speargobs tombstone
+   F6h 0.633 live2 barbarians minipekka wizard skelarmy log lightning knight minions
+   F6h 0.500 live3 hog log minions minipekka skeletons darkprince speargobs tombstone
+   F6h 0.567 live4 balloon giantskel witch barbarians babydrag tombstone poison zap
+   F6h 0.589 live5 golem witch minions barbarians musketeer tombstone poison zap
+   F6h 0.622 new barbarians barbhut zap tombstone minionhorde witch skelarmy arrows
+   F6h 0.489 new goblinhut skelarmy zap xbow princess minionhorde speargobs arrows
+   F6h 0.600 new log balloon minions skelarmy princess tombstone barbhut zap
+   F6h 0.556 new zap tombstone princess witch xbow skelarmy skeletons prince
+   F6h 0.556 new babydrag tombstone barbhut minions speargobs barbarians darkprince zap
+   F6h 0.478 new goblinhut minions arrows witch skeletons barbarians xbow zap
+   F6h 0.617 new barbarians speargobs witch goblinhut fireball tombstone zap prince
+F6hs all         90 boards live 0.620 new 0.762 gain +0.142+-0.056 | new minus best live, worst new deck -0.06
+F6hs own         30 boards live 0.540 new 0.676 gain +0.136+-0.098 | new minus best live, worst new deck -0.10
+F6hs bal         30 boards live 0.793 new 0.914 gain +0.121+-0.087 | new minus best live, worst new deck -0.07
+F6hs strong      30 boards live 0.527 new 0.695 gain +0.169+-0.102 | new minus best live, worst new deck -0.03
+F6hs owner-style   31 boards live 0.445 new 0.668 gain +0.223+-0.100 | new minus best live, worst new deck -0.06
+F6hs CHLb        16 boards live 0.725 new 0.893 gain +0.168+-0.138 | new minus best live, worst new deck -0.12
+F6hs G2x7         7 boards live 0.143 new 0.347 gain +0.204+-0.177 | new minus best live, worst new deck -0.14
+F6hs MUSE7t       4 boards live 0.950 new 0.857 gain -0.093+-0.096 | new minus best live, worst new deck -0.25
+F6hs MUSEqx       7 boards live 0.771 new 0.918 gain +0.147+-0.100 | new minus best live, worst new deck -0.14
+F6hs OW1         17 boards live 0.565 new 0.798 gain +0.234+-0.158 | new minus best live, worst new deck -0.12
+F6hs OW5n        14 boards live 0.300 new 0.510 gain +0.210+-0.111 | new minus best live, worst new deck -0.14
+F6hs P2           9 boards live 0.889 new 0.810 gain -0.079+-0.105 | new minus best live, worst new deck -0.33
+F6hs R1h         16 boards live 0.762 new 0.875 gain +0.112+-0.123 | new minus best live, worst new deck -0.19
+   F6hs 0.522 live1 hog rage minions minipekka skelarmy valkyrie speargobs tombstone
+   F6hs 0.633 live2 barbarians minipekka wizard skelarmy log lightning knight minions
+   F6hs 0.567 live3 hog log minions minipekka skeletons darkprince speargobs tombstone
+   F6hs 0.711 live4 balloon giantskel witch barbarians babydrag tombstone poison zap
+   F6hs 0.667 live5 golem witch minions barbarians musketeer tombstone poison zap
+   F6hs 0.900 new barbarians barbhut zap tombstone minionhorde witch skelarmy arrows
+   F6hs 0.789 new goblinhut skelarmy zap xbow princess minionhorde speargobs arrows
+   F6hs 0.689 new log balloon minions skelarmy princess tombstone barbhut zap
+   F6hs 0.656 new zap tombstone princess witch xbow skelarmy skeletons prince
+   F6hs 0.778 new babydrag tombstone barbhut minions speargobs barbarians darkprince zap
+   F6hs 0.767 new goblinhut minions arrows witch skeletons barbarians xbow zap
+   F6hs 0.756 new barbarians speargobs witch goblinhut fireball tombstone zap prince
+ga7h all         90 boards live 0.600 new 0.563 gain -0.037+-0.049 | new minus best live, worst new deck -0.17
+ga7h own         30 boards live 0.533 new 0.486 gain -0.048+-0.092 | new minus best live, worst new deck -0.30
+ga7h bal         30 boards live 0.800 new 0.748 gain -0.052+-0.063 | new minus best live, worst new deck -0.20
+ga7h strong      30 boards live 0.467 new 0.457 gain -0.010+-0.093 | new minus best live, worst new deck -0.27
+ga7h owner-style   31 boards live 0.497 new 0.447 gain -0.050+-0.094 | new minus best live, worst new deck -0.29
+ga7h CHLb        16 boards live 0.637 new 0.616 gain -0.021+-0.138 | new minus best live, worst new deck -0.44
+ga7h G2x7         7 boards live 0.086 new 0.143 gain +0.057+-0.129 | new minus best live, worst new deck -0.29
+ga7h MUSE7t       4 boards live 0.950 new 0.679 gain -0.271+-0.102 | new minus best live, worst new deck -0.75
+ga7h MUSEqx       7 boards live 0.800 new 0.796 gain -0.004+-0.080 | new minus best live, worst new deck -0.14
+ga7h OW1         17 boards live 0.600 new 0.571 gain -0.029+-0.133 | new minus best live, worst new deck -0.24
+ga7h OW5n        14 boards live 0.371 new 0.296 gain -0.076+-0.130 | new minus best live, worst new deck -0.43
+ga7h P2           9 boards live 0.644 new 0.683 gain +0.038+-0.145 | new minus best live, worst new deck -0.11
+ga7h R1h         16 boards live 0.787 new 0.723 gain -0.064+-0.074 | new minus best live, worst new deck -0.44
+   ga7h 0.611 live1 hog rage minions minipekka skelarmy valkyrie speargobs tombstone
+   ga7h 0.556 live2 barbarians minipekka wizard skelarmy log lightning knight minions
+   ga7h 0.644 live3 hog log minions minipekka skeletons darkprince speargobs tombstone
+   ga7h 0.556 live4 balloon giantskel witch barbarians babydrag tombstone poison zap
+   ga7h 0.633 live5 golem witch minions barbarians musketeer tombstone poison zap
+   ga7h 0.567 new barbarians barbhut zap tombstone minionhorde witch skelarmy arrows
+   ga7h 0.478 new goblinhut skelarmy zap xbow princess minionhorde speargobs arrows
+   ga7h 0.611 new log balloon minions skelarmy princess tombstone barbhut zap
+   ga7h 0.556 new zap tombstone princess witch xbow skelarmy skeletons prince
+   ga7h 0.644 new babydrag tombstone barbhut minions speargobs barbarians darkprince zap
+   ga7h 0.522 new goblinhut minions arrows witch skeletons barbarians xbow zap
+   ga7h 0.567 new barbarians speargobs witch goblinhut fireball tombstone zap prince
+ga7hs all         90 boards live 0.624 new 0.745 gain +0.121+-0.053 | new minus best live, worst new deck -0.08
+ga7hs own         30 boards live 0.547 new 0.726 gain +0.180+-0.096 | new minus best live, worst new deck +0.00
+ga7hs bal         30 boards live 0.847 new 0.905 gain +0.058+-0.068 | new minus best live, worst new deck -0.17
+ga7hs strong      30 boards live 0.480 new 0.605 gain +0.125+-0.101 | new minus best live, worst new deck -0.17
+ga7hs owner-style   31 boards live 0.516 new 0.698 gain +0.182+-0.096 | new minus best live, worst new deck -0.03
+ga7hs CHLb        16 boards live 0.713 new 0.804 gain +0.091+-0.116 | new minus best live, worst new deck -0.25
+ga7hs G2x7         7 boards live 0.143 new 0.367 gain +0.224+-0.108 | new minus best live, worst new deck +0.00
+ga7hs MUSE7t       4 boards live 0.900 new 0.643 gain -0.257+-0.243 | new minus best live, worst new deck -0.75
+ga7hs MUSEqx       7 boards live 0.829 new 0.857 gain +0.029+-0.101 | new minus best live, worst new deck -0.43
+ga7hs OW1         17 boards live 0.635 new 0.782 gain +0.146+-0.140 | new minus best live, worst new deck -0.12
+ga7hs OW5n        14 boards live 0.371 new 0.597 gain +0.226+-0.123 | new minus best live, worst new deck -0.07
+ga7hs P2           9 boards live 0.844 new 0.841 gain -0.003+-0.068 | new minus best live, worst new deck -0.22
+ga7hs R1h         16 boards live 0.675 new 0.866 gain +0.191+-0.120 | new minus best live, worst new deck +0.00
+   ga7hs 0.589 live1 hog rage minions minipekka skelarmy valkyrie speargobs tombstone
+   ga7hs 0.544 live2 barbarians minipekka wizard skelarmy log lightning knight minions
+   ga7hs 0.578 live3 hog log minions minipekka skeletons darkprince speargobs tombstone
+   ga7hs 0.689 live4 balloon giantskel witch barbarians babydrag tombstone poison zap
+   ga7hs 0.722 live5 golem witch minions barbarians musketeer tombstone poison zap
+   ga7hs 0.844 new barbarians barbhut zap tombstone minionhorde witch skelarmy arrows
+   ga7hs 0.767 new goblinhut skelarmy zap xbow princess minionhorde speargobs arrows
+   ga7hs 0.711 new log balloon minions skelarmy princess tombstone barbhut zap
+   ga7hs 0.644 new zap tombstone princess witch xbow skelarmy skeletons prince
+   ga7hs 0.711 new babydrag tombstone barbhut minions speargobs barbarians darkprince zap
+   ga7hs 0.800 new goblinhut minions arrows witch skeletons barbarians xbow zap
+   ga7hs 0.739 new barbarians speargobs witch goblinhut fireball tombstone zap prince
