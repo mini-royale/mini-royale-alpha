@@ -1,0 +1,5 @@
+// mk_plyd.js <dir> <seed> <games>: R12 with the val3 judge (J3) against itself 1/2, R11 / hunted attackers 1/4, usual rivals 1/4; train decks
+const fs=require("fs"),R=__dirname+"/../runs/",[dir,sb,n]=process.argv.slice(2),J0=f=>JSON.parse(fs.readFileSync(R+f)),B=J0("r12.json"),P=J0("teacher/conf43/v.json"),X=J0("decklib3.json").train,D=R+"teacher/"+dir+"/",V={J3:{...B,PLY:{...B.PLY,net:J0("val3-nohand.json")}},R11:J0("r11.json")},O=["J3b","J3b","J3b","J3b","R11","G2x7","G1x18","G2x8","J3b","J3b","J3b","J3b","CHLb","ga9hx","R1h","MUSEqx"],J=[];V.J3b=V.J3;O.forEach(o=>V[o]=V[o]||P[o]);
+if(fs.existsSync(D+"jobs.json"))throw new Error(dir+" exists");const H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0};
+for(let i=0;i<+n;i++){const s=+sb+i,o=O[H(s+11)%16],w=H(s+3)%2;J.push({pair:"pl",seed:s,a:w?o:"J3",b:w?"J3":o,deckP:X[H(s)%X.length],deckE:X[H(s+7e6)%X.length]})}
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(J.length,Object.keys(V).filter(k=>!V[k]));
