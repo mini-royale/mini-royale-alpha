@@ -1,0 +1,6 @@
+// mk_fkq.js <dir> <seed> <games>: matches for quiet-moment branches (KINDS=Q): R12, any deck. From mk_fks.js: matches for spell branches (KINDS=S): R11 with a planner card in its deck, balanced train decks, foes R11, SB, CHLb, ga9hx, R1h, MUSEqx (P2 / F6h / CHLp / MUSE7t stay unseen); all = any own deck
+const fs=require("fs"),R=__dirname+"/../runs/",[dir,sb,n,all=1]=process.argv.slice(2),P=JSON.parse(fs.readFileSync(R+"teacher/conf17/v.json")),X=JSON.parse(fs.readFileSync(R+"decklib3.json")).train,O=["R12b","R12b","R12b","R12b","CHLb","ga9hx","R1h","MUSEqx"],D=R+"teacher/"+dir+"/",V={R12:JSON.parse(fs.readFileSync(R+"r12.json"))};
+V.R12b=V.R12;["CHLb","ga9hx","R1h","MUSEqx"].forEach(k=>V[k]=P[k]);if(fs.existsSync(D+"jobs.json"))throw new Error(dir+" exists");
+const H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0},S=["lightning","fireball","rocket","poison","arrows","zap","log","rage","gobbarrel","freeze"],F=X.filter(d=>all||d.some(c=>S.includes(c))),J=[];
+for(let i=0;i<+n;i++){const s=+sb+i,d=F[H(s)%F.length],e=X[H(s+7e6)%X.length],o=O[i%8],w=H(s+3)%2;J.push({pair:"fk",seed:s,a:w?o:"R12",b:w?"R12":o,deckP:w?e:d,deckE:w?d:e})}
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(F.length,"decks",J.length,"games");
