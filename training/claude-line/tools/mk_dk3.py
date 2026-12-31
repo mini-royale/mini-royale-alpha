@@ -1,8 +1,8 @@
 # mk_dk3.py <to> <seed> <games per deck and pilot>: does the gain of the new decks hold away from R12 against R12? Pilots R12 and F6h (a Champion seat), rivals of other styles (owner-style OW1 / OW5, old line, Muse line, hunted attacker), field a third each: decks the owner played, balanced test decks, the best real decks.
 import json,sys,random,os
-b,sd,ng=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);T='runs/teacher/';I=json.load(open(T+'dk2/decks.json'));P=json.load(open(T+'conf43/v.json'));H=json.load(open('runs/hunt11-bases.json'));V={k:P[k] for k in('F6h','CHLb','MUSEqx','P2','MUSE7t','G2x7','R1h')};V['R12']=json.load(open('runs/r12.json'));V.update({k:H[k] for k in('OW1','OW5')})
+b,sd,ng=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);T='runs/teacher/';I=json.load(open(T+'dk2/decks.json'));P=json.load(open(T+'conf43/v.json'));H=json.load(open('runs/hunt11-bases.json'));V={k:P[k] for k in('F6h','CHLb','MUSEqx','P2','MUSE7t','G2x7','R1h')};V['R12']=json.load(open('runs/r12.json'));V.update({k:H[k] for k in('OW1','OW5n')})
 pick=[0,1,2,3,4,8,10,18,20,15,16,17];D=[I['D'][k] for k in pick];OWN=[["babydrag","darkprince","freeze","giantskel","goblinhut","log","minionhorde","skelarmy"],["arrows","babydrag","barbhut","darkprince","goblinhut","knight","pekka","rage"],["knight","xbow","minions","fireball","zap","archers","infernotower","skeletons"],["babydrag","barbhut","minipekka","darkprince","freeze","goblinhut","pekka","prince"]]
-bal=json.load(open('runs/decklib3.json'))['test'];top=[I['D'][k] for k in(8,10,18,20,15,16,17,22)];FO=['OW1','CHLb','OW5','MUSEqx','G2x7','P2','OW1','R1h','OW5','MUSE7t'];rg=random.Random(sd);O=[];field=[]
+bal=json.load(open('runs/decklib3.json'))['test'];top=[I['D'][k] for k in(8,10,18,20,15,16,17,22)];FO=['OW1','CHLb','OW5n','MUSEqx','G2x7','P2','OW1','R1h','OW5n','MUSE7t'];rg=random.Random(sd);O=[];field=[]
 for i in range(ng):
     t=('own','bal','strong')[i%3];f=rg.choice(dict(own=OWN,bal=bal,strong=top)[t]);foe=FO[rg.randrange(10)];field.append(f)
     for q in('R12','F6h'):
