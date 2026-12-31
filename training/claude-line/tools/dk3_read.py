@@ -9,8 +9,9 @@ def line(t,ok,q):
     s=[x for x in S if ok(x) and all(x in W[q,k] for k in L+N)]
     if not s:return
     a=np.array([[W[q,k][x] for k in range(len(I['D']))] for x in s]);g=a[:,N].mean(1)-a[:,L].mean(1);print('%-4s %-9s %4d boards live %.3f new %.3f gain %+.3f+-%.3f | new minus best live, worst new deck %+.2f'%(q,t,len(s),a[:,L].mean(),a[:,N].mean(),g.mean(),1.96*g.std()/len(s)**.5,a[:,N].mean(0).min()-a[:,L].mean(0).max()))
-for q in('R12','F6h'):
+for q in sorted({j['q'] for j in J}):
     line('all',lambda x:1,q)
     for t in('own','bal','strong'):line(t,lambda x:S[x][0]==t,q)
+    line('owner-style',lambda x:S[x][1].startswith('OW'),q)
     for t in sorted({v[1] for v in S.values()}):line(t,lambda x:S[x][1]==t,q)
     for k in L+N:v=W[q,k];print('   %s %.3f %s %s'%(q,np.mean(list(v.values())),I['nm'][k],' '.join(I['D'][k])))
