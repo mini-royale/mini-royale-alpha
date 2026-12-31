@@ -1,4 +1,4 @@
-# env ON=<dir,..>: score held-out only on these folders (train on all); OLD=<net>; BRD=1.
+# env TR=<dir,..>: train only on these folders. ON=<dir,..>: score held-out only on these folders (train on all); OLD=<net>; BRD=1.
 # fork_net.py <A|D> <out.json> <dir[,dir..]>: learn from real branches (fork_rec.js). Target = win chance of an option minus that of the bot's own pick; input = only what the bot knows. 5 folds by match; the number that counts is the held-out gain of switching to the option the model likes, with errors by match.
 import os;HID=int(os.environ.get("HID",48));EP=int(os.environ.get("EP",20));BRD=int(os.environ.get("BRD",0))
 import json,glob,sys,math,numpy as np,torch,torch.nn as nn
@@ -80,9 +80,10 @@ def fit(tr):
         for b in np.array_split(np.random.permutation(tr),len(tr)//128+1):
             v=n(b);mb=m[b];t=T[b];p=torch.softmax((v/.05).masked_fill(~mb,-1e9),1);L=((v-t)**2)[mb].mean()*4-(p*t.masked_fill(~mb,0)).sum(1).mean();o.zero_grad();L.backward();o.step()
     return n.eval()
+TRS=np.isin(np.array(SRC),[DS.index(q) for q in os.environ['TR'].split(',')]) if os.environ.get('TR') else np.ones(ND,bool)
 P=torch.zeros(ND,M)
 for k in range(5):
-    n=fit(np.where(G%5!=k)[0]);te=np.where(G%5==k)[0]
+    n=fit(np.where((G%5!=k)&TRS)[0]);te=np.where(G%5==k)[0]
     with torch.no_grad():P[te]=n(te)
 P=P.masked_fill(~m,-1e9)
 SEL=np.ones(ND,bool)
@@ -103,7 +104,7 @@ if KIND=='S': # split by what the bot itself chose
     pk=HD[:,0].numpy()
     for nm,Sx in(('own pick = cast',~pk),('own pick = no cast',pk)):
         for w in((0,0),(.005,.005),(.01,.01)):print(nm,w,pol(torch.tensor(float(w[0])),torch.tensor(float(w[1])),Sx))
-n=fit(np.arange(ND));R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
+n=fit(np.where(TRS)[0]);R=lambda t:[float('%.5g'%v) for v in t.detach().flatten().tolist()]
 W={'nIn':X.shape[1],'h':HID,'mu':R(torch.tensor(mu)),'sd':R(torch.tensor(sd)),'l':R(n.l.weight*.1),'w1':R(n.a.weight),'b1':R(n.a.bias),'w2':R(n.b.weight),'k':n.k.item(),'o':n.o.item()}
 if KIND!='A' or BRD:W['keys']=KEYS
 if BRD:W['brd']=1
