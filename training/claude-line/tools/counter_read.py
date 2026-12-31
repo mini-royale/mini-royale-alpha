@@ -20,7 +20,7 @@ def ms(x):
 print('POOL decks (their own score against all counters)')
 for k,D in enumerate(I['POOL']):
     m,e=ms([a for a in R if a[1]==k]);print('%d %.3f +-%.3f (z=%.1f: %.3f..%.3f) %s'%(k,1-m,1.96*e,z,1-m-z*e,1-m+z*e,' '.join(sorted(D))))
-print('COUNTERS (score against all seven | each)');M=[]
+print('COUNTERS (score against the whole pool | each)');M=[]
 for c,D in enumerate(I['C']):
     m,e=ms([a for a in R if a[0]==c]);M.append(m);print('%2d %.3f (z=%.1f: %.3f..%.3f) model %.2f | %s | %s'%(c,m,z,m-z*e,m+z*e,I['model'][c],' '.join('%.2f'%np.mean([a[3] for a in R if a[0]==c and a[1]==k]) for k in range(len(I['POOL']))),' '.join(sorted(D))))
 m,e=ms(R);print('all counters %.3f +-%.3f, forecast mean %.3f, corr %.2f'%(m,1.96*e,np.mean(I['model']),np.corrcoef(M,I['model'])[0,1]))
