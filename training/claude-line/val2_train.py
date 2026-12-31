@@ -1,6 +1,6 @@
 # val2_train.py (HANDS=1: each side's hand is an input, from rec_play.js) <recdir> <out.json> <keys.json> [epochs]: VAL1 = learned "who is ahead" from boards (rec_state.js). Set of units + globals -> win logit for side P. Antisymmetric by construction: f(board) - f(board seen from the other side), so equal boards give 50%.
 # Split by game (every 5th held out). Compared on the same held-out boards with evalFor (own best scale, also per time bucket) and evalFor + tower/time terms.
-import os; HANDS = int(os.environ.get('HANDS', '0'))
+import os; HANDS = int(os.environ.get('HANDS', '0')); E_, H_, C_ = map(int, os.environ.get('SIZE', '16,48,48').split(','))
 import json, glob, sys, numpy as np, torch, torch.nn as nn
 D, out = sys.argv[1:3]; K = json.load(open(sys.argv[3])); EP = int(sys.argv[4]) if len(sys.argv) > 4 else 10; KI = {k: i for i, k in enumerate(K)}; NK = len(K); torch.manual_seed(1); np.random.seed(1); torch.set_num_threads(4); MU = 48
 GID = []; B, UK, UF, Y, EV, HO, TM = [], [], [], [], [], [], []; gi = 0
@@ -29,7 +29,7 @@ for f in sorted(glob.glob(D + '/g.?')):
 N = len(Y); T = torch.tensor; G = torch.from_numpy(np.stack(B)).view(N, 2, -1); B = 0; UK = torch.from_numpy(np.stack(UK)).view(N, 2, MU); UF = torch.from_numpy(np.stack(UF)).view(N, 2, MU, 3); Y = T(np.array(Y, 'f')); EV = T(np.array(EV, 'f')) / 1000; TM = np.array(TM); HO = np.array(HO); tr, te = np.where(~HO)[0], np.where(HO)[0]; print(gi, 'games', N, 'boards', len(te), 'held out')
 bce = nn.functional.binary_cross_entropy_with_logits
 class Net(nn.Module):
-    def __init__(s, e=16, h=48, c=48):
+    def __init__(s, e=E_, h=H_, c=C_):
         super().__init__(); s.ue = nn.Embedding(2 * NK + 1, e, padding_idx=2 * NK); s.u1 = nn.Linear(e + 3 + 0, h); s.g1 = nn.Linear(G.shape[2] + h, c); s.o = nn.Linear(c, 1)
     def one(s, k, x, g): w = (k < 2 * NK).float()[..., None]; z = (torch.relu(s.u1(torch.cat([s.ue(k.int()), x], -1))) * w).sum(1) / 8; return s.o(torch.relu(s.g1(torch.cat([g, z], -1))))[:, 0]
     def forward(s, i): return s.one(UK[i, 0], UF[i, 0], G[i, 0]) - s.one(UK[i, 1], UF[i, 1], G[i, 1])
@@ -52,5 +52,5 @@ for ep in range(EP):
     with torch.no_grad(): p = torch.cat([net(T(i)) for i in np.array_split(np.arange(N), N // 4096 + 1)])
     show('learned, epoch %d (train %.3f)' % (ep + 1, bce(p[tr], Y[tr]).item()), p); v = bce(p[te], Y[te]).item()
     if v < best: np.savez(out + '.npz', p=p[te].numpy(), b=base[te].numpy(), e=fit_lin(EV[:, None])[te].numpy(), y=Y[te].numpy(), g=np.array(GID)[te])
-    if v < best: best = v; R = lambda t: [float('%.5g' % z) for z in t.detach().flatten().tolist()]; W = {'k': K, 'e': 16, 'h': 48, 'c': 48, 'vs': round(VS)}; json.dump({'ix': te[:200].tolist(), 'v': p[te[:200]].tolist()}, open(out + '.check', 'w')); [W.__setitem__(n.replace('.weight', 'w').replace('.bias', 'b'), R(q)) for n, q in net.named_parameters()]; json.dump(W, open(out, 'w'))
+    if v < best: best = v; R = lambda t: [float('%.5g' % z) for z in t.detach().flatten().tolist()]; W = {'k': K, 'e': E_, 'h': H_, 'c': C_, 'vs': round(VS)}; json.dump({'ix': te[:200].tolist(), 'v': p[te[:200]].tolist()}, open(out + '.check', 'w')); [W.__setitem__(n.replace('.weight', 'w').replace('.bias', 'b'), R(q)) for n, q in net.named_parameters()]; json.dump(W, open(out, 'w'))
 print('best %.4f' % best)
