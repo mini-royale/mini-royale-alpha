@@ -1,0 +1,10 @@
+games 5328 faults 0
+A17      over even +0.007 +-0.032  corr: cost -0.07 value +0.01 builds -0.05 spells +0.17 dear -0.11 cheap +0.02 swarm +0.03 air +0.01
+G1x15    over even -0.012 +-0.034  corr: cost +0.11 value -0.09 builds -0.15 spells +0.06 dear +0.05 cheap +0.05 swarm +0.03 air +0.12
+G2x18    over even -0.048 +-0.032  corr: cost +0.03 value -0.08 builds +0.02 spells +0.04 dear +0.15 cheap +0.06 swarm -0.04 air -0.01
+G2x8     over even -0.004 +-0.034  corr: cost -0.06 value +0.02 builds -0.13 spells +0.01 dear -0.05 cheap -0.04 swarm +0.09 air +0.06
+H14G2x4  over even +0.005 +-0.035  corr: cost -0.11 value +0.12 builds +0.05 spells -0.19 dear -0.01 cheap +0.18 swarm +0.10 air +0.08
+OW5n     over even -0.113 +-0.034  corr: cost +0.06 value -0.10 builds -0.02 spells -0.04 dear +0.02 cheap +0.07 swarm +0.14 air -0.00
+held-out gain of the best switch -0.0039 +-0.0127
+[(('H14G2x4', ('cheap', '>=', 1.0)), 68), (('A17', ('spells', '>=', 2.0)), 54), (('H14G2x4', ('value', '>=', -0.7)), 43), (('G2x8', ('builds', '<=', 1.0)), 41), (('H14G2x4', ('spells', '<=', 1.0)), 33), (('H14G2x4', ('swarm', '>=', 2.0)), 12), (('G1x15', ('cost', '>=', 4.12)), 10), (('H14G2x4', ('air', '>=', 1.0)), 10)]
+[('H14G2x4', ('cheap', '>=', 1.0), 0.024), ('H14G2x4', ('spells', '<=', 1.0), 0.022), ('H14G2x4', ('value', '>=', -0.7), 0.022), ('G2x8', ('builds', '<=', 1.0), 0.02), ('A17', ('spells', '>=', 2.0), 0.019), ('H14G2x4', ('value', '>=', -0.48), 0.019), ('H14G2x4', ('swarm', '>=', 2.0), 0.019), ('H14G2x4', ('air', '>=', 1.0), 0.016)]
