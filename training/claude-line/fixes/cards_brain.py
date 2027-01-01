@@ -290,3 +290,11 @@ r("    if(pickL === 0) return;\n    var ccL = LC[pickL-1];\n", """    if(pickL =
         var c = LC[z - 1]; if(c.kind === "support") mem.lastSupportT = S.elapsed; if(c.kind === "conv") mem.lastConvT = S.elapsed; PC(c.i, c.x, c.y); }); return; }
     var ccL = LC[pickL-1];
 """)
+# ALT44 (01-02) gene D.ALT {min, c:{card:weight}, set:{genes}}: weights by OWN deck. The bot knows its own eight cards (hand + queue) from the start, nothing about the rival is used. Sum of c over the eight >= min -> the genes in set replace the normal ones, else nothing changes.
+#   Two fixed profiles without ALT are made once, so look-aheads and imagined rivals never choose again. Absent = no change.
+r("  var D = prof || profForTier(difficulty), brain = D.brain, F = D.F || {};\n  var FOESIDE", "  var D = altProf(prof || profForTier(difficulty), side), brain = D.brain, F = D.F || {};\n  var FOESIDE")
+r("function aiBrain(dt, side, prof){\n", """function altProf(D, side){ var A = D.ALT; if(!A || !S) return D; var H = side === "E" ? S.handE : S.handP, Q = side === "E" ? S.queueE : S.queueP, n = 0, i; if(!H || !Q) return D;
+  for(i = 0; i < H.length; i++) n += A.c[H[i]] || 0; for(i = 0; i < Q.length; i++) n += A.c[Q[i]] || 0;
+  if(!A._p){ var a = Object.assign({}, D), b = Object.assign({}, D, A.set); delete a.ALT; delete b.ALT; A._p = [a, b]; } return A._p[n >= A.min ? 1 : 0]; }
+function aiBrain(dt, side, prof){
+""")

@@ -1,0 +1,6 @@
+games 3600 faults 0
+R12 mix 0.917
+A17 straight strong, over even +0.0396 +-0.0288 (97.5%: +-0.0329, 600 seeds)
+A17 mix 0.935 minus R12 +0.0175 +-0.0298 (97.5%: +-0.0340, 400 seeds)
+A23 straight strong, over even +0.0417 +-0.0287 (97.5%: +-0.0328, 600 seeds)
+A23 mix 0.920 minus R12 +0.0025 +-0.0336 (97.5%: +-0.0384, 400 seeds)
