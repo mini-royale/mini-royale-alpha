@@ -1,0 +1,5 @@
+// mk_bases15.js: parents of hunt15: hunt14's best, the average of the two best, and two hunted attackers that trouble R14 most (G2x8, G1x15: conf46 .660 / .673)
+const fs=require("fs"),R=__dirname+"/../runs/",J0=f=>JSON.parse(fs.readFileSync(R+f)),B=J0("hunt14-best.json"),V=J0("teacher/conf46/v.json"),a=B.H14G2x4.z,b=B.H14G1x5.z;
+const mix=(x,y)=>{if(typeof x==="number"&&typeof y==="number")return+((x+y)/2).toFixed(4);if(x&&y&&typeof x==="object"&&!Array.isArray(x)&&typeof y==="object"){const o={...x};for(const k in x)if(k in y)o[k]=mix(x[k],y[k]);return o}return x},m=JSON.parse(JSON.stringify(a));
+["PAT","dth","bank","defY","holdBias","punishAdv","punishMin","saveFor","spellBar","splitEl","W"].forEach(k=>{if(a[k]!=null&&b[k]!=null)m[k]=mix(a[k],b[k])});["SPX","PROP"].forEach(k=>m[k].m=mix(a[k].m,b[k].m));
+const O={G2x4:a,G1x5:b,MIX:m,G2x22:B.H14G2x22.z,G2x8:V.G2x8,G1x15:V.G1x15};fs.writeFileSync(R+"hunt15-bases.json",JSON.stringify(O));console.log(Object.keys(O),JSON.stringify(m.W),m.SPX.m,m.PROP.m);
