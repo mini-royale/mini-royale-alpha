@@ -1,0 +1,8 @@
+games 5200 faults 0
+R13 mix 0.945
+H14G1x15 straight, over even +0.0075 +-0.0301 (98.3%: -0.0292 to +0.0442, 600 seeds)
+H14G1x15 mix minus R13 -0.0175 +-0.0343 (98.3%: -0.0593 to +0.0243, 400 seeds)
+H14G1x5 straight, over even +0.0271 +-0.0295 (98.3%: -0.0089 to +0.0630, 600 seeds)
+H14G1x5 mix minus R13 +0.0125 +-0.0298 (98.3%: -0.0239 to +0.0489, 400 seeds)
+H14G2x4 straight, over even +0.0688 +-0.0289 (98.3%: +0.0335 to +0.1040, 600 seeds)
+H14G2x4 mix minus R13 -0.0175 +-0.0329 (98.3%: -0.0576 to +0.0226, 400 seeds)
