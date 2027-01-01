@@ -1,0 +1,8 @@
+// mk_dt1.js: do ordinary decks also want different weights by deck kind? Six known bots (all bent from R12's family) against R12 on the 222 balanced TRAIN decks, mirror matches (same deck both sides, so only the brain decides), 2 seeds x both seats a deck and arm.
+const fs=require("fs"),R=__dirname+"/../runs/",J0=f=>JSON.parse(fs.readFileSync(R+f)),V0=J0("teacher/conf46/v.json"),B=J0("hunt14-best.json"),T=J0("decklib3.json").train,D=R+"teacher/dt1/",sb=445e6,V={R12:J0("r12.json"),H14G2x4:B.H14G2x4.z},J=[];
+if(fs.existsSync(D+"jobs.json"))throw new Error("dt1 exists");["A17","G2x8","G2x18","G1x15","OW5n"].forEach(k=>V[k]=V0[k]);
+const H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0};
+T.forEach((d,i)=>{for(let q=0;q<2;q++)for(const k in V)if(k!=="R12"){const s=sb+i*10+q,b={pair:k+">R12",k:i,seed:s,deckP:d,deckE:d};J.push({...b,a:k,b:"R12"},{...b,a:"R12",b:k})}});
+J.map((j,n)=>[H(j.seed*3+n),j]).sort((a,b)=>a[0]-b[0]).forEach((x,i)=>J[i]=x[1]);fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));
+const vm=require("vm"),{setup}=require("../pool.js"),C=JSON.parse(vm.runInContext("JSON.stringify(CARDS)",setup().g)),c=J0("r14.json").ALT.c;
+fs.writeFileSync(D+"feat.json",JSON.stringify(T.map(d=>{const t=d.filter(k=>k!=="mirror"),K=f=>t.filter(k=>f(C[k],k)).length;return{cost:t.reduce((a,k)=>a+C[k].cost,0)/t.length,value:d.reduce((a,k)=>a+(c[k]||0),0),builds:K(x=>x.building||x.pump),spells:K(x=>x.spell),dear:K(x=>!x.spell&&x.cost>=5),cheap:K(x=>x.cost<=2),swarm:K(x=>(x.count||1)>=3),air:K(x=>x.flying)}})));console.log(J.length);
