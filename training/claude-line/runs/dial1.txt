@@ -1,0 +1,35 @@
+games 5120 faults 0 seeds 2560 | chi2 95.5 for 32 dials (z of the sum +7.93; signal if > +1.65)
+SPX.m      centre 250       +0.032 +-0.014 z +4.5
+SPX.ep     centre 60        +0.029 +-0.014 z +4.1
+W.unit     centre 82.47     -0.019 +-0.014 z -2.6
+leakMax    centre 3         -0.018 +-0.014 z -2.6
+defY.y     centre 440       +0.016 +-0.014 z +2.2
+dth        centre 218.9     +0.016 +-0.014 z +2.2
+FKA.m      centre 0.015     -0.015 +-0.014 z -2.2
+bank.el    centre 9.35      +0.014 +-0.014 z +2.0
+tieEps     centre 0.002369  +0.013 +-0.014 z +1.9
+spellBar   centre 5.902     -0.012 +-0.014 z -1.7
+bank.adv   centre 4         +0.010 +-0.014 z +1.4
+defY.el    centre 8.5       -0.010 +-0.014 z -1.4
+punishMin  centre 5.707     +0.010 +-0.014 z +1.4
+PROP.m     centre 40        -0.010 +-0.014 z -1.4
+FRZ.m      centre 100       -0.010 +-0.014 z -1.4
+FKA.hm     centre 0.05      +0.009 +-0.014 z +1.2
+defCap     centre 320       -0.008 +-0.014 z -1.2
+convY      centre 520       +0.008 +-0.014 z +1.1
+PAT.st     centre 0.9       -0.007 +-0.014 z -1.0
+W.elixir   centre 55.31     +0.007 +-0.014 z +0.9
+PAT.dg     centre 2         +0.007 +-0.014 z +0.9
+W.tower    centre 1.753     -0.006 +-0.014 z -0.8
+saveFor    centre 14.27     +0.006 +-0.014 z +0.8
+PAT.el     centre 8         +0.005 +-0.014 z +0.7
+W.crown    centre 911       -0.005 +-0.014 z -0.7
+PLY.m      centre 0.0125    -0.005 +-0.014 z -0.6
+convEl     centre 1.5       -0.003 +-0.014 z -0.5
+W.threat   centre 0.3123    -0.003 +-0.014 z -0.4
+punishAdv  centre 3.5       +0.003 +-0.014 z +0.4
+splitEl    centre 5.5       -0.002 +-0.014 z -0.3
+holdBias   centre 0.1023    +0.001 +-0.014 z +0.2
+splitP     centre 0.7       -0.000 +-0.014 z -0.0
+split-half correlation of the effects +0.52
+step [0.36, 0.46, -0.5, 1.1, 0.98, 0.72, 1.1, -0.72, -0.23, 0.53, 0.09, 0.93, 0.2, 0.71, 0.4, -0.87, -0.14, -0.02, -1.28, -0.58, -0.4, 0.46, -1.32, -0.21, -0.35, 1.5, 1.5, -0.71, -1.08, 0.61, -0.32, -0.69]

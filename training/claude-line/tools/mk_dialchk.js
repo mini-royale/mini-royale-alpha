@@ -1,0 +1,11 @@
+// mk_dialchk.js <dial dir> <out dir> <seed M> <games per arm>: the moved bots of a dials run on ORDINARY decks (half / full step of step.json), each = R14 with a new ordinary half; the strong-deck half (ALT) is rewritten so it stays exactly R14's. Arms play R14 straight on ordinary TEST decks (mirror, both seats). Dir <out>id: whole-match identity of the strong half.
+"use strict";const fs=require("fs"),R=__dirname+"/../runs/",T=R+"teacher/",[dd,out,mb,n]=process.argv.slice(2),J0=f=>JSON.parse(fs.readFileSync(f)),{G,C0,S}=J0(T+dd+"/dials.json");let x=J0(T+dd+"/step.json");if(!Array.isArray(x))x=x.step||x.x;if(x.length!==32)throw new Error("step");
+const r14=J0(R+"r14.json"),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),C=J0(R+J0(T+dd+"/dials.json").cf);delete C.ALT;
+const strong=JSON.parse(JSON.stringify(r14));delete strong.ALT;for(const k in r14.ALT.set)if(r14.ALT.set[k]===null)delete strong[k];else strong[k]=r14.ALT.set[k];
+const mk=f=>{const o=JSON.parse(JSON.stringify(C));G.forEach((g,i)=>{const[a,b]=g[0].split("."),t=x[i]*f;let v=g[5]?C0[i]*Math.exp(t*g[2]):C0[i]+t*g[2];v=+Math.max(g[3],Math.min(g[4],v)).toFixed(6);if(b){if(!o[a])o[a]={};o[a][b]=v}else o[a]=v});
+const set={};for(const k of new Set([...Object.keys(strong),...Object.keys(o)]))if(!eq(strong[k],o[k]))set[k]=k in strong?strong[k]:null;o.ALT={...r14.ALT,set};return o};
+const V={HALF:mk(.5),FULL:mk(1),R14:r14},dk=J0(R+"decklib3.json").test,J=[];
+for(let q=0;q<+n/2;q++){const s=+mb*1e6+q,d=dk[q%dk.length];for(const a of["HALF","FULL"]){const b={pair:a+">R14",k:q%dk.length,seed:s,deckP:d,deckE:d};J.push({...b,a,b:"R14"},{...b,a:"R14",b:a})}}
+const w=(d,j)=>{if(fs.existsSync(T+d+"/jobs.json"))throw new Error(d+" exists");fs.mkdirSync(T+d,{recursive:true});fs.writeFileSync(T+d+"/jobs.json",JSON.stringify(j));fs.writeFileSync(T+d+"/v.json",JSON.stringify(V))};w(out,J);
+const sd=J0(R+"strong-test2.json"),I=[];for(let i=0;i<8;i++)for(const a of["FULL","HALF","R14"])I.push({pair:a+">X"+i,i,seed:+mb*1e6+9e5+i,...(i%2?{a:"R14",b:a,deckP:dk[i*7],deckE:sd[i]}:{a,b:"R14",deckP:sd[i],deckE:dk[i*7]})});w(out+"id",I);
+fs.writeFileSync(R+out+"-bots.json",JSON.stringify({HALF:V.HALF,FULL:V.FULL}));console.log(J.length,"games",I.length,"identity");for(const k of["SPX","W","bank","leakMax","dth","PAT"])console.log(k,JSON.stringify(C[k]),JSON.stringify(V.FULL[k]));
