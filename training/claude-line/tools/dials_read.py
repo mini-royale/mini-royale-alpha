@@ -13,4 +13,4 @@ rng=np.random.default_rng(1);h=[]
 for _ in range(200):
     m=rng.permutation(len(y))<len(y)//2;u,w=fit(X[m],y[m]),fit(X[~m],y[~m]);h.append(np.corrcoef(u[0],w[0])[0,1])
 print('split-half correlation of the effects %+.2f'%np.mean(h))
-x=np.clip(z/2,-1.5,1.5);print('step',[round(float(v),2) for v in x]);json.dump({'x':x.tolist()},open(D+'step.json','w'))
+x=np.clip(z/2,-1.5,1.5);print('step',[round(float(v),2) for v in x]);json.dump({'x':x.tolist(),'z':z.tolist(),'chi':chi},open(D+'step.json','w'))
