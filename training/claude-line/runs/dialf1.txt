@@ -1,0 +1,18 @@
+games 6144 faults 0 matches 3072 sd 0.256 level 0.437 | chi2 56.1 for 32 (z of the sum +3.02; signal if > +1.65)
+leakMax    centre 1.7       -0.0175 z -3.8  attackers -0.020 rest -0.015
+FKA.hm     centre 0.07137   +0.0149 z +3.2  attackers +0.019 rest +0.011
+bank.adv   centre 5.081     +0.0108 z +2.3  attackers +0.016 rest +0.006
+dth        centre 329.3     -0.0098 z -2.1  attackers -0.006 rest -0.014
+convY      centre 557       -0.0085 z -1.9  attackers -0.009 rest -0.008
+W.threat   centre 0.2868    +0.0068 z +1.5  attackers +0.007 rest +0.007
+convEl     centre 1.5       +0.0066 z +1.4  attackers +0.014 rest -0.001
+defY.y     centre 517.3     -0.0064 z -1.4  attackers -0.005 rest -0.007
+PAT.dg     centre 2.414     -0.0061 z -1.3  attackers +0.003 rest -0.015
+defY.el    centre 7.852     +0.0055 z +1.2  attackers +0.000 rest +0.011
+W.unit     centre 48.56     +0.0053 z +1.1  attackers +0.008 rest +0.003
+SPX.ep     centre 147.6     -0.0050 z -1.1  attackers -0.017 rest +0.007
+PAT.st     centre 0.9       -0.0045 z -1.0  attackers -0.008 rest -0.001
+saveFor    centre 15.48     -0.0043 z -0.9  attackers -0.010 rest +0.001
+FKA.m      centre 0.015     +0.0037 z +0.8  attackers +0.015 rest -0.007
+PLY.m      centre 0.0125    -0.0037 z -0.8  attackers +0.004 rest -0.012
+split-half +0.31 attackers against rest +0.08
