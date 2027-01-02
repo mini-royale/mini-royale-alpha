@@ -1,0 +1,3 @@
+games 3200 faults 0
+FULL straight, over even +0.0491 +-0.0250 (98.3%: +0.0186 to +0.0796, 800 seeds)
+HALF straight, over even +0.0459 +-0.0234 (98.3%: +0.0174 to +0.0745, 800 seeds)
