@@ -1,0 +1,7 @@
+// mk_conf.js <out dir> <seed M> <old.json> <new.json> <ord|strong>: style check; old (R14 in the reader) and new (R15) champion in the same hands against 16 rivals, own deck ordinary TEST or strong; rival deck ordinary (100 seeds a rival) or strong (50), one seat each. Reader conf_read.py <dir> <old name> <new name>.
+const fs=require("fs"),R=__dirname+"/../runs/",[out,mb,oldf,newf,own]=process.argv.slice(2),J0=f=>JSON.parse(fs.readFileSync(R+f)),c46=J0("teacher/conf46/v.json"),N=J0("strong-test2.json"),T=J0("decklib3.json").test,D=R+"teacher/"+out+"/",V={OLD:J0(oldf),NEW:J0(newf)},J=[],sb=+mb*1e6;
+if(fs.existsSync(D+"jobs.json"))throw new Error(out+" exists");
+const get=k=>c46[k],H=s=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return(s^(s>>>16))>>>0};
+["CHLb","ga9hx","R1h","MUSEqx","P2","F6h","CHLp","MUSE7t","G2x18","G1x18","G2x7","G2x8","G1x15","A17","OW1","OW5n"].forEach((o,q)=>{V[o]=get(o);if(!V[o]||!V[o].W)throw new Error("no "+o);for(let i=0;i<150;i++){const st=i>=100,s=sb+q*1000+i,O=own==="strong"?N:T,d=O[H(s)%O.length],L=st?N:T,e=L[H(s+7e6)%L.length];for(const a of["OLD","NEW"])J.push({pair:a+">"+o+"@"+(st?"str":"bal"),seed:s,...(i%2?{a:o,b:a,deckP:e,deckE:d}:{a,b:o,deckP:d,deckE:e})})}});
+J.map((j,n)=>[H(j.seed*3+n),j]).sort((a,b)=>a[0]-b[0]).forEach((x,i)=>J[i]=x[1]);
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+"jobs.json",JSON.stringify(J));fs.writeFileSync(D+"v.json",JSON.stringify(V));console.log(J.length);
